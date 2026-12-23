@@ -1,8 +1,14 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.20.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K und Cholin sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 29 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.21.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer und Mangan sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 32 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 179 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 182 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.21.0
+
+- [Kupfer und Mangan](Kupfer-und-Mangan.md) sind fachlich abgenommen. [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) liegen zur Prüfung vor.
+- Chlorid und Natrium einer Portion teilen sich eine Skala. Molybdän zeigt, wie fehlende Gehalte die Auswertung beeinflussen. Bei Chrom erläutert der Atlas die fehlende europäische Empfehlung.
+- 182 Regel-IDs, 52 Testgruppen und 414 Quellenschlüssel. Die [Aufgabenteilung mit Foodie](Projektplan.md) bleibt bestehen.
 
 ## Version 0.20.0
 
@@ -160,5 +166,5 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marker aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den 29 Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den 32 Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

@@ -215,3 +215,6 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
 .mineralOut .tracePlot{margin:1.28rem 0 .4rem}
 .tracePlot .track{height:.64rem;overflow:visible;margin:0}
 .tracePlot .scale{margin-top:.34rem}
+/* Beide Referenzsymbole über der Vergleichsskala lassen die Endzahl frei. */
+.tracePlot .rmark.second b{top:auto;bottom:100%}
+.kPage>a[href^="#"]{display:block;width:fit-content;max-width:100%;padding-block:.16rem}

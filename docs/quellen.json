@@ -1170,6 +1170,55 @@
       ]
     },
     {
+      "id": "clBasics",
+      "titel": "DGE · Wie wird der Schätzwert für Chlorid abgeleitet?",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/chlorid/",
+      "zeilen": [
+        "Chlorid"
+      ]
+    },
+    {
+      "id": "moIntake",
+      "titel": "EFSA · Molybdän, S. 36–37",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=36",
+      "zeilen": [
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "moLimit",
+      "titel": "Wissenschaftlicher Lebensmittelausschuss der EU · Molybdän, S. 11",
+      "url": "https://ec.europa.eu/food/fs/sc/scf/out80h_en.pdf#page=11",
+      "zeilen": [
+        "Molybdän",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "crIntake",
+      "titel": "EFSA · Chrom, S. 26–27",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=26",
+      "zeilen": [
+        "Chrom"
+      ]
+    },
+    {
+      "id": "crHealth",
+      "titel": "NIH · Chrom in Lebensmitteln und Präparaten",
+      "url": "https://ods.od.nih.gov/factsheets/chromium/HealthProfessional/",
+      "zeilen": [
+        "Chrom"
+      ]
+    },
+    {
+      "id": "crDiabetes",
+      "titel": "ADA · Diabetes und Nahrungsergänzung, Kapitel 5 (2027)",
+      "url": "https://doi.org/10.2337/dc27-S005",
+      "zeilen": [
+        "Chrom"
+      ]
+    },
+    {
       "id": "cuSafety",
       "titel": "EFSA · Kupfer und langfristige Aufnahme (2023)",
       "url": "https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level",
@@ -3015,15 +3064,6 @@
         "Mangan",
         "Molybdän",
         "Chrom(III)"
-      ]
-    },
-    {
-      "id": "wissen_99",
-      "titel": "SCF · Molybdän",
-      "url": "https://ec.europa.eu/food/fs/sc/scf/out80h_en.pdf#page=11",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Molybdän"
       ]
     },
     {

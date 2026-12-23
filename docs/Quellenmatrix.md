@@ -1,6 +1,6 @@
-# Quellenmatrix für die 29 Lehrfälle
+# Quellenmatrix für die 32 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.20.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K und Cholin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.21.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer und Mangan sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -407,3 +407,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M15 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 28](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=28) · [EFSA 2023](https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level) | Kupfer, CU von µg auf mg, Schätzbereich und Referenzgruppe. T-SPUREN |
 | M16 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 36](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=36) · [EFSA 2023](https://www.efsa.europa.eu/en/plain-language-summary/scientific-opinion-tolerable-upper-intake-level-manganese) | Mangan, MN von µg auf mg, sichere Aufnahme, Null und fehlender Gehalt. T-SPUREN |
 | L19 | [Typ 1](https://doi.org/10.1007/s11428-026-01471-w) · [Typ 2](https://doi.org/10.1007/s11428-026-01472-9) | DDG, Nachdrucke der Ausgaben von 2025 im Frühjahr 2026 getrennt von der Dezember-Aktualisierung. T-SPUREN · T-DDG |
+
+## Chlorid, Molybdän und Chrom in 0.21.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M17 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/chlorid/) · [DGE FAQ](https://www.dge.de/gesunde-ernaehrung/faq/chlorid/) · [EFSA 2019](https://doi.org/10.2903/j.efsa.2019.5779) | CLD und NA in mg für dieselbe Portion und auf derselben Skala. T-ELEMENTE |
+| M18 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 36–37](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=36) · [Obergrenze S. 11](https://ec.europa.eu/food/fs/sc/scf/out80h_en.pdf#page=11) | MO in µg. Berechnete Null und fehlender Eintrag getrennt. Obergrenze für die langfristige Gesamtzufuhr. T-ELEMENTE |
+| M19 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 26–27](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=26) · [NIH](https://ods.od.nih.gov/factsheets/chromium/HealthProfessional/) · [ADA 2027](https://doi.org/10.2337/dc27-S005) | CR in µg. Nur der deutsche und österreichische Schätzbereich im Lehrfall. Kein europäischer Ersatzwert und keine Supplementdosis. T-ELEMENTE |

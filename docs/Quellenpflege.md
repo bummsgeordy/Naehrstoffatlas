@@ -1,6 +1,8 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 409 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 414 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+Bei [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) die Natriumbasis, die Obergrenze für Molybdän und den Status von Chrom bei der EFSA prüfen. Die Diabetesempfehlung bei der nächsten zugänglichen Volltextfassung gegenlesen. Bei neuen Lebensmitteldaten die fehlenden Gehalte und berechneten Nullen erneut abgleichen.
 
 Bei [Kupfer und Mangan](Kupfer-und-Mangan.md) die Schätzbereiche, die Geschlechtsgruppen für Kupfer und die Sicherheitsangaben getrennt prüfen. Bei [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) die getrennten Lebensmittelfelder, Altersgrenzen, amerikanischen Portionen und Datenlücken prüfen. Aktueller [Abgleich der Sonderfälle](Quellenpruefung-019.md). Bei [Vitamin A und E](Vitamin-A-und-E.md) die Einheiten, Form der Vitamine und Anwendungsgrenzen der EFSA-Stellungnahmen getrennt prüfen. Bei [Pantothensäure und Biotin](Vitamin-B5-und-Biotin.md) die Schätzwerte sowie Hinweise der ATA und des BfR auf Messstörungen überprüfen. Bei [Vitamin B6 und Niacin](Vitamin-B6-und-Niacin.md) Gesamtzufuhr und formbezogene Grenzen auseinanderhalten. Bei [Vitamin C und B1](Vitamin-C-und-B1.md) die Fußnote für Rauchende sowie die EFSA-Dichte und Bezugsenergie prüfen. Für [Sport](Protein-und-Sport.md) zwischen Dauer, Energie und Protein unterscheiden.
 
@@ -41,7 +43,7 @@ Die [DDG-Ausgabe Dezember 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.1
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die 29 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die 32 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

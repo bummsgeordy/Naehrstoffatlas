@@ -1,6 +1,6 @@
 # Kupfer und Mangan
 
-**23. Dezember 2026 · Atlas 0.20.0 · zur fachlichen Abnahme**
+**23. Dezember 2026 · Atlas 0.20.0 · beide Beispiele fachlich abgenommen am 23. Dezember 2026**
 
 Wie viel trägt eine Portion zur täglichen Zufuhr eines gesunden Erwachsenen ab 19 Jahren bei? Die [beiden Lehrbeispiele](../kupfer-mangan.js) arbeiten mit einem eigenen Beispielprofil. Die Auswahl ändert weder Ernährung noch Profil der persönlichen Analyse.
 

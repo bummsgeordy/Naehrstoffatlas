@@ -18,7 +18,7 @@ Object.assign(findings,{
  atlas_59_E:['EFSA · Wasser','Beobachtete Zufuhr und Überlegungen zur Wasserausscheidung.','Die Werte beziehen sich auf gemäßigte Temperaturen und moderate Aktivität.','Angemessene Zufuhr (AI).','Die Menge enthält auch das Wasser im Essen.']
 })
 const fluidLink=i=>i===40?jump('natrium','Natrium und Salz · Brotzeit vergleichen'):jump('wasser','Wasser in Getränken und Speisen')
-const fluidLinks=i=>`<div class="detailLinks">${fluidLink(i===40?59:40)}${knowledgeLink(atlasRows[i],'FAQ · Evidenz und Risiken')}${jump('vergleich-'+atlasRows[i],'Internationaler Vergleich mit 40 Jahren')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div>`
+const fluidLinks=i=>`<div class="detailLinks">${fluidLink(i===40?59:40)}${i===40?elementLink(52):''}${knowledgeLink(atlasRows[i],'FAQ · Evidenz und Risiken')}${jump('vergleich-'+atlasRows[i],'Internationaler Vergleich mit 40 Jahren')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div>`
 const spreadFoods=['M402600','W140000','M713100','M810600']
 function breadValues(slices,which){
  const codes=['B121000',spreadFoods[which]]

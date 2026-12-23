@@ -16,22 +16,28 @@ const tracePairs=[
  ['Brot',['B121000','Roggenvollkornbrot'],['B311000','Weißbrot']]
 ]
 const traceLink=i=>i===55?jump('kupfer','Kupfer · Cashews und Walnüsse vergleichen'):jump('mangan','Mangan · Hafer und Reis vergleichen')
-function traceReading(i,j,grams,sex){
- const refs=tagged(i,0,{...defaults(),sex,age:40})
- const rows=tracePairs[j].slice(1).map(([code,label])=>{
+function portionValues(i,foods,grams){
+ return foods.map(([code,label])=>{
   const per100=ensureFood(catalog.codes[code])[i]
   return {code,label,value:per100==null?null:Materia.contribution(grams,per100)}
  })
- const max=niceEnd(1.25*Math.max(...refs.flatMap(o=>o.x),...rows.map(r=>r.value??0)))
+}
+function portionChart(i,rows,refs,scale){
+ const max=scale??niceEnd(1.25*Math.max(...refs.flatMap(o=>o.x),...rows.map(r=>r.value??0)))
  const legend=refs.map(o=>{
   const [agency,marker,color]=colorKey(o)
   return `<span><b aria-hidden="true" style="color:${color}">${marker}</b> ${agency} · ${markText(o,i)}</span>`
  }).join('')
+ return `<div class="detailLinks small">${legend}</div>
+ ${rows.map(({label,value})=>`<div class="aePair"><b>${label}</b><span>${value==null?'Gehalt unbekannt':estimate(value,i)}</span></div>
+ ${value==null?'':`<div class="scaled tracePlot"><div class="track chartline" aria-hidden="true"><i class="bar intake" style="width:${pct(100*value/max)}"></i>${plotGuides(refs,max)}</div>${axis(max,unit(i))}</div>`}`).join('')}`
+}
+function traceReading(i,j,grams,sex){
+ const refs=tagged(i,0,{...defaults(),sex,age:40})
+ const rows=portionValues(i,tracePairs[j].slice(1),grams)
  return `<h3>${name(i)} in jeweils ${grams} g</h3>
  <p class="small">Der blaue Balken zeigt die Portion. Die Fläche und die gestrichelte Linie zeigen Schätzwerte pro Tag für gesunde Erwachsene.</p>
- <div class="detailLinks small">${legend}</div>
- ${rows.map(({label,value})=>`<div class="aePair"><b>${label}</b><span>${value==null?'Gehalt unbekannt':estimate(value,i)}</span></div>
- ${value==null?'':`<div class="scaled tracePlot"><div class="track chartline" aria-hidden="true"><i class="bar intake" style="width:${pct(100*value/max)}"></i>${plotGuides(refs,max)}</div>${axis(max,unit(i))}</div>`}`).join('')}
+ ${portionChart(i,rows,refs)}
  <p>${j===0?'Cashewkerne liefern bei gleichem Gewicht mehr Kupfer, Walnusskerne mehr Mangan.':j===1?'Beide Mengen gelten vor dem Kochen. Reis nimmt beim Garen Wasser auf.':'Hier vergleichst du zwei Brotsorten. Auch die Getreideart unterscheidet sich.'}</p>
  <p class="small">${jump('materia','Bundeslebensmittelschlüssel (BLS) 4.0')} · ${rows.map(r=>r.code).join(' und ')}</p>`
 }

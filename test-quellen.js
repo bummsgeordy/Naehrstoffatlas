@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,29)
+   assert.equal(lessonLinks().length,32)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1694,6 +1694,49 @@
    assert.match(pages.kupfer(),/Zink.*0,07 mg/s)
    assert.match(pages.mangan(),/8 mg.*Obergrenze.*Lebererkrankungen/s)
    assert.match(ddgPage(),/Nachdrucke.*01472-9.*01471-w/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-ELEMENTE',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const [i,targets] of [[52,[2300,3100]],[57,[[50,100],65]],[58,[[30,100]]]]){
+    const [route]=elementExamples[i]
+    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])
+     assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const age of [19,40,65,95])for(const sex of [0,1]){
+     const rs=tagged(i,0,{...defaults(),sex,age})
+     assert.deepEqual(rs.map(r=>r.x),targets)
+     assert.ok(rs.every(r=>findings[r.k]))
+    }
+    for(const options of [{stage:1},{stage:2},{absorb:true},{kidney:true},{sarc:true}])assert.deepEqual(tagged(i,0,{...defaults(),...options}),[])
+    assert.doesNotMatch(pages[route](),/undefined|NaN|Infinity/)
+   }
+   for(const [j,[code,,grams]] of chlorideFoods.entries())for(const count of [1,2,3]){
+    const html=vitaminReading(52,j,count)
+    for(const [i,key] of [[52,'CLD'],[40,'NA']]){
+     const raw=catalog.component(code,key)
+     assert.equal(raw.unit,'mg')
+     assert.ok(html.includes(estimate(Materia.contribution(grams*count,raw.value),i)))
+     for(const a of ['D','E'])assert.ok(html.includes('data-marks="'+tagged(i,0,defaults()).find(r=>r.a===a).k+'"'))
+    }
+    const ends=[...html.matchAll(/class="scale"><span>0<.span><span>([^<]+)/g)].map(m=>m[1])
+    assert.equal(ends.length,2);assert.equal(ends[0],ends[1])
+   }
+   assert.match(pages.chlorid(),/579.mg.*381.mg.*nicht extra nach/s)
+   for(const i of [57,58])for(const [j,pair] of elementPairs[i].entries())for(const g of [25,50,100]){
+    const html=vitaminReading(i,j,g)
+    for(const [code] of pair.slice(1)){
+     const raw=catalog.component(code,i===57?'MO':'CR')
+     assert.equal(raw.unit,'µg')
+     assert.ok(html.includes(raw.value==null?'Gehalt unbekannt':estimate(Materia.contribution(g,raw.value),i)))
+    }
+    assert.equal(html.includes('atlas_'+i+'_E'),i===57)
+    assert.ok(html.includes('atlas_'+i+'_D'))
+   }
+   assert.match(vitaminReading(57,2,50),/Kichererbsen.*Gehalt unbekannt.*Kidneybohnen.*0.µg.*berechnete Null/s)
+   assert.equal(catalog.component('H742902','MO').status,'zero')
+   assert.equal(catalog.component('G770432','MO').value,null)
+   assert.match(pages.molybdaen(),/Obergrenze von 600 µg.*Tierstudien/s)
+   assert.match(pages.chrom(),/keinen Referenzwert.*keinen Mangel.*Chrompräparate/s)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
  check('T-DATEI',()=>{

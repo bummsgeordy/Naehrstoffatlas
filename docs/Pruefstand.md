@@ -1,4 +1,4 @@
-# Prüfbuch · 0.20.0 · 23. Dezember 2026
+# Prüfbuch · 0.21.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -14,6 +14,15 @@
 - [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
 
 - [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) aus 0.19.0 sind am 23.12.2026 fachlich abgenommen.
+
+- [Kupfer und Mangan](Kupfer-und-Mangan.md) aus 0.20.0 sind am 23.12.2026 fachlich abgenommen.
+
+## Prüfung von 0.21.0
+
+- [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) liegen zur Abnahme vor. T-ELEMENTE prüft unter anderem die Portionen, die gemeinsame Skala, die fehlenden Werte und die Referenzmarker.
+- `python3 build.py --test --quellen` mit 182 Regel-IDs, 52 Testgruppen und 414 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie ba3a41d und 97 gemeinsamen Lebensmitteln.
+- Im Browser bei 320, 390, 740 und 1.240 Pixeln sowie mit vergrößerter Schrift geprüft. Nach Korrektur der Skalenbeschriftung und der mehrzeiligen Verlinkung erneut auf schmalem Bildschirm kontrolliert. Tastatur, Portionswechsel und Rückweg zu den Fragen geprüft. Kein neuer Gerätetest am iPhone.
+- Web-App `ea0b01ade5c1a260e765`. SHA-256 für index.html `10aec540b8c36fa1feadc815ff08d1305c36c16b89e5b9935ed42c0d25696220` und für docs/quellen.json `d274a35f8fd061e33fcc26d7320bda75475ef7b7756433190171c764407d3124`.
 
 ## Prüfung von 0.20.0
 

@@ -50,6 +50,8 @@ function vitaminExample(i,foodIndex,grams,sex,age,activity,smoking){
  return {code,label,value,target,efsa:smoker?null:e.x,kcal:trainingModel(person).kcal,smoker}
 }
 function vitaminReading(i,...opts){
+ if(i===52)return chlorideReading(...opts)
+ if(i===57||i===58)return microReading(i,...opts)
  if(i===55||i===56)return traceReading(i,...opts)
  if(i===44||i===51)return kcReading(i,...opts)
  if(i===41||i===43)return aeReading(i,...opts)
