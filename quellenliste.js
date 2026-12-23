@@ -27,6 +27,12 @@ for(const [id,[titel,url]] of Object.entries(zincSources)){
 }
 for(const [id,[titel,url]] of Object.entries(proteinSources))register.set(id,{id,titel,url,zeilen:['Protein, Training und US-Empfehlungen']})
 for(const [id,[titel,url]] of Object.entries(renalSources))register.set(id,{id,titel,url,zeilen:id==='renalDgfn'?['Kalium','Phosphor','Wasser']:id==='renalEra'||id==='renalCooking'?['Kalium']:id==='renalNkf'?['Phosphor']:['Portionsbeispiele']})
+for(const id of ['energy','macroWHO','whoDiet']){
+ const item=register.get(id)??{id,titel:src[id][0],url:src[id][1],zeilen:[]}
+ if(id==='whoDiet')item.zeilen.push('Vergleich und Hintergrund')
+ item.zeilen.push(name(5),name(6))
+ register.set(id,item)
+}
 for(const [id,[titel,url]] of Object.entries(elementSources))register.set(id,{id,titel,url,zeilen:[name(id.startsWith('cl')?52:id.startsWith('mo')?57:58)]})
 for(const [id,[titel,url]] of Object.entries(traceSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('cu')?'Kupfer':'Mangan']})
 for(const [id,[titel,url]] of Object.entries(kcSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('k')?'Vitamin K':'Cholin']})

@@ -123,7 +123,7 @@ const navs={start:'Startseite',erfassen:'Ernährung erfassen',analyse:'Analyse',
 const diets=['Omnivor','Vegetarisch','Vegan'],days=['Mo','Di','Mi','Do','Fr','Sa','So'],sexes=['Weiblich','Männlich']
 const src={salt:['Speisesalz · DGE','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/speisesalzzufuhr-in-deutschland/'],fol:['Folat · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/folat/'],pot:['Kalium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/kalium/'],vd:['Vitamin D · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/'],sugar:['Kohlenhydrate · DGE','https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/'],blsdoc:['BLS 4.0 · Definitionen, S. 8','https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00069363/BLS_4_0_Dokumentation_DE.pdf#page=8'],foodPro:['Aminosäuren zweier Lebensmittel bei Foodie vergleichen','https://foodie.engert.me/grundlagen-proteinqualitaet.html'],protein:['Protein · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/protein/'],energy:['Energie · DGE, Fragen 6 und 7','https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/'],fiber:['Ballaststoffe · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/ballaststoffe/'],b2:['Riboflavin · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/riboflavin/'],b12:['Vitamin B12 · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/'],ca:['Calcium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/calcium/'],mg:['Magnesium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/magnesium/'],efsa:['Protein · EFSA','https://www.efsa.europa.eu/en/press/news/120209'],fat:['Fette · EFSA','https://doi.org/10.2903/j.efsa.2010.1461'],carb:['Kohlenhydrate · EFSA','https://doi.org/10.2903/j.efsa.2010.1462'],who:['Aminosäuren · WHO/FAO/UNU, Tabelle 23','https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164'],diaas:['Proteinqualität · FAO, Bericht 92','https://www.fao.org/4/i3124e/i3124e.pdf'],ckd:['Chronische Nierenkrankheit · KDIGO, Kapitel 3.3','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93'],vegan:['Vegane Ernährung · DGE','https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/'],sport:['Sporternährung · DGE','https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf'],study:['Krafttraining · Morton et al.','https://doi.org/10.1136/bjsports-2017-097608'],bls:['Bundeslebensmittelschlüssel 4.0','https://blsdb.de/download'],foodie:['Foodie · Datenauszug','https://github.com/bummsgeordy/Foodie/blob/main/daten.csv']}
 const cite=k=>link(src[k][1],src[k][0])
-const atlasVersion='0.21.0'
+const atlasVersion='0.22.0'
 const defaults=()=>({iron:0,phytate:0,age:40,kg:70,cm:175,sex:0,activity:0,training:0,splitSport:false,netWeek:null,stage:0,sarc:false,kidney:false,absorb:false,diabetes:false,previous:false,skipModel:false})
 let p=defaults(),diet=1,week=false,day=0,edited=new Set(),profileChanged=false,active='',openRows=[],scrollY0=0,example=true,menus={},seen=false
 function menu(i,d){
@@ -242,7 +242,8 @@ function amountText(s,i){
 
 
 
-const share=(n,i,k)=>k?n*(i===5?4:9)*100/k:0
+const energyFactor=i=>i===5?4:9
+const share=(n,i,k)=>k?n*energyFactor(i)*100/k:0
 const pct=n=>Math.min(100,Math.max(0,n))+'%'
 function bar(n,max,r=0,dash=false,c='',label='g',end=max){
 return `<div class="scaled"><div class="track" aria-hidden="true"><i class="bar ${c}" style="width:${pct(100*n/max)}"></i>${r?`<i class="indicator ${dash?'dashed':''}" style="left:${pct(100*r/max)}"></i>`:''}</div>${axis(end,label,Math.abs(end-Math.round(end))>1e-9)}</div>`}
@@ -464,6 +465,7 @@ const quality=()=>`<div class="faqInline"><section><h2>Was sagt die Proteinquali
 @@vitamin-k-cholin.js@@
 @@kupfer-mangan.js@@
 @@chlorid-molybdaen-chrom.js@@
+@@kohlenhydrate-fett.js@@
 @@protokoll.js@@
 @@begriffe.js@@
 @@einstieg.js@@
@@ -496,7 +498,7 @@ const lessonRoutes={'beispiel-protein':4,'beispiel-ballaststoffe':7,'beispiel-sa
 @@wegweiser.js@@
 @@navigation.js@@
 @@pwa/hilfe.js@@
-const pages={start,app:appPage,usa:usPage,sitemap,deutschland:germany,erfassen:record,analyse:analysis,fragen:faq,wissen:knowledgePage,'beispiel-b12':b12Demo,'beispiel-folat':folateDemo,'beispiel-b2':riboDemo,'beispiel-jod':iodineDemo,'beispiel-zink':zincDemo,'beispiel-selen':seleniumDemo,quellen:sources,evidenz:sources,vergleich:comparisonPage,ddg:ddgPage,'vitamin-d':vitDPage,info,protein,qualitaet:quality,calcium,magnesium,kalium:()=>kpPage(30),phosphor:()=>kpPage(53),'kalium-liste':()=>renalPage(30),'phosphor-liste':()=>renalPage(53),natrium:sodiumPage,wasser:waterPage,'vitamin-c':()=>vitaminLesson(38),'vitamin-b1':()=>vitaminLesson(46),'vitamin-b6':()=>vitaminLesson(49),'vitamin-b3':()=>vitaminLesson(47),'vitamin-b5':()=>vitaminLesson(48),'vitamin-b7':()=>vitaminLesson(50),'vitamin-a':()=>aeLesson(41),'vitamin-e':()=>aeLesson(43),'vitamin-k':()=>kcLesson(44),cholin:()=>kcLesson(51),kupfer:()=>traceLesson(55),mangan:()=>traceLesson(56),chlorid:chlorideLesson,molybdaen:()=>microLesson(57),chrom:()=>microLesson(58)}
+const pages={start,app:appPage,usa:usPage,sitemap,deutschland:germany,erfassen:record,analyse:analysis,fragen:faq,wissen:knowledgePage,'beispiel-b12':b12Demo,'beispiel-folat':folateDemo,'beispiel-b2':riboDemo,'beispiel-jod':iodineDemo,'beispiel-zink':zincDemo,'beispiel-selen':seleniumDemo,quellen:sources,evidenz:sources,vergleich:comparisonPage,ddg:ddgPage,'vitamin-d':vitDPage,info,protein,qualitaet:quality,calcium,magnesium,kalium:()=>kpPage(30),phosphor:()=>kpPage(53),'kalium-liste':()=>renalPage(30),'phosphor-liste':()=>renalPage(53),natrium:sodiumPage,wasser:waterPage,'vitamin-c':()=>vitaminLesson(38),'vitamin-b1':()=>vitaminLesson(46),'vitamin-b6':()=>vitaminLesson(49),'vitamin-b3':()=>vitaminLesson(47),'vitamin-b5':()=>vitaminLesson(48),'vitamin-b7':()=>vitaminLesson(50),'vitamin-a':()=>aeLesson(41),'vitamin-e':()=>aeLesson(43),'vitamin-k':()=>kcLesson(44),cholin:()=>kcLesson(51),kupfer:()=>traceLesson(55),mangan:()=>traceLesson(56),kohlenhydrate:()=>macroLesson(5),fett:()=>macroLesson(6),chlorid:chlorideLesson,molybdaen:()=>microLesson(57),chrom:()=>microLesson(58)}
 const lessonSections=new Map([
  ['datenschutz',['info','privacy']],
  ['materia',['quellen','materiaProfile']],['mako',['quellen','materiaProfile']],['iom',['quellen','iomProfile']],
@@ -532,14 +534,14 @@ function render(){
  if(deep&&!openRows.includes(deep))openRows.push(deep)
  active=path
 
- $('nav').innerHTML=Object.entries(navs).map(([id,t])=>`<a href="#${id}" ${id===path||id==='fragen'&&['wissen','protein','qualitaet'].includes(path)||id==='quellen'&&['ddg','usa','vitamin-d','vergleich','beispiel-b12','beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','chlorid','molybdaen','chrom','deutschland','evidenz'].includes(path)?'aria-current="page"':''}>${t}</a>`).join('')
+ $('nav').innerHTML=Object.entries(navs).map(([id,t])=>`<a href="#${id}" ${id===path||id==='fragen'&&['wissen','protein','qualitaet'].includes(path)||id==='quellen'&&['ddg','usa','vitamin-d','vergleich','beispiel-b12','beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','kohlenhydrate','fett','chlorid','molybdaen','chrom','deutschland','evidenz'].includes(path)?'aria-current="page"':''}>${t}</a>`).join('')
  $('page').innerHTML=selectedEvidence?sources(selectedEvidence):path==='wissen'?faq(topic||''):['protein','qualitaet'].includes(path)?faq('',path):referenceId?comparisonPage(referenceId):pages[path]();if(path==='erfassen'){prepareProfile();syncTraining()}if(path==='analyse')restore()
  if($('renalTable'))updateRenal()
  if($('readerQuestion')){$('readerQuestion').value=questionDraft;connectFAQ(topic)}
  const faqBack=returnToFAQ(k,section)
  if(topicFilter&&$('evidenceSearch')){$('evidenceSearch').value=topicFilter;filterEvidence(topicFilter)}
  $('page').focus({preventScroll:true})
- window.scrollTo(0,path==='analyse'&&['protein','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','chlorid','molybdaen','chrom','qualitaet','ddg','vitamin-d','vergleich','wissen','beispiel-b12','beispiel-folat','beispiel-b2','beispiel-jod','beispiel-zink','beispiel-selen'].includes(last)?scrollY0:0)
+ window.scrollTo(0,path==='analyse'&&['protein','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','kohlenhydrate','fett','chlorid','molybdaen','chrom','qualitaet','ddg','vitamin-d','vergleich','wissen','beispiel-b12','beispiel-folat','beispiel-b2','beispiel-jod','beispiel-zink','beispiel-selen'].includes(last)?scrollY0:0)
  if(faqBack)faqBack.id='faqBack'
  const target=faqBack?'faqBack':section?section[1]:deep?'nut'+deep:
   ['protein','qualitaet'].includes(path)?'faqProteinDetail':

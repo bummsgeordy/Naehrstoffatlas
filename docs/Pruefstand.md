@@ -1,4 +1,4 @@
-# Prüfbuch · 0.21.0 · 23. Dezember 2026
+# Prüfbuch · 0.22.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -16,6 +16,15 @@
 - [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) aus 0.19.0 sind am 23.12.2026 fachlich abgenommen.
 
 - [Kupfer und Mangan](Kupfer-und-Mangan.md) aus 0.20.0 sind am 23.12.2026 fachlich abgenommen.
+
+- [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) aus 0.21.0 sind am 23.12.2026 fachlich abgenommen.
+
+## Prüfung von 0.22.0
+
+- [Kohlenhydrate und Fett](Kohlenhydrate-und-Fett.md) liegen zur Abnahme vor. T-MAKRO prüft 30 Einstellungen des Tagesmodells und zwölf Portionsvergleiche einschließlich der Originalfelder, die Referenzmarker und die Trennung von persönlichen Angaben.
+- `python3 build.py --test --quellen` mit 185 Regel-IDs, 53 Testgruppen und 415 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie 8769644 und 97 gemeinsamen Lebensmitteln nach Anpassung an die geänderte Sportauswahl in Foodie.
+- Im Browser bei 320, 390, 740 und 1.280 Pixeln sowie mit vergrößerter Schrift geprüft. Bei 320 Pixeln nach Anpassung nochmals beide Auswahlzeilen sowie Tabellen bei normaler und doppelter Schrift geprüft. Kein neuer Gerätetest am iPhone.
+- Web-App `31af7e9d9c15cf43e18a`. SHA-256 für index.html `8618f85cdbb1ddf8bc39e8e485b5d87fceccba05a7a0dcbbf30071f477f217ce` und für docs/quellen.json `25b5d5f274b21e6a3e0846f7a7f3183d71fdfc99f7806af43e1da011b0b8955c`.
 
 ## Prüfung von 0.21.0
 

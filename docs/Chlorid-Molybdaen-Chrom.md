@@ -1,6 +1,6 @@
 # Chlorid, Molybdän und Chrom
 
-**23. Dezember 2026 · Atlas 0.21.0 · zur fachlichen Abnahme**
+**23. Dezember 2026 · Atlas 0.21.0 · alle drei Beispiele fachlich abgenommen am 23. Dezember 2026**
 
 Die Beispiele zeigen den Beitrag einzelner Lebensmittel für gesunde Erwachsene ab 19 Jahren. Die farbigen Bereiche und Linien beziehen sich auf einen ganzen Tag. Ein einzelner Tag erlaubt keine Mangeldiagnose.
 

@@ -2,6 +2,12 @@
 
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
+## Gegenprobe für Atlas 0.22.0
+
+Am 23.12.2026 mit Foodie 8769644 geprüft. Foodie erfasst mehr als fünf Stunden Training pro Woche über ein Kontrollkästchen. Der bisherige separate Zuschlag ist dort entfallen. Der Test vergleicht dieselbe Aktivitätsstufe einschließlich Sport und prüft zusätzlich, dass die alte Auswahl 2 im aktuellen Rechner ungültig ist. Bei aktivierter Sportoption bleibt die Energie gleich und der Eiweißbereich ändert sich. Der Atlas kann optional getrennt erfasste Trainingsenergie einrechnen.
+
+Die 97 gemeinsamen Lebensmittel stimmen in allen 138 Komponenten überein. Von den sieben Lebensmitteln der neuen Lehrbeispiele sind Apfel und Rapsöl im Foodie-Auszug enthalten. Alle sieben Einträge werden im Atlas gegen die jeweiligen Originalfelder von Materia geprüft.
+
 ## Gegenprobe für Atlas 0.18.0
 
 Erneut mit dem lokalen Foodie-Stand 4b1c2b6 geprüft. `node abgleich-foodie.cjs` bestätigt beide Eingabeformulare, acht Grundprofile, 16 Sportfälle, acht Vergleiche mit Trainingszuschlag, 97 Lebensmittel mit je 138 Komponenten und die bisherigen Portions- und Ausgabetests. Die neuen A- und E-Beispiele greifen direkt auf denselben BLS-Stand zu. Ihre Erklärungen und Referenzmarker gehören zum Atlas. Foodie wurde nicht geändert.

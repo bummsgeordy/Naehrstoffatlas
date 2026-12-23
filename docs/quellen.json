@@ -6,7 +6,9 @@
       "titel": "Energie · DGE, Fragen 6 und 7",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/",
       "zeilen": [
-        "Energie"
+        "Energie",
+        "Kohlenhydrate",
+        "Fett"
       ]
     },
     {
@@ -1170,6 +1172,25 @@
       ]
     },
     {
+      "id": "macroWHO",
+      "titel": "WHO · Kohlenhydrate und Fettqualität",
+      "url": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
+      "zeilen": [
+        "Kohlenhydrate",
+        "Fett"
+      ]
+    },
+    {
+      "id": "whoDiet",
+      "titel": "WHO · Healthy diet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "zeilen": [
+        "Vergleich und Hintergrund",
+        "Kohlenhydrate",
+        "Fett"
+      ]
+    },
+    {
       "id": "clBasics",
       "titel": "DGE · Wie wird der Schätzwert für Chlorid abgeleitet?",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/chlorid/",
@@ -1827,14 +1848,6 @@
       "id": "iomB12",
       "titel": "Institute of Medicine (IOM) · Vitamin B12, Summary (1998)",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable",
-      "zeilen": [
-        "Vergleich und Hintergrund"
-      ]
-    },
-    {
-      "id": "whoDiet",
-      "titel": "WHO · Healthy diet",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
       "zeilen": [
         "Vergleich und Hintergrund"
       ]

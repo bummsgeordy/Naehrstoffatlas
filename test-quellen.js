@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,32)
+   assert.equal(lessonLinks().length,34)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1694,6 +1694,56 @@
    assert.match(pages.kupfer(),/Zink.*0,07 mg/s)
    assert.match(pages.mangan(),/8 mg.*Obergrenze.*Lebererkrankungen/s)
    assert.match(ddgPage(),/Nachdrucke.*01472-9.*01471-w/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-MAKRO',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const i of [5,6]){
+    const [route]=macroExamples[i],start=i===5?50:30
+    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])
+     assert.ok(html.includes('href="#'+route+'"'),route)
+    const page=pages[route]()
+    assert.doesNotMatch(page,/undefined|NaN|Infinity|<select/)
+    for(const k of ['dgeCarb','dgeFat','carb','fat','energy','macroWHO'])assert.ok(page.includes(src[k][1]),k)
+    for(const age of [19,40,65,95])for(const sex of [0,1]){
+     const rs=tagged(i,2000,{...defaults(),sex,age})
+     assert.deepEqual(rs.map(r=>[r.t,r.x]),i===5?[['gt',50],['band',[45,60]]]:[['guide',30],['band',[20,35]]])
+     assert.ok(rs.every(r=>findings[r.k]))
+    }
+    assert.deepEqual(tagged(i,2000,{...defaults(),kidney:true}),[])
+    for(const kcal of [1600,2000,2400])for(const delta of [-10,-5,0,5,10]){
+     const x=start+delta,c=i===5?x:80-x,f=80-c
+     close(macroGrams(5,kcal,c)*4+macroGrams(6,kcal,f)*9,kcal*.8)
+     close(share(macroGrams(i,kcal,x),i,kcal),x)
+     const html=macroDay(i,kcal,x)
+     for(const k of ['dgeCarb','dgeFat','carb','fat'])assert.ok(html.includes('data-marks="'+k+'"'))
+     assert.ok(html.includes('Kohlenhydrate · '+c+' E%')&&html.includes('Fett · '+f+' E%'))
+     assert.equal((html.match(/100 E%/g)||[]).length,2)
+     assert.equal(html.includes('weniger'),delta!==0)
+    }
+    for(const [j,[,a,b,indices]] of macroFoods[i].entries())for(const kcal of i===5?[50,100,150]:[45,90,135]){
+     const html=macroTable(i,j,kcal)
+     assert.doesNotMatch(html,/undefined|NaN|Infinity|offen/)
+     for(const [code] of [a,b]){
+      const {grams,values}=macroPortion(code,kcal,indices)
+      close(grams*catalog.component(code,'ENERCC').value/100,kcal)
+      indices.forEach((n,t)=>{
+       close(values[t],catalog.component(code,catalog.fields[n-3]).value*grams/100)
+       assert.ok(html.includes(estimate(values[t],n)))
+      })
+     }
+    }
+   }
+   assert.equal(tagged(6,2000,{...defaults(),activity:2})[0].t,'context')
+   assert.match(macroDay(5,2000,55),/über 250 g.*225–300 g.*11,1 g Fett weniger.*25 g Kohlenhydrate mehr/s)
+   assert.match(macroDay(6,2000,35),/25 g Kohlenhydrate weniger.*11,1 g Fett mehr/s)
+   assert.match(macroTable(5,0,100),/Ballaststoffe.*1,5.g.*3,8.g/s)
+   assert.match(macroTable(5,1,100),/freien Zuckern/)
+   assert.match(macroTable(6,0,90),/Gesättigte Fettsäuren.*6,7.g.*0,7.g/s)
+   assert.equal(macroPortion('F110600',100,[32]).values[0],null)
+   p.kidney=true
+   assert.equal(macroLesson(6).includes('data-marks="dgeFat"'),true)
+   p.kidney=false
    assert.equal(JSON.stringify([p,entries()]),before)
  })
  check('T-ELEMENTE',()=>{

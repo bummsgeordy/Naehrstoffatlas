@@ -72,7 +72,10 @@ try{
    const left=A.Materia.calc(A.profile())
    assert.equal(shownA(),left.kcal)
    assert.equal(A.Materia.normalized(A.profile()).referenceGroup,group)
-   for(const training of [0,2,1]){
+   // Foodie erfasst Sport seit af8b1d9 über ein Kontrollkästchen. Der PAL enthält ihn bereits.
+   assert.equal(f.document.getElementById('fxTraining').type,'checkbox')
+   assert.equal(F.dailyEnergy({...profile,sex,activity,training:2}),null)
+   for(const training of [0,1]){
     setF('Training',training)
     setA('training',training===1)
     if(training===1){
@@ -82,15 +85,6 @@ try{
     }
     const right=F.dailyEnergy({...profile,sex,activity,training})
     const atlasDay=A.trainingModel(A.profile())
-    if(training===2){
-     // Der DGE-Zuschlag ist ein eigenes Foodie-Beispiel. Nur die gemeinsame Materia-Funktion gegenprüfen.
-     const calc=A.Materia.calculate({...A.Materia.normalized(A.profile()),activityIncludesTraining:false,training:'example'})
-     near(calc.raw,right.raw)
-     near(right.raw,left.raw+.3*left.rest)
-     assert.equal(calc.kcal,shownF())
-     assert.equal(shownA(),left.kcal)
-     continue
-    }
     near(atlasDay.raw,right.raw)
     assert.equal(shownA(),shownF())
     assert.equal(atlasDay.open,training===1)
@@ -103,13 +97,16 @@ try{
     near(left.rest,right.rest)
     assert.equal(shownF(),right.kcal)
     assert.equal(left.raw,right.raw)
-    assert.equal(output(f,'fxProtein').includes('Alltag ohne Training'),training===1)
+    if(f.foodieDay){
+     assert.equal(f.foodieDay.get().lo,training===1?84:56)
+     assert.equal(f.foodieDay.get().hi,training===1?140:56)
+    }
    }
   }
-  setA('training',0);setF('Activity',2);setF('Training',2)
-  near(A.Materia.calc(A.profile()).raw,F.dailyEnergy({...profile,sex,activity:2,training:2}).raw)
+  setA('training',0);setA('activity',2);setF('Activity',2);setF('Training',1)
+  near(A.Materia.calc(A.profile()).raw,F.dailyEnergy({...profile,sex,activity:2,training:1}).raw)
   assert.equal(shownA(),shownF())
-  if(group==='female')assert.equal(shownF(),2970)
+  if(group==='female')assert.equal(shownF(),2550)
   setF('Training',0);setF('Activity',0);setA('activity',0)
   for(const age of [64,65,95,96,'',40]){
    setA('age',age);setF('Age',age)
@@ -187,5 +184,5 @@ try{
   assert.equal(total([salt,[code,0]],'s'),total([salt],'s'))
  }
  assert.deepEqual(errors,[])
- console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Sportfälle und 8 Materia-Vergleiche mit dem Foodie-Zuschlag, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 679 Hauptfelder, 194 B2-/Folatportionen, 14 Lebensmittelprüfungen in beiden Ansichten und CSV.')
+ console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Kombinationen mit und ohne Sport, 8 gesperrte Altwerte, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 679 Hauptfelder, 194 B2-/Folatportionen, 14 Lebensmittelprüfungen in beiden Ansichten und CSV.')
 }finally{a.close();f.close()}

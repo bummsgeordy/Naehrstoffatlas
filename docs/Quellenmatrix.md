@@ -1,6 +1,6 @@
-# Quellenmatrix für die 32 Lehrfälle
+# Quellenmatrix für die 34 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.21.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer und Mangan sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.22.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän und Chrom sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -415,3 +415,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M17 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/chlorid/) · [DGE FAQ](https://www.dge.de/gesunde-ernaehrung/faq/chlorid/) · [EFSA 2019](https://doi.org/10.2903/j.efsa.2019.5779) | CLD und NA in mg für dieselbe Portion und auf derselben Skala. T-ELEMENTE |
 | M18 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 36–37](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=36) · [Obergrenze S. 11](https://ec.europa.eu/food/fs/sc/scf/out80h_en.pdf#page=11) | MO in µg. Berechnete Null und fehlender Eintrag getrennt. Obergrenze für die langfristige Gesamtzufuhr. T-ELEMENTE |
 | M19 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 26–27](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=26) · [NIH](https://ods.od.nih.gov/factsheets/chromium/HealthProfessional/) · [ADA 2027](https://doi.org/10.2337/dc27-S005) | CR in µg. Nur der deutsche und österreichische Schätzbereich im Lehrfall. Kein europäischer Ersatzwert und keine Supplementdosis. T-ELEMENTE |
+
+## Kohlenhydrate und Fett in 0.22.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M20 | [DGE/ÖGE · Kohlenhydrate](https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/) und [Fett, Fußnote a](https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/) · [EFSA, S. 13 und 15](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=13) | Gesunde Erwachsene, im Beispiel geringe bis mittlere Aktivität. Mehr als 50 bzw. 30 Energieprozent, europäische Bereiche 45–60 bzw. 20–35. T-MAKRO |
+| M21 | [DGE · Energie pro Gramm](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) · [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download) | 4 und 9 kcal je Gramm. Tagesanteile und Tausch mit konstanter Energie. Für Portionen den Energiegehalt des Lebensmittels direkt nutzen. T-MAKRO |
+| M22 | [WHO · Lebensmittelqualität und Austausch](https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates) · [WHO · freie Zucker](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) | Unterschied zwischen Gesamtzucker und freien Zuckern. Gesättigte und ungesättigte Fettsäuren getrennt vergleichen. T-MAKRO |

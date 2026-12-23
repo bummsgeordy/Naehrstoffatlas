@@ -218,3 +218,31 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
 /* Beide Referenzsymbole über der Vergleichsskala lassen die Endzahl frei. */
 .tracePlot .rmark.second b{top:auto;bottom:100%}
 .kPage>a[href^="#"]{display:block;width:fit-content;max-width:100%;padding-block:.16rem}
+.macroLesson .macroLine{margin:.75rem 0 1rem;font-variant-numeric:tabular-nums}
+.macroLesson .macroKey{display:flex;flex-wrap:wrap;gap:.12rem 1rem}
+.macroLesson .macroKey span span{white-space:nowrap}
+.macroLesson .macroLine .tracePlot{margin:1rem 0 .1rem}
+.macroLesson .macroCompare{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.96rem;font-variant-numeric:tabular-nums}
+.macroCompare caption{text-align:left;font-weight:650;padding:.55rem 0 .25rem}
+.macroLesson .macroCompare :is(td,th){border-bottom:1px solid var(--line);padding:.38rem .2rem;text-align:right;vertical-align:bottom;hyphens:auto;overflow-wrap:anywhere;white-space:normal}
+.macroLesson .macroCompare th:first-child{text-align:left;width:40%}
+.macroCompare tbody th{font-weight:500}
+.macroCompare tbody tr:first-child{background:var(--fog);font-weight:650}
+@media(max-width:480px){
+ .macroLesson .macroCompare{font-size:.86rem;line-height:1.28}
+ .macroLesson .macroCompare :is(td,th){padding:.34rem .1rem}
+ .macroLesson .macroCompare th:first-child{width:37%}
+ .macroLesson .macroLine .tracePlot{margin-top:1.22rem}
+}
+@media(max-width:365px){
+ #page .macroLesson #macroPct label span{padding-inline:.25rem}
+ #page .macroLesson #macroPct>div{gap:.2rem}
+}
+#macroTable{container-type:inline-size}
+@container (max-width:16rem){
+ .macroLesson .macroCompare{font-size:.87rem}
+ .macroLesson .macroCompare :is(thead,tbody,tr){display:block}
+ .macroLesson .macroCompare tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .macroLesson .macroCompare th:first-child{width:auto;grid-column:1/-1;border:0;padding-bottom:0}
+ .macroLesson .macroCompare :is(td,th){text-align:left}
+}
