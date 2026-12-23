@@ -2,9 +2,9 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.15.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md) sowie [Natrium und Wasser](docs/Natrium-und-Wasser.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.16.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md) sowie [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
-**Zur fachlichen Abnahme in 0.15.0** · [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md) · [Obst und Gemüse vergleichen](https://naehrstoffatlas.engert.me/#vitamin-c) · [Vitamin B1 und Energiebedarf](https://naehrstoffatlas.engert.me/#vitamin-b1)
+**Zur fachlichen Abnahme in 0.16.0** · [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md) · [B6 aus Essen und Präparaten](https://naehrstoffatlas.engert.me/#vitamin-b6) · [Niacin-Äquivalente und Energiebedarf](https://naehrstoffatlas.engert.me/#vitamin-b3)
 
 [80 Lebensmittel nach Kalium](https://naehrstoffatlas.engert.me/#kalium-liste) oder [nach Phosphor](https://naehrstoffatlas.engert.me/#phosphor-liste) vergleichen. Tippe auf den Namen, um die Portion zu ändern. [Materia](https://naehrstoffatlas.engert.me/#materia) erklärt die gemeinsame Datenbasis mit Foodie. [Alltag und Bedarf](docs/Protein-und-Sport.md) erklärt, wie Sport in Energie und Protein eingeht.
 

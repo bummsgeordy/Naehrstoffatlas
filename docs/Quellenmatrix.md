@@ -1,6 +1,6 @@
-# Quellenmatrix für die neunzehn Lehrfälle
+# Quellenmatrix für die 21 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.15.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.16.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C und Vitamin B1 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -367,3 +367,10 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M13 | [DGE Wasser](https://www.dge.de/wissenschaft/referenzwerte/wasser/) · [IQWiG](https://www.gesundheitsinformation.de/fluessigkeitsmangel-dehydration.html) · [Natrium und Wasser](Natrium-und-Wasser.md) | Durst, Flüssigkeitsbilanz, höheres Alter, Herz und Nieren. T-EINSTIEG |
 | V01 | [DGE Vitamin C, Fußnote b](https://www.dge.de/wissenschaft/referenzwerte/vitamin-c/) · [EFSA](https://doi.org/10.2903/j.efsa.2013.3418) | 95 und 110 mg pro Tag. Nur im Lehrfall für Rauchende 135 und 155 mg nach DGE/ÖGE. T-CB |
 | V02 | [DGE Thiamin](https://www.dge.de/wissenschaft/referenzwerte/thiamin/) · [EFSA](https://doi.org/10.2903/j.efsa.2016.4653) | Altersgruppen und 0,1 mg pro MJ Energiebedarf. T-CB |
+
+## Neue Lehrfälle in 0.16.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| V03 | [DGE Vitamin B6](https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/) · [EFSA](https://www.efsa.europa.eu/en/press/news/160624) · [Obergrenze](https://doi.org/10.2903/j.efsa.2023.8006) | VITB6 in µg je 100 g, Tagesreferenzen in mg und Obergrenze für Erwachsene aus allen Quellen. T-BVIT |
+| V04 | [DGE Niacin](https://www.dge.de/wissenschaft/referenzwerte/niacin/) · [EFSA](https://doi.org/10.2903/j.efsa.2014.3759) · [SCF](https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out80j_en.pdf) | NIAEQ, Altersgruppen, 1,6 mg NE je MJ Energiebedarf und getrennte Sicherheitsbetrachtung der Formen. T-BVIT |

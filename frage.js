@@ -3,7 +3,7 @@ let questionDraft=''
 const questionRecipient='likelihood@engert.me'
 function questionBox(){
  return `<section class="faqArea askBox" id="askQuestion">
- <h2>Hast du einen Fehler gefunden oder fehlt eine Frage?</h2>
+ ${faqHeading(5)}
  <p>Schreib mir, wenn dir ein Fehler auffällt, etwas unklar bleibt oder du eine Anregung hast. Ich lese alle Rückmeldungen und prüfe, ob ich sie hier aufnehmen kann.</p>
  <label for="readerQuestion">Deine Rückmeldung</label>
  <textarea id="readerQuestion" rows="4" autocomplete="off" aria-describedby="askPrivacy askMail questionFeedback" placeholder="Auf welcher Seite ist dir etwas aufgefallen? Was möchtest du wissen?"></textarea>

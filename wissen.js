@@ -59,8 +59,8 @@ function knowledgeCases(id){
  (studies.length?`<h2 class="gap">Was wurde untersucht?</h2><p class="small">Ein beobachteter Zusammenhang oder eine Verdachtsmeldung allein belegt keine Ursache. HR vergleicht die Ereignisraten über die Zeit, KI steht für Konfidenzintervall. Die genannten Mengen beschreiben Studien.</p>
  ${studies.map(t=>textBlock(t.title,`<p>${t.design}</p><p><strong>${t.result}</strong></p><p>${t.scope}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')
 }
-function knowledgeSupplementPage(){
- return `<h1>Präparate und Wechselwirkungen</h1>
+function knowledgeSupplementPage(heading=true){
+ return `${heading?'<h1>'+faqTopics[4][1]+'</h1>':''}
  <p>Wer mehrere Präparate kombiniert, kann denselben Stoff unbemerkt mehrfach einnehmen. Entscheidend sind Menge, Form und Dauer. Auch Erkrankungen und Arzneimittel spielen eine Rolle.</p>
  <div class="tryPair">${supplementExample('b6')}${supplementExample('magnesium')}</div>
  ${knowledgeLimits()}${knowledgeCases()}`
@@ -78,7 +78,7 @@ function knowledgeDetail(id){
  const compare=Object.hasOwn(materiaIndex.rows,id)?jump('vergleich-'+id,'Quellen · Internationaler Vergleich'):''
  return `<h1>${t.title}</h1>
  <p class="small">${knowledgeScope}</p>
- ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):id==='sodium'||id==='sodiumPrevent'?fluidLink(40):id==='water'?fluidLink(59):id==='vitc'?vitaminLink(38):id==='b1'?vitaminLink(46):''}
+ ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):id==='sodium'||id==='sodiumPrevent'?fluidLink(40):id==='water'?fluidLink(59):id==='vitc'?vitaminLink(38):id==='b1'?vitaminLink(46):id==='b6'?vitaminLink(49):id==='b3'?vitaminLink(47):''}
  ${id==='iodine'?iodineCaution()+jump(...iodinePregnancyRoute):''}
  ${id==='folate'?`<p>Für die Vorbeugung von Neuralrohrdefekten gibt es eine eigene Empfehlung. ${jump(...folPregnancyRoute)}</p>`:''}
  <section class="kSafety"><h2>Worauf bei höheren Mengen achten?</h2>

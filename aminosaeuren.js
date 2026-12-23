@@ -16,7 +16,7 @@ function aminoChoice(n){
 function aminoChart(){
  const grades=[...new Set(aminoAnswers.map(a=>a.grade))]
  return `<section class="aaChart" aria-label="Neun Aminosäurepositionen">
- <h3 id="proteinBausteine">Wie unterscheiden sich die Referenzwerte für Aminosäuren?</h3>
+ <h3>Wie unterscheiden sich die Referenzwerte für Aminosäuren?</h3>
  <p>Die neun Zeilen zeigen sieben einzelne Aminosäuren und zwei Paare. Wähle eine Zeile für den Vergleich bei 70 kg und die Einordnung der Studienlage.</p>
  <div class="aaUnit">Milligramm je Kilogramm Körpergewicht und Tag</div>
  <p class="small">${iomGuide()}</p><div class="aaGrid aaHeadings"><span>Erwachsene</span><b>WHO</b><b>IOM<br>EAR</b><b>IOM<br>RDA</b></div>

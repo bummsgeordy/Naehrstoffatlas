@@ -36,7 +36,7 @@ const guidance={
  'frage-stellen':'Schick mir eine Frage oder einen Hinweis zum Atlas.',
  protein:'Ordne die Proteinwerte deiner Analyse nach Alter, Gewicht und Situation ein.',
  qualitaet:'Erfahre, was die Aminosäuren über die Qualität von Protein aussagen.',
- evidenz:'Prüfe, welche Fragen ich beantworten kann und warum andere offenbleiben.',
+ evidenz:'Hier kannst du nachvollziehen, wie ich die Studienlage zu den Nährstoffen einordne.',
  vergleich:'Vergleiche Empfehlungen für das gleiche Beispielprofil mit 40 Jahren.',
  usa:'Ordne die US-Ernährungsleitlinie und die Referenzwerte im Atlas ein.',
  ddg:'Sieh nach, wie Diabetes die Empfehlungen in der Analyse verändert.',
@@ -56,6 +56,8 @@ const guidance={
  natrium:'Vergleiche das Natrium einer Brotzeit mit den Angaben für einen Tag.',
  wasser:'Entdecke, wie Getränke und Essen zur Wasserzufuhr beitragen.',
  'vitamin-c':'Vergleiche den Vitamin-C-Gehalt von Obst und Gemüse mit dem Tageswert.',
+ 'vitamin-b6':'Vergleiche Portionen mit dem Tagesbedarf und erfahre, wann Präparate die Zufuhr stark erhöhen.',
+ 'vitamin-b3':'Vergleiche Niacin aus verschiedenen Lebensmitteln und teste, wie der Energiebedarf die Empfehlung verändert.',
  'vitamin-b1':'Teste, wie sich dein Energiebedarf auf den B1-Vergleich auswirkt.',
  'beispiel-b12':'Vergleiche Vitamin B12 aus Essen und angereicherten Produkten.',
  'beispiel-folat':'Probiere aus, wie Lebensmittel die Folatzufuhr der Woche verändern.',
@@ -79,7 +81,8 @@ function placeGuide(path,hash,target){
  if(point){
   point.insertAdjacentHTML('beforebegin',html)
   jumpWithin('viewGuide')
-  point.setAttribute('tabindex','-1')
-  point.focus({preventScroll:true})
+  const focus=point.querySelector(':scope > .faqHeading')||point
+  focus.setAttribute('tabindex','-1')
+  focus.focus({preventScroll:true})
  }else head.insertAdjacentHTML('beforebegin',html)
 }

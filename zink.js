@@ -50,11 +50,7 @@ function zincDemo(){
  <p class="small">Beispiel für gesunde Erwachsene mit 40 Jahren außerhalb von Schwangerschaft und Stillzeit. Die Auswahl verändert deine Erfassung nicht. Aus dem Abstand zum Marker lässt sich kein Mangel ableiten.</p>
  <h2 class="gap">Wie schätze ich die Phytatzufuhr ein?</h2>
  <p>Entscheidend sind die üblichen Lebensmittel und ihre Zubereitung. Die Angabe „vegan“ oder „vegetarisch“ allein reicht dafür nicht aus.</p>
- <ul class="znLevels">
- <li><b>Niedrig</b> · Wenig Vollkorn und Hülsenfrüchte, Eiweiß vorwiegend aus tierischen Lebensmitteln.</li>
- <li><b>Mittel</b> · Mischkost mit Vollkorn und Hülsenfrüchten oder pflanzliche Kost mit viel Sauerteigbrot, gekeimtem Getreide oder hellem Mehl.</li>
- <li><b>Hoch</b> · Viele Hülsenfrüchte und viel Vollkorn aus ungekeimtem, unfermentiertem Getreide, überwiegend pflanzliche Eiweißquellen.</li>
- </ul>
+ ${phytateLevels()}
  <p>Wenn du unsicher bist, wähle „Unbekannt“. Die persönliche Analyse setzt dann keinen Zielmarker für Zink. ${cite('zinc')}</p>
  <h2 class="gap">Lieber Weißbrot als Vollkornbrot?</h2>
  <p>Ein Blick auf die Zinkmenge hilft. Im Bundeslebensmittelschlüssel liefern jeweils 100 g <b>Weißbrot ${breadAmount(bread[0])}</b> und <b>Weizenvollkornbrot ${breadAmount(bread[1])}</b> Zink. Sauerteiggärung, Keimen und Einweichen können Phytat abbauen. Wie viel Zink aus einem bestimmten Brot tatsächlich aufgenommen wird, bleibt offen. ${cite('znFAQ')}</p>

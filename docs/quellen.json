@@ -1158,6 +1158,43 @@
       ]
     },
     {
+      "id": "b6Efsa",
+      "titel": "EFSA · Ableitung der Referenzwerte für Vitamin B6",
+      "url": "https://www.efsa.europa.eu/en/press/news/160624",
+      "zeilen": [
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "b6Limit",
+      "titel": "EFSA · Vitamin B6 und Risiko für die Nerven",
+      "url": "https://doi.org/10.2903/j.efsa.2023.8006",
+      "zeilen": [
+        "Vitamin B6",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "b3Efsa",
+      "titel": "EFSA · Niacin und Energiebedarf",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3759",
+      "zeilen": [
+        "Vitamin B3",
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "b3Safety",
+      "titel": "SCF · Nicotinsäure und Nicotinamid",
+      "url": "https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out80j_en.pdf#page=14",
+      "zeilen": [
+        "Vitamin B3",
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
       "id": "cBasics",
       "titel": "DGE · Vitamin C, Aufgaben und Lebensmittel",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-c/",
@@ -2199,15 +2236,6 @@
       ]
     },
     {
-      "id": "wissen_12",
-      "titel": "EFSA 2023 · Obergrenze Vitamin B6 und Neuropathie",
-      "url": "https://doi.org/10.2903/j.efsa.2023.8006",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin B6"
-      ]
-    },
-    {
       "id": "wissen_13",
       "titel": "BfR · Höchstmengen für Vitamin B6, Stellungnahme 008/2024",
       "url": "https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-vitamin-b6-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf",
@@ -2558,15 +2586,6 @@
       "zeilen": [
         "Evidenz und Risiken",
         "Vitamin B2 · Riboflavin"
-      ]
-    },
-    {
-      "id": "wissen_60",
-      "titel": "SCF · Nicotinsäure und Nicotinamid, obere Zufuhr",
-      "url": "https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out80j_en.pdf#page=14",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin B3 · Niacin"
       ]
     },
     {
@@ -3206,15 +3225,6 @@
       "id": "wissen_157",
       "titel": "Institute of Medicine (IOM) · Niacin",
       "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK114304/",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin B3 · Niacin"
-      ]
-    },
-    {
-      "id": "wissen_158",
-      "titel": "EFSA · Referenzwerte für Niacin",
-      "url": "https://doi.org/10.2903/j.efsa.2014.3759",
       "zeilen": [
         "Evidenz und Risiken",
         "Vitamin B3 · Niacin"

@@ -550,6 +550,13 @@
     for(const id of r.ids)assert.ok(knowledgeTopics[id]&&knowledgePage(id).includes(r.title))
    }
    assert.deepEqual([...used].sort((a,b)=>a-b),Object.keys(knowledgeSources).map(Number))
+   const pageHTML=faq()
+   for(const [route,title,id] of faqTopics){
+    assert.ok(faqSections().includes('href="#'+route+'"'))
+    assert.equal(pageHTML.split('id="'+id+'"').length,2)
+    const section=pageHTML.split('id="'+id+'"')[1].replace(/^[^>]*>\s*/,'')
+    assert.ok(section.startsWith('<h2 class="faqHeading">'+title+'</h2>'),title)
+   }
    assert.equal(knowledgeAminos.length,9)
    assert.equal(aminoAnswers.length,5)
    assert.deepEqual(knowledgeAminos.map(x=>x[1]),aa.map(x=>x[1]))
@@ -977,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,19)
+   assert.equal(lessonLinks().length,21)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1332,6 +1339,12 @@
    assert.equal(comparisonExtras(4,refs(4)).find(o=>o.a==='N').x,56)
  })
  check('T-FAQ',()=>{
+   const pageHTML=faq()
+   for(const [route,title,id] of faqTopics){
+    assert.ok(faqSections().includes('href="#'+route+'"'))
+    assert.equal(pageHTML.split('id="'+id+'"').length,2)
+    assert.ok(pageHTML.split('id="'+id+'"')[1].trim().startsWith('><h2 class="faqHeading">'+title+'</h2>')||pageHTML.split('id="'+id+'"')[1].split('<h2')[0].indexOf('<')===-1&&pageHTML.split('id="'+id+'"')[1].split('</h2>')[0].endsWith('>'+title))
+   }
    assert.equal(knowledgeAminos.length,9)
    assert.equal((faq().match(/ data-amino=/g)||[]).length,9)
    assert.deepEqual(aminoFilter('Offen').map(r=>r.i),[0,2,4])
@@ -1490,6 +1503,8 @@
  check('T-EINSTIEG',()=>{
    assert.match(start(),/Makronährstoffe.*Mikronährstoffe.*Ernährung erfassen.*Zur Analyse.*Foodie.*Materia/s)
    assert.match(profile(),/Magenverkleinerung, Magenbypass-Operation oder Aufnahmestörung des Darms/)
+   assert.match(profile(),/Niedrig · ≈ 330 mg.*Mittel · ≈ 660 mg.*Hoch · ≈ 990 mg/s)
+   assert.match(knowledgeIndex(),/fünf Fragen.*225.*GRADE/s)
    assert.ok(!pages.mako)
    assert.doesNotMatch(sitemap()+sources()+materiaProfile(),/href="#mako"|data-island|%%|<img[^>]*src="http/)
    assert.equal(pageGuide('start',''),'')
@@ -1524,6 +1539,33 @@
      close(v.efsa,.1*.004184*Materia.calc({...defaults(),sex,age,activity}).kcal)
     }
    }
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-BVIT',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const i of [49,47]){
+    const route=i===49?'vitamin-b6':'vitamin-b3'
+    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('#'+route),route)
+    for(const [j,[code]] of vitaminFoods[i].entries())for(const g of [50,100,150]){
+     const raw=catalog.component(code,i===49?'VITB6':'NIAEQ').value
+     close(vitaminExample(i,j,g,0,40,0).value,raw*g/(i===49?100000:100))
+     const output=vitaminReading(i,j,g,0,40,0)
+     assert.doesNotMatch(output,/undefined|NaN|Infinity/)
+     assert.equal(output.includes('mg NE'),i===47)
+    }
+    for(const opts of [{stage:1},{stage:2},{absorb:1},{kidney:1},{sarc:1}])assert.equal(tagged(i,0,{...defaults(),...opts}).length,0)
+    for(const sex of [0,1])for(const age of [19,24,25,40,50,51,64,65,95])for(const activity of [0,1,2,3]){
+     const v=vitaminExample(i,0,100,sex,age,activity)
+     const d=age<25?[13,16]:age<51?[12,15]:age<65?[11,15]:[11,14]
+     assert.equal(v.target,(i===49?[1.4,1.6]:d)[sex])
+     close(v.efsa,i===49?[1.6,1.7][sex]:1.6*.004184*Materia.calc({...defaults(),sex,age,activity}).kcal)
+    }
+   }
+   assert.equal(fullLimits[49],12)
+   assert.equal(supplementExamples.b6.ul,fullLimits[49])
+   assert.ok(!fullLimits[47])
+   assert.match(pages['vitamin-b3'](),/60 mg Tryptophan.*Nicotinsäure und Nicotinamid/s)
+   assert.match(pages['vitamin-b6'](),/12 mg täglich.*data-supplement="b6"/s)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
  check('T-SIM',()=>{

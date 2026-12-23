@@ -1,4 +1,4 @@
-# Prüfbuch · 0.15.0 · 23. Dezember 2026
+# Prüfbuch · 0.16.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -12,6 +12,12 @@
 - Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
 
 - [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
+
+## Prüfung von 0.16.0
+
+- Die [Lehrfälle zu Vitamin C und B1](Vitamin-C-und-B1.md) aus 0.15.0 habe ich am 23.12.2026 abgenommen. [Vitamin B6 und Niacin](Vitamin-B6-und-Niacin.md) bleiben zur Durchsicht.
+- T-BVIT prüft die Beiträge der Lebensmittel, die Referenzgruppen, die Abgrenzung der Obergrenzen und die Sperren. T-FAQ prüft die sechs Überschriften. T-EINSTIEG prüft auch die Phytatmengen.
+- Browser bei 390 und 1.200 Pixel Breite, Tastatur, 200 Prozent Schrift bei 740 Pixel Breite. Alle sechs FAQ-Sprünge erreichen die passende Überschrift. Zusätzlich automatisierte Navigation, Dialoge, Portionswechsel, gemeinsamer Vergleich mit Foodie und Offline-Tests. Kein Test auf einem physischen iPhone.
 
 ## Prüfung von 0.15.0
 
