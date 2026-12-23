@@ -46,7 +46,7 @@ ok(compareSet(4,view,alt).now.length===1,'Unvollständige Zufuhr')
 p.age=65
 ok(compareSet(4,view,view).now.length===2,'Schätzwertvergleich')
 p.diabetes=true
-ok(compareSet(7,view,view).now.map(o=>o.a).join('')==='GA','T2D')
+ok(compareSet(7,view,view).now.map(o=>o.a).join('')==='GAB','T2D')
 p.kidney=p.sarc=true
 sim={from:0,to:41008,g:50}
 ok(analysis().includes('Möglicher Zielkonflikt')&&!side().includes('data-idea='),'Konflikt bei Simulation')
@@ -80,8 +80,8 @@ ok(originText(4,refs(4)[1]).includes('0,83 g/kg'),'EFSA')
 ok(originText(3,refs(3)[0]).includes('sitzend')&&!originText(3,refs(3)[0]).includes('PAL'),'Energiebasis')
 ok(originText(5,refs(5,2100)[0]).includes('2.100 kcal'),'Prozentbasis')
 p.diabetes=true
-ok(originText(7,refs(7,2500)[1]).includes('2.500 kcal')&&refs(7,2500)[1].x===35&&locator(7,refs(7,2500)[1]).includes('5.24'),'ADA Tageswert')
-ok(locator(28,refs(28)[0]).includes('5.20')&&originText(28,refs(28)[0]).includes('2,5'),'ADA Salz')
+ok(originText(7,refs(7,2500)[1]).includes('2.500 kcal')&&refs(7,2500)[1].x===35&&locator(7,refs(7,2500)[1]).includes('5.23'),'ADA Tageswert')
+ok(locator(28,refs(28)[0]).includes('5.19')&&originText(28,refs(28)[0]).includes('2,5'),'ADA Salz')
 for(const d of [0,1,2]){
  diet=d
  ok(modelNotice().includes('kein deutscher Durchschnitt')&&modelNotice().includes('Eisenpräparate')===(d>0)&&modelNotice().includes('Vitamin-B12-Präparat')===(d===2),'Ernährungsform')
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.8.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.8.1 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

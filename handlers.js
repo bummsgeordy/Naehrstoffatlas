@@ -3,6 +3,8 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.ddgRead&&p.diabetes&&!unavailable()&&ddgRows[+d.ddgRead])showDialog(ddgReading(+d.ddgRead))
+ if('ddgClear'in d){$('ddgSearch').value='';filterDdg('');$('ddgSearch').focus()}
  if('lesson'in d)explore(+d.lesson)
  if(d.evidence){event.preventDefault();openEvidence(+d.evidence,d.ref)}
  if('reading' in d){expert=d.reading==='1';redraw();document.querySelector('[data-reading="'+d.reading+'"]').focus({preventScroll:true})}
@@ -29,6 +31,7 @@ document.addEventListener('click',event=>{
  }
 })
 document.addEventListener('input',e=>{
+ if(e.target.id==='ddgSearch')filterDdg(e.target.value)
  if(e.target.id==='exampleInput')refreshLesson(+e.target.dataset.id,+e.target.value)
  if(e.target.id==='lookup'){pageLimit=36;matches()}
  if(['units','weight'].includes(e.target.id))unitUpdate()

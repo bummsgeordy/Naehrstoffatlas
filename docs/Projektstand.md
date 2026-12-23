@@ -1,13 +1,14 @@
 # Projektstand am 23. Dezember 2026
 
-**Öffentliche Testversion 0.8.0 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Öffentliche Testversion 0.8.1 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Quellenmatrix mit 52 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Quellenmatrix mit 60 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
 
-## Testversion 0.8.0
+## Testversion 0.8.1
 
 - **Protein** · Das Lehrbeispiel ist redaktionell abgestimmt. Es unterscheidet den DGE/ÖGE-Schätzwert, den altersübergreifenden EFSA-PRI und die individuell anzupassende ESPEN-Empfehlung. Das persönliche Profil erhält keine zusätzliche Zielmarke.
-- **Ballaststoffe** · Nächster Prüfpunkt ist der Vergleich von 32 g bei wechselnder Energiezufuhr. DNSG/EASD nennt 35 g pro Tag und in Klammern 4 g je 1.000 kJ. In der Grafik bleibt der Tageswert fest. Die ADA-Marke beruht auf der aufgenommenen Energie. Die Gegenüberstellung ist ein Vorschlag zur fachlichen Prüfung.
+- **Ballaststoffe** · 32 g Beispielzufuhr bei variabler Energie. DNSG/EASD steht bei mindestens 35 g pro Tag, die ADA bei mindestens 14 g je 1.000 kcal. Die DDG nennt 30 g zur Beratung bei geringer Evidenz für die Zahl. Dichteangaben der DDG und EASD sind erläutert. Die DDG-Dichte ist auch im Export umgerechnet.
+- **DDG bei Typ-2-Diabetes** · `#ddg` erschließt die 35 Kästen der Praxisempfehlung 2025 in sieben durchsuchbaren Gruppen mit Seitenlinks. Sechs Nährstoffzeilen öffnen passende Passagen aus derselben Übersicht. Der öffentlich zugängliche Änderungshinweis 2026 ist separat ausgewiesen. Für komplexe Therapiesituationen gibt es keine automatischen Zielwerte.
 - **Testbetrieb** · Direkte Einstiege über `#beispiel-protein` und `#beispiel-ballaststoffe` verwenden ausschließlich feste Beispieldaten. Der [Pages-Workflow](../.github/workflows/pages.yml) baut aus `main` und veröffentlicht nur die HTML-Datei. Der Stand ist zur Erprobung vorgesehen. Die fachliche, rechtliche und vollständige barrierefreie Prüfung stehen aus.
 
 ## Technische Korrekturen in 0.7.2
@@ -25,7 +26,7 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 ## Fachliche Entscheidungen
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen. Im separaten Lehrfall zwischen der Masse des Lebensmittels „Speisesalz“ und einem zusätzlichen Salzäquivalent unterscheiden.
-2. **Typ-2-Diabetes** · Die ADA-Ausgabe 2027 als eigene Fassung nachprüfen. Die Zahlen bleiben, die Stellen wechseln von 5.20 auf 5.19 und von 5.24 auf 5.23. Empfehlung, DOI und Jahr gemeinsam umstellen. Den klinischen Vorbehalt bei Natrium bereits neben der Marke sichtbar machen. Die DDG-Beratungsgröße zunächst als Erläuterung zur europäischen Tagesangabe aufnehmen.
+2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
 3. **Eisen und Vitamin D** · Zeitfenster nach einer Geburt und unklare Gruppen vor einer persönlichen Zuordnung klären. Für die spätere Sicherheitsanzeige Eisen und Vitamin D getrennt behandeln. Für Eisen liegt ein EFSA-Sicherheitsniveau vor, für Vitamin D ein UL in Vitamin-D-Äquivalenten. Unbekannte Präparate lassen keine Aussage zur vollständigen Gesamtzufuhr zu.
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
@@ -34,4 +35,4 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
 - Nach den Ballaststoffen folgen Kochsalz, Vitamin D und Eisen. Anschließend die übrigen Referenzen für gesunde Erwachsene prüfen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
-- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.7.2-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.
+- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.7.3-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

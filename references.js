@@ -11,7 +11,11 @@ Object.assign(src,{
  usb12:['NIH ODS · Vitamin B12, Tabelle 1','https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/'],
  efUL:['EFSA · Vitamin D, UL 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
  easd:['DNSG/EASD · Ernährung bei Diabetes 2023','https://doi.org/10.1007/s00125-023-05894-8'],
- ada:['ADA · Standards of Care 2026, 5.20 und 5.24','https://doi.org/10.2337/dc26-S005']
+ ddg:['DDG · Ernährung bei Typ-2-Diabetes 2025, S265','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8'],
+ ddgUpdate:['DDG · Änderungshinweis 2026','https://doi.org/10.1055/a-2874-4254'],
+ dgeMeat:['DGE · Fleisch und Wurst','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/'],
+ dgeAlcohol:['DGE · Position zu Alkohol','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/'],
+ ada:['ADA · Standards of Care 2027, 5.19 und 5.23','https://doi.org/10.2337/dc27-S005']
 })
 const agencies={
  S:['ESPEN','■','#21664f','Europäische Gesellschaft für klinische Ernährung und Stoffwechsel','Geriatrische Leitlinie mit individueller Anpassung.','senior'],
@@ -20,11 +24,12 @@ const agencies={
  W:['WHO','▲','#98620f','Weltgesundheitsorganisation','Das bevölkerungsbezogene Ziel für Natrium dient der Blutdruck- und Herz-Kreislauf-Prävention. Unter 2 g Natrium entsprechen weniger als 5 g Salz. Die WHO gibt eine starke Empfehlung für Erwachsene.','whosalt'],
  N:['USA','■','#206d68','US-Referenzwerte · National Academies','Das Food and Nutrition Board leitet eine RDA für gesunde Menschen ab. Das NIH veröffentlicht die Tabellen. Die RDA für B12 und der DGE-Schätzwert haben unterschiedliche Herleitungen. Der Abstand beschreibt keine Messunsicherheit.','usb12'],
  G:['EASD','✦','#18605c','Europäische Diabetesgesellschaft · DNSG 2023','Die Arbeitsgruppe bewertet die Evidenz je Empfehlung. Für mindestens 35 g Ballaststoffe pro Tag stuft sie die Evidenz als moderat ein. Für die bedingten Proteinbereiche ist die Evidenz gering.','easd'],
- A:['ADA','▼','#864368','American Diabetes Association · 2026','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.24) und Natrium (5.20) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
+ B:['DDG','■','#835013','Deutsche Diabetes Gesellschaft · 2025','Die DDG nennt bei Typ-2-Diabetes eine Beratungsgröße. Für die genaue Ballaststoffmenge bewertet sie die Evidenz als gering.','ddg'],
+ A:['ADA','▼','#864368','American Diabetes Association · 2027','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.23) und Natrium (5.19) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
 }
 const mainIds=[3,4,5,6,7,8,29,31,38,9,28,10,30,11,40,36,37,39]
 const unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
-const kind={ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
+const kind={advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
 const refs=(i,cal=sum().t[3])=>tagged(i,cal,p)
 function scope(i){
@@ -45,7 +50,7 @@ function why(i){
  if(i===4&&p.kidney&&p.sarc)return 'Eine persönliche Zielmenge lässt sich hier nicht ableiten.'
  if(unavailable())return 'Für diese Kombination ist noch keine Regel freigegeben. Deshalb erscheint nur die Zufuhr.'
  if(!p.diabetes)return ''
- if(i===4)return 'Die EASD knüpft die Bereiche unter anderem an Nierenfunktion und Gewichtsziel. Ohne diese Einordnung bleibt die Marke offen. Laborwerte werden hier nicht erhoben.'
+ if(i===4)return 'Für die Proteinbereiche von EASD und DDG sind unter anderem Nierenfunktion und Gewichtsziel wichtig. Ohne diese Einordnung bleibt die Marke offen. Laborwerte werden hier nicht erhoben.'
  if([5,6].includes(i))return 'Für Typ-2-Diabetes ist hier keine pauschale Makronährstoffverteilung hinterlegt. Die Auswahl der Lebensmittel und die individuelle Therapie sind mitentscheidend.'
  if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
  return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'

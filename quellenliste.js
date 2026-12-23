@@ -9,7 +9,7 @@ for(const x of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults(),sex:1
   if(!z.includes(name(i)))z.push(name(i))
  }
 }
-for(const id of ['nvs','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','sport','diaas','who','bls','blsdoc','study']){
+for(const id of ['ddgUpdate','dgeMeat','dgeAlcohol','nvs','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','sport','diaas','who','bls','blsdoc','study']){
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
 process.stdout.write(JSON.stringify({zweck:'Öffentliche Startliste für die Quellenbeobachtung. Keine fachliche Freigabe.',quellen:[...register.values()]},null,2))

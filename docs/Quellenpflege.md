@@ -1,6 +1,10 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 39 öffentliche Quellenschlüssel einschließlich Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 43 öffentliche Quellenschlüssel einschließlich Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Nächster Abgleich für Typ-2-Diabetes
+
+Die [DDG-Ausgabe 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 erschienen. Der öffentliche Änderungshinweis benennt die Ernährung unter GLP-1- bzw. GIP/GLP-1-Rezeptoragonisten. Für eine Umstellung des Überblicks und der Ballaststoffregel den Volltext mit den 35 Kästen von 2025 vergleichen. Besonders auf Population, Evidenz, Zahlen und abweichende Kommentare achten. Keine Übernahme allein anhand von Metadaten. Für die ADA gilt Kapitel 5 der Ausgabe 2027. Die Fundstellen 5.19 und 5.23 wurden am 23.12.2026 beim Verlag geprüft.
 
 ## Erstabgleich und weitere Pflege
 

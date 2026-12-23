@@ -1,6 +1,14 @@
-# Prüfbuch · 0.8.0 · 23. Dezember 2026
+# Prüfbuch · 0.8.1 · 23. Dezember 2026
 
-## Erste Testversion für GitHub Pages
+## Ballaststoffe und DDG in 0.8.1
+
+- **Quellen** · Die [Matrix](Quellenmatrix.md) verknüpft 60 Einträge mit neun Testgruppen. Das Register enthält 43 öffentliche Quellenschlüssel. Die [DDG-Übersicht](../ddg.js) fasst die 35 Empfehlungskästen aus 2025 zusammen. T-DDG prüft die Nummern, Seiten und zentrale Zahlen. Die inhaltliche Freigabe und der vollständige Abgleich mit der Neuauflage 2026 bleiben offen. Für die ADA wurden 5.19 und 5.23 in der Verlagstabelle 5.1 der Ausgabe 2027 geprüft.
+- **Vergleich** · Bei 32 g Zufuhr alle 41 Schritte zwischen 1.200 und 3.200 kcal geprüft. Die 30 g der DDG bleiben ein Beratungswert. Bei 2.500 kcal liegen EASD und ADA auf 35 g. Zwei Symbole teilen sich eine Position. Die DDG-Dichte entspricht dann 37,5 g. Bei fehlender Energie gibt es keine Dichteumrechnung. Das Aktivitätsniveau verändert die Zufuhrwerte nicht.
+- **Simulation und Export** · 2.075,85 kcal und zusätzlich 150 g Apfel ergeben 2.162,85 kcal. In den beiden CSV-Spalten stehen für die ADA 29,1 und 30,3 g. Die DDG bleibt bei 30 g mit 31,14 bzw. 32,44 g aus der Dichte. Die Nachschlagetexte werden nicht als persönliche Zielwerte exportiert. Bei Nierenkrankheit, Sarkopenie, Schwangerschaft oder Resorptionsstörung bleiben die Marken gesperrt.
+- **Lokale Browserprüfung** · Tastatur, Regler, Dialoge mit Escape, DDG-Quellenwahl, Suche nach Metformin, Hafertagen und GLP-1, Suche ohne Treffer, Rückkehr zur Analyse. Synthetisches Typ-2-Profil und Kombination mit Nierenkrankheit und Sarkopenie. Stichproben bei 320, 375, 768 und 1.280 CSS-Pixeln. Bei 200 % Grundschrift wurden Umbrüche in Navigation, Profil und Analyse nachgebessert. Die Prüfung per CSS ersetzt keinen vollständigen Test mit Browserzoom, Screenreadern oder echten Mobilgeräten.
+- **Reproduzierbarkeit** · `python3 build.py --test --quellen` inklusive Materia 0.7.3-local, acht Profilpaaren und BLS 4.0. SHA-256 der Offline-Datei `a4c6d6fd1fdc27ecdfb24a68d5d7986e56b00f58d8e2404b91659a38ac16a8e6`. SHA-256 des Quellenregisters `20623618d9679646028dcb7c3f75aac50d8589c9c942b4571935190ed1e8ac36`.
+
+## Erste Testversion für GitHub Pages · 0.8.0
 
 - **Fachlicher Umfang** · Abgleich der Altersgruppen für Protein anhand der [DGE-Tabelle](https://www.dge.de/wissenschaft/referenzwerte/protein/), der [EFSA-Originalpublikation](https://doi.org/10.2903/j.efsa.2012.2557) und von [ESPEN 2022, R2](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3). Siehe P03–P05 und P13 der [Quellenmatrix](Quellenmatrix.md). Die Freigabe medizinischer Regeln bleibt offen.
 - **Tests** · `materiaLessonRules` bleibt von persönlichen Referenzen getrennt. Geprüft sind auch kombinierte Ausschlüsse, 66 und 70 kg, der Wechsel 64/65, identische Markenpositionen bei unterschiedlichen Referenztypen, die fünf Lehrfälle und die Unabhängigkeit vom eingegebenen Profil. Für Ballaststoffe sind im Lehrbeispiel bei 2.000, 2.500 und 3.000 kcal die ADA-Werte 28, 35 und 42 g. Der europäische Tageswert bleibt bei 35 g.

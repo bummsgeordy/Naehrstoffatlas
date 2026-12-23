@@ -81,7 +81,7 @@
      close(rs[1].x,58.1)
      assert.match(evidence(rs[1],4),/ältere Erwachsene ausdrücklich/)
      assert.doesNotMatch(evidence(rs[1],4),/eigene Annahme/)
-     assert.equal(lessonMarks(rs,data.mx).match(/class="rmark /g).length,2)
+     assert.equal(referenceMarks(rs,data.mx).match(/class="rmark /g).length,2)
      if(age>=65){
        const o=rs[2]
        assert.deepEqual([o.a,o.k,o.t,o.x],['S','senior','min',70])
@@ -151,12 +151,12 @@
    for (const [kcal,x] of [[1200,16.8],[2000,28],[2500,35],[3000,42],[3200,44.8]]) {
      const lesson=lessonData(7,kcal)
      assert.equal(lesson.val,32)
-     assert.deepEqual(lesson.rs.map(o=>o.x),[35,x])
-     assert.equal(lessonMarks(lesson.rs,lesson.mx).match(/class="rmark /g).length,kcal===2500?1:2)
+     assert.deepEqual(lesson.rs.map(o=>o.x),[35,x,30])
+     assert.equal(referenceMarks(lesson.rs,lesson.mx).match(/class="rmark /g).length,kcal===2500?2:3)
      assert.equal(lesson.note.includes('stimmen bei dieser Energiezufuhr überein'),kcal===2500)
-     assert.deepEqual(rulesFor(7,kcal),[['easd','min',35],['ada','min',x]])
+     assert.deepEqual(rulesFor(7,kcal),[['easd','min',35],['ada','min',x],['ddg','advice',30]])
    }
-   assert.deepEqual(rulesFor(7,0),[['easd','min',35]])
+   assert.deepEqual(rulesFor(7,0),[['easd','min',35],['ddg','advice',30]])
    const before=rowFor(7)[2]
    p.activity=3
    assert.notEqual(energy(),1980)
@@ -167,6 +167,76 @@
    assert.match(day,/29,1 g/); assert.match(change,/30,3 g/)
    close(refs(7,currentTotals().t[3])[1].x,30.2799)
    assert.ok(charts().includes('29,1 g → ≥ 30,3 g'))
+ })
+ check('T-DDG', () => {
+   const guide=pages.ddg()
+   const pagesInPrint=[260,260,260,261,261,261,262,262,262,263,263,263,263,264,264,265,265,265,265,266,266,266,266,267,267,268,268,269,269,269,269,270,270,270,271]
+   const topics=ddgGroups.flatMap(([,items])=>items).sort(([a],[b])=>a-b)
+   assert.equal(topics.length,35)
+   topics.forEach(([id,page,title,body],index)=>{
+     assert.equal(id,index+1)
+     assert.equal(page,pagesInPrint[index])
+     assert.ok(guide.includes(title)&&guide.includes(body))
+     assert.ok(ddgTopic(topics[index]).includes('#page='+(page-257)+'"'))
+   })
+   assert.match(guide,/GLP-1.*Volltext 2026/)
+   assert.match(guide,/60 bleibt im Kasten offen/)
+   assert.match(guide,/Metformin/)
+   assert.match(topics[17][3],/30 g am Tag.*15 g je 1.000 kcal.*Evidenz gering.*20 auf 35 g/)
+   assert.match(topics[14][3],/GFR über 60.*10–25 %.*15–25 %.*0,8 g/)
+   assert.match(topics[15][3],/zwölf Monaten.*23–32 %/)
+   assert.match(topics[34][3],/Stationär.*Ambulant.*Behandlungsteam/)
+   for(const [i,ids] of Object.entries(ddgRows)){
+     const section=ddgReading(+i)
+     assert.equal(section.match(/data-topic=/g).length,ids.length)
+     assert.match(section,/Allgemeine Hinweise/)
+     for(const id of ids)assert.ok(section.includes(topics[id-1][2]))
+   }
+   assert.doesNotMatch(analysis(),/data-ddg-read=/)
+   assert.match(sources(),/href="#ddg"/)
+   assert.doesNotMatch(guide,/NaN|undefined|data-evidence=/)
+   assert.ok(src.ada[1].endsWith('dc27-S005'))
+   assert.equal(refstr(7,2000).includes('DDG'),false)
+   p.diabetes=true
+   assert.equal(pages.ddg(),guide)
+   for(const i of Object.keys(ddgRows))assert.ok(analysis().includes(`data-ddg-read="${i}"`))
+   assert.doesNotMatch(rowFor(4)[2],/DDG|10–25/)
+   for(let cal=1200;cal<=3200;cal+=50){
+     const scenario=lessonData(7,cal)
+     const [easd,ada,ddg]=scenario.rs
+     assert.equal(easd.x,35)
+     close(ada.x,cal*.014)
+     assert.equal(ddg.x,30)
+     close(ddg.densityAmount,cal*.015)
+     assert.equal(fmtRef(ddg,7),'30 g')
+     assert.match(lessonChart(7,scenario),/DDG · Beratungswert/)
+     assert.match(evidence(ddg,7),/geringe Evidenz/)
+     assert.match(sourceLink(7,ddg),/#page=8/)
+   }
+   assert.match(refstr(7,2500),/DDG 30 g \(Beratungswert\).*15 g je 1.000 kcal.*37,5 g.*S265/)
+   assert.match(refstr(7,0),/Umrechnung offen/)
+   assert.doesNotMatch(refstr(7,0),/ADA |rechnerisch 0 g/)
+   const items=totals(),values={...sum(items,1),items}
+   values.t[7]=32; values.t[3]=2500
+   const row=nutrient(7,values,values)
+   assert.equal(row.match(/class="rmark /g).length,2)
+   assert.match(row,/data-ref="ddg"/)
+   assert.doesNotMatch(row,/class="bar reach"/)
+   hiddenSources.add('B')
+   assert.doesNotMatch(nutrient(7,values,values),/data-ref="ddg"/)
+   assert.match(rowFor(7)[2],/DDG 30 g/)
+   hiddenSources.clear()
+   sim={from:0,to:foodId('F110100'),g:150}
+   assert.match(rowFor(7)[2],/rechnerisch 31,14 g/)
+   assert.match(rowFor(7)[6],/rechnerisch 32,44 g/)
+   for(const flag of ['kidney','sarc','stage','absorb']){
+     p={...defaults(),diabetes:true,[flag]:true}
+     assert.deepEqual(refs(7,2500),[])
+     assert.doesNotMatch(rowFor(7)[2]+rowFor(7)[6],/DDG|30 g|35 g/)
+     assert.equal(pages.ddg(),guide)
+     assert.doesNotMatch(analysis(),/data-ddg-read=/)
+     assert.deepEqual(refs(4,2500),[])
+   }
  })
  check('T-SALZ', () => {
    assert.deepEqual(rulesFor(28),[['salt','max',6],['whosalt','lt',5]])
@@ -183,6 +253,7 @@
    close(sum([[salt,1]],1).t[40],381.45)
    p.diabetes=true
    assert.deepEqual(rulesFor(40),[['ada','lt',2300]])
+   for(const i of [28,40])assert.match(refstr(i),/klinischer Eignung.*2027.*5\.19/)
    assert.deepEqual(rulesFor(28),[['ada','lt',5.75]])
    close(ref(28),ref(40)*2.5/1000)
    assert.match(rowFor(28)[2],/Salzfaktor 2,5/)

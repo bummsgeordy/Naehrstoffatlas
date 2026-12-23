@@ -21,7 +21,8 @@ function originText(i,o){
  case 'senior':return `mindestens ${fmt(o.perKg)} g/kg Körpergewicht × ${fmt(kg,3)} kg`
  case 'energy':return `${fmt(kg,3)} kg · ${age} Jahre · ${sexes[sex].toLowerCase()} · ${['überwiegend sitzend','sitzend mit Gehpausen','stehend oder gehend','körperlich schwere Arbeit'][activity]}`
  case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
- case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?'Natrium unter 2.300 mg · Salzfaktor 2,5':'bei klinischer Eignung'
+ case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?'Natrium unter 2.300 mg · Salzfaktor 2,5 · bei klinischer Eignung':'bei klinischer Eignung'
+ case 'ddg':return `Dichte ${o.per1000} g je 1.000 kcal${o.densityAmount==null?' · Umrechnung offen':` · bei ${kcal} rechnerisch ${fmt(o.densityAmount,2)} g`} · kein zweites Ziel`
  case 'easd':return 'Tagesangabe · Dichte in der Quelle 4 g je 1.000 kJ'
  case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr'
  case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
@@ -41,8 +42,9 @@ function locator(i,o){
  fat:'EFSA Journal 2010, 1461 · Abstract · total fat, adults',
  fiber:'FAQ Ballaststoffe · Frage 5 · Richtwert für Erwachsene',
  efFiber:'EFSA Journal 2010, 1462 · Abstract · dietary fibre, normal laxation in adults',
+ ddg:'DDG 2025 · Typ-2-Diabetes · S265 · Ballaststoffe allgemein · geringe Evidenz für die Menge',
  easd:'DNSG/EASD 2023 · Carbohydrates · Empfehlung zur Ballaststoffzufuhr bei Diabetes',
- ada:`Standards of Care 2026 · Kapitel 5 · Tabelle 5.1 · ${i===7?'Empfehlung 5.24 zu Ballaststoffen':'Empfehlung 5.20 zu Natrium'}`,
+ ada:`Standards of Care 2027 · Kapitel 5 · Tabelle 5.1 · ${i===7?'Empfehlung 5.23 zu Ballaststoffen':'Empfehlung 5.19 zu Natrium'}`,
  salt:'FAQ Speisesalz · Frage 5 · Orientierungswert für die Speisesalzzufuhr',
  whosalt:'Sodium reduction · WHO recommendations · Adults · Natrium und Salzäquivalent',
  b12:table('Vitamin B12'),usb12:'Vitamin B12 · Health Professional Fact Sheet · Tabelle 1 · 19+ years',

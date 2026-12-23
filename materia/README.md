@@ -1,6 +1,6 @@
-# Materia · lokaler Stand 0.7.2-local
+# Materia · Entwicklungsstand 0.7.3-local
 
-Unveröffentlichte Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
+Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
 ## Einbau und Schnittstellen
 
@@ -11,6 +11,12 @@ Unveröffentlichte Arbeitsprobe für Nährstoffatlas und die spätere Prüfung i
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Umstieg auf 0.7.3-local
+
+Bei Typ-2-Diabetes kann `materiaRules(7, kcal, profil)` jetzt drei Einträge zurückgeben. Die DDG nennt für die Beratung 30 g pro Tag und in Klammern 15 g je 1.000 kcal (Praxisempfehlung 2025, S265). `k: 'ddg'` hat den neuen Typ `advice`. Nur als Orientierung anzeigen, ohne Erfüllungsstatus. `x` enthält die Tagesangabe in Gramm, `per1000` die Dichte und `densityAmount` deren rechnerische Tagesmenge in Gramm. Die Umrechnung verwendet die aufgenommene Energie. Bei fehlender, nicht endlicher oder nicht positiver Energie bleibt sie `null` und die ADA-Marke entfällt. Bei gesperrtem Profil bleiben alle Marken gesperrt.
+
+Verbraucher wählen nach `k` und `t` und prüfen die Länge der Liste. Für die ADA gilt Kapitel 5 der Ausgabe 2027 (5.23 und 5.19). Werte und klinischer Vorbehalt sind unverändert. Energie-API, acht Vergleichsprofile und BLS 4.0 bleiben gleich. Die Foodie-App nutzt diese Fassung noch nicht.
 
 ## Ergänzung in 0.7.2-local
 

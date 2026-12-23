@@ -1,16 +1,16 @@
 # Quellenmatrix für die fünf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.0 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.1 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
-[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
+[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M1** gilt für alle Zeilen. Der Versionsschlüssel kombiniert ID, M1 und die jeweils genannte Quellenausgabe. Vorgänger der Matrix gibt es keine. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M2** ergänzt die DDG, aktualisiert den ADA-Bezug und folgt auf M1 in Atlas 0.8.0. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
-- Der Prototyp verwendet Materia `0.7.2-local`, Regeln `2026-12-23-prototyp-r2` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Der Prototyp verwendet Materia `0.7.3-local`, Regeln `2026-12-23-prototyp-r3` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
@@ -55,7 +55,7 @@ Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt
 
 **F-G** · [DNSG/EASD, Diabetologia 2023, 66, 965–985](https://doi.org/10.1007/s00125-023-05894-8), Carbohydrates, Empfehlung zur Gesamtmenge. Kontrollierte Studien und Kohorten zu metabolischen und längerfristigen Endpunkten. Moderate Evidenz nach GRADE, kein separater Zahlenwert zur Empfehlungsstärke in dieser Zeile.
 
-**A26 und A27** · ADA, Standards of Care in Diabetes, Kapitel 5, jeweils Tabelle 5.1. [2026, S93](https://doi.org/10.2337/dc26-S005) ist im Programm hinterlegt. [2027, S100](https://doi.org/10.2337/dc27-S005) wurde [am 14.12.2026 veröffentlicht](https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027). Beide Aussagen betreffen Ernährungsberatung. Die ADA kennzeichnet sie jeweils mit **B**. Eine Umrechnung in GRADE ist nicht vorgesehen.
+**A26 und A27** · ADA, Standards of Care in Diabetes, Kapitel 5, jeweils Tabelle 5.1. [2026, S93](https://doi.org/10.2337/dc26-S005) ist der Vorläufer. Die verwendete Ausgabe [2027, S100](https://doi.org/10.2337/dc27-S005) wurde [am 14.12.2026 veröffentlicht](https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027). Beide Aussagen betreffen Ernährungsberatung. Die ADA kennzeichnet sie jeweils mit **B**. Eine Umrechnung in GRADE ist nicht vorgesehen.
 
 | ID | Stelle und Gruppe | Originalaussage | Atlas und Test |
 |---|---|---|---|
@@ -64,12 +64,27 @@ Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt
 | F03 | EFSA, 25.03.2010, Erwachsene | 25 g angemessen für die normale Darmentleerung | `efFiber` als AI im Quellenvergleich · T-FASER |
 | F04 | F-G, Menschen mit Diabetes | ≥ 35 g pro Tag | `easd` als feste Hauptmarke bei Typ 2 · T-FASER |
 | F05 | F-G, dieselbe Empfehlung, Klammerangabe | 4 g/1.000 kJ als Dichte | Erläuterung, keine zweite Zielzahl · T-FASER |
-| F06 | A26, 5.24, Diabetes | ≥ 14 g/1.000 kcal, ballaststoffreiche, wenig verarbeitete Kohlenhydratquellen | `ada` × aufgenommene kcal / 1.000, bei 0 kcal keine Umrechnung · T-FASER |
-| F07 | A27, 5.23, Nachfolger von F06 | Gleiche Dichte und Einstufung B | Noch nicht übernommen. Nach Freigabe Titel, Nummer, DOI und Tests gemeinsam umstellen · T-FASER |
-| F08 | [DDG 2025, Skurk et al., S265](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf), „Ballaststoffe allgemein“, Typ 2 | Beratungsgröße 30 g bzw. 15 g/1.000 kcal bei geringer Evidenz laut Kasten | Im Prototyp keine DDG-Marke · T-FASER |
+| F06 | A26, 5.24, Diabetes | ≥ 14 g/1.000 kcal, ballaststoffreiche, wenig verarbeitete Kohlenhydratquellen | Historischer Stand bis 0.8.0, siehe F07 · T-FASER |
+| F07 | A27, 5.23, Nachfolger von F06 | Gleiche Dichte und Einstufung B | `ada` · Dichte × aufgenommene kcal / 1.000, nur bei positiver Energie · T-FASER |
+| F08 | [DDG 2025, Skurk et al., S265](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf), „Ballaststoffe allgemein“, Typ 2 | Beratungsgröße 30 g bzw. 15 g/1.000 kcal bei geringer Evidenz laut Kasten | `ddg` · Beratungswert ohne Mindestoperator. Dichte als Erläuterung bei positiver Zufuhr · T-DDG · T-FASER |
 | F09 | DDG, gleicher Abschnitt, Fließtext | Ausgangsbeispiel 20 g plus 15 g ergibt 35 g | Veränderungsbeispiel getrennt von F08 lesen · T-FASER |
 
-**Rechenprobe.** Die ADA-Marke liegt bei 2.000 kcal bei 28 g und bei 2.500 kcal bei 35 g. Der Tageswert F04 bleibt unverändert. Würde man stattdessen F05 umrechnen, ergäben sich bei 2.500 kcal und 4,184 kJ/kcal rund 41,8 g. Die Übereinstimmung der beiden angezeigten Zahlen bei 2.500 kcal gilt nur für die gewählte Darstellung. Bei der Simulation verwendet der Atlas die Energie jeder Spur vor der Rundung. Das Aktivitätsniveau verändert die Marke nicht.
+**Rechenprobe.** Die ADA-Marke liegt bei 2.000 kcal bei 28 g und bei 2.500 kcal bei 35 g. Der Tageswert F04 bleibt unverändert. Würde man stattdessen F05 umrechnen, ergäben sich bei 2.500 kcal und 4,184 kJ/kcal rund 41,8 g. Nur die Tagesmarke der EASD stimmt dann mit der ADA überein. Für die DDG bleibt die Marke bei 30 g. Die Dichte F08 entspricht bei 2.000 kcal genau 30 g und bei 2.500 kcal 37,5 g. Das ist keine zweite Anforderung. Bei der Simulation verwendet der Atlas die Energie jeder Spur vor der Rundung. Das Aktivitätsniveau verändert die Marke nicht.
+
+## DDG bei Typ-2-Diabetes
+
+Die 35 Kästen der [Praxisempfehlung 2025](https://doi.org/10.1055/a-2592-8207) sind im [Themenüberblick](../ddg.js) nach Fragen gruppiert. Die Nummern entsprechen der Reihenfolge im Volltext. Auf S260 erläutert die DDG, wie Ziele, Lebenssituation und Therapie die Beratung bestimmen. Eine konkrete Evidenzeinstufung der Menge ist bei F08 angegeben. Die Übersicht setzt keine eigenen Grade und löst keine weiteren Rechenregeln aus.
+
+| ID | Stelle und Gruppe | Gegenstand | Atlas und Test |
+|---|---|---|---|
+| G01 | S260–261 · 1–6 | Gewicht, Remission, Begleitung, Bewegung und Low Carb | Indikation, Alter und Insulin beachten · T-DDG |
+| G02 | S262–263 · 7–13 | Fette, Fasten, Formulakost und Insulin | Begleitung, keine Dosisberechnung · T-DDG |
+| G03 | S264–265 · 14–17 | Ernährungsmuster, Protein, glykämischer Index | Gewichtsverlauf und Nierenfunktion offen. 60 Jahre im Kasten nicht explizit zugeordnet · T-DDG |
+| G04 | S265–266 · 18–23 | Ballaststoffe, Geriatrie, Lebensumstände und Getränke | F08 als Beratungsgröße, Vielfalt, lösliche und unlösliche Fasern · T-DDG |
+| G05 | S267–268 · 24–27 | Vollkorn, Obst, Gemüse, Fisch und Fleisch | Insulin berücksichtigen. [DGE zu Fleisch und Wurst](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/) separat · T-DDG |
+| G06 | S269–270 · 28–34 | Zimt, Süßstoffe, Darmflora, Fruktose, Alkohol und Supplemente | B12 unter Metformin, Vitamin D bei Mangel. [DGE zu Alkohol](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/) separat · T-DDG |
+| G07 | S271 · 35 | Hafertage bei ausgeprägter Insulinresistenz | Ambulante und stationäre Situation unterscheiden · T-DDG |
+| G08 | [DDG 2026, 02.12.](https://doi.org/10.1055/a-2874-4254) | Neuerung zur Begleitung von GLP-1- und GIP/GLP-1-Therapie | Nur öffentlicher Änderungshinweis. Keine Zahlen aus 2026 abgeleitet · T-DDG |
 
 ## Kochsalz und Natrium
 
@@ -81,9 +96,9 @@ Die [DGE-Stellungnahme von 2016](https://www.dge.de/wissenschaft/stellungnahmen-
 | S02 | WHO, Erwachsene laut Leitlinie ab 16, hier ab 19 | < 2 g Natrium, starke Empfehlung | Quellengröße von S03, keine zusätzliche Marke · T-SALZ |
 | S03 | WHO, derselbe Endpunkt, als Salz | < 5 g Salz, exakt 5 g fallen nicht mehr darunter | `whosalt`, zweite Marke · T-SALZ |
 | S04 | [DGE/ÖGE, Natrium](https://www.dge.de/wissenschaft/referenzwerte/natrium/), Ableitung 2016, vier Erwachsenenzeilen | Schätzwert für angemessene Zufuhr 1.500 mg, Fußnote a zur mmol-Einheit | `sodium` beantwortet eine eigene Frage · T-SALZ |
-| S05 | A26, 5.20, Diabetes, sofern klinisch geeignet | < 2.300 mg Natrium, B | `ada` bei Typ 2. Der klinische Vorbehalt ist nur textlich abgebildet · T-SALZ |
-| S06 | A27, 5.19, Nachfolger von S05 | Gleiche Grenze, Bedingung und Einstufung B | Noch nicht übernommen · T-SALZ |
-| S07 | MRI, BLS 4.0, Dokumentation S. 20, NACL | Salzäquivalent in g = Natrium in mg × 2,5 / 1.000 | S05 ergibt < 5,75 g als Atlas-Rechnung. Nicht mit Natrium addieren · T-SALZ |
+| S05 | A26, 5.20, Diabetes, sofern klinisch geeignet | < 2.300 mg Natrium, B | Historischer Stand bis 0.8.0, siehe S06 · T-SALZ |
+| S06 | A27, 5.19, Nachfolger von S05 | Gleiche Grenze, Bedingung und Einstufung B | `ada` bei Typ 2. Klinische Eignung an beiden Marken genannt, keine automatische Beurteilung · T-SALZ |
+| S07 | MRI, BLS 4.0, Dokumentation S. 20, NACL | Salzäquivalent in g = Natrium in mg × 2,5 / 1.000 | S06 ergibt < 5,75 g als Atlas-Rechnung. Nicht mit Natrium addieren · T-SALZ |
 | S08 | KDIGO 2024, 3.3.2.1, CKD | < 2 g Natrium pro Tag, Vorschlag 2C | Vorläufig gesperrt, auch bei gleichzeitigem Diabetes · T-KLIN |
 
 Die WHO beschreibt Ausnahmen bei Störungen des Wasser- und Natriumhaushalts, entsprechender Medikation und ärztlich geführten Spezialdiäten. Die App erfasst diese Voraussetzungen nicht vollständig. Die DNSG grenzt Natrium in ihrem Methodenteil als anderweitig behandeltes Thema ab. Daraus entsteht keine eigene EASD-Zahl.
@@ -140,9 +155,9 @@ Am 23.12.2026 lautete die Prüffrage, ob sich die fünf bereits programmierten E
 |---|---|---|
 | DGE/ÖGE | Die [Korrekturliste vom Mai 2026](https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/Erratum_Referenzwerte_1_2026.pdf) zur 3. Auflage 2025 korrigiert die Einheit der zweiten Spaltenüberschrift der Ballaststofftabelle 3 auf g/100 g. | Betrifft die Lebensmittelbeispiele. Keine Änderung der hier verwendeten Tageswerte daraus. Geprüft sind die frei zugänglichen Tabellen, FAQ und Korrekturseiten. |
 | EFSA und WHO | [EFSA-Übersicht](https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values), Originalgutachten und WHO-Faktenblatt mit Leitlinie wurden gegengeprüft. | Bei den EFSA-Einzelgutachten wurden die genannten Abschnitte ausgewertet. Keine erneute Bewertung sämtlicher zugrunde liegender Primärstudien. |
-| ADA | Tabelle 5.1 der [Verlagsfassung 2026](https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S89/848861/dc26s005.pdf#page=5) und S100 der [zugänglichen Heftkopie 2027](https://waltersport.com/wp-content/uploads/2026/12/standards-of-care-2027_compressed.pdf#page=106) gelesen. Beide neuen Zeilen stimmen mit dem indexierten Verlagstext überein. | [Verlagsseite 2027](https://diabetesjournals.org/care/article/50/Supplement_1/S95/173034/5-Facilitating-Positive-Health-Behaviors-and-Well) im direkten Volltextabruf nicht verfügbar. Vor Umstellung nochmals direkt prüfen. |
+| ADA | Tabelle 5.1 der [Verlagsfassung 2026](https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S89/848861/dc26s005.pdf#page=5) und S100 der [zugänglichen Heftkopie 2027](https://waltersport.com/wp-content/uploads/2026/12/standards-of-care-2027_compressed.pdf#page=106) gelesen. Beide neuen Zeilen stimmen mit dem indexierten Verlagstext überein. | [Verlagsseite 2027](https://diabetesjournals.org/care/article/50/Supplement_1/S95/173034/5-Facilitating-Positive-Health-Behaviors-and-Well) im Browser am 23.12.2026 direkt geprüft. Tabelle 5.1, Nummern 5.19 und 5.23 sowie B bestätigt. |
 | DNSG/EASD | Verlagsseite mit Abstract, dazu [zugängliche Kopie der korrigierten Publikation](https://endoinfo.ru/guidelines/s00125-023-05894-8_1.pdf) im Volltext. [ADA/EASD-Konsens 2026](https://doi.org/10.1007/s00125-026-06855-7) und [Korrektur](https://doi.org/10.1007/s00125-026-06911-2) geprüft. Die Korrektur betrifft die ESSENCE-Stichprobe. | Verlagsvolltext der Ernährungsleitlinie 2023 zugangsbeschränkt. Der breitere Konsens liefert keinen belegten Ersatz der angegebenen Dichte. |
-| Deutschland | [NVL Typ-2-Diabetes 3.0, S. 4](https://www.leitlinien.de/themen/diabetes/langfassung/diabetes-vers3-0.pdf#page=4) listet Ernährungstherapie unter ausstehenden Themen. [Versionsseite](https://www.leitlinien.de/themen/diabetes) nennt Gültigkeit bis 15.05.2028. DDG-Praxisempfehlung 2025 im Volltext geprüft. | Kein belastbarer Nachweis einer neueren DDG-Fachfassung. Verlagszugang und Leitlinienverzeichnis waren nur eingeschränkt erreichbar. Eine Patientenbroschüre ersetzt die Fachfassung nicht. |
+| Deutschland | [NVL Typ-2-Diabetes 3.0, S. 4](https://www.leitlinien.de/themen/diabetes/langfassung/diabetes-vers3-0.pdf#page=4) listet Ernährungstherapie unter ausstehenden Themen. [Versionsseite](https://www.leitlinien.de/themen/diabetes) nennt Gültigkeit bis 15.05.2028. DDG-Praxisempfehlung 2025 im Volltext geprüft. | [DDG-Fachfassung 2026](https://www.thieme-connect.de/products/ejournals/abstract/10.1055/a-2874-4254) vom 02.12.2026 bestätigt. Öffentlicher Änderungshinweis G08 geprüft. Der Verlag verlangt für den Volltext eine Anmeldung. Ein Abgleich der Kästen ist damit noch offen. |
 | KDIGO und ESPEN | Original-PDFs 2024 und 2022 sowie [ESPEN-Verzeichnis](https://www.espen.org/guidelines-home/espen-guidelines) geprüft. | [KDIGO-Übersicht](https://kdigo.org/guidelines/ckd-evaluation-and-management/) im Direktabruf nicht erreichbar. Hinweise auf ein Arzneimittel-Update 2027 sind keine neue Ernährungsregel. |
 | MRI | [BLS 4.0, MRI 2025](https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsbereiche/bundeslebensmittelschluessel-bls/), DOI [10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0). Lokale Originaldokumentation S. 17–20 und Datenmappe geprüft. | Der [Download](https://blsdb.de/download) war im direkten Webabruf nicht verfügbar. Bytegleichheit gilt für die mitgelieferte Mappe. |
 

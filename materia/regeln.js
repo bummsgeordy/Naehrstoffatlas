@@ -10,10 +10,19 @@ function materiaRules(i,cal,p){
  if(p.diabetes){
   if(i===7){
    put('G','min',35,'easd','DNSG 2023, Abschnitt Kohlenhydrate. Im Diagramm steht die Tagesangabe. In Klammern stehen 4 g je 1.000 kJ. Diese Dichte ergibt je nach Energiezufuhr eine andere Tagesmenge.')
-   if(cal>0)put('A','min',cal*14/1000,'ada',`Die ADA nennt mindestens 14 g je 1.000 kcal. Mit ${fmt(cal,0)} kcal aus dieser Ernährung ergeben sich ${fmt(cal*.014)} g. Vergleich mit der aufgenommenen Energie, nicht mit dem geschätzten Verbrauch.`)
+   const withEnergy=Number.isFinite(cal)&&cal>0
+   if(withEnergy){
+    const amount=cal*14/1000
+    put('A','min',amount,'ada',`Die ADA nennt mindestens 14 g je 1.000 kcal. Aus ${fmt(cal)} kcal in der Nahrung ergeben sich ${fmt(amount)} g. Der geschätzte Energieverbrauch spielt hier keine Rolle.`)
+   }
+   // DDG 2025, S265. Die Klammerangabe erläutert dieselbe Empfehlung.
+   const per1000=15
+   list.push({a:'B',k:'ddg',t:'advice',x:30,per1000,
+    densityAmount:withEnergy?cal*per1000/1000:null,
+    note:'Die DDG empfiehlt täglich unterschiedliche natürliche Ballaststoffquellen. Die Tagesmenge dient der Beratung. Die Evidenz für die genaue Zahl ist gering. Die Dichte ist keine zusätzliche Vorgabe.'})
    return list
   }
-  if(i===28||i===40){put('A','lt',i===28?5.75:2300,'ada','ADA 5.20 nennt bei klinischer Eignung weniger als 2.300 mg Natrium. Als Salzäquivalent sind das 5,75 g (Faktor 2,5). Beide Zeilen betreffen dieselbe Zufuhr.');return list}
+  if(i===28||i===40){put('A','lt',i===28?5.75:2300,'ada','ADA 5.19 nennt bei klinischer Eignung weniger als 2.300 mg Natrium. Als Salzäquivalent sind das 5,75 g (Faktor 2,5). Beide Zeilen betreffen dieselbe Zufuhr.');return list}
   if([4,5,6].includes(i))return []
  }
  switch(i){

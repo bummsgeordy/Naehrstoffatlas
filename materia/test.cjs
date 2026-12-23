@@ -32,6 +32,19 @@ assert.equal(M.protein(70,65).dge,70)
 assert.equal(M.protein(70,65).type,'est')
 assert.equal(rules(7,2000,{...base,diabetes:true})[1].x,28)
 assert.equal(rules(7,2500,{...base,diabetes:true})[1].x,35)
+const type2={...base,diabetes:true}
+for(const [energy,density] of [[1200,18],[2000,30],[2500,37.5],[3200,48],[0,null],[NaN,null],[-50,null],[Infinity,null]]){
+ const rs=rules(7,energy,type2),ddg=rs.find(o=>o.k==='ddg')
+ assert.equal(rs.length,density===null?2:3)
+ assert.equal(ddg.t,'advice')
+ assert.equal(ddg.x,30)
+ assert.equal(ddg.per1000,15)
+ assert.equal(ddg.densityAmount,density)
+ assert.deepEqual(lesson(7,energy,type2),rs)
+}
+assert.equal(rules(7,2000,base).some(o=>o.k==='ddg'),false)
+for(const flag of ['kidney','sarc','stage','absorb'])assert.equal(rules(7,2000,{...type2,[flag]:true}).length,0)
+assert.equal(rules(7,2000,{...type2,age:18}).length,0)
 assert.equal(rules(31,2000,base)[1].t,'ul')
 assert.equal(rules(4,2000,{...base,kidney:true,sarc:true}).length,0)
 for(const age of [40,64,65,85]){
