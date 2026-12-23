@@ -20,15 +20,21 @@ function originText(i,o){
  }
  case 'senior':return `mindestens ${fmt(o.perKg)} g/kg Körpergewicht × ${fmt(kg,3)} kg`
  case 'energy':return `${fmt(kg,3)} kg · ${age} Jahre · ${sexes[sex].toLowerCase()} · ${['überwiegend sitzend','sitzend mit Gehpausen','stehend oder gehend','körperlich schwere Arbeit'][activity]}`
- case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
+ case 'efEnergy':return `${fmt(o.mj)} MJ · ${o.ageBand} Jahre · PAL ${fmt(o.pal)}`
+ case 'efSalt':return 'aus 2.000 mg Natrium · keine Grenze'
+ case 'efZn':return fmt(o.mg)+' mg Phytat'
+ case 'efC':return 'für Nichtrauchende'
+ case 'efCa':return age<25?'bis 24 Jahre':'ab 25 Jahren'
+ case 'dgeFat':case 'dgeCarb':case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
  case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?`Natrium unter ${fmt(o.sodiumMg,0)} mg · Salzfaktor ${fmt(o.saltFactor)} · bei klinischer Eignung`:'bei klinischer Eignung'
  case 'ddg':return `Dichte ${o.per1000} g je 1.000 kcal${o.densityAmount==null?' · Umrechnung offen':` · bei ${kcal} rechnerisch ${fmt(o.densityAmount,2)} g`} · kein zweites Ziel`
  case 'easd':return 'Tagesangabe · Dichte in der Quelle 4 g je 1.000 kJ'
  case 'vd':return 'bei fehlender Eigenbildung'
  case 'efVitD':return 'bei minimaler Eigenbildung'
  case 'efUL':return 'Vitamin-D-Äquivalente · langfristige orale Gesamtzufuhr einschließlich Präparaten'
- case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr'
- case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
+ case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr · ca. '+[0,330,660,990][phytate]+' mg'
+ case 'iomFe':if(!sex&&iron===1)return 'Menstruation ohne orale Kontrazeptiva'
+ case 'efFe':case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
  default:return ''
  }
 }
@@ -36,7 +42,14 @@ function locator(i,o){
  const {age,sex}=o.basis
  const a=ageLine(age)
  const table=title=>`Tabelle „${title}“ · Erwachsene · ${a} · ${sexes[sex].toLowerCase()}`
+ if(atlasCells[o.k]){
+  const [n,a]=atlasCells[o.k],row=materiaIndex.rows[materiaRows[n]]
+  const at=({dgeFat:'Tabelle Fett · Erwachsene, Aktivität beachten',efZn:'Tabellen 5 und 7 · '+originText(i,o),efFe:'Abstract · PRI · '+originText(i,o)})[o.k]||row.refs[a].at
+  return materiaIndex.systems[a]+' · '+row.label+' · '+at
+ }
  return ({
+ efEnergy:'EFSA · DRV Summary Report · Tabelle 1 · '+originText(i,o),
+ iomFe:'IOM 2001 · Iron · Summary und Adults · '+originText(i,o),
  protein:`${table('Protein')} · Spalte g/kg Körpergewicht pro Tag · Fußnoten a, b${age>=65?', d':''}`,
  efsa:'Scientific Opinion on Dietary Reference Values for protein · Abstract · healthy adults · PRI · alle Altersgruppen',
  senior:'ESPEN 2022 · Clinical nutrition and hydration in geriatrics · S. 959–960 · Einführung und Empfehlung 2 (R2)',

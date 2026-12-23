@@ -1,6 +1,6 @@
 # Quellenmatrix für die fünf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.3 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.4 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -8,9 +8,9 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M4** ergänzt auf Basis von M3 (Atlas 0.8.2) den Vitamin-D-Vergleich, I.E. und die Hinweise für besondere Risiken. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M5** ergänzt gegenüber M4 den Eisenvergleich, die internationale Übersicht und die ausdrücklich persönliche Proteineinordnung. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
-- Der Prototyp verwendet Materia `0.7.5-local`, Regeln `2026-12-23-prototyp-r5` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
@@ -162,15 +162,27 @@ Die [Leseansicht](../vitamin-d.js) ist unabhängig von Profil und Simulation. T-
 | E12 | w, 25 bis unter 51, Postmenopause | 14 | `iron=2` · T-FE |
 | E13 | w, 51 bis unter 65, Postmenopause | 14 | `iron=2` · T-FE |
 | E14 | w, ab 65 | 14 | Eigene Alterszeile, Zusatzfeld entfällt · T-FE |
-| E15 | Nach Geburt, nicht stillend | 16 | `iron=4` unter 65, e. Zeitfenster ungeklärt · T-FE |
+| E15 | Nach Geburt, nicht stillend | 16 | `iron=4` unter 65, Fußnote e. Keine persönliche Marke. Zeitfenster ungeklärt · T-FE |
 | E16 | Nach Geburt, stillend | 16 | Fußnote e. Persönliche Marke gesperrt · T-FE |
 | E17 | Schwangerschaft | 27 | Eigene Zeile, persönliche Marke gesperrt · T-FE |
 | E18 | w, unter 65, unbekannte Gruppe | Keine Zuordnung möglich | `iron=0` bleibt offen · T-FE |
-| E19 | [EFSA 12.06.2024, 8819](https://doi.org/10.2903/j.efsa.2024.8819), Abstract, Erwachsene | 40 als „safe level of intake“ für die Gesamtzufuhr | Kein UL. Bislang keine Marke. T-FE prüft nur die DGE-Auswahl |
+| E19 | [EFSA 12.06.2024, 8819](https://doi.org/10.2903/j.efsa.2024.8819), Abstract, Erwachsene | 40 als „safe level of intake“ für die Gesamtzufuhr | Kein UL. Getrennt erläutert, ohne Marke · T-FE |
+| E20 | [EFSA 2015, 4254](https://doi.org/10.2903/j.efsa.2015.4254), Abstract | PRI 11 für Männer und nach der Menopause, 16 vor der Menopause mit Menstruation | `efFe`. Bei ausbleibender Menstruation vor der Menopause hier offen · T-FE |
+| E21 | [IOM 2001, Iron](https://www.ncbi.nlm.nih.gov/sites/books/NBK222309/), Summary und Adults | RDA 8 für Männer und nach der Menopause, 18 bei Menstruation ohne orale Kontrazeptiva | `iomFe`. Nur unter dieser Voraussetzung. Keine Annahme der Kontrazeption im persönlichen Diagramm · T-FE |
 
-**Einordnung.** Die vier Auswahlmöglichkeiten des Lehrfalls mit 40 Jahren ergeben 16, 14, 11 oder 16 mg bei gleichbleibenden 13 mg Zufuhr. Fußnote e nennt den Ausgleich der Verluste rund um Schwangerschaft und Geburt. Ein belastbares Ende dieses Zeitfensters lässt sich aus dieser Tabellenstelle allein nicht bestimmen. Die EFSA konnte keinen UL festlegen. Das Sicherheitsniveau beruht auf Daten zu zusätzlichem Eisen und Schwarzfärbung des Stuhls. Eine Überschreitung ist kein automatischer Toxizitätsnachweis.
+**Einordnung.** Bei konstanten 13 mg unterscheiden wir Menstruation, ausbleibende Blutung vor der Menopause und Postmenopause. Die DGE/ÖGE nennt in dieser Reihenfolge 16, 11 und 14 mg. EFSA und IOM sind bei der zweiten Auswahl offen. Im Lehrbeispiel ist das IOM zuschaltbar. Für die Zeit nach der Geburt gibt es einen getrennten Hinweis. Fußnote e nennt den Ausgleich der Verluste rund um Schwangerschaft und Geburt. Ein belastbares Ende dieses Zeitfensters lässt sich aus dieser Tabellenstelle allein nicht bestimmen. Die EFSA konnte keinen UL festlegen. Das Sicherheitsniveau beruht auf Daten zu zusätzlichem Eisen und Schwarzfärbung des Stuhls. Eine Überschreitung ist kein automatischer Toxizitätsnachweis.
 
 Das [BfR zu Eisenpräparaten](https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/) stützt die ärztliche Abklärung. Für Mengen und Altersgruppen gilt hier die neuere DGE-Tabelle. Aus Ernährungsmuster oder rechnerischer Differenz folgt keine Supplementverordnung. Die [DGE-Aussage zu B12 bei veganer Ernährung](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/) ist davon unabhängig. Die unveränderten Modellhinweise werden zusätzlich in [tests.js](../tests.js) geprüft.
+
+## Internationaler Vergleich
+
+| ID | Referenz | Gegenstand | Test |
+|---|---|---|---|
+| R01 | [Vergleich](../materia/referenzen.js) | 40 Zeilen mit je sechs Quellenfeldern, beide Referenzgruppen, Einheiten, Erklärungen und Vergleichsgrafiken | T-REF |
+| R02 | [Auswahl](../materia/vergleich.js) | Zusätzliche Quellen nur bei passendem Profil. Datenbasis und fachliche Grenzen siehe [Vergleichsprotokoll](Vergleich.md) | T-REF |
+| R03 | [US-Ernährungsleitlinie 2025–2030](https://www.realfood.gov/documents/DGA.pdf#page=3) | Persönliche Einordnung separat von DGE/ÖGE, EFSA und US-RDA. Keine eigene Zielmarke | T-REF |
+| R04 | [DGE](https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/), [EFSA](https://doi.org/10.2903/j.efsa.2015.4150), [IOM](https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable) | Vitamin B12 bei Gesunden, 4 bzw. 2,4 µg pro Tag. BLS-Beispielmenüs ohne Präparate mit Tageswert und Wochenmittel. Tofu H861000 unter Nachweisgrenze | T-REF |
+| R05 | [EFSA](https://www.efsa.europa.eu/en/news/fluoride-safety-updated-intake-levels-all-ages) und [DGE](https://www.dge.de/gesunde-ernaehrung/faq/fluorid) | Fluorid, Gesamtzufuhr. Getrennte Bewertung außerhalb der Grafik | T-REF |
 
 ## Suchprotokoll
 

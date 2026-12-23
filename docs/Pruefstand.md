@@ -1,4 +1,13 @@
-# Prüfbuch · 0.8.3 · 23. Dezember 2026
+# Prüfbuch · 0.8.4 · 23. Dezember 2026
+
+## Eisen und internationaler Vergleich in 0.8.4
+
+- [79 Einträge](Quellenmatrix.md), zehn Testgruppen und 142 Quellenschlüssel im erzeugten Register. [Vergleich und Prüfplan](Vergleich.md). Erstabgleich, unabhängige fachliche Freigabe offen.
+- **T-FE** prüft 13 mg im Lehrfall mit und ohne IOM. Bei Menstruation stehen 16, 16 und 18 mg, nach der Menopause 14, 11 und 8 mg und ohne Menstruation vor der Menopause nur 11 mg. Gleiche Positionen teilen sich eine Linie. Keine automatische Marke nach einer Geburt, bei Schwangerschaft oder Stillzeit.
+- **T-REF** prüft die Ansicht für alle 40 Einträge, beide Referenzgruppen und beide Anzeigestufen. Die 18 Hauptzeilen im passenden 40-Jahre-Profil zeigen DGE/ÖGE und EFSA. Die persönlichen Aussagen zum Protein bleiben von Export und klinisch gesperrten Profilen getrennt. Das B12-Beispiel reproduziert die Tages- und Wochenwerte mit einer Teilsumme bei Tofu.
+- **Materia 0.8.0-local** prüft bei jedem Vergleichsfeld Quellen, Einheitenzuordnung und verfügbare BLS-Codes. Grenzalter von 19 bis 95 Jahren, gesperrte Profile, Salzumrechnungen, acht Vergleichsprofile und 7.140 BLS-Zeilen sind in den Tests enthalten. Die laufende Foodie-Anwendung war kein Teil des Tests.
+- **Browser**. Im lokalen Testbrowser bei 1.280, 360 und 320 CSS-Pixeln mit Beispielwerten. Geprüft wurden Gruppenauswahl, IOM-Schalter, Tastatur mit Eingabe-, Leer- und Escape-Taste, weitere Empfehlungen, Proteinbelege und Vitamin D mit I.E. Bei 320 Pixeln und 200 % Basisschrift blieben Analyse, B12-Vergleich, Eisen- und Proteindialog ohne horizontalen Seitenüberlauf. Diese Prüfung ersetzt keinen Test auf einem physischen Mobilgerät und keinen vollständigen Test mit einem Screenreader.
+- **Build**. `python3 build.py --test --quellen` · SHA-256 der Offline-Datei `a97e02002ec86abf2fc8568dfea29a4e01d2463b94d8ac9cb5cb29a31a91f39e`.
 
 ## Vitamin D in 0.8.3
 

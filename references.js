@@ -18,19 +18,43 @@ Object.assign(src,{
  dgeAlcohol:['DGE · Position zu Alkohol','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/'],
  ada:['ADA · Standards of Care 2027, 5.19 und 5.23','https://doi.org/10.2337/dc27-S005']
 })
+// Die Fundstellen der Atlas-Zeilen und des Vergleichs stammen aus demselben Katalog.
+const atlasCells={dgeCarb:[5,'D'],dgeFat:[6,'D'],efB12:[8,'E'],efB2:[9,'E'],efCa:[10,'E'],efMg:[11,'E'],efSalt:[28,'E'],efFol:[29,'E'],efK:[30,'E'],efFe:[36,'E'],efIod:[37,'E'],efC:[38,'E'],efZn:[39,'E'],efNa:[40,'E']}
+for(const [k,[i,a]] of Object.entries(atlasCells)){
+ const row=materiaIndex.rows[materiaRows[i]]
+ src[k]=[materiaIndex.systems[a]+' · '+row.label,materiaIndex.urls[row.refs[a].src]]
+}
+const editorialSources={
+ dgeB12FAQ:['DGE · Vitamin B12 und vegane Ernährung','https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/'],
+ iomB12:['IOM · Vitamin B12, Summary (1998)','https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable'],
+ whoDiet:['WHO · Healthy diet','https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
+ dgeSugar:['DGE, DAG und DDG · Freie Zucker','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/'],
+ efSugar:['EFSA · Bewertung von Zucker','https://www.efsa.europa.eu/de/news/added-and-free-sugars-should-be-low-possible'],
+ dgaSugar:['US-Ernährungsleitlinie · Zucker','https://www.realfood.gov/documents/DGA.pdf#page=5'],
+ dgeFluoride:['DGE · Fluoridgesamtzufuhr','https://www.dge.de/gesunde-ernaehrung/faq/fluorid'],
+ efFluoride:['EFSA · Sicherheitsbewertung 2025','https://www.efsa.europa.eu/en/news/fluoride-safety-updated-intake-levels-all-ages'],
+ efEnergy:['EFSA · Energie, Tabelle 1','https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=22'],
+ iomFe:['IOM · Eisen, Bericht von 2001','https://www.ncbi.nlm.nih.gov/sites/books/NBK222309/'],
+ ironFAQ:['DGE · Eisen in Lebensmitteln','https://www.dge.de/gesunde-ernaehrung/faq/eisen/'],
+ efFeSafe:['EFSA · Sichere Eisenaufnahme (2024)','https://doi.org/10.2903/j.efsa.2024.8819'],
+ dgeBalance:['DGE · Stickstoffbilanz und Bedarf','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/'],
+ dgaProtein:['US-Ernährungsleitlinie 2025–2030 · Protein','https://www.realfood.gov/documents/DGA.pdf#page=3'],
+ dgaStudies:['Wissenschaftlicher Bericht · Protein','https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=58']
+}
+Object.assign(src,editorialSources)
 const agencies={
  S:['ESPEN','■','#21664f','Europäische Gesellschaft für klinische Ernährung und Stoffwechsel','Geriatrische Leitlinie mit individueller Anpassung.','senior'],
  D:['DGE/ÖGE','●','#234d72','Referenzwerte für Deutschland und Österreich','Für gesunde Bevölkerungsgruppen. Eine empfohlene Zufuhr berücksichtigt die Streuung des Bedarfs. Ein Schätzwert beruht auf einer weniger genauen Bedarfsableitung. Richtwerte geben Orientierung. Für Speisesalz und Energie gelten eigene Veröffentlichungen der DGE.','method'],
  E:['EFSA','◆','#93456f','Europäische Behörde für Lebensmittelsicherheit','Die EFSA beurteilt Nährstoffbedarf und Sicherheit getrennt. Der PRI orientiert sich am Bedarf fast aller Gesunden einer Gruppe. Ein UL bewertet Risiken dauerhaft hoher Zufuhr und ist kein Ziel.','efsa'],
  W:['WHO','▲','#98620f','Weltgesundheitsorganisation','Das bevölkerungsbezogene Ziel für Natrium dient der Blutdruck- und Herz-Kreislauf-Prävention. Unter 2 g Natrium entsprechen weniger als 5 g Salz. Die WHO gibt eine starke Empfehlung für Erwachsene.','whosalt'],
- N:['USA','■','#206d68','US-Referenzwerte · National Academies','Das Food and Nutrition Board leitet eine RDA für gesunde Menschen ab. Das NIH veröffentlicht die Tabellen. Die RDA für B12 und der DGE-Schätzwert haben unterschiedliche Herleitungen. Der Abstand beschreibt keine Messunsicherheit.','usb12'],
+ N:['IOM','■','#206d68','Institute of Medicine · USA und Kanada','Die Recommended Dietary Allowance (RDA) ist eine Referenz für gesunde Bevölkerungsgruppen. Für Eisen folgt der Atlas den physiologischen Gruppen im IOM-Bericht. Für Vitamin B12 fasst das NIH die Werte zusammen.','iomFe'],
  G:['EASD','✦','#18605c','Europäische Diabetesgesellschaft · DNSG 2023','Die Arbeitsgruppe bewertet die Evidenz je Empfehlung. Für mindestens 35 g Ballaststoffe pro Tag stuft sie die Evidenz als moderat ein. Für die bedingten Proteinbereiche ist die Evidenz gering.','easd'],
  B:['DDG','■','#835013','Deutsche Diabetes Gesellschaft · 2025','Die DDG nennt bei Typ-2-Diabetes eine Beratungsgröße. Für die genaue Ballaststoffmenge bewertet sie die Evidenz als gering.','ddg'],
  A:['ADA','▼','#864368','American Diabetes Association · 2027','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.23) und Natrium (5.19) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
 }
 const mainIds=[3,4,5,6,7,8,29,31,38,9,28,10,30,11,40,36,37,39]
 const unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
-const kind={advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
+const kind={gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
 const refs=(i,cal=sum().t[3])=>tagged(i,cal,p)
 function scope(i){
@@ -43,7 +67,7 @@ function scope(i){
   return 'Allgemeiner Vergleich'
  }
  if(i===4&&!normal())return 'Bezugsgewicht offen'
- if(i===36&&!refs(36,0).length)return 'Angabe fehlt'
+ if(i===36&&!refs(36,0).length)return p.iron===4?'Nach Geburt · Zeitraum offen':p.iron===2?'Gruppe offen':'Angabe fehlt'
  if(i===39&&!p.phytate)return 'Phytat offen'
  return ''
 }
@@ -56,7 +80,9 @@ function why(i){
  if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
  return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'
 }
-const fmtRef=(o,i)=>i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' %':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+const fmtRef=(o,i)=>i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+// Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
+const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
 const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>agencies[o.a][0]+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'

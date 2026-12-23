@@ -1,8 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const assert=require('node:assert/strict')
-const files=['rechner.js','regeln.js','bls.js','auswahl.js','lebensmittel.js']
+const files=['rechner.js','referenzen.js','vergleich.js','regeln.js','bls.js','auswahl.js','lebensmittel.js']
 const script=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')
-const {Materia:M, rules,lesson,db,BLS,BLSIndex}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,lesson:materiaLessonRules,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
+const {Materia:M, rules,lesson,db,BLS,BLSIndex,index,more,cell}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,lesson:materiaLessonRules,index:materiaIndex,more:materiaMore,cell:materiaCell,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
 const manifest=require('./manifest.json')
 assert.equal(M.version,manifest.version)
 assert.equal(BLS.version,manifest.dataVersion)
@@ -47,7 +47,7 @@ for(const flag of ['kidney','sarc','stage','absorb'])assert.equal(rules(7,2000,{
 assert.equal(rules(7,2000,{...type2,age:18}).length,0)
 const saltExample=lesson(28,2000,base)
 assert.equal(saltExample.length,3)
-assert.deepEqual(saltExample.slice(0,2),rules(28,2000,base))
+assert.deepEqual(saltExample.slice(0,2),rules(28,2000,base).filter(o=>o.k!=='efSalt'))
 assert.deepEqual(saltExample.slice(2),rules(28,2000,type2))
 assert.deepEqual(lesson(28,2000,type2),rules(28,2000,type2))
 assert.equal(saltExample[2].t,'lt')
@@ -87,7 +87,51 @@ for(const age of [40,64,65,85]){
 assert.equal(lesson(4,2000,{...base,age:75,kg:150}).length,0)
 assert.equal(lesson(4,2000,{...base,age:96}).length,0)
 assert.equal(rules(36,2000,base).length,0)
-for(const iron of [1,2,3,4])assert.equal(rules(36,2000,{...base,iron})[0].x,[0,16,14,11,16][iron])
+for(const iron of [1,2,3,4])assert.equal(rules(36,2000,{...base,iron})[0]?.x,[0,16,14,11,undefined][iron])
+assert.equal(Object.keys(index.rows).length,40)
+for(const [id,row] of Object.entries(index.rows)){
+ assert.equal(Object.keys(row.refs).join(''),'DERNFU')
+ for(const code of row.bls)assert(BLS.headers.some(h=>h.startsWith(code+' ')),code)
+ for(const a in row.refs)for(const sex of [0,1]){
+  const r=cell(id,a,sex)
+  for(const field of r.components)assert(BLS.headers.some(h=>h.startsWith(field+' ')),field)
+  if(r.type!=='offen')assert(r.at&&index.urls[r.src]?.startsWith('https://'),id+a)
+  assert(r.text||r.range?.length===2&&r.range[0]<r.range[1]||r.value>0,id+a)
+ }
+}
+assert.equal(cell('vita','D',0).components.join(','),'VITAA')
+assert.equal(cell('vita','E',1).components.join(','),'VITA')
+assert.equal(cell('epa','U',1).components.length,3)
+assert.equal(cell('la','R',1).components.length,2)
+assert.equal(cell('choline','E',1).components.length,0)
+assert.equal(cell('sodiumPrevent','D',0).value,2400)
+assert.equal(cell('salt','E',1).value,5)
+assert.equal(cell('salt','N',0).value,5.75)
+assert.equal(cell('sodiumPrevent','U',0).type,'CDRR')
+assert.equal(cell('b12','N',0).value,2.4)
+assert.equal(cell('vita','D',0).unit,'µg RAE')
+assert.equal(cell('vita','E',0).unit,'µg RE')
+for(const age of [19,24,25,30,31,40,50,51,64,65,70,71,74,75,79,80,95])for(const sex of [0,1]){
+ const person={...base,age,sex,iron:1,phytate:2}
+ const extra=(i,a)=>more(i,person).find(r=>r.a===a)?.value
+ assert.equal(rules(10,2000,person)[1].x,age<25?1000:950)
+ assert.equal(extra(31,'R'),age<75?10:20)
+ assert.equal(extra(31,'N'),age<71?15:20)
+ assert.equal(extra(31,'U'),age<51?5:age<71?10:15)
+ assert.equal(extra(10,'U'),age>(sex?70:50)?1300:1000)
+ assert.equal(extra(10,'N'),age>(sex?70:50)?1200:1000)
+ assert.equal(extra(11,'N'),(age<31?[310,400]:[320,420])[sex])
+ assert.equal(extra(4,'U'),(age<71?[.75,.84]:[.94,1.07])[sex])
+ assert.equal(rules(3,0,person).length,age>=80?1:2)
+ for(const i of [3,4,5,6,7,8,9,10,11,28,29,30,31,36,37,38,39,40]){
+  for(const r of more(i,person))assert((r.range||r.value>0)&&index.urls[r.src]&&r.at)
+  for(const flag of ['sarc','stage','absorb','kidney'])assert.equal(more(i,{...person,[flag]:true}).length,0)
+ }
+}
+assert.equal(more(4,{...base,kg:110}).length,0)
+assert.equal(more(4,{...base,diabetes:true}).length,0)
+assert.equal(more(36,{...base,iron:3}).length,0)
+assert.equal(more(39,base).length,0)
 assert(M.form(base,'z-').includes('id="z-kg"'))
 // Vergleiche die Atlas-Projektion und die benannte Abfrage mit den Originalspalten.
 const NA=BLS.headers.findIndex(h=>h.startsWith('NA ')),NACL=BLS.headers.findIndex(h=>h.startsWith('NACL '))

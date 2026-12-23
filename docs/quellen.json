@@ -10,11 +10,20 @@
       ]
     },
     {
+      "id": "efEnergy",
+      "titel": "EFSA · Energie, Tabelle 1",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=22",
+      "zeilen": [
+        "Energie"
+      ]
+    },
+    {
       "id": "protein",
       "titel": "Protein · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/protein/",
       "zeilen": [
-        "Protein"
+        "Protein",
+        "Protein je kg Körpergewicht"
       ]
     },
     {
@@ -22,7 +31,16 @@
       "titel": "Protein · EFSA Journal 2012, 2557",
       "url": "https://doi.org/10.2903/j.efsa.2012.2557",
       "zeilen": [
-        "Protein"
+        "Protein",
+        "Protein je kg Körpergewicht"
+      ]
+    },
+    {
+      "id": "dgeCarb",
+      "titel": "DGE/ÖGE · Kohlenhydrate",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/",
+      "zeilen": [
+        "Kohlenhydrate"
       ]
     },
     {
@@ -31,6 +49,15 @@
       "url": "https://doi.org/10.2903/j.efsa.2010.1462",
       "zeilen": [
         "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "dgeFat",
+      "titel": "DGE/ÖGE · Fett insgesamt",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/",
+      "zeilen": [
+        "Fett",
+        "Fett insgesamt"
       ]
     },
     {
@@ -66,6 +93,14 @@
       ]
     },
     {
+      "id": "efB12",
+      "titel": "EFSA · Vitamin B12",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4150",
+      "zeilen": [
+        "Vitamin B12"
+      ]
+    },
+    {
       "id": "usb12",
       "titel": "NIH ODS · Vitamin B12, Tabelle 1",
       "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
@@ -79,6 +114,25 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/folat/",
       "zeilen": [
         "Folat"
+      ]
+    },
+    {
+      "id": "efFol",
+      "titel": "EFSA · Folat",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Folat",
+        "Vitamin A",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin",
+        "Vitamin B3 · Niacin",
+        "Vitamin B5 · Pantothensäure",
+        "Vitamin B6",
+        "Biotin",
+        "Vitamin C",
+        "Cholin"
       ]
     },
     {
@@ -114,9 +168,26 @@
       ]
     },
     {
+      "id": "efC",
+      "titel": "EFSA · Vitamin C",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Vitamin C"
+      ]
+    },
+    {
       "id": "b2",
       "titel": "Riboflavin · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/riboflavin/",
+      "zeilen": [
+        "Vitamin B2",
+        "Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "efB2",
+      "titel": "EFSA · Vitamin B2 · Riboflavin",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
       "zeilen": [
         "Vitamin B2"
       ]
@@ -126,7 +197,18 @@
       "titel": "Speisesalz · DGE",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/speisesalz",
       "zeilen": [
-        "Kochsalz"
+        "Kochsalz",
+        "Natrium · Prävention und Grenzen"
+      ]
+    },
+    {
+      "id": "efSalt",
+      "titel": "EFSA · Kochsalz",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5778",
+      "zeilen": [
+        "Kochsalz",
+        "Natrium · Zufuhr",
+        "Natrium · Prävention und Grenzen"
       ]
     },
     {
@@ -146,9 +228,34 @@
       ]
     },
     {
+      "id": "efCa",
+      "titel": "EFSA · Calcium",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Calcium",
+        "Kalium",
+        "Magnesium",
+        "Phosphor",
+        "Jod",
+        "Zink",
+        "Selen",
+        "Kupfer",
+        "Mangan",
+        "Molybdän"
+      ]
+    },
+    {
       "id": "pot",
       "titel": "Kalium · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/kalium/",
+      "zeilen": [
+        "Kalium"
+      ]
+    },
+    {
+      "id": "efK",
+      "titel": "EFSA · Kalium",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
       "zeilen": [
         "Kalium"
       ]
@@ -162,9 +269,26 @@
       ]
     },
     {
+      "id": "efMg",
+      "titel": "EFSA · Magnesium",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Magnesium"
+      ]
+    },
+    {
       "id": "sodium",
       "titel": "Natrium · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/natrium/",
+      "zeilen": [
+        "Natrium",
+        "Natrium · Zufuhr"
+      ]
+    },
+    {
+      "id": "efNa",
+      "titel": "EFSA · Natrium · Zufuhr",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5778",
       "zeilen": [
         "Natrium"
       ]
@@ -178,6 +302,14 @@
       ]
     },
     {
+      "id": "efIod",
+      "titel": "EFSA · Jod",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Jod"
+      ]
+    },
+    {
       "id": "fe",
       "titel": "Eisen · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
@@ -186,9 +318,33 @@
       ]
     },
     {
+      "id": "efFe",
+      "titel": "EFSA · Eisen",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4254",
+      "zeilen": [
+        "Eisen"
+      ]
+    },
+    {
+      "id": "iomFe",
+      "titel": "IOM · Eisen, Bericht von 2001",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK222309/",
+      "zeilen": [
+        "Eisen"
+      ]
+    },
+    {
       "id": "zinc",
       "titel": "Zink · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/zink/",
+      "zeilen": [
+        "Zink"
+      ]
+    },
+    {
+      "id": "efZn",
+      "titel": "EFSA · Zink",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
       "zeilen": [
         "Zink"
       ]
@@ -402,6 +558,705 @@
       "titel": "Krafttraining · Morton et al.",
       "url": "https://doi.org/10.1136/bjsports-2017-097608",
       "zeilen": []
+    },
+    {
+      "id": "dgeB12FAQ",
+      "titel": "DGE · Vitamin B12 und vegane Ernährung",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "iomB12",
+      "titel": "IOM · Vitamin B12, Summary (1998)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "whoDiet",
+      "titel": "WHO · Healthy diet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "dgeSugar",
+      "titel": "DGE, DAG und DDG · Freie Zucker",
+      "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "efSugar",
+      "titel": "EFSA · Bewertung von Zucker",
+      "url": "https://www.efsa.europa.eu/de/news/added-and-free-sugars-should-be-low-possible",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "dgaSugar",
+      "titel": "US-Ernährungsleitlinie · Zucker",
+      "url": "https://www.realfood.gov/documents/DGA.pdf#page=5",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "dgeFluoride",
+      "titel": "DGE · Fluoridgesamtzufuhr",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/fluorid",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "efFluoride",
+      "titel": "EFSA · Sicherheitsbewertung 2025",
+      "url": "https://www.efsa.europa.eu/en/news/fluoride-safety-updated-intake-levels-all-ages",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "ironFAQ",
+      "titel": "DGE · Eisen in Lebensmitteln",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/eisen/",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "efFeSafe",
+      "titel": "EFSA · Sichere Eisenaufnahme (2024)",
+      "url": "https://doi.org/10.2903/j.efsa.2024.8819",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "dgeBalance",
+      "titel": "DGE · Stickstoffbilanz und Bedarf",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "dgaProtein",
+      "titel": "US-Ernährungsleitlinie 2025–2030 · Protein",
+      "url": "https://www.realfood.gov/documents/DGA.pdf#page=3",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "dgaStudies",
+      "titel": "Wissenschaftlicher Bericht · Protein",
+      "url": "https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=58",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "atlas_R_protein",
+      "titel": "NNR 2023 · Protein je kg Körpergewicht",
+      "url": "https://pub.norden.org/nord2023-003/recommendations.html",
+      "zeilen": [
+        "Protein je kg Körpergewicht",
+        "Proteinanteil",
+        "Kohlenhydrate",
+        "Ballaststoffe",
+        "Fett insgesamt",
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "EPA und DHA",
+        "Vitamin A",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin",
+        "Vitamin B3 · Niacin",
+        "Vitamin B5 · Pantothensäure",
+        "Vitamin B6",
+        "Biotin",
+        "Folat",
+        "Vitamin B12",
+        "Vitamin C",
+        "Cholin",
+        "Kochsalz",
+        "Natrium · Prävention und Grenzen",
+        "Kalium",
+        "Calcium",
+        "Magnesium",
+        "Phosphor",
+        "Eisen",
+        "Jod",
+        "Zink",
+        "Selen",
+        "Kupfer",
+        "Mangan",
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "atlas_N_protein",
+      "titel": "DRI USA/Kanada · Protein je kg Körpergewicht",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html",
+      "zeilen": [
+        "Protein je kg Körpergewicht",
+        "Proteinanteil",
+        "Kohlenhydrate",
+        "Ballaststoffe",
+        "Fett insgesamt",
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "Wasser aus Speisen und Getränken"
+      ]
+    },
+    {
+      "id": "atlas_F_protein",
+      "titel": "ANSES · Protein je kg Körpergewicht",
+      "url": "https://anses.fr/fr/system/files/NUT2012SA0103Ra-2.pdf#page=96",
+      "zeilen": [
+        "Protein je kg Körpergewicht"
+      ]
+    },
+    {
+      "id": "atlas_U_protein",
+      "titel": "Australien/Neuseeland · Protein je kg Körpergewicht",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/protein",
+      "zeilen": [
+        "Protein je kg Körpergewicht"
+      ]
+    },
+    {
+      "id": "atlas_F_proteinPct",
+      "titel": "ANSES · Proteinanteil",
+      "url": "https://anses.fr/fr/system/files/NUT2012SA0103Ra-1.pdf#page=27",
+      "zeilen": [
+        "Proteinanteil",
+        "Kohlenhydrate",
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "atlas_U_proteinPct",
+      "titel": "Australien/Neuseeland · Proteinanteil",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/summary",
+      "zeilen": [
+        "Proteinanteil",
+        "Kohlenhydrate",
+        "Fett insgesamt"
+      ]
+    },
+    {
+      "id": "atlas_E_carb",
+      "titel": "EFSA · Kohlenhydrate",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
+      "zeilen": [
+        "Kohlenhydrate",
+        "Ballaststoffe",
+        "Fett insgesamt",
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "EPA und DHA",
+        "Wasser aus Speisen und Getränken"
+      ]
+    },
+    {
+      "id": "atlas_U_fiber",
+      "titel": "Australien/Neuseeland · Ballaststoffe",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/dietary-fibre",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "atlas_F_fat",
+      "titel": "ANSES · Fett insgesamt",
+      "url": "https://www.anses.fr/fr/article/lipides",
+      "zeilen": [
+        "Fett insgesamt",
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "atlas_D_sat",
+      "titel": "DGE/ÖGE · Gesättigte Fettsäuren",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
+      "zeilen": [
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "atlas_U_la",
+      "titel": "Australien/Neuseeland · Linolsäure (LA)",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/fats-total-fat-fatty-acids",
+      "zeilen": [
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "atlas_D_water",
+      "titel": "DGE/ÖGE · Wasser aus Speisen und Getränken",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/wasser/",
+      "zeilen": [
+        "Wasser aus Speisen und Getränken"
+      ]
+    },
+    {
+      "id": "atlas_R_water",
+      "titel": "NNR 2023 · Wasser aus Speisen und Getränken",
+      "url": "https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",
+      "zeilen": [
+        "Wasser aus Speisen und Getränken"
+      ]
+    },
+    {
+      "id": "atlas_U_water",
+      "titel": "Australien/Neuseeland · Wasser aus Speisen und Getränken",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/water",
+      "zeilen": [
+        "Wasser aus Speisen und Getränken"
+      ]
+    },
+    {
+      "id": "atlas_D_vita",
+      "titel": "DGE/ÖGE · Vitamin A",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/",
+      "zeilen": [
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "atlas_N_vita",
+      "titel": "DRI USA/Kanada · Vitamin A",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html",
+      "zeilen": [
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin",
+        "Vitamin B3 · Niacin",
+        "Vitamin B5 · Pantothensäure",
+        "Vitamin B6",
+        "Biotin",
+        "Folat",
+        "Vitamin B12",
+        "Vitamin C",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "atlas_F_vita",
+      "titel": "ANSES · Vitamin A",
+      "url": "https://www.anses.fr/fr/content/les-references-nutritionnelles-en-vitamines-et-mineraux",
+      "zeilen": [
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin",
+        "Vitamin B3 · Niacin",
+        "Vitamin B5 · Pantothensäure",
+        "Vitamin B6",
+        "Biotin",
+        "Folat",
+        "Vitamin B12",
+        "Vitamin C",
+        "Cholin",
+        "Kochsalz",
+        "Natrium · Zufuhr",
+        "Natrium · Prävention und Grenzen",
+        "Chlorid",
+        "Kalium",
+        "Calcium",
+        "Magnesium",
+        "Phosphor",
+        "Eisen",
+        "Jod",
+        "Zink",
+        "Selen",
+        "Kupfer",
+        "Molybdän",
+        "Chrom"
+      ]
+    },
+    {
+      "id": "atlas_U_vita",
+      "titel": "Australien/Neuseeland · Vitamin A",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-a",
+      "zeilen": [
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "atlas_R_vitd",
+      "titel": "NNR 2023 · Vitamin D",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-d-",
+      "zeilen": [
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "atlas_U_vitd",
+      "titel": "Australien/Neuseeland · Vitamin D",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-d",
+      "zeilen": [
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "atlas_D_vite",
+      "titel": "DGE/ÖGE · Vitamin E",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/",
+      "zeilen": [
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "atlas_U_vite",
+      "titel": "Australien/Neuseeland · Vitamin E",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-e",
+      "zeilen": [
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "atlas_D_vitk",
+      "titel": "DGE/ÖGE · Vitamin K",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/",
+      "zeilen": [
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "atlas_U_vitk",
+      "titel": "Australien/Neuseeland · Vitamin K",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-k",
+      "zeilen": [
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "atlas_D_b1",
+      "titel": "DGE/ÖGE · Vitamin B1 · Thiamin",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/thiamin/",
+      "zeilen": [
+        "Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "atlas_U_b1",
+      "titel": "Australien/Neuseeland · Vitamin B1 · Thiamin",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/thiamin",
+      "zeilen": [
+        "Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "atlas_U_b2",
+      "titel": "Australien/Neuseeland · Vitamin B2 · Riboflavin",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/riboflavin",
+      "zeilen": [
+        "Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "atlas_D_b3",
+      "titel": "DGE/ÖGE · Vitamin B3 · Niacin",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/niacin/",
+      "zeilen": [
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "atlas_U_b3",
+      "titel": "Australien/Neuseeland · Vitamin B3 · Niacin",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/niacin",
+      "zeilen": [
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "atlas_D_b5",
+      "titel": "DGE/ÖGE · Vitamin B5 · Pantothensäure",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/pantothensaeure/",
+      "zeilen": [
+        "Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "atlas_U_b5",
+      "titel": "Australien/Neuseeland · Vitamin B5 · Pantothensäure",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/pantothenic-acid",
+      "zeilen": [
+        "Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "atlas_D_b6",
+      "titel": "DGE/ÖGE · Vitamin B6",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/",
+      "zeilen": [
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "atlas_U_b6",
+      "titel": "Australien/Neuseeland · Vitamin B6",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-b6",
+      "zeilen": [
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "atlas_D_biotin",
+      "titel": "DGE/ÖGE · Biotin",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/biotin/",
+      "zeilen": [
+        "Biotin"
+      ]
+    },
+    {
+      "id": "atlas_U_biotin",
+      "titel": "Australien/Neuseeland · Biotin",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/biotin",
+      "zeilen": [
+        "Biotin"
+      ]
+    },
+    {
+      "id": "atlas_U_folate",
+      "titel": "Australien/Neuseeland · Folat",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/folate",
+      "zeilen": [
+        "Folat"
+      ]
+    },
+    {
+      "id": "atlas_U_b12",
+      "titel": "Australien/Neuseeland · Vitamin B12",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-b12",
+      "zeilen": [
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "atlas_U_vitc",
+      "titel": "Australien/Neuseeland · Vitamin C",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-c",
+      "zeilen": [
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "atlas_U_choline",
+      "titel": "Australien/Neuseeland · Cholin",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/choline",
+      "zeilen": [
+        "Cholin"
+      ]
+    },
+    {
+      "id": "atlas_N_salt",
+      "titel": "DRI USA/Kanada · Kochsalz",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
+      "zeilen": [
+        "Kochsalz",
+        "Natrium · Zufuhr",
+        "Natrium · Prävention und Grenzen",
+        "Chlorid",
+        "Kalium",
+        "Calcium",
+        "Magnesium",
+        "Phosphor",
+        "Eisen",
+        "Jod",
+        "Zink",
+        "Selen",
+        "Kupfer",
+        "Mangan",
+        "Molybdän",
+        "Chrom"
+      ]
+    },
+    {
+      "id": "atlas_U_salt",
+      "titel": "Australien/Neuseeland · Kochsalz",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/sodium",
+      "zeilen": [
+        "Kochsalz",
+        "Natrium · Zufuhr",
+        "Natrium · Prävention und Grenzen"
+      ]
+    },
+    {
+      "id": "atlas_D_chloride",
+      "titel": "DGE/ÖGE · Chlorid",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/chlorid/",
+      "zeilen": [
+        "Chlorid"
+      ]
+    },
+    {
+      "id": "atlas_E_chloride",
+      "titel": "EFSA · Chlorid",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+      "zeilen": [
+        "Chlorid"
+      ]
+    },
+    {
+      "id": "atlas_U_potassium",
+      "titel": "Australien/Neuseeland · Kalium",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/potassium",
+      "zeilen": [
+        "Kalium"
+      ]
+    },
+    {
+      "id": "atlas_U_calcium",
+      "titel": "Australien/Neuseeland · Calcium",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/calcium",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "atlas_U_magnesium",
+      "titel": "Australien/Neuseeland · Magnesium",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/magnesium",
+      "zeilen": [
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "atlas_D_phosphorus",
+      "titel": "DGE/ÖGE · Phosphor",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/phosphor/",
+      "zeilen": [
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "atlas_U_phosphorus",
+      "titel": "Australien/Neuseeland · Phosphor",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/phosphorus",
+      "zeilen": [
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "atlas_U_iron",
+      "titel": "Australien/Neuseeland · Eisen",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/iron",
+      "zeilen": [
+        "Eisen"
+      ]
+    },
+    {
+      "id": "atlas_U_iodine",
+      "titel": "Australien/Neuseeland · Jod",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/iodine",
+      "zeilen": [
+        "Jod"
+      ]
+    },
+    {
+      "id": "atlas_U_zinc",
+      "titel": "Australien/Neuseeland · Zink",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/zinc",
+      "zeilen": [
+        "Zink"
+      ]
+    },
+    {
+      "id": "atlas_D_selenium",
+      "titel": "DGE/ÖGE · Selen",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/selen/",
+      "zeilen": [
+        "Selen"
+      ]
+    },
+    {
+      "id": "atlas_U_selenium",
+      "titel": "Australien/Neuseeland · Selen",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/selenium",
+      "zeilen": [
+        "Selen"
+      ]
+    },
+    {
+      "id": "atlas_D_copper",
+      "titel": "DGE/ÖGE · Kupfer",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/",
+      "zeilen": [
+        "Kupfer",
+        "Mangan",
+        "Molybdän",
+        "Chrom"
+      ]
+    },
+    {
+      "id": "atlas_U_copper",
+      "titel": "Australien/Neuseeland · Kupfer",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/copper",
+      "zeilen": [
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "atlas_U_manganese",
+      "titel": "Australien/Neuseeland · Mangan",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/manganese",
+      "zeilen": [
+        "Mangan"
+      ]
+    },
+    {
+      "id": "atlas_U_molybdenum",
+      "titel": "Australien/Neuseeland · Molybdän",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/molybdenum",
+      "zeilen": [
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "atlas_E_chromium",
+      "titel": "EFSA · Chrom",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2014.3845",
+      "zeilen": [
+        "Chrom"
+      ]
+    },
+    {
+      "id": "atlas_U_chromium",
+      "titel": "Australien/Neuseeland · Chrom",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/chromium",
+      "zeilen": [
+        "Chrom"
+      ]
     }
   ]
 }

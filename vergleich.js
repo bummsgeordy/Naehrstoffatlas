@@ -1,0 +1,147 @@
+// Fachliche Einordnung und Darstellung. Die Berechnung bleibt in Materia.
+function authorApplies(){
+ return p.age<65&&refs(4,0).some(o=>o.k==='protein')
+}
+const proteinOpinion='Für mich sind die aus Stickstoffbilanzen abgeleiteten 0,8 g/kg täglich eher ein Mindestmaß. Ein Optimum ist damit nicht belegt. Gesunden, normalgewichtigen Erwachsenen von 19 bis 64 Jahren empfehle ich als Orientierung 1,2 g/kg täglich, den unteren Rand der US-Ernährungsleitlinie.'
+function proteinSummary(){
+ return `<span class="voice voiceShort"><strong>Meine Einordnung · Jan Engert</strong> ${proteinOpinion} <button type="button" class="none" data-evidence="4" data-ref="protein">Zur Datengrundlage</button></span>`
+}
+function proteinVoice(example=false){
+ return `<aside class="voice"><strong>Meine Einordnung · Jan Engert</strong>
+ <p>${proteinOpinion}</p>
+ ${example?'<p>Bei 70 kg wären das 84 g pro Tag.</p>':''}
+ <details class="fold"><summary>Wie unterscheiden sich die Aussagen?</summary>
+ <p>Die DGE/ÖGE berücksichtigt einen Zuschlag für die Streuung des Bedarfs. Die 0,8 g/kg sind eine empfohlene Zufuhr für eine Gruppe. „Mindestmaß“ ist meine persönliche Einordnung, keine physiologische Untergrenze. ${cite('dgeBalance')}</p>
+ <p>Die nordamerikanische RDA beträgt ebenfalls 0,8 g/kg. Die US-Ernährungsleitlinie 2025–2030 nennt 1,2–1,6 g/kg pro Tag, angepasst an den Energiebedarf. Viele der zugrunde liegenden Studien untersuchten Menschen mit Übergewicht bei verringerter Kalorienzufuhr. Ein optimales Niveau für alle Gesunden lässt sich daraus nicht ableiten.</p>
+ <p class="small">${link(materiaIndex.urls.N_protein,'DRI · Protein')} · ${cite('dgaProtein')} · ${cite('dgaStudies')}</p></details></aside>`
+}
+const readingNotes={
+ protein:'Bei 70 kg ergeben sich aus 0,8 g/kg täglich 56 g, aus 0,83 g/kg rund 58 g. Die Differenz von 2 g ist keine Messung des eigenen Bedarfs.',
+ proteinPct:'Energieprozent (E%) beschreiben den Anteil an der Nahrungsenergie. Für eine Angabe in Gramm braucht man die Energiezufuhr. Die DGE/ÖGE und die EFSA beziehen ihren Proteinwert auf das Körpergewicht.',
+ carb:'Die DGE beschreibt eine vollwertige Mischkost. Die EFSA gibt einen Bereich an. Die Mitte eines Bereichs hat keine besondere Bedeutung.',
+ fiber:'Die EFSA beurteilt die normale Darmfunktion. Die DGE berücksichtigt zusätzlich die Prävention. Die nordischen Empfehlungen (NNR) rechnen mit mindestens 3 g/MJ und geben dazu typische Tagesmengen an.',
+ fat:'Der DGE-Richtwert bezieht sich auf geringe bis mittlere körperliche Aktivität. Für den Vergleich der Fettqualität sind die einzelnen Fettsäuren wichtig.',
+ sat:'Eine Obergrenze und das Ziel, möglichst wenig zuzuführen, haben unterschiedliche Bedeutungen. Auch die Fettsäuren, die andere Fette ersetzen, spielen eine Rolle.',
+ la:'Die NNR fassen Linol- und α-Linolensäure zusammen. Bei 2.000 kcal entsprechen 4 E% aus Fett etwa 8,9 g.',
+ ala:'Bei 2.000 kcal entsprechen 0,5 E% rund 1,1 g α-Linolensäure. Bei geringerer Energiezufuhr ist derselbe Anteil in Gramm kleiner.',
+ epa:'Frankreich nennt je 250 mg EPA und DHA. Australien und Neuseeland zählen zusätzlich DPA mit. Ein Fischverzehrziel lässt sich ohne Angaben zur Fischart nicht direkt umrechnen.',
+ water:'Im DGE-Beispiel stammen 1,41 l aus Getränken und 0,86 l aus fester Nahrung. Hier zählt die Summe ohne Stoffwechselwasser. Die gesamte Menge ist keine Trinkvorgabe.',
+ vita:'RE und RAE gewichten pflanzliches β-Carotin unterschiedlich. Für 600 µg β-Carotin aus Lebensmitteln ergeben sich 100 µg RE oder 50 µg RAE.',
+ vitd:'Die Annahmen zur Sonnenexposition unterscheiden sich. Bei wenig oder keiner Sonne nennen die NNR 20 µg (800 I.E.). Für Vitamin D₂ und D₃ gilt 1 µg = 40 I.E.',
+ vite:'Die Schätzungen beruhen unter anderem auf beobachteter Zufuhr und dem Ausgleich von Verlusten. Die zugrunde gelegte Vitamin-E-Form ist für den Vergleich wichtig.',
+ vitk:'Die Werte sind Schätzungen. Je nach Referenzwerk gehen Körpergewicht und Verzehrsdaten unterschiedlich ein.',
+ b1:'Ein Bezug auf Megajoule (MJ) berücksichtigt die Energiemenge. 0,1 mg/MJ ergeben bei 10 MJ täglich 1 mg.',
+ b2:'DGE/ÖGE unterscheidet nach Alter und Referenzgruppe. Die EFSA gibt für erwachsene Frauen und Männer denselben Wert an.',
+ b3:'NE bedeutet Niacinäquivalente und berücksichtigt die körpereigene Bildung aus Tryptophan. Bei 10 MJ entsprechen 1,6 mg NE/MJ insgesamt 16 mg NE.',
+ b5:'Die Schätzwerte gelten für die gesamte Ernährung. Allein aus dem Abstand zu einem Schätzwert lässt sich der Bedarf einer Person nicht bestimmen.',
+ b6:'Manche Tabellen unterscheiden die Referenzgruppen bereits mit 40 Jahren. In Nordamerika ändern sich die Werte ab 51 Jahren.',
+ biotin:'Die Schätzwerte gehen unter anderem auf übliche Verzehrsmengen zurück. Diese Übersicht bezieht sich auf die Ernährung.',
+ folate:'DFE steht für Folatäquivalente. Nahrungsfolat zählt eins zu eins. Bei synthetischer Folsäure hängen die Faktoren vom Referenzsystem und der Einnahme ab.',
+ b12:'Die 4 µg sind bei DGE/ÖGE und EFSA Schätzungen einer angemessenen Zufuhr. Die 2,4 µg der nordamerikanischen RDA beruhen auf einer anderen Ableitung. Eine gestörte Aufnahme lässt sich aus keiner dieser Zahlen erkennen.',
+ vitc:'Das Beispiel gilt für Nichtrauchende. Die DGE/ÖGE unterscheidet zusätzlich nach Rauchstatus.',
+ choline:'Die DGE/ÖGE-Spalte ist im Vergleich offen. Für die Zufuhrrechnung fehlt eine geeignete BLS-Komponente. Ein fehlender Wert zählt niemals als null.',
+ salt:'Nur die DGE gibt hier direkt ein Salzziel an. Alle weiteren Zahlen sind Rechenäquivalente aus Natrium. Der Faktor beträgt 2,5. Die EFSA nennt keine Salzobergrenze.',
+ sodium:'Die EFSA bewertet Bedarfsdeckung und gesundheitliches Risiko gemeinsam. Für die Prävention gibt es eine eigene Zeile mit anders definierten Werten.',
+ sodiumPrevent:'CDRR kennzeichnet eine Zufuhr, oberhalb derer eine Reduktion das Risiko chronischer Erkrankungen senken kann. LSS ist die französische obere Sicherheitsgrenze. Der EFSA-Wert ist keine Höchstmenge.',
+ chloride:'Chlorid ist neben Natrium ein Bestandteil von Kochsalz. Der Umrechnungsfaktor für Natrium passt hier nicht.',
+ potassium:'Die DGE/ÖGE und die EFSA verwenden unterschiedliche Schätzwerte. Bei eingeschränkter Nierenfunktion braucht die Zufuhr eine individuelle Einordnung.',
+ calcium:'Bei 19- bis 24-Jährigen nennt die EFSA noch 1.000 mg. Ab 25 Jahren liegt ihr PRI bei 950 mg. Andere Referenzwerke erhöhen ihre Werte im höheren Alter.',
+ magnesium:'Bei Magnesium stimmen DGE/ÖGE und EFSA überein. Nordamerika sowie Australien und Neuseeland unterscheiden zusätzlich nach dem Alter.',
+ phosphorus:'Die Tabellen beziehen sich auf die Menge des Elements Phosphor. Die Masse einer Phosphatverbindung wäre eine andere Größe.',
+ iron:'Im weiblichen Beispiel gehen wir von Menstruation mit üblichen Verlusten aus. ANSES nennt bei hohen Verlusten 16 mg. Das Lehrbeispiel zeigt, was sich nach der Menopause ändert.',
+ iodine:'Alle sechs Tabellen nennen hier denselben Wert. Wie viel ein Lebensmittel beiträgt, hängt unter anderem von der Verwendung von Jodsalz ab.',
+ zinc:'Phytat bindet Zink und kann seine Aufnahme verringern. Die Modelle für eine mittlere Phytatzufuhr unterscheiden sich. Die mg-Angabe beim Zinkwert beschreibt die jeweilige Modellannahme.',
+ selenium:'Die Werke verwenden verschiedene Kriterien für die Versorgung. Für die Erfassung steht im verwendeten BLS keine geeignete Selenkomponente zur Verfügung.',
+ copper:'DGE/ÖGE gibt einen Schätzbereich an. Die Endpunkte begrenzen keine individuell sichere Spanne.',
+ manganese:'Der Schätzbereich der DGE/ÖGE beruht auf einer weniger genauen Bedarfsableitung. Seine Oberkante ist keine toxikologische Grenze.',
+ molybdenum:'Die DGE/ÖGE fasst die Orientierung als Bereich zusammen. Andere Tabellen verwenden dafür einen Einzelwert.',
+ chromium:'Die EFSA sieht keine ausreichende Grundlage, um für Gesunde einen Bedarf abzuleiten. Schätzwerte anderer Werke sind keine Begründung für eine Supplementierung.'
+}
+function cellText(r){
+ if(r.text)return r.text
+ if(r.id==='vitd')return vitDUnits(r.value)
+ return (r.op==='<'?'&lt; ':r.op?r.op+' ':'')+(r.range?r.range.map(v=>fmt(v,2)).join('–'):fmt(r.value,2))+' '+r.unit
+}
+function cellNote(r){
+ return [r.type==='offen'?'':r.type,r.form,r.phytateMg&&fmt(r.phytateMg)+' mg Phytat'].filter(Boolean).join(' · ')
+}
+function cellSource(r){
+ return r.src?link(materiaIndex.urls[r.src],r.at):'Im Vergleich offen'
+}
+const systemName=a=>materiaIndex.systems[a]
+const preventionTopics={
+ fiber:'Die WHO nennt für Erwachsene mindestens 25 g natürlich vorkommende Ballaststoffe aus Lebensmitteln pro Tag.',
+ potassium:'Die WHO nennt für Erwachsene mindestens 3.510 mg Kalium am Tag als möglicherweise vorteilhaft.',
+ sat:'Die WHO empfiehlt höchstens 10 E% aus gesättigten Fettsäuren und höchstens 1 E% aus Transfettsäuren.'
+}
+function additionalContext(id){
+ if(preventionTopics[id])return `<p>${preventionTopics[id]} ${cite('whoDiet')}</p>`
+ if(id==='salt'||id==='sodiumPrevent')return `<p>Das Präventionsziel der WHO liegt bei weniger als 5 g Salz beziehungsweise 2.000 mg Natrium pro Tag. ${cite('whosalt')}</p>`
+ if(id==='carb')return fold('Wie viel Zucker ist gemeint?',`<p>Die WHO und die deutschen Fachgesellschaften empfehlen weniger als 10 E% aus freien Zuckern. Dazu zählen auch Zucker in Honig und Fruchtsaft. Die EFSA rät zu einer möglichst geringen Zufuhr im Rahmen einer ausgewogenen Ernährung. ${cite('dgeSugar')} · ${cite('whoDiet')} · ${cite('efSugar')}</p><p>Die US-Leitlinie bezieht sich auf zugesetzten Zucker und nennt höchstens 10 g pro Mahlzeit. Der Gesamtzucker eines Lebensmittels reicht für beide Berechnungen nicht aus. ${cite('dgaSugar')}</p>`)
+ return ''
+}
+function otherValues(i,rs){
+ if(!rs.some(o=>o.a==='D'))return ''
+ const items=materiaMore(i,p)
+ const extra=allSources?[]:rs.filter(o=>['W','N'].includes(o.a)&&!hiddenSources.has(o.a))
+ if(!items.length&&!extra.length)return ''
+ const id='more'+i
+ const cards=items.map(r=>`<span class="otherItem"><b>${systemName(r.a)} · ${cellText(r)}</b><small>${cellNote(r)}</small><small>${cellSource(r)}</small></span>`)
+ if(i===7||i===30)cards.push(`<span class="otherItem"><b>WHO · Prävention</b><small>${preventionTopics[materiaRows[i]]}</small><small>${cite('whoDiet')}</small></span>`)
+ if(i===4&&authorApplies())cards.push(`<span class="otherItem"><b>USA · 1,2–1,6 g/kg</b><small>Ernährungsleitlinie 2025–2030 · je nach Energiebedarf</small><small>${cite('dgaProtein')}</small></span>`)
+ for(const o of extra)cards.unshift(`<span class="otherItem"><b>${agencies[o.a][0]} · ${fmtRef(o,i)}</b><small>${kind[o.t]} · ${o.note}</small><button class="none" data-evidence="${i}" data-ref="${o.k}">Fundstelle und Einordnung</button></span>`)
+ return `<span class="extraValues"><button type="button" class="expandRefs" data-more="${i}" aria-expanded="${allSources}" aria-controls="${id}">Weitere Empfehlungen (${cards.length})</button>
+ <span class="otherGrid" id="${id}" ${allSources?'':'hidden'}>${cards.join('')}</span></span>`
+}
+
+// Die Modellmenüs bleiben von den Eingaben einschließlich eigener Änderungen unabhängig.
+function modelB12(){
+ const examples=diets.map((label,j)=>({label,one:sum(menu(0,j),1),avg:sum(days.flatMap((_,i)=>menu(i,j)),7)}))
+ const max=Math.max(...examples.flatMap(x=>[x.one.t[8],x.avg.t[8]]))
+ const showB12=(title,s)=>`<div class="spread small"><span>${title}</span><b>${amountText(s,8)}</b></div>${bar(s.t[8],max,0,false,s.gaps[8].size?'missing':'intake')}`
+ const rows=examples.map(({label,one,avg})=>`<div class="b12Menu"><strong>${label}</strong>${showB12('Beispieltag',one)}${showB12('Wochenmittel pro Tag',avg)}</div>`).join('')
+ return `<section class="little"><h3>Woher kommen die Unterschiede?</h3>
+ <p>Die EFSA betrachtete mehrere Marker der Versorgung, darunter Holotranscobalamin und Methylmalonsäure. Das IOM stützte seine RDA vor allem auf Blutbild und Serum-B12. ${cite('efB12')} · ${cite('iomB12')}</p>
+ <h3>Was ändert ein einzelner Tag?</h3><p>Drei feste Beispielpläne ohne Präparate. Die Balken zeigen die errechnete Zufuhr auf derselben Skala. Im ersten Plan liefert der Lachs am Beispieltag besonders viel B12.</p>
+ ${rows}
+ <p>Im veganen Beispiel liefert der angereicherte Sojadrink das berechenbare Vitamin B12. Der Gehalt im Tofu liegt unter der Nachweisgrenze. Deshalb ist die gestreifte Menge eine Teilsumme. ${cite('bls')}</p>
+ <p class="hint">Die DGE empfiehlt bei veganer Ernährung, dauerhaft ein Vitamin-B12-Präparat einzunehmen. Das Beispiel lässt es bewusst weg. Aus der Zufuhr allein lässt sich kein Mangel feststellen. ${cite('dgeB12FAQ')}</p></section>`
+}
+function comparisonPage(first='protein'){
+ const groups=['Makronährstoffe und Wasser','Vitamine und Cholin','Salz und Mineralstoffe','Spurenelemente']
+ const options=groups.map((label,j)=>`<optgroup label="${label}">${Object.entries(materiaIndex.rows).filter(([,r])=>r.section===j).map(([id,r])=>`<option value="${id}" ${id===first?'selected':''}>${r.label}</option>`).join('')}</optgroup>`).join('')
+ return `<div class="read article comparePage">${jump('quellen','← Quellen und Rechenwege','crumb')}
+ <div class="overline top">40 Einträge · sechs Referenzwerke</div><h1>Internationaler Vergleich</h1>
+ <p>Wie unterscheiden sich die Referenzwerte? Vergleiche die Angaben pro Tag für eine gesunde, normalgewichtige Person mit 40 Jahren. Angenommen sind Nichtrauchen, keine Schwangerschaft oder Stillzeit und kein besonderes Trainingsziel. Deine Erfassung bleibt unverändert.</p>
+ <div class="compareControls"><label for="compareNutrient">Nährstoff<select id="compareNutrient">${options}</select></label>
+ <label for="compareSex">Referenzgruppe<select id="compareSex"><option value="0">Weiblich</option><option value="1">Männlich</option></select></label></div>
+ <div id="compareRead" aria-live="polite">${comparisonRead(first,0,false)}</div>
+ ${fold('Warum fehlt Fluorid in der Grafik?',`<p>Die DGE nennt für die gesamte Zufuhr 3,0 mg täglich für Frauen und 3,5 mg für Männer. Die EFSA bewertet seit 2025 für Erwachsene 3,3 mg täglich aus allen Quellen als sicher. Dabei zählt auch verschluckte Zahnpasta. Der DGE-Richtwert zur Kariesprävention für Männer liegt darüber.</p><p>Die EFSA-Zahl ist keine scharfe Schadensgrenze. Ein Ernährungsprotokoll deckt zudem nur einen Teil der Quellen ab. Deshalb zeigen wir keinen Balken zum Auffüllen. ${cite('dgeFluoride')} · ${cite('efFluoride')}</p>`)}
+ ${fold('Was bedeuten die Abkürzungen?',`<p>PRI, RDA, RI der NNR, RNP, ANC und RDI sind Bezeichnungen für empfohlene Zufuhrmengen. AI, AS und Schätzwert bezeichnen eine für angemessen gehaltene Zufuhr bei begrenzter Datenlage.</p><p>RI-Bereich, IR und AMDR bezeichnen Spannen von Energieanteilen. E% bedeutet Prozent der Nahrungsenergie. Die Grenze eines Bereichs sagt etwas anderes aus als ein Mindestwert oder eine Obergrenze.</p><p>„Offen“ bezeichnet eine Lücke in diesem Vergleich. Sie ist keine Empfehlung, null zuzuführen.</p>`)}
+ <p class="small">Stand 23. Dezember 2026 · Fachliche Prüfung offen. Die Grafik vergleicht veröffentlichte Zahlen. Eine längere Linie bedeutet keine bessere Versorgung.</p>
+ ${jump('analyse','Zur Analyse','btn')}</div>`
+}
+function comparisonRead(id,sex,show){
+ const row=materiaIndex.rows[id]
+ const items=Object.keys(materiaIndex.systems).map(a=>materiaCell(id,a,sex))
+ const visible=show?items:items.slice(0,2)
+ // Keine gemeinsame Skala für unterschiedliche Messgrößen, Definitionen und Richtungen.
+ const comparable=!['vita','vite','epa','la','ala','salt','sodiumPrevent','zinc'].includes(id)&&visible.every(r=>Number.isFinite(r.value)&&r.unit===row.unit&&!r.op&&(!r.form||id==='vitd'))
+ const max=comparable?Math.max(...items.map(r=>r.unit===row.unit?r.value||0:0)):0
+ const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${id==='iron'&&r.a==='N'?'IOM · ':''}${systemName(r.a)}</strong><b>${cellText(r)}</b></div>
+ ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>`:''}
+ <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r)}</div></div>`
+ const lesson=({protein:4,iron:36,vitd:31,salt:28,fiber:7})[id]
+ return `<h2 class="gap">${row.label}</h2><p class="small">40 Jahre · ${sex?'männlich':'weiblich'}${!sex&&id==='iron'?' · Menstruation mit üblichen Verlusten':''}${id==='vitc'?' · Nichtrauchergruppe':''}</p>
+ <div class="bench">${items.slice(0,2).map(cell).join('')}</div>
+ <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">Weitere Referenzwerke (4)</button>
+ <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
+ <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}${id==='b12'?modelB12():''}
+ ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
+ ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
+}
+function updateComparison(toggle){
+ const show=$('compareExpand').getAttribute('aria-expanded')==='true'
+ $('compareRead').innerHTML=comparisonRead($('compareNutrient').value,+$('compareSex').value,toggle?!show:show)
+ if(toggle)$('compareExpand').focus({preventScroll:true})
+}

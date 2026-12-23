@@ -1,4 +1,4 @@
-# Materia · Entwicklungsstand 0.7.5-local
+# Materia · Entwicklungsstand 0.8.0-local
 
 Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,15 @@
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Umstieg auf 0.8.0-local
+
+Das Formular und die acht Vergleiche der beiden Eingabeformate bleiben kompatibel. Für die Ernährungsauswertung müssen `rechner.js`, `referenzen.js`, `vergleich.js` und `regeln.js` gemeinsam in dieser Reihenfolge eingebunden sein. Die reine Energieformel in `rechner.js` bleibt allein verwendbar. Die Bibliothek ist ein lokaler Entwicklungsstand. Foodie bezieht sie erst nach eigener Prüfung.
+
+- `materiaIndex` enthält die Modellannahmen und 40 Einträge mit je sechs Quellenfeldern. Zeilenschlüssel und Quellkürzel bilden mit `version` die Kennung eines Vergleichsfeldes. `urls` löst die Quellenschlüssel auf. `at` nennt die Fundstelle, `type` die Aussageart, `op` die Richtung. Zahlen stehen in `value`, `female` und `male` oder `range`. `text` kann eine qualitative Aussage oder eine offene Zelle sein. `form` und `phytateMg` bezeichnen zusätzliche Voraussetzungen. `fromId` kennzeichnet Umrechnungen bei Natrium und Salz, `sameAs` die gleiche Bewertung im zweiten Kontext.
+- `materiaCell(id, quelle, sex)` liefert einen Lesewert für das feste 40-Jahre-Beispiel. `sex` ist 0 für die weibliche und 1 für die männliche Referenzgruppe. Die Einheit der einzelnen Quelle hat Vorrang. `components` führt die beteiligten BLS-Codes auf. Vitamin A wird als RE oder RAE zugeordnet. Leere Listen, etwa bei Selen, bedeuten fehlende Grundlage für eine Berechnung. Die Liste führt keine Einheitenumrechnung aus.
+- `materiaRules` liefert nur anwendbare Regeln. Verwende Schlüssel und Typ statt Positionen. Neu sind `gt` und `guide` für Energieanteile, `safe` für Natrium sowie `group`, `equiv` und `context` für ergänzende Informationen ohne persönliche Zielmarke. `iomFe` ist bei Menstruation an eine Annahme zur Kontrazeption gebunden. Ohne Angabe der Blutung vor der Menopause, bei unklarer Zuordnung oder nach einer Geburt wird keine Ersatzgruppe angenommen. Die Personenauswahl `iron=3` hat einen expliziten DGE-Wert.
+- `materiaMore(i, profil)` gibt ergänzende Lesewerte zu passenden Zeilen zurück. Die Sperrprüfung erfolgt in `materiaRules`. Keine Addition, automatische Bewertung oder Übernahme in die Lebensmitteldaten. Die [Dokumentation](../docs/Vergleich.md) erläutert den Abgleich.
 
 ## Umstieg auf 0.7.5-local
 

@@ -1,16 +1,18 @@
 # Projektstand am 23. Dezember 2026
 
-**Öffentliche Testversion 0.8.3 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Öffentliche Testversion 0.8.4 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Quellenmatrix mit 72 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Quellenmatrix mit 79 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
 
-## Testversion 0.8.3
+## Testversion 0.8.4
 
 - **Protein** · Das Lehrbeispiel ist redaktionell abgestimmt. Es unterscheidet den DGE/ÖGE-Schätzwert, den altersübergreifenden EFSA-PRI und die individuell anzupassende ESPEN-Empfehlung. Das persönliche Profil erhält keine zusätzliche Zielmarke.
 - **Ballaststoffe** · 32 g Beispielzufuhr bei variabler Energie. DNSG/EASD steht bei mindestens 35 g pro Tag, die ADA bei mindestens 14 g je 1.000 kcal. Die DDG nennt 30 g zur Beratung bei geringer Evidenz für die Zahl. Dichteangaben der DDG und EASD sind erläutert. Die DDG-Dichte ist auch im Export umgerechnet.
 - **DDG bei Typ-2-Diabetes** · `#ddg` erschließt die 35 Kästen der Praxisempfehlung 2025 in sieben durchsuchbaren Gruppen mit Seitenlinks. Sechs Nährstoffzeilen öffnen passende Passagen aus derselben Übersicht. Der öffentlich zugängliche Änderungshinweis 2026 ist separat ausgewiesen. Für komplexe Therapiesituationen gibt es keine automatischen Zielwerte.
 - **Kochsalz** · Der Regler addiert ein Salzäquivalent. Die drei direkt wählbaren Tagesmengen 5, 5,75 und 6 g zeigen den Unterschied zwischen einer strikten und einer einschließenden Begrenzung. Die ADA gilt in einem eigenen Diabetesbeispiel unter klinischem Vorbehalt.
 - **Vitamin D** · Die EFSA nennt 15 µg (600 I.E.) bei minimaler und DGE/ÖGE 20 µg (800 I.E.) bei fehlender Eigenbildung. Der UL für die langfristige orale Gesamtzufuhr erscheint getrennt. 100 µg Vitamin-D-Äquivalente entsprechen bei reiner D₂-/D₃-Zufuhr 4.000 I.E. Die zehn Abschnitte unter `#vitamin-d` unterscheiden Risikogruppen, Vorbeugung und klinische Abklärung. Sie ändern weder Profile noch Referenzen.
+- **Eisen** · Bei gleichem Essen und 13 mg Zufuhr wechseln die Bezugsgruppen. DGE/ÖGE und EFSA stehen in der Grundansicht, das IOM kommt auf Wunsch hinzu. Fehlende Angaben bleiben sichtbar offen. Nach einer Geburt steht die DGE-Angabe von 16 mg separat. Die EFSA-Sicherheitsbewertung hat keine Zielmarke.
+- **[Internationaler Vergleich](Vergleich.md)** · 40 Vergleichszeilen für 40-Jährige. 18 Hauptzeilen im persönlichen Profil mit passenden Vergleichen je nach Alter und Voraussetzungen. B12 als erster Entwurf für den nächsten Durchgang. Die Proteineinordnung des Autors ist ausdrücklich gekennzeichnet.
 - **Testbetrieb** · Direkte Einstiege über `#beispiel-protein`, `#beispiel-ballaststoffe`, `#beispiel-salz`, `#beispiel-vitamin-d` und `#beispiel-eisen` verwenden ausschließlich feste Beispieldaten. Der [Pages-Workflow](../.github/workflows/pages.yml) baut aus `main` und veröffentlicht nur die HTML-Datei. Der Stand ist zur Erprobung vorgesehen. Die fachliche, rechtliche und vollständige barrierefreie Prüfung stehen aus.
 
 ## Technische Korrekturen in 0.7.2
@@ -29,12 +31,12 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Eisen** · Bei 13 mg Zufuhr die Bezugsgruppen, die Darstellung nach einer Geburt und den Vergleich mit EFSA und IOM abstimmen. Fußnote e nennt keine Dauer. Das EFSA-Sicherheitsniveau für Eisen hat eine andere Bedeutung als der UL für Vitamin D. Ohne Erfassung von Präparaten bleibt die orale Gesamtzufuhr offen.
+3. **Vitamin B12** · Die drei Modellpläne, die Anreicherung und die ausdrücklich als Teilsumme ausgewiesene vegane Variante prüfen.
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Als fünfter Lehrfall folgt Eisen. Anschließend die übrigen Referenzen für gesunde Erwachsene prüfen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
-- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.7.5-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.
+- Nach den fünf Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

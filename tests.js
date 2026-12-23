@@ -18,7 +18,7 @@ p.stage=1;ok(!charts().includes('Grenze beachten'),'stage');p=defaults();sim=nul
 stack.push(scenarios()[0]);sim=scenarios()[0]
 ok(steps().length===2&&description().includes('→')&&!/undefined/.test(analysis()),'Szenario')
 stack=[];sim=null
-p.diabetes=true;ok(refs(7,2000)[1].x===28&&refs(7,2000)[0].x===35&&refs(28).length===1&&refs(4).length===0&&refs(10).length===1,'T2D')
+p.diabetes=true;ok(refs(7,2000)[1].x===28&&refs(7,2000)[0].x===35&&refs(28).length===1&&refs(4).length===0&&refs(10).length===2,'T2D')
 for (let sex of [0,1]) for (let age of [19,40,65,95]) for (let kidney of [true,false])for(let diabetes of [true,false]){
  p={...defaults(),sex,age,kidney,diabetes}
  ok(!/NaN|undefined/.test(analysis()),'Profil')
@@ -30,8 +30,8 @@ console.log('OK')
 
 example=true;week=false;diet=1;sim=null;stack=[];p=defaults()
 const view=sum()
-ok(compareSet(4,view,view).now.length===1,'Standardansicht')
-ok(compareSet(7,view,view).now.length===1,'Ballaststoffe')
+ok(compareSet(4,view,view).now.length===2,'Standardansicht')
+ok(compareSet(7,view,view).now.length===2,'Ballaststoffe')
 allSources=true
 ok(compareSet(4,view,view).now.length===2,'Alle Quellen')
 ok(compareSet(7,view,view).now.length===2,'Zusätzliche EFSA')
@@ -42,7 +42,7 @@ hiddenSources.clear()
 const alt=sum();alt.t[4]=57
 ok(compareSet(4,view,alt).now.length===2&&compareSet(4,view,alt).was.length===2,'Relevanz beider Spuren')
 alt.gaps[4].add('Test')
-ok(compareSet(4,view,alt).now.length===1,'Unvollständige Zufuhr')
+ok(compareSet(4,view,alt).now.length===2,'Unvollständige Zufuhr')
 p.age=65
 ok(compareSet(4,view,view).now.length===2,'Schätzwertvergleich')
 p.diabetes=true
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.8.3 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.8.4 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

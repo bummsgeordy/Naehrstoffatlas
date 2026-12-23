@@ -3,6 +3,14 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(b.id==='compareExpand')updateComparison(true)
+ if(d.more){
+  event.preventDefault()
+  const card=$('more'+d.more)
+  card.hidden=!card.hidden
+  b.setAttribute('aria-expanded',String(!card.hidden))
+ }
+
  if(d.ddgRead&&p.diabetes&&!unavailable()&&ddgRows[+d.ddgRead])showDialog(ddgReading(+d.ddgRead))
  if('ddgClear'in d){$('ddgSearch').value='';filterDdg('');$('ddgSearch').focus()}
  if('lesson'in d)explore(+d.lesson)
@@ -43,6 +51,12 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const k=e.target.id
+ if(k==='showIom')refreshLesson(36,+$('exampleInput').value)
+ if(k==='compareNutrient'||k==='compareSex'){
+  updateComparison(false)
+  // Nur öffentliche Artikelnamen im Link. Der Vergleich funktioniert auch lokal über file://.
+  if(k==='compareNutrient'&&location.protocol!=='file:')history.replaceState(null,'','#vergleich-'+e.target.value)
+ }
  if(k==='visibleSource'){
   if(e.target.checked)hiddenSources.delete(e.target.value)
   else hiddenSources.add(e.target.value)

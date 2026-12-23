@@ -2,11 +2,13 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Testversion 0.8.3 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Testversion 0.8.4 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
 [Projektstand und offene Entscheidungen](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
 
 [Testseite auf GitHub Pages](https://bummsgeordy.github.io/Naehrstoffatlas/) · [Lehrbeispiel Protein](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-protein) · [Lehrbeispiel Ballaststoffe](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-ballaststoffe) · [Lehrbeispiel Kochsalz](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-salz) · [Lehrbeispiel Vitamin D](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-vitamin-d) · [Vitamin D bei besonderen Risiken](https://bummsgeordy.github.io/Naehrstoffatlas/#vitamin-d) · [Lehrbeispiel Eisen](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-eisen) · [DDG bei Typ-2-Diabetes](https://bummsgeordy.github.io/Naehrstoffatlas/#ddg)
+
+[Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich) · [Vitamin B12 in drei Beispielplänen](https://naehrstoffatlas.engert.me/#vergleich-b12) · [Datenbasis und nächste Prüfungen](docs/Vergleich.md)
 
 ## Lokal starten
 
@@ -32,7 +34,9 @@ Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte ble
 
 Gehe zu „Analyse“ und öffne „Fünf Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
 
-In der eigentlichen Analyse liefert „Alle passenden Quellen“ den vollständigen Vergleich der hinterlegten Referenzen. Die automatische Auswahl priorisiert Hauptquelle und Sicherheitsgrenzen. Weitere Marken erscheinen nach Regeln zu Alter, Bezugsgröße oder praktischer Abweichung. Bei den allgemeinen Proteinmarken schützt der halbe Anzeigeschritt von 0,05 g vor einer Unterscheidung allein durch die Ausgaberundung. Das ist keine medizinische Relevanzschwelle. Die Regeln gelten als Arbeitsentwurf.
+Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Die persönliche Proteinempfehlung von Jan Engert steht getrennt von den offiziellen Marken. Im Eisenbeispiel lässt sich das IOM zuschalten.
+
+Die [40 Vergleichszeilen](materia/referenzen.js) gelten für eine gesunde, normalgewichtige Beispielperson mit 40 Jahren. Die [Auswahlregeln](materia/vergleich.js) legen fest, welche Angaben sich in andere Altersgruppen übertragen lassen. Ein offener Eintrag ist kein Nullwert.
 
 Die Kombination Nierenkrankheit und Sarkopenie führt zu einer vorsichtigen Warnung mit KDIGO und ESPEN, ohne eine Zielzahl abzuleiten. Bei bisher unzureichend modellierten Situationen bleibt der persönliche Vergleich im ganzen Profil offen. Ein medizinisch geprüftes System für beliebige Kombinationen existiert noch nicht.
 
@@ -52,7 +56,7 @@ Die Module materia/rechner.js und materia/rechner.css enthalten Darstellung, Ein
 
 materia/bls.js enthält die öffentliche Lebensmittelbasis, materia/auswahl.js die 34 Kurzbezeichnungen und materia/lebensmittel.js den Suchindex sowie eine Projektion für die Analyse. Identität über Datenversion und BLS-Code sichern. Lokale Zahlen-IDs können sich bei einer Neuauflage ändern. Trenne produktspezifische Daten und Foodie-Preise von generischen BLS-Angaben. materia/regeln.js enthält den vorläufigen Regelsatz. references.js und evidenz.js enthalten die Beschriftung, Zuordnung und Einordnung der Belege. Vor Freigabe müssen Originalstelle, Geltungsbereich, Aktualität und Evidenz jeder Regel unabhängig geprüft werden.
 
-## Materia 0.7.5-local
+## Materia 0.8.0-local
 
 Das Verzeichnis materia ist die lokale Bibliothek. Das Manifest enthält die genauen Dateiprüfsummen. Teste die Bibliothek mit `node materia/test.cjs`. Der Befehl für den Atlas führt diese Tests ebenfalls aus. Die acht Kompatibilitätsfälle vergleichen zwei Eingabezuordnungen lokal. Ab 0.7.3-local kann `materiaRules` bei Typ 2 den Referenztyp `advice` für die DDG liefern. `materiaLessonRules` ergänzt die geriatrische Empfehlung der ESPEN im Proteinbeispiel und die ADA als Perspektive für Typ-2-Diabetes im Salzbeispiel. In der persönlichen Auswertung bleibt `materiaRules` maßgeblich. Ab 0.7.5-local zeigt der Atlas Vitamin D in µg und I.E. an. `Materia.vitaminDIU` rechnet D₂/D₃ aus der ungerundeten Menge um. Die drei Referenzen für Vitamin D werden anhand ihrer Schlüssel unterschieden. Siehe [Umstieg](materia/README.md). Eine laufende Foodie-Installation ist nicht Bestandteil dieses Tests.
 

@@ -277,8 +277,8 @@
      assert.doesNotMatch(rowFor(28)[2]+rowFor(28)[6],/ADA|WHO|DGE/)
    }
    p=saved; sim=null
-   assert.deepEqual(rulesFor(28),[['salt','max',6],['whosalt','lt',5]])
-   assert.deepEqual(rulesFor(40),[['sodium','est',1500]])
+   assert.deepEqual(rulesFor(28),[['salt','max',6],['efSalt','equiv',5],['whosalt','lt',5]])
+   assert.deepEqual(rulesFor(40),[['sodium','est',1500],['efNa','safe',2000]])
    const items=totals(), values={...sum(items,1),items}
    for (const [x,warn] of [[4.99,false],[5,true],[6,true],[6.01,true]]) {
      values.t[28]=x
@@ -430,15 +430,66 @@
  })
  check('T-FE', () => {
    for(const age of [19,24,25,40,50,51,64,65,95]) for(const sex of [0,1]) {
-     const expected=sex?[11,11,11,11,11]:age>=65?[14,14,14,14,14]:[null,16,age<25?null:14,11,16]
+     const expected=sex?[11,11,11,11,11]:age>=65?[14,14,14,14,14]:[null,16,age<25?null:14,11,null]
      for (const [iron,value] of expected.entries()) {
        p={...defaults(),age,sex,iron}
-       assert.deepEqual(rulesFor(36),value===null?[]:[['fe','point',value]])
+       const extra=sex||age<65&&[1,2].includes(iron)?[['efFe','pri',sex||iron===2?11:16],['iomFe','rda',sex||iron===2?8:18]]:[]
+       assert.deepEqual(rulesFor(36),value===null?[]:[['fe','point',value],...extra])
      }
    }
    for(const stage of [1,2]) {
      p={...defaults(),stage,iron:4}
      assert.deepEqual(refs(36),[])
+   }
+   for(const [x,expected] of [[1,[16,16,18]],[2,[14,11,8]],[3,[11]]]){
+    const initial=lessonData(36,x)
+    assert.deepEqual(initial.rs.map(o=>o.x),expected.slice(0,2))
+    assert.doesNotMatch(lessonChart(36,initial),/18 mg|8 mg/)
+    const data=lessonData(36,x,true)
+    assert.equal(data.val,13)
+    assert.deepEqual(data.rs.map(o=>o.x),expected)
+    assert.equal((lessonChart(36,data).match(/class="rmark /g)||[]).length,new Set(expected).size)
+    for(const o of data.rs)assert.match(evidence(o,36),/Unsere Einordnung/)
+   }
+   assert.match(ironReading(),/40 mg.*Obergrenze/s)
+   assert.match(ironReading(),/Ferritin.*16 mg.*keine feste Dauer/s)
+ })
+ check('T-REF',()=>{
+   assert.equal(Object.keys(readingNotes).length,40)
+   for(const id in materiaIndex.rows)for(const sex of [0,1])for(const show of [true,false]){
+    const html=comparisonRead(id,sex,show)
+    assert.doesNotMatch(html,/undefined|NaN|Infinity/)
+    assert.equal((html.match(/class="benchRow /g)||[]).length,show?6:2)
+    if(id==='vitd')assert.match(html,/800 I.E./)
+   }
+   const standard=modelB12()
+   assert.match(standard,/6,62 µg.*4,36 µg.*1,22 µg.*0,76 µg · Teilsumme.*Nachweisgrenze/s)
+   assert.equal(catalog.component('H861000','VITB12').status,'below-limit')
+   assert.match(comparisonPage('b12'),/value="b12" selected.*Wochenmittel/s)
+   week=true;diet=2;example=false
+   assert.equal(modelB12(),standard)
+   week=false;diet=1;example=true
+   assert.match(pages.vergleich(),/Fluorid.*3,3 mg/s)
+   p={...defaults(),iron:1,phytate:2}
+   const day=sum()
+   for(const i of mainIds){
+    const comparison=compareSet(i,day,day)
+    assert.deepEqual(comparison.now.filter(o=>o.t!=='ul').map(o=>o.a),['D','E'])
+    const row=nutrient(i,day,day)
+    assert.match(row,/aria-expanded="false" aria-controls="more/)
+    assert.doesNotMatch(row,/undefined|NaN|Infinity/)
+   }
+   assert.match(nutrient(4,day,day),/Meine Einordnung.*Jan Engert.*Mindestmaß.*1,2 g/s)
+   assert.match(nutrient(5,day,day),/> 50 E%.*45–60 E%/s)
+   assert.match(nutrient(39,day,day),/600 mg Phytat/)
+   assert.deepEqual(rulesFor(8),[['b12','est',4],['efB12','ai',4],['usb12','rda',2.4]])
+   const before=JSON.stringify(csvRows())
+   allSources=true
+   assert.equal(JSON.stringify(csvRows()),before)
+   assert.doesNotMatch(before,/Meine Einordnung|Mindestmaß|1,2 g\/kg/)
+   for(const change of [{age:65},{kidney:true},{sarc:true},{kg:120},{stage:2},{absorb:true},{diabetes:true}]){
+    p={...defaults(),...change}
+    assert.doesNotMatch(nutrient(4,day,day)+pages.protein(),/Meine Einordnung|Mindestmaß|1,2 g\/kg/)
    }
  })
  console.log('Lehrfälle und Datenweg geprüft · '+[...tested].join(', '))
