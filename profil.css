@@ -1,11 +1,15 @@
-.foodieSpot{display:grid;align-items:center;gap:1rem}
-.foodieSpot{grid-template-columns:auto minmax(0,1fr)}
+.foodieSpot,.materiaHeader,.materiaPair{display:grid;align-items:center;gap:1rem}
+.foodieSpot,.materiaHeader{grid-template-columns:auto minmax(0,1fr)}
 .foodieSpot{background:#edf6f1;border:1px solid #b8d7c7;border-left:5px solid #287758;border-radius:14px;padding:1rem 1.3rem;margin-bottom:1.55rem}
-.foodieSpot h2{color:#1d574a;font-size:1.38rem;margin:0}
+.foodieSpot h2,.materiaHeader h2{color:#1d574a;font-size:1.38rem;margin:0}
 .foodieSpot p{margin:.23rem 0 .45rem}
-.foodieSpot .detailLinks,.clinicalNote>:last-child{margin:0}
+.foodieSpot .detailLinks,#materiaProfile figure,.clinicalNote>:last-child{margin:0}
 .sources p a{display:inline}
+.materiaHeader{margin-bottom:.75rem}
 .foodieSpot .detailLinks{border:0;padding:0}
+.materiaPair{grid-template-columns:1.1fr 1fr;gap:1.25rem}
+.materiaPair img{display:block;width:100%;height:auto;border-radius:12px}
+.materiaPair figcaption{font-size:.87rem;color:#425c5a;margin-top:.32rem}
 #iomProfile,#materiaProfile,.clinicalNote{scroll-margin-top:5.5rem}
 .iomNote{display:inline-block;font-size:.86rem;margin:.2rem 0 .4rem}
 .clinicalNote{border:1px solid #e6a054;border-left:5px solid #ce600b;border-radius:10px;background:#fff2df;color:#472e1b;padding:1rem 1.15rem;margin:1.15rem 0}
@@ -15,8 +19,9 @@
 .kpFacts b{display:block}
 @media(max-width:720px){
  .foodieSpot{padding:.75rem;align-items:start;gap:.55rem}
- .foodieSpot img{width:40px;height:40px}
+ .foodieSpot img,.materiaHeader img{width:40px;height:40px}
  .foodieSpot h2{font-size:1.18rem}
  .foodieSpot .detailLinks{margin-left:-3rem}
+ .materiaPair{grid-template-columns:minmax(0,1fr);gap:.45rem}
  .clinicalNote{padding:.8rem}
 }

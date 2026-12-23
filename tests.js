@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.13.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.14.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

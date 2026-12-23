@@ -1,4 +1,4 @@
-# Prüfbuch · 0.13.0 · 23. Dezember 2026
+# Prüfbuch · 0.14.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -8,6 +8,15 @@
 - Ich habe den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüsenerkrankungen bleibt zur Durchsicht.
 - Die [Zink-Grundlagen](Zink.md) aus 0.9.4 sind abgenommen. Die Ergänzungen aus 0.10.0 zu IOM bei Zink, [Selen](Selen.md), [Protein und Sport](Protein-und-Sport.md) und den USA sind für die Veröffentlichung übernommen. Das ist keine fachliche Gesamtfreigabe.
 - Am 23.12.2026 habe ich [Calcium und Magnesium](Calcium-und-Magnesium.md) einschließlich der Aussage zur Frakturprävention abgenommen. Die individuelle Planung bei Calcium ist farblich hervorgehoben.
+
+- Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
+
+## Prüfung von 0.14.0
+
+- Fachlich zur Durchsicht stehen [Natrium und Wasser](Natrium-und-Wasser.md) sowie die Ergänzungen zu Nierenkrankheiten und Portionsgrößen. Eine technische Prüfung ersetzt die medizinische Abnahme nicht.
+- 161 Regel-IDs, 41 Testgruppen, 387 Quellenschlüssel. T-PORTION gleicht die 80 Lebensmittel für beide Mineralstoffe mit Materia ab. T-FLUID prüft Brotzeiten, Wassermengen, Altersgruppen und klinische Grenzen. T-INSEL prüft die eingebetteten Marken und die Verknüpfungen.
+- Bedienprüfung im DOM mit beiden Sortiereinstiegen, Gruppen, Suche, Mengenwechsel, Zurücksetzen, Brotbelag, Trinkgläsern und drei Inselaktionen. 264 bisherige Varianten zu Folat, B2, Jod, Zink und Selen erneut geprüft. Foodie-Abgleich mit acht Grundprofilen, 24 Sportfällen und 97 × 138 Komponenten.
+- Browserprüfung in schmalen und breiten Ansichten von 320 bis 1.280 Pixeln, mit vergrößertem Text, Tastatur und Dialog. Bei 90 g Gouda rund 502 mg Phosphor. Keine Prüfung auf einem physischen iPhone.
 
 ## Prüfung von 0.13.0
 

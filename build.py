@@ -40,11 +40,16 @@ def verify_matrix():
 
 template = read("vorlage.html")
 html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
-# Das Foodie-Signet bleibt in der Offline-Datei verfügbar. Kein Abruf bei Foodie.
-logo = (root / "marken" / "foodie.svg").read_bytes()
-if ElementTree.fromstring(logo).tag != "{http://www.w3.org/2000/svg}svg":
-    sys.exit("Ungültiges Foodie-SVG")
-html = html.replace("%%foodie.svg%%", "data:image/svg+xml;base64," + base64.b64encode(logo).decode("ascii"))
+# Bilder bleiben auch in der Offline-Datei verfügbar. Kein Abruf bei Foodie.
+for asset, mime in [("materia.webp", "webp"), ("materia.svg", "svg+xml"), ("foodie.svg", "svg+xml"), ("mako.svg", "svg+xml")]:
+    raw = (root / "marken" / asset).read_bytes()
+    if asset.endswith(".svg"):
+        if ElementTree.fromstring(raw).tag != "{http://www.w3.org/2000/svg}svg":
+            sys.exit(f"Ungültiges SVG für {asset}")
+    elif raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+        sys.exit(f"Ungültiges WebP für {asset}")
+    data = base64.b64encode(raw).decode("ascii")
+    html = html.replace("%%" + asset + "%%", f"data:image/{mime};base64,{data}")
 script = html.split("<script>", 1)[1].split("</script>", 1)[0]
 # Der Teil vor den DOM-Ereignissen läuft auch unter Node.js.
 core = script.split("document.addEventListener(", 1)[0]

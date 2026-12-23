@@ -1,8 +1,15 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.13.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium und Magnesium sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Fünfzehn [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.14.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium und Phosphor sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Siebzehn [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 156 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 161 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.14.0
+
+- Die bisherigen Lehrbeispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sind abgenommen. Der neue Vergleich zeigt 80 Lebensmittel aus acht Gruppen nach eigener Portion oder pro 100 g. Die nephrologischen Hinweise unterscheiden Gesamtgehalt, Verfügbarkeit und individuelle Planung.
+- [Natrium und Wasser](Natrium-und-Wasser.md) ergänzen die jetzt 17 Lehrbeispiele. Zur fachlichen Prüfung stehen Salzäquivalent, Tagesbezug und die Trennung von Trinkmenge und Wasserzufuhr.
+- [Materia und Mako](../marken/README.md) erklären die Datenbasis, den Rechenweg und den Unterschied zwischen einer Spur und einer fehlenden Angabe. Alle Bilder sind offline enthalten.
+- 161 Regel-IDs, 41 Testgruppen, 387 öffentliche Quellenschlüssel.
 
 ## Version 0.13.0
 
@@ -115,5 +122,5 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marker aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den fünfzehn Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den siebzehn Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

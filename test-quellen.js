@@ -977,7 +977,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,15)
+   assert.equal(lessonLinks().length,17)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1397,7 +1397,7 @@
    }
    assert.match(iomProfile(),/Institute of Medicine.*2015.*National Academy of Medicine.*NASEM/s)
    assert.match(materiaProfile(),/Foodie.*534.*7\.140.*CC BY 4\.0/s)
-   assert.match(foodieIntro(),/src="data:image\/svg\+xml;base64,/)
+   assert.match(materiaProfile(),/src="data:image\/webp;base64,/)
    assert.match(start(),/alltag-kochbuch\.html.*gesundheit-naehrstoffquellen\.html/s)
    assert.match(pages.calcium(),/<aside class="clinicalNote".*individuelle Planung.*Überfunktion.*Unterfunktion.*<\/aside>/s)
    assert.match(questionBox(),/Fehler gefunden.*Ich lese alle Rückmeldungen/s)
@@ -1406,6 +1406,83 @@
    assert.doesNotMatch(questionBox()+start()+pages.protein()+pages.info()+sources(),/Jan Engert|%%materia|%%foodie/)
    assert.match(comparisonRead('potassium',0,true),/NASEM · DRI USA/)
    assert.match(comparisonRead('phosphorus',0,true),/IOM · DRI USA/)
+ })
+ check('T-PORTION',()=>{
+   assert.equal(renalFoods.length,80)
+   assert.equal(new Set(renalFoods.map(r=>r.code)).size,80)
+   assert.equal(new Set(renalFoods.map(r=>r.group)).size,8)
+   for(const item of renalFoods){
+    assert.equal(item.g,sizeHint[item.key][1])
+    const x=renalValues(item,item.g)
+    for(const [i,field] of [[30,'K'],[53,'P']]){
+     const raw=catalog.component(item.code,field)
+     assert.equal(raw.unit,'mg')
+     assert.equal(raw.basisGrams,100)
+     assert.ok(Number.isFinite(raw.value))
+     close(x[i],raw.value*item.g/100)
+    }
+   }
+   for(const i of [30,53])for(const per100 of [false,true]){
+    const list=renalList(i,per100)
+    assert.equal(list.length,80)
+    for(const [n,x] of list.entries()){
+     assert.equal(x.grams,per100?100:x.g)
+     if(n)assert.ok(x[i]<=list[n-1][i])
+    }
+    assert.deepEqual(renalList(-i,per100).map(x=>x[i]),list.map(x=>x[i]).reverse())
+    assert.doesNotMatch(renalTable(list,i,per100),/NaN|undefined|Infinity/)
+   }
+   assert.equal(renalList(30,false,3,'geschält')[0].code,'K110132')
+   close(renalList(30,false,1,'F201400')[0][30],340.86)
+   close(renalList(53,false,5,'Gouda')[0][53],167.31)
+   const edits=new Map([['M402600',90]])
+   close(renalList(53,false,5,'Gouda',edits)[0][53],501.93)
+   close(renalList(53,true,5,'Gouda',edits)[0][53],557.7)
+   assert.equal(renalList(53,false,1,'Gouda').length,0)
+   assert.equal(renalMg({30:0},30),'0 mg')
+   assert.equal(renalMg({53:.01},53),'&lt; 1 mg')
+   assert.doesNotMatch(renalMg({30:null,key:catalog.codes.F503100},30),/0 mg/)
+   for(const i of [30,53])assert.ok(kpPage(i).includes(i===30?'#kalium-liste':'#phosphor-liste'))
+   for(const k of ['kpKKidney','kpPKidney','renalDgfn','renalEra','renalNkf','renalCooking'])assert.ok(renalGuidance().includes(src[k][1]))
+   assert.match(renalPage(30),/Phosphor \(P\).*Zubereitung.*kein.*Prozentsatz/s)
+   assert.ok(sitemap().includes('#kalium-liste'))
+ })
+ check('T-FLUID',()=>{
+   const before=JSON.stringify(entries())
+   for(const [age,drinks,meal] of [[19,1470,890],[24,1470,890],[25,1410,860],[50,1410,860],[51,1230,740],[64,1230,740],[65,1310,680],[90,1310,680]]){
+    assert.deepEqual(waterSplit(age),[drinks,meal])
+    for(const sex of [0,1]){
+     const profile={...defaults(),age,sex}
+     assert.deepEqual(tagged(59,0,profile).map(o=>o.x),[(drinks+meal)/1000,sex?2.5:2])
+     assert.deepEqual(tagged(40,0,profile).map(o=>[o.x,o.t]),[[1500,'est'],[2000,'safe']])
+     for(const count of [2,4,6,8,10])assert.ok(waterReading(age,sex,count).includes('≈ '+fmt((meal+count*250)/1000,2)+' l Wasser'))
+    }
+   }
+   for(const i of [40,59]){
+    assert.equal(tagged(i,0,{...defaults(),kidney:true}).length,0)
+    for(const o of tagged(i,0,{...defaults(),age:40}))assert.ok(findings[o.k])
+    const target=i===40?'#natrium':'#wasser'
+    for(const page of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true)])assert.ok(page.includes(target))
+   }
+   for(const n of [1,2,3,4])for(let j=0;j<4;j++){
+    const [bread,topping]=breadValues(n,j)
+    close(bread.sodium,440.5*.6*n)
+    close(topping.sodium,catalog.component(topping.code,'NA').value*.3*n)
+    const sodium=bread.sodium+topping.sodium
+    assert.ok(Math.abs((bread.salt+topping.salt)-sodium*.0025)<.001)
+    assert.equal(breadReading(n,j).includes('Schon diese Brotzeit'),sodium>=2000)
+   }
+   assert.match(waterPage(),/1,5 Liter.*Oxidationswasser.*Hämodialyse/s)
+   assert.match(sodiumPage(),/2,5 g Salz.*KDIGO.*2C.*Einschränkung meist ungeeignet/s)
+   assert.equal(JSON.stringify(entries()),before)
+ })
+ check('T-INSEL',()=>{
+   assert.match(materiaProfile(),/href="#mako".*Inselküche.*Mako/s)
+   assert.ok(sitemap().includes('#mako'))
+   assert.equal((pages.mako().match(/data-island=/g)||[]).length,3)
+   assert.match(pages.mako(),/href="#materia".*Benutze Lupe mit Erbse/s)
+   assert.match(islandReplies[1][1],/Spur.*Keine Angabe/)
+   assert.doesNotMatch(pages.mako()+materiaProfile(),/%%|<img[^>]*src="http/)
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())

@@ -71,6 +71,8 @@ for(const [i,[title,id,,,,,systems]] of Object.entries(wider)){
   src[widerKey(i,a)]=[materiaIndex.systems[a]+' · '+title,materiaIndex.urls[cell.src]]
  }
 }
+// Wasser aus Getränken und Speisen in ml. Die dritte Spalte der DGE (Oxidationswasser) entfällt.
+const waterSplit=age=>[[1470,890],[1410,860],[1230,740],[1310,680]][age<25?0:age<51?1:age<65?2:3]
 function additionalRules(i,person){
  const model=trainingModel(person)
  if(!model||person.stage||person.absorb||person.kidney||person.sarc)return []
@@ -88,7 +90,7 @@ function additionalRules(i,person){
    if(i===46&&sex&&band!==1)x=[1.3,1.2,1.2,1.1][band]
    if(i===47&&band!==1)x=(sex?[16,15,15,14]:[13,12,11,11])[band]
    if(i===59){
-    const [drink,meals]=[[1470,890],[1410,860],[1230,740],[1310,680]][band]
+    const [drink,meals]=waterSplit(age)
     basisText=ageLine(age)+' · '+drink+' ml Getränke + '+meals+' ml aus Speisen'
     x=(drink+meals)/1000
    }

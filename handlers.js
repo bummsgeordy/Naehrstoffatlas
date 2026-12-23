@@ -3,6 +3,8 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(active==='kalium-liste'||active==='phosphor-liste')renalAction(d)
+ if('island' in d)islandAnswer(b)
  if('aaBack' in d)document.querySelector('[data-amino][aria-pressed="true"]').focus()
  if('amino' in d)selectAmino(b)
  if('aaGrade' in d){
@@ -70,6 +72,8 @@ document.addEventListener('click',event=>{
 
 })
 document.addEventListener('input',e=>{
+ if(e.target.id==='renalQuery')updateRenal()
+ if(e.target.id==='renalGrams')updateRenalDetails()
  if(e.target.id==='mapSearch')filterMap(e.target.value)
  if(e.target.id==='evidenceSearch')filterEvidence(e.target.value)
  if(e.target.id==='readerQuestion'){
@@ -87,6 +91,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
  if(['minPlan','minSex','minAge','minDrink','minGrams','minDose'].includes(k))updateMinerals()
+ if(['renalUnit','renalGroup'].includes(k))updateRenal()
+ if(['naSlices','naFood'].includes(k))$('naOutput').innerHTML=breadReading(+choice('naSlices'),+choice('naFood'))
+ if(['waterSex','waterAge','waterCount'].includes(k))$('waterOutput').innerHTML=waterReading(+choice('waterAge'),+choice('waterSex'),+choice('waterCount'))
  if(['kpSex','kpFood','kpGrams'].includes(k))updateKP()
  updateMicro(k)
  if(['iodPlan','iodGrams','iodDrink'].includes(k))updateIodine()

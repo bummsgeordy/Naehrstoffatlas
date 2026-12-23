@@ -1,6 +1,6 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.13.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.14.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 
@@ -12,7 +12,7 @@ Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versions
 
 1. Im Safari-Teilenmenü „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, sofern angeboten.
 2. Das neue Symbol mit Netzverbindung öffnen. Auf „App & Offlinebetrieb“ gehen und „Offline bereit“ abwarten. Die Prüfung kontrolliert die Dateien im aktuell genutzten Speicher.
-3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Den Flugmodus anschließend wieder beenden.
+3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Unter Kalium die Portion ändern. Unter Materia die Inselküche mit Mako öffnen und die Lupe benutzen. Den Flugmodus anschließend wieder beenden.
 
 Die App hält Eingaben im Arbeitsspeicher. Eine CSV muss vor einem Neustart bewusst exportiert werden. Externe Quellen, Foodie und Aktualisierungen erfordern Netz. Ein installiertes Symbol allein garantiert keine offline verfügbaren Dateien. Die App fragt im eigenständigen Modus beständigen Speicher an. Die Entscheidung liegt beim Browser, siehe [WebKit zum Speicherverhalten](https://webkit.org/blog/14403/updates-to-storage-policy/).
 

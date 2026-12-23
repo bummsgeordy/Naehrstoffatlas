@@ -1,6 +1,6 @@
-# Quellenmatrix für die fünfzehn Lehrfälle
+# Quellenmatrix für die siebzehn Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.13.0 · Vitamin B12, Calcium und Magnesium sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.14.0 · Vitamin B12, Calcium, Magnesium, Kalium und Phosphor sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -349,3 +349,13 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M05 | [DGE/ÖGE Kalium](https://www.dge.de/wissenschaft/referenzwerte/kalium/) · [EFSA S. 39](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=39) · [NASEM 2019](https://www.nationalacademies.org/read/25353/chapter/2) | Modellwoche, Apfel und Banane, Kaliumpräparate, Salzersatz, Nierenfunktion. T-TAUSCH |
 | M06 | [DGE/ÖGE Phosphor](https://www.dge.de/wissenschaft/referenzwerte/phosphor/) · [EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/4185) · [IOM 1997](https://www.nationalacademies.org/read/5776/chapter/7) · [Sicherheit](https://doi.org/10.2903/j.efsa.2019.5674) | Gouda und Schmelzkäsezubereitung. ADI separat. Keine individuelle Obergrenze. T-TAUSCH |
 | M07 | [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) · [NAM 2015](https://nam.edu/wp-content/uploads/2016/06/NAM-Annual-Report-2015.pdf#page=7) · [Datenbasis](../markenprofil.js) | Quellen und Seitenziele, IOM und NASEM, klinischer Hinweis und Rückmeldung. T-HERKUNFT |
+
+## Lebensmittel bei Nierenkrankheit sowie Natrium und Wasser in 0.14.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M08 | [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) · [DGE-Portionen](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/) | Kalium und Phosphor in mg, Portionswahl, Sortierung, fehlende Werte und belegte Null. T-PORTION |
+| M09 | [KDIGO, Praxispunkte 3.11.5.1–2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=46) · [KDIGO 4.1.8](https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2017-CKD-MBD-Guideline.pdf#page=17) · [DGfN](https://www.dgfn.eu/haemodialyse.html) | Nahrungsquellen, individuelle Entscheidungen, Trennung von Zufuhr und Aufnahme. T-PORTION |
+| M10 | [DGE Natrium](https://www.dge.de/wissenschaft/referenzwerte/natrium/) · [EFSA](https://doi.org/10.2903/j.efsa.2019.5778) · [WHO](https://www.who.int/news-room/fact-sheets/detail/sodium-reduction) · [EU Anhang I Nr. 11](https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=de) | Salzäquivalent und Prävention, KDIGO 3.3.2.1. T-FLUID |
+| M11 | [DGE Wasser](https://www.dge.de/wissenschaft/referenzwerte/wasser/) · [EFSA Abschnitt 3.5](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=20) | Vier Altersgruppen ohne Oxidationswasser, Getränke und Speisen. T-FLUID |
+| M12 | [Materia und Inselküche](../marken/README.md) | Offline-Bilder und Lernhinweis zu fehlenden Angaben. T-INSEL |

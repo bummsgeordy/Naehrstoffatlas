@@ -50,13 +50,14 @@ function kpPage(i){
  return `<article class="read article mineralLesson"><div class="faqTrail">${jump('quellen','Quellen')} › Lehrbeispiele › ${name(i)}</div>
  <h1>${k?'Wie viel Kalium liefert dein Obst?':'Wie viel Phosphor steckt im Käse?'}</h1>
  <p>${k?'Nicht nur Bananen liefern Kalium. Auch Kartoffeln, Hülsenfrüchte und Gemüse tragen zur Tagesmenge bei.':'Phosphor kommt in Lebensmitteln meist als Phosphat vor. Für den Vergleich zählt die Menge an Phosphor in Milligramm.'} In meiner vegetarischen Beispielwoche ersetze ich jeden Tag ${k?'den Apfel':'den Gouda'} durch die gleiche Menge eines zweiten Lebensmittels. Alles andere bleibt gleich.</p>
+ <p>${renalLink(i)}</p>
  <section class="chart mineralLab kpDemo" data-mineral="${i}"><h2>Probier den Tausch aus</h2>
  <p class="small">Beispiel für gesunde Erwachsene mit 40 Jahren. Deine eigenen Angaben bleiben unverändert.</p>
  ${pick('Referenzgruppe','kpSex',sexes,0)}
  ${pick('Zum Vergleich','kpFood',[...kpFoods[i].map(x=>x[1]),'Gehalt unbekannt'],1,true)}
  ${choices('Je Portion am Tag','kpGrams',(k?[80,160,240]:[30,45,60]).map(n=>[n,n+' g']),g)}
  <div class="mineralOut" id="kpResult" aria-live="polite">${kpReading(i,0,1,g)}</div></section>
- ${k?potassiumNotes():phosphorusNotes()}
+ ${renalPreview(i)}${k?potassiumNotes():phosphorusNotes()}
  <div class="detailLinks">${kpLink(k?53:30)}${knowledgeLink(atlasRows[i],'FAQ · Evidenz und Risiken')}${jump('vergleich-'+atlasRows[i],'Internationaler Vergleich mit 40 Jahren')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div></article>`
 }
 function updateKP(){
@@ -72,7 +73,7 @@ function potassiumNotes(){
  <p>Ich würde aus dieser Rechnung keine Dosis ableiten. Das BfR schlägt höchstens 500 mg Kalium pro empfohlener Tagesportion eines Nahrungsergänzungsmittels vor. Das ist ein freiwilliger Vorschlag für das einzelne Produkt. Kalium aus dem Essen zählt hier nicht mit.</p>${kpRefs('kpKProduct')}
  <aside class="clinicalNote"><h2>Wann kann zusätzliches Kalium gefährlich sein?</h2>
  <p>Wenn deine Nieren Kalium schlechter ausscheiden, kann der Kaliumspiegel gefährlich steigen. Auch ACE-Hemmer oder kaliumsparende Entwässerungsmittel können das Risiko erhöhen. Kläre Kaliumpräparate und kaliumhaltigen Salzersatz dann vorab mit deinem Behandlungsteam ab.</p>
- <p>Bei chronischer Nierenkrankheit und erhöhtem Kalium wird die Auswahl der Lebensmittel individuell angepasst. Ein pauschaler Verzicht auf Obst und Gemüse lässt sich daraus nicht ableiten.</p>${kpRefs('kpKKidney','kpKDrugs','kpKSalt')}</aside></section>`
+ <p>Bei chronischer Nierenkrankheit und erhöhtem Kalium wird die Auswahl der Lebensmittel individuell angepasst. Ein pauschaler Verzicht auf Obst und Gemüse lässt sich daraus nicht ableiten.</p>${kpRefs('kpKKidney','kpKDrugs','kpKSalt','renalEra')}</aside></section>`
 }
 function phosphorusNotes(){
  return `<section class="mineralText"><h2>Ist mehr als 550 mg schon zu viel?</h2>
@@ -81,5 +82,5 @@ function phosphorusNotes(){
  <p>Aus dem Gesamtgehalt im Käse kann ich weder die Menge zugesetzter Phosphate noch die im Darm aufgenommene Menge ermitteln. Schau auf die Zutatenliste, wenn du wissen möchtest, ob Phosphate zugesetzt sind. Das BfR sieht keinen Grund für eine zusätzliche Anreicherung zu Ernährungszwecken. Davon zu unterscheiden sind technische Funktionen wie die von Schmelzsalzen.</p>
  <p>Für Phosphate nennt die EFSA eine akzeptable tägliche Aufnahmemenge (ADI) von 40 mg Phosphor je kg Körpergewicht. Dabei zählt Phosphor aus allen Quellen, auch natürlich vorkommender. Bei 70 kg entspricht das 2.800 mg am Tag. Diese Zahl dient der langfristigen Sicherheitsbewertung. Sie ist weder ein Ernährungsziel noch eine allgemeine Nährstoffobergrenze.</p>${kpRefs('kpPProduct','kpPAdi','kpPBrief')}
  <aside class="clinicalNote"><h2>Was gilt bei einer Nierenkrankheit?</h2>
- <p>Bei mittelgradig bis schwer eingeschränkter Nierenfunktion gilt diese ADI nicht. Bei chronischer Nierenkrankheit und erhöhtem Phosphat kann dein Behandlungsteam eine Begrenzung empfehlen. Die Leitlinie rät dazu, die Herkunft aus pflanzlichen oder tierischen Lebensmitteln und aus Zusätzen zu berücksichtigen. Die Evidenz für die Begrenzung ist sehr unsicher.</p>${kpRefs('kpPKidney','kpPBrief')}</aside></section>`
+ <p>Bei mittelgradig bis schwer eingeschränkter Nierenfunktion gilt diese ADI nicht. Bei chronischer Nierenkrankheit und erhöhtem Phosphat kann dein Behandlungsteam eine Begrenzung empfehlen. Die Leitlinie rät dazu, die Herkunft aus pflanzlichen oder tierischen Lebensmitteln und aus Zusätzen zu berücksichtigen. Die Evidenz für die Begrenzung ist sehr unsicher.</p>${kpRefs('kpPKidney','kpPBrief','renalNkf')}</aside></section>`
 }

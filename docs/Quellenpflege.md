@@ -1,8 +1,10 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 378 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 387 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
 
 ## Mineralstoffe und Quellenbezeichnungen
+
+Bei [Natrium und Wasser](Natrium-und-Wasser.md) Salzäquivalent, Richtung des WHO-Ziels, KDIGO-Ausnahme bei Salzverlust sowie die Anteile aus Speisen und Getränken getrennt prüfen. Beim Portionsvergleich BLS-Code, Zubereitung und Grammzahl gegen die Erfassung kontrollieren.
 
 Bei [Kalium und Phosphor](Kalium-und-Phosphor.md) die Alters- und Geschlechtszuordnung, den Geltungsbereich der Sicherheitsangaben und die KDIGO-Praxisempfehlungen abgleichen. Für die US-amerikanischen und kanadischen Referenzwerte zwischen dem früheren Institute of Medicine (IOM) und neueren Berichten der National Academies (NASEM) unterscheiden. Die Originalbelege stehen unter [IOM](https://naehrstoffatlas.engert.me/#iom). Anschließend T-TAUSCH und T-HERKUNFT prüfen.
 
@@ -35,7 +37,7 @@ Die [DDG-Ausgabe 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 er
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die fünfzehn Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die siebzehn Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

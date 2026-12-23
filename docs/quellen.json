@@ -1116,6 +1116,80 @@
       ]
     },
     {
+      "id": "renalCooking",
+      "titel": "National Kidney Foundation · Kalium und Zubereitung",
+      "url": "https://www.kidney.org/kidney-topics/potassium-your-ckd-diet",
+      "zeilen": [
+        "Kalium"
+      ]
+    },
+    {
+      "id": "renalDgfn",
+      "titel": "Deutsche Gesellschaft für Nephrologie · Hämodialyse, Ernährung und Trinkmenge",
+      "url": "https://www.dgfn.eu/haemodialyse.html",
+      "zeilen": [
+        "Kalium",
+        "Phosphor",
+        "Wasser"
+      ]
+    },
+    {
+      "id": "renalEra",
+      "titel": "European Renal Association · Kalium in der Ernährung",
+      "url": "https://www.era-online.org/wp-content/uploads/2026/07/ERN-handouts_potassium_enupdated-July-2026.pdf",
+      "zeilen": [
+        "Kalium"
+      ]
+    },
+    {
+      "id": "renalNkf",
+      "titel": "National Kidney Foundation · Phosphor in Lebensmitteln",
+      "url": "https://www.kidney.org/kidney-topics/phosphorus-and-your-ckd-diet",
+      "zeilen": [
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "renalPortion",
+      "titel": "DGE · Ernährungskreis, Orientierungswerte für Portionen",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/",
+      "zeilen": [
+        "Portionsbeispiele"
+      ]
+    },
+    {
+      "id": "sodiumLabel",
+      "titel": "EU-Lebensmittelinformation · Anhang I Nr. 11, Salzäquivalent",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=de",
+      "zeilen": [
+        "Natrium"
+      ]
+    },
+    {
+      "id": "sodiumKDIGO",
+      "titel": "KDIGO 2024 · Natrium, Empfehlung und Praxispunkt 3.3.2.1",
+      "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=42",
+      "zeilen": [
+        "Natrium"
+      ]
+    },
+    {
+      "id": "waterDrinks",
+      "titel": "DGE · Getränke im Alltag",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/getraenke/",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
+      "id": "waterEfsa",
+      "titel": "EFSA · Wasser aus Speisen und Getränken, Abschnitt 3.5",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=20",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
       "id": "iomHistory",
       "titel": "National Academy of Medicine · Wechsel vom IOM zur NAM, 2015",
       "url": "https://nam.edu/wp-content/uploads/2016/06/NAM-Annual-Report-2015.pdf#page=7",

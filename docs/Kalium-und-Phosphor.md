@@ -1,10 +1,33 @@
 # Kalium und Phosphor
 
-**Fachliche Abnahme offen · 23. Dezember 2026 · Atlas 0.13.0**
+**Lehrfälle aus 0.13.0 abgenommen · Portionsvergleich und nephrologische Ergänzungen zur Durchsicht · 23. Dezember 2026 · Atlas 0.14.0**
 
 [Kalium](https://naehrstoffatlas.engert.me/#kalium) · [Phosphor](https://naehrstoffatlas.engert.me/#phosphor) · [Berechnung und Belege](../kalium-phosphor.js) · [Quellenmatrix M05 und M06](Quellenmatrix.md)
 
-## Was ich zur Prüfung vorschlage
+## Wie ich die Lebensmittel vergleiche
+
+[Nach Kalium](https://naehrstoffatlas.engert.me/#kalium-liste) · [Nach Phosphor](https://naehrstoffatlas.engert.me/#phosphor-liste) · [Auswahl und Berechnung](../nieren.js) · [Quellenmatrix M08 und M09](Quellenmatrix.md)
+
+Ich habe 80 häufig verwendete Lebensmittel und anschauliche Vergleichsprodukte aus acht Gruppen ausgewählt. Die Auswahl ist redaktionell. Sie lässt keine Rückschlüsse auf die Verzehrhäufigkeit in Deutschland zu. Als Orientierung für Beispielportionen dienen der [DGE-Ernährungskreis](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/) und die bereits in der Erfassung angebotenen Stückgewichte. Der DGE-Ernährungskreis richtet sich an gesunde Erwachsene mit Mischkost. Die gezeigten Mengen haben bei Nierenkrankheiten keine therapeutische Bedeutung.
+
+Materia rechnet jeweils den Gehalt im [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) je 100 g auf die essbare Menge um. Die vollständigen Werte bestimmen die Reihenfolge. Die Anzeige rundet auf ganze Milligramm. Eigene Mengen bleiben nur im Arbeitsspeicher der Liste. Für Getränke gilt das Gewicht. Unter Phosphat zeige ich die Masse des enthaltenen Phosphors (P). Der BLS erlaubt keine genaue Aufteilung in natürliches und zugesetztes Phosphat und keine Berechnung der resorbierten Dosis.
+
+| Beispiel | Portion | Kalium, etwa | Phosphor, etwa |
+|---|---:|---:|---:|
+| Pommes frites | 150 g | 993 mg | 82 mg |
+| Geschälte Kartoffeln, gekocht | 250 g | 960 mg | 81 mg |
+| Thunfisch in Öl, abgetropft | 120 g | 277 mg | 374 mg |
+| Magerquark | 150 g | 227 mg | 355 mg |
+
+Pro 100 g rücken getrocknete Aprikosen und Tomatenmark bei Kalium nach oben. 30 g getrocknete Aprikosen liefern rund 341 mg Kalium. Beim Phosphor liegen 100 g Parmesan bei etwa 871 mg, 15 g bei etwa 131 mg.
+
+### Einordnung für die nephrologische Beratung
+
+- Die [European Renal Association](https://www.era-online.org/wp-content/uploads/2026/07/ERN-handouts_potassium_enupdated-July-2026.pdf) erläutert Kaliumquellen und Portionsgrößen. Für das [Wässern und Kochen](https://www.kidney.org/kidney-topics/potassium-your-ckd-diet) setze ich keinen pauschalen Abschlag an. Für zubereitete Lebensmittel gilt der jeweils angegebene Datensatz.
+- Auf der Zutatenliste können Phosphat und Phosphorsäure auf einen Zusatz hinweisen. [National Kidney Foundation](https://www.kidney.org/kidney-topics/phosphorus-and-your-ckd-diet) und KDIGO unterstützen die Unterscheidung nach Herkunft und Verfügbarkeit. Auch ein kleinerer Tabellenwert kann mit gut verfügbarem Phosphat einhergehen.
+- Die [Deutsche Gesellschaft für Nephrologie](https://www.dgfn.eu/haemodialyse.html) beschreibt Besonderheiten bei Hämodialyse. Ich übertrage diese Hinweise nicht pauschal auf alle Menschen mit chronischer Nierenkrankheit. Die Tabelle enthält keine roten oder grünen Verbots- und Freigabegrenzen.
+
+## Abgenommene Lehrfälle und Geltungsbereich
 
 | Thema | Aussage im Atlas | Begründung und Grenze |
 |---|---|---|
