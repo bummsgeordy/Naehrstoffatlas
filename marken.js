@@ -32,6 +32,7 @@ function comparisonExtras(i,rs){
 }
 const preference=i=>i===4&&authorApplies()?{a:'J',t:'opinion',x:1.2*p.kg,k:'jan'}:null
 function colorKey(o){
+ if(o.a==='N'&&o.r?.id==='b2')return agencies.N
  return o.extra||o.a==='J'?extraNames[o.a]:agencies[o.a]
 }
 const glyph=o=>o.a==='J'?thumb:colorKey(o)[1]
@@ -41,10 +42,10 @@ function extraDialog(i,key){
  if(!o)return
  if(o.a==='Y'){showDialog('<h2>US-Ernährungsleitlinie 2025–2030</h2><p>1,2–1,6 g/kg × '+fmt(p.kg,3)+' kg = '+markText(o,4)+' pro Tag. Der Bereich ist an den Energiebedarf anzupassen.</p>'+cite('dgaProtein')+proteinVoice());return}
  const {r,formula}=o
- showDialog(`<div class="overline">Weitere Empfehlungen · ${systemName(r.a)}</div><h2>${name(i)} · ${markText(o,i)}</h2>
+ showDialog(`<div class="overline">Weitere Empfehlungen · ${i===9&&r.a==='N'?'IOM · ':''}${systemName(r.a)}</div><h2>${name(i)} · ${markText(o,i)}</h2>
  <p>${cellNote(r)} · ${r.at}</p><p>${formula||cellText(r)}${formula?' = '+markText(o,i):''}</p>
  <p>${o.noMark?'Die Bezugsgröße unterscheidet sich. Deshalb steht dieser Wert getrennt neben der Skala.':'Diese zusätzliche Marke dient dem Vergleich. Die Hauptquelle der Auswertung bleibt unverändert.'}</p>
- <p>${cellSource(r)}</p>${atlasRows[i]?jump('vergleich-'+atlasRows[i],'Sechs Referenzwerke im Detail →','btn'):''}`)
+ <p>${cellSource(r)}${i===9&&r.a==='N'?' · '+cite('b2Iom'):''}</p>${atlasRows[i]?jump('vergleich-'+atlasRows[i],'Sechs Referenzwerke im Detail →','btn'):''}`)
 }
 function compactGoal(i,o,old){
  const [agency,,color]=colorKey(o)
@@ -52,7 +53,7 @@ function compactGoal(i,o,old){
  const shown=i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,4):markText(o,i)
  const action=own?'data-opinion="1"':o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
  const details=own?'Persönliche Orientierung · Jan Engert':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
- return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${context})</span></button>`
+ return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${o.t==='group'?`<span class="groupContext">${context}</span>`:context})</span></button>`
 }
 // Markierungen derselben Zahl teilen sich eine Linie. Bereiche haben eigene Spuren.
 function plotGuides(marks,max){

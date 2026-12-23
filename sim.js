@@ -78,7 +78,7 @@ function stepsUI(){
 const originalList=()=>totals().map(([id,g])=>{
  const found=altered().find(([k])=>id===k)
  return `<div class="originalFood"><button type="button" class="none" data-original="${id}" ${!found?'disabled':''}>${food[id][0]}<small>${portion(g)}${!found?' · entfällt vorläufig':Math.abs(found[1]-g)>1e-8?' → '+portion(found[1]):''}</small></button>
- <button type="button" class="minusFood" aria-label="${food[id][0]} entfernen" data-minus="${id}" ${!found?'disabled':''}>−</button></div>`
+ ${removeFoodButton(id,null,!found)}</div>`
 }).join('')
 function proposals(){
  if(special())return '<p class="hint note little">Nur Rechenbeispiele. Bei deinen Angaben gibt es hier keine persönlichen Vorschläge.</p>'
@@ -93,7 +93,7 @@ function changeText(s,b,i){
 function side(){
  const edit=sim&&sim.g>0,salt=edit&&isSalt(sim.to)
  return `<div class="spread"><h2>Was wäre, wenn …?</h2><button aria-label="Seitenbereich schließen" class="none" data-act="pane">${icon('close')}</button></div>
- <p class="small little">Kombiniere beliebig viele Lebensmittel. Erst „Übernehmen“ ändert deine Erfassung. Wenn du zur Erfassung wechselst, endet die Vorschau. ${week?'Mengen im Tagesmittel. Neue Lebensmittel kommen an jedem der sieben Tage hinzu. Tausch und Minus gelten für alle Vorkommen.':'Alle Mengen gelten für diesen Tag.'}</p>
+ <p class="small little">Kombiniere beliebig viele Lebensmittel. Erst „Übernehmen“ ändert deine Erfassung. Wenn du zur Erfassung wechselst, endet die Vorschau. ${week?'Mengen im Tagesmittel. Neue Lebensmittel kommen an jedem der sieben Tage hinzu. Tauschen oder Entfernen betrifft alle Vorkommen.':'Alle Mengen gelten für diesen Tag.'}</p>
  <div id="proposals">${proposals()}</div>
  <label for="simSearch" class="label">+ Lebensmittel suchen</label>
  <input id="simSearch" type="search" autocomplete="off" placeholder="Name oder BLS-Code" aria-controls="simHits">
@@ -103,7 +103,7 @@ function side(){
  ${sim.from?'<button class="none" data-act="swap">Anderes Lebensmittel einsetzen</button>':''}</div>`:''}
  <div id="stepList" aria-live="polite">${stepsUI()}</div>
  <details id="original" class="fold" open><summary>Angegebene Nahrungsmittel (${totals().length})</summary>
- <p class="small">Name zum Ändern antippen. Mit − siehst du die Wirkung ohne dieses Lebensmittel. ${week?'Die Erfassung zeigt danach die geänderten Tagesmengen.':''}</p>
+ <p class="small">Tippe zum Ändern auf den Namen. Der Papierkorb entfernt das Lebensmittel zunächst nur aus der Vorschau. ${week?'Die Erfassung zeigt danach die geänderten Tagesmengen.':''}</p>
  <div id="originalRows" class="small">${originalList()}</div></details>`
 }
 function simSearch(limit=8){
@@ -170,9 +170,9 @@ function previewClick(d){
   if($('simSearch').dataset.swap)tryAction({...sim,to:k,g:isSalt(k)?1:sim.g},true)
   else tryAction({from:0,to:k,g:isSalt(k)?1:sizeHint[k]?.[1]||100})
  }
- if('original'in d||'minus'in d){
-  const id=+(d.original??d.minus),row=altered().find(([k])=>k===id)
-  if(row)tryAction({from:id,to:id,g:d.minus?0:row[1]})
+ if('original'in d||'previewRemove'in d){
+  const id=+(d.original??d.previewRemove),row=altered().find(([k])=>k===id)
+  if(row)tryAction({from:id,to:id,g:'previewRemove'in d?0:row[1]})
  }
  if(d.act==='backstep'){sim=stack.pop()||null;resetPreview()}
  if(d.act==='undo'){stack=[];sim=null;resetPreview('Vorschau verworfen.')}

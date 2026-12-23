@@ -19,7 +19,7 @@
 .sectionLinks,.shortcuts,.entryTabs,.entryOptions,.benchActions,.topicLinks{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
 .sectionLinks{gap:.3rem 1.1rem;padding:.2rem 0 .4rem;border-bottom:1px solid var(--line)}
 .sectionLinks .none{font-size:.85rem;color:var(--green);font-weight:500;min-height:1.75rem}
-#bars .group{margin:1rem 0 0;padding:0}
+#bars section.group{margin:1rem 0 0;padding:0}
 #bars .group h2{margin:.5rem 0 .2rem;font-size:1.23rem;letter-spacing:-.02em}
 #bars .rowhead,#bars .row>summary{grid-template-columns:.75rem minmax(0,1.02fr) minmax(0,.66fr) minmax(0,1.75fr) minmax(0,1.95fr);column-gap:.7rem;align-items:center}
 #bars .rowhead{padding:.22rem .2rem;font-size:.8rem}
@@ -142,6 +142,7 @@
  .mapBranches:before,.mapBranch:before{display:none}
 }
 @media(max-width:740px){
+ .head{padding-top:.28rem;row-gap:.14rem}
  #nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 .8rem}
  #nav a{padding:.36rem 0;font-size:.86rem}
  .overview .workbar #paneButton{margin-bottom:.55rem}

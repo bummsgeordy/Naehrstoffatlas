@@ -1,6 +1,10 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 341 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 345 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Jod und IOM bei Vitamin B2
+
+Bei Änderungen der Jodreferenzen, der Vorgaben für die Anreicherung oder der BLS-Daten [J01–J05](Jod.md) und T-JOD gemeinsam kontrollieren. Die Produktwerte und die zulässige Anreicherung sind getrennte Größen. Bei neuen US-amerikanischen oder kanadischen Referenzen [L11](Folat-und-B2.md#vitamin-b2) mit allen vier Erwachsenengruppen und den Materia-Zuordnungen in der Analyse und im Wochenbeispiel abgleichen.
 
 ## Folsäure bei Kinderwunsch
 
@@ -12,7 +16,7 @@ Die [DDG-Ausgabe 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 er
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die acht Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die neun Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

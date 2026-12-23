@@ -920,10 +920,33 @@
    }
  })
  check('T-BZWEI',()=>{
-   for(const sex of [0,1])for(const age of [19,40,50,51,65,95]){
-    const {marks}=weeklyAmounts(9,1,1,age,sex)
+   const original=csvRows()
+   for(const sex of [0,1])for(const age of [19,30,31,40,50,51,65,70,71,95]){
+    const {marks,end}=weeklyAmounts(9,1,1,age,sex)
+    const withIom=weeklyAmounts(9,1,1,age,sex,true)
     assert.deepEqual(marks.map(o=>o.x),[age<51?sex?1.4:1.1:sex?1.3:1,1.6])
+    assert.deepEqual(withIom.marks.slice(0,2),marks)
+    assert.deepEqual(withIom.marks.map(o=>o.a),['D','E','N'])
+    const iom=withIom.marks[2],lines=referenceMarks(withIom.marks,2.4)
+    assert.equal(iom.x,sex?1.3:1.1)
+    assert.equal(iom.t,'rda')
+    assert.equal(lines.match(/class="rmark /g).length,marks[0].x===iom.x?2:3)
+    assert.match(lines,/■/)
+    close(withIom.end.t[9],end.t[9])
    }
+   assert.doesNotMatch(weeklyRead(9,1,0,40,0),/IOM/)
+   const third=weeklyRead(9,1,0,40,0,true)
+   assert.match(third,/IOM.*teilen sich hier eine Linie.*zwischen den Empfehlungen/s)
+   assert.ok(third.includes(src.b2Iom[1])&&third.includes(materiaIndex.urls[weeklyAmounts(9,1,0,40,0,true).marks[2].cell.src]))
+   assert.match(weeklyRead(9,1,2,51,0,true),/Teilsumme.*Beitrag des Drinks offen.*IOM/s)
+   assert.match(comparisonRead('b2',0,true),/IOM/)
+   const row=()=>nutrient(9,sum(),sum())
+   assert.doesNotMatch(row(),/data-ref="int_N"/)
+   moreRows.add(9)
+   assert.equal(row().match(/data-ref="int_N"/g).length,1)
+   assert.match(row(),/\(IOM\)/)
+   moreRows.clear()
+   assert.deepEqual(csvRows(),original)
    for(let j=0;j<3;j++){
     const {start,end}=weeklyAmounts(9,j,1,40,0)
     close(start.t[9],[1.5256264285714283,1.274957142857143,1.2877][j])
@@ -947,10 +970,51 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,8)
-   for(const path of ['beispiel-b2','beispiel-folat']){
+   assert.equal(lessonLinks().length,9)
+   for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
+   }
+ })
+ check('T-JOD',()=>{
+   assert.equal(catalog.fields[37-3],'ID')
+   const original=csvRows(),page=iodineDemo()
+   assert.match(page,/150 g pochierter Kabeljau.*≈ 312\sµg.*≈ 45\sµg.*600 µg/s)
+   assert.ok(page.includes('Jodsalz')&&page.includes('15–25 µg'))
+   for(const key of ['iod','iodEF','iodFAQ','iodSalt','bls'])assert.ok(page.includes(src[key][1]),key)
+   for(const block of [riboDemo(),faq('iodine'),sitemap(),sources(),comparisonRead('iodine',0,false),nutrient(37,sum(),sum())])assert.ok(block.includes('#beispiel-jod'),'Einstieg Jod')
+   assert.ok(knowledgeDetail('iodine').includes(src.iodEF[1]))
+   for(let plan=0;plan<3;plan++)for(const grams of [0,1,2])for(const fortified of [false,true]){
+    const {plain,iodized,change,breakfast,marks}=iodineWeek(plan,grams,fortified)
+    const baseline=[37.93995689285714,34.489956892857144,31.83984546428572][plan]+(fortified?51.062025:0)
+    close(breakfast.t[37],fortified?56.25:5.187975)
+    assert.equal(breakfast.items.length,7)
+    close(plain.totals.t[37],baseline+.11*grams)
+    close(iodized.totals.t[37],baseline+20.2*grams)
+    close(change,20.09*grams)
+    close(iodized.totals.t[37]-plain.totals.t[37],change)
+    for(const i of [28,40])close(plain.totals.t[i],iodized.totals.t[i])
+    assert.equal(plain.totals.gaps[37].size,plan===0?2:1)
+    assert.deepEqual(plain.totals.gaps[37],iodized.totals.gaps[37])
+    assert.deepEqual(marks.map(o=>[o.a,o.t,o.x]),[['D','point',150],['E','ai',150]])
+    const lines=referenceMarks(marks,200)
+    assert.equal(lines.match(/class="rmark /g).length,1)
+    assert.match(lines,/75%.*●.*◆/)
+    const read=iodineReading(plan,grams,fortified)
+    assert.equal(read.match(/· Teilsumme/g).length,2)
+    assert.match(read,/Vollkornnudeln.*kein persönlicher Fehlbetrag/)
+    assert.equal(read.includes('Hähnchenbrustfilet'),plan===0)
+    assert.match(read,grams===0?/Ohne Würzsalz sind beide Varianten gleich/:grams===1?/≈ 20\sµg mehr Jod/:/≈ 40\sµg mehr Jod/)
+    assert.doesNotMatch(read,/undefined|NaN|Infinity|<select/)
+   }
+   assert.deepEqual(csvRows(),original)
+   for(const stage of [1,2]){
+    p={...defaults(),stage}
+    manual=true;manualDraft={37:'150'}
+    const saved=csvRows()
+    assert.deepEqual(refs(37),[])
+    assert.equal(iodineDemo(),page)
+    assert.deepEqual(csvRows(),saved)
    }
  })
  check('T-SIM',()=>{
@@ -967,10 +1031,16 @@
    }
    const original=hash(),nut=foodId('H130100')
    assert.match(side(),/id="proposals".*id="simSearch".*id="original" class="fold" open.*Angegebene Nahrungsmittel/s)
+   const previewButton=originalList().match(/<button [^>]+data-preview-remove="38147".*?<\/button>/)[0]
+   assert.ok(previewButton.includes(icon('trash'))&&previewButton.includes('Apfel aus der Vorschau entfernen'))
+   assert.doesNotMatch(previewButton,/disabled|data-remove=|>−</)
+   assert.match(foodTable(),/data-remove="\d+" aria-label="Apfel aus der Erfassung entfernen, Zeile \d+"[^>]*><svg/)
+   assert.ok(foodTable().includes(icon('trash')))
    stack=[{from:0,to:nut,g:30},{from:38136,to:38969,g:250}]
    sim={from:38147,to:38147,g:0}
    assert.equal(hash(),original)
    assert.match(side(),/Vorläufig · 3 Änderungen/)
+   assert.match(originalList(),/data-preview-remove="38147"[^>]+ disabled>/)
    assert.match(charts(),/moveTag.*[↑↓]/)
    assert.equal(csvRows()[0].length,7)
    same()

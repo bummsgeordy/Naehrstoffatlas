@@ -28,7 +28,20 @@
 .faqPage .proseBlock h3,.faqPage .kAnswers h3,.faqPage .kTry h3{font-size:1.2rem;font-weight:720;color:#162f32;letter-spacing:-.015em;line-height:1.34;margin:.3rem 0 .5rem}
 .tryPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0}
 .tryPair .kTry{margin:0;padding:1rem}
+/* Schmale Analyse. Die Skala bleibt unter den Symbolen, der Papierkorb hat ein eigenes großes Tippfeld. */
 @container bars (max-width:38rem){
+ #bars .group>h2{padding-bottom:.12rem}
+ #bars .row>summary{grid-template-areas:'arrow nm amt' 'track track track' 'goal goal goal';padding:.42rem .12rem .28rem;row-gap:.1rem;column-gap:.38rem}
+ #bars .row>summary>.tracks{margin:1.04rem .55rem 1.15rem}
+ #bars .row>summary>.tracks:has(.rmark.second){margin-bottom:1.98rem}
+ #bars .row>summary>.tracks:has(.opinion){margin-top:1.45rem}
+ #bars .row>summary>.tracks:not(:has(.rmark)){margin-top:.55rem}
+ #bars .row>summary>.tracks:empty{display:none}
+ #bars .row .goal{gap:0 .6rem;line-height:1.2}
+ #bars .row .goal button.refline,#bars .row .goal .expandRefs,#bars .row .goal .vitLimit{min-height:max(32px,2rem);padding-block:.16rem}
+ #bars .row .goal .expandRefs{gap:.23rem}
+ #bars .row .goal :is(.moreTerm,.groupContext){display:none}
+ #bars .row:not(.paired) .amt>small{display:inline-block;margin:0 0 0 .36rem}
  #bars .rowbody{padding-inline:.26rem}
  #bars .rowbody .data{grid-template-columns:minmax(0,1fr) auto}
  .data .scaled{grid-column:1/-1;grid-row:2}
@@ -52,11 +65,13 @@
 .added{color:var(--try);font-weight:550}
 #panel .fold{margin-top:1rem}
 #panel .fold summary{font-weight:650;line-height:1.32}
-.originalFood{display:grid;grid-template-columns:1fr 2.45rem;border-bottom:1px solid var(--line);align-items:center;gap:.45rem;padding:.25rem 0}
-.originalFood button.none{text-align:left;overflow-wrap:anywhere;display:block;padding:.36rem 0;color:var(--navy)}
-.originalFood button:disabled{opacity:.55}
-.minusFood{color:var(--try);border-radius:50%;font-weight:650;font-size:1.24rem;background:white;border:1px solid #96bfbf;height:2.4rem;line-height:1}
-.minusFood:enabled:hover{background:#d6eeeb}
+.originalFood{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);align-items:center;gap:.45rem;padding:.14rem 0}
+.originalFood button.none{text-align:left;overflow-wrap:anywhere;display:block;padding:.2rem 0;min-height:44px;line-height:1.3;color:var(--navy)}
+.originalFood small{line-height:1.3}
+.originalFood button:disabled{opacity:.55;cursor:default}
+.removeFood{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;padding:0;line-height:1;color:var(--try);border-radius:.6rem;appearance:none}
+.removeFood svg.ico{display:block;width:21px;height:21px;pointer-events:none}
+.removeFood:enabled:is(:hover,:focus-visible,:active){background:#d6eeeb;color:var(--dark)}
 #panel .amount{gap:.4rem;text-align:left;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 #panel .amount input{flex-shrink:0;width:5.25rem}
 #panel .draft,#panel .editDraft,.overview .comparehead{
@@ -99,3 +114,11 @@
 .folDoses strong{display:block;color:var(--navy);font-size:1.16rem;line-height:1.32}
 .folDoses p{margin:.4rem 0 0;font-size:.94rem}
 .folPregnancy .detailLinks{margin:.5rem 0;padding:0}
+.weekDemo .weekIom{display:flex;align-items:center;gap:.5rem;margin:.75rem 0;color:var(--navy);font-weight:600;cursor:pointer}
+.weekIom input{flex:0 0 auto;accent-color:var(--green);width:1.15rem;height:1.15rem}
+.weekDemo .iomReading,.weekDemo .iodResult{padding:.75rem 1rem;margin:.8rem 0;border-left:.22rem solid var(--green);background:var(--fog);border-radius:.2rem .55rem .55rem .2rem}
+.weekDemo .iomReading{font-size:.94rem}
+.weekDemo .iodResult{font-size:1.09rem;font-weight:650;color:var(--navy)}
+.weekDemo #iodOutput .weekReading .spread{align-items:flex-start}
+.weekDemo #iodOutput .weekReading strong{font-variant-numeric:tabular-nums}
+.weekDemo #iodOutput .hint{font-size:.93rem}

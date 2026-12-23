@@ -29,7 +29,8 @@ function nutrient(i,s,base){
  const goals=selection.now.filter(o=>o.t!=='ul').map(o=>compactGoal(i,o,oldrefs.find(r=>r.k===o.k))).join('')
  const problem=(!s.manual||s.provided.has(i))&&all.some(o=>o.t==='lt'?v>=o.x:['max','ul'].includes(o.t)&&v>o.x)
  const status=scope(i)||(i===31?'körpereigene Produktion variabel':'')
- const extraControls=extrasCount?`<button type="button" class="expandRefs" data-more="${i}" aria-expanded="${expandedRefs}" aria-controls="more${i}">${expandedRefs?'Weniger Empfehlungen':'Weitere Empfehlungen ('+extrasCount+')'}</button>`:''
+ const moreLabel=expandedRefs?'Weniger Empfehlungen':'Weitere Empfehlungen ('+extrasCount+')'
+ const extraControls=extrasCount?`<button type="button" class="expandRefs" data-more="${i}" aria-expanded="${expandedRefs}" aria-controls="more${i}" aria-label="${moreLabel}"><span>${expandedRefs?'Weniger':'Weitere'}<span class="moreTerm"> Empfehlungen</span>${expandedRefs?'':' ('+extrasCount+')'}</span></button>`:''
  const goalLinks=`<span class="goal">${goals||(reason?'<small>'+reason+'</small>':'Offen')}${personal?compactGoal(i,personal):''}<span id="more${i}" class="moreTargets" ${expandedRefs?'':'hidden'}>${expandedRefs?extras.map(o=>compactGoal(i,o)).join(''):''}</span>
  ${problem?'<small class="amber">'+(i===28&&v<=6&&!p.diabetes?'WHO · unter 5 g · ':'')+'Grenze beachten</small>':''}
  ${extraControls}${safetyLine}</span>`
@@ -41,7 +42,7 @@ function nutrient(i,s,base){
  ${i===28&&(miss||sim&&prevMiss)?'<p class="small">Der BLS berechnet Salz aus Natrium. Wenn für Natrium keine Menge vorliegt, bleibt auch der Salzbeitrag offen.</p>':''}
  <div class="detailLinks">
  ${i===4&&!special()?jump('protein','Protein im Nährstoffatlas · Grundlagen'):i===10&&!special()?jump('calcium','Calcium im Glas'):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
- ${i===29?jump(...folPregnancyRoute):''}
+ ${i===29?jump(...folPregnancyRoute):i===37?iodineLink():''}
  ${priority.includes(i)?`<button class="none" data-lesson="${i}">Beispiel ausprobieren</button>`:''}
  ${atlasRows[i]&&!unavailable()&&all.length?jump('vergleich-'+atlasRows[i],'Internationaler Vergleich · 40 Jahre'):''}
  ${knowledgeLink(i===3?'energy':atlasRows[i],'Nutzen und Risiken')}

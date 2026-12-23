@@ -105,7 +105,7 @@ function knowledgeDetail(id){
  ${knowledgeReading([...new Set([...t.refs,...(product?[11,10]:[])])],'Belege und Bezugsgrößen')}</section>
  ${knowledgeLimits()}
  ${Object.hasOwn(supplementExamples,id)?supplementExample(id):''}
- <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
+ <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
  <h2 class="gap">Fünf Fragen zu ${t.title}</h2>${knowledgeAnswers(t.answers)}
  ${knowledgeCases(id)}
  <div class="links top">${knowledgeLink('praeparate','Präparate und Wechselwirkungen','btn')}${knowledgeLink('','Alle Themen','btn')}</div>`

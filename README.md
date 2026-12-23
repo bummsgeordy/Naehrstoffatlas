@@ -2,13 +2,13 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.9.2 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md) und [Folat-Grundlagen](docs/Folat-und-B2.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.9.3 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md) und [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
-[Abgleich mit dem veröffentlichten Foodie](docs/Materia-Abgleich.md) · [Folat und Vitamin B2](docs/Folat-und-B2.md) · [Prüfbuch](docs/Pruefstand.md).
+[Abgleich mit dem veröffentlichten Foodie](docs/Materia-Abgleich.md) · [Folat und Vitamin B2](docs/Folat-und-B2.md) · [Jod und Jodsalz](docs/Jod.md) · [Prüfbuch](docs/Pruefstand.md).
 
 **[Folsäure bei Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch)** · Die allgemeine Empfehlung zur Vorbeugung steht getrennt von den Referenzwerten für die Folatzufuhr. Die persönliche Auswertung bleibt bei Schwangerschaft und Stillzeit auf die Zufuhr beschränkt.
 
-**Ausprobieren** · Bei [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) „Nur Möhren“ wählen und danach die Einnahmezeit der Folsäure wechseln. Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) den Anteil des Frühstücksdrinks am Tagesmittel vergleichen, zwischen 50 und 51 Jahren wechseln und den Reisdrink wählen. Beide Beispiele lassen die eigene Erfassung unverändert.
+**Ausprobieren** · Bei [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) „Nur Möhren“ wählen und danach die Einnahmezeit der Folsäure wechseln. Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) das IOM hinzuschalten, zwischen 50 und 51 Jahren wechseln und den Reisdrink wählen. Bei [Jod](https://naehrstoffatlas.engert.me/#beispiel-jod) dieselbe Menge Würzsalz mit und ohne Jodzusatz vergleichen und den Haferdrink wechseln. Die eigene Erfassung bleibt unverändert.
 
 [Seitenübersicht](https://naehrstoffatlas.engert.me/#sitemap) · [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) · [App-Werte eingeben](https://naehrstoffatlas.engert.me/#naehrwerte) · [38 Analysezeilen](https://naehrstoffatlas.engert.me/#analyse) · [Deutschland im Vergleich](https://naehrstoffatlas.engert.me/#deutschland)
 
@@ -30,7 +30,7 @@ python3 build.py --test --quellen
 
 Danach die erzeugte `index.html` im Browser öffnen. Die gespeicherte Datei enthält alle für die Analyse benötigten Daten. Der Build benötigt keine Paketinstallation und keine Internetverbindung. Ausgehende Links öffnen externe Seiten erst nach Auswahl.
 
-**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel rund 81 g Protein, im Export 80,7 g. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Acht Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
+**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel rund 81 g Protein, im Export 80,7 g. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Neun Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
 
 Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die früheren Hinweise B1 bis B3 sind jetzt verpflichtende Tests. Sie prüfen den Schutz des Proteinvergleichs, unsichere Salzwerte und die Fundstelle für Vitamin D. Die medizinischen Referenzmengen sind unverändert.
 
@@ -54,7 +54,7 @@ Die Skala zeigt je Zeile den Endwert mit Einheit. „≈“ kennzeichnet geschä
 
 **Vitamin B12 ausprobieren** · Wechsle im [veganen Wochenplan](https://naehrstoffatlas.engert.me/#beispiel-b12) von 250 g Haferdrink ohne Zusatz zu 250 g angereichertem Haferdrink. Die bekannte Menge steigt von 0,76 auf 2,89 µg pro Tag. Warum bleibt es eine Teilsumme? Öffne „Wie wurde gerechnet?“ und vergleiche Montag und Dienstag. In der Erfassung lässt sich der B12-Gehalt von Pflanzendrinks je Zeile korrigieren.
 
-Gehe zu „Analyse“ und öffne „Acht Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
+Gehe zu „Analyse“ und öffne „Neun Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
 
 Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Der Daumen kennzeichnet die persönliche Proteinempfehlung von Jan Engert. Sie ändert weder die Hauptreferenz noch die Bewertung. Im Eisenbeispiel lässt sich das IOM zuschalten.
 
@@ -65,7 +65,7 @@ Die Kombination Nierenkrankheit und Sarkopenie führt zu einer vorsichtigen Warn
 ## Weitere Tests
 
 1. Gehe direkt zur Analyse des vegetarischen Beispiels. Vergleiche Protein, Vitamin B12 und Kochsalz über die Quellenleiste. Öffne bei Vitamin D die Erklärung zur Sicherheitsgrenze.
-2. Öffne „Änderung ausprobieren“. Kombiniere einen Drinktausch mit einer Suche nach H130100 und entferne den Apfel über das Minus. Prüfe Richtung und Teilsummen. Verwirf die Vorschau oder übernimm alle Schritte in die Erfassung. Neue Einträge tragen „manuell hinzugefügt“. Bei einer Woche gilt ein Zusatz täglich, eine Mengenänderung verteilt sich proportional auf die bisherigen Portionen. Zurück zur Erfassung verwirft nicht übernommene Schritte. Ein Neuladen löscht alle Eingaben.
+2. Öffne „Änderung ausprobieren“. Kombiniere einen Drinktausch mit einer Suche nach H130100 und entferne den Apfel über den Papierkorb. Prüfe Richtung und Teilsummen. Verwirf die Vorschau oder übernimm alle Schritte in die Erfassung. Neue Einträge tragen „manuell hinzugefügt“. Bei einer Woche gilt ein Zusatz täglich, eine Mengenänderung verteilt sich proportional auf die bisherigen Portionen. Zurück zur Erfassung verwirft nicht übernommene Schritte. Ein Neuladen löscht alle Eingaben.
 3. Wähle in der Erfassung Typ-2-Diabetes und gehe wieder zur Analyse. Vergleiche bei den Ballaststoffen die Tagesmenge der EASD, die energieabhängige Mindestmenge der ADA und den Beratungswert der DDG. Öffne den DDG-Überblick und suche zum Beispiel nach „Metformin“. Die Zusammenfassungen verwenden das Original 2025. Für 2026 steht nur der geprüfte Änderungshinweis im Atlas.
 4. Über einen Lebensmittelnamen öffnest du die 34 Vorschläge und die Suche. Teste „Papaya“ und öffne „Daten“. Die 138 Komponenten gehören zur Lebensmitteldatenbank. Die Analyse zeigt eine Auswahl. Stückgewichte sind veränderbare Beispiele.
 5. Die Rechnerkomponente lässt sich separat unter materia/beispiel.html ausprobieren. Sie verwendet dieselben Dateien wie der Atlas. Die Seite ist ein Einbaubeispiel für gesunde Erwachsene, kein Bestandteil des öffentlichen Foodie.
@@ -85,7 +85,7 @@ Das Verzeichnis materia ist die lokale Bibliothek. Das Manifest enthält die gen
 
 Für Lebensmittel bietet [Materia](materia/README.md) die Abfrage `BLSIndex(BLS, quick).component(code, field)`. Sie trennt den Originalwert, die Menge für die Berechnung und den Messstatus. Wenn Natrium im BLS keine Zahl hat, bleibt der daraus berechnete Salzbeitrag offen. Das betrifft 43 von 7.140 Einträgen. Der Atlas zeigt bei teilweise bekannten Mengen „Teilsumme“ und bei vollständig fehlenden Mengen „offen“. Die originale BLS-Zeile bleibt im Lebensmitteldialog einsehbar.
 
-Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet die beiden historischen Eingabeformate ab. `Materia.form` und `Materia.result` sind die lokale Darstellung für den Atlas. Die eigenständige Beispielseite verwendet dieselbe Darstellung. `materiaRules` liefert die Prototyp-Regeln für das Atlasprofil. Klinische Modellgrenzen stehen im [Prüfbuch](docs/Pruefstand.md).
+Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet die beiden historischen Eingabeformate ab. `Materia.form` und `Materia.result` sind die lokale Darstellung für den Atlas. Die eigenständige Beispielseite verwendet dieselbe Darstellung. `materiaRules` liefert die Prototyp-Regeln für das Atlasprofil. Klinische Modellgrenzen stehen im [Jod und Jodsalz](docs/Jod.md) · [Prüfbuch](docs/Pruefstand.md).
 
 ## Projektgrenzen
 

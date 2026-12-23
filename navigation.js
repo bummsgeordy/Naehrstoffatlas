@@ -1,5 +1,5 @@
 // Öffentliche Navigation. Kein individuelles Profil in URLs, Themen und Links aus den Fachverzeichnissen.
-const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2']])
+const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz']])
 const inlineLinks=items=>items.map(([id,label])=>jump(id,label)).join('')
 const compareGroups=['Makronährstoffe und Wasser','Vitamine und Cholin','Salz und Mineralstoffe','Spurenelemente']
 const referenceMenu=(current='')=>compareGroups.map((label,j)=>`<div><h3>${label}</h3><div class="topicLinks">${Object.entries(materiaIndex.rows).filter(([,r])=>r.section===j).map(([id,r])=>`<a href="#vergleich-${id}" ${id===current?'aria-current="true"':''}>${r.label}</a>`).join('')}</div></div>`).join('')
@@ -20,7 +20,7 @@ function faq(topic=''){
  <section class="faqArea" id="faqSupplements">${faqSections()}${knowledgeSupplementPage().replace('<h1>','<h2>').replace('</h1>','</h2>')}</section>
  <div class="shortcuts">${inlineLinks([['fragen','Zu den Fragen'],['wissen','Zum Themenverzeichnis'],['sitemap','Seitenübersicht']])}</div></article>`
 }
-const sourceIndex=()=>`<section class="directory"><h2>Acht Beispiele zum Ausprobieren</h2><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
+const sourceIndex=()=>`<section class="directory"><h2>Neun Beispiele zum Ausprobieren</h2><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
  <h2>Empfehlungen und Leitlinien</h2><div class="topicLinks">${inlineLinks([['vergleich','Internationaler Vergleich'],['ddg','Typ-2-Diabetes · DDG'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,['deutschland','Verzehr in Deutschland'],['evidenz','Evidenz · Wie viele Fragen lassen sich beantworten?']])}<button type="button" class="none" data-method="all">Marken und Datenqualität</button></div></section>`
 function sitemap(){
  const branch=(title,links)=>`<section class="mapBranch"><h2>${title}</h2><div class="mapLinks">${inlineLinks(links)}</div></section>`

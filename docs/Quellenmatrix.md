@@ -1,15 +1,15 @@
-# Quellenmatrix für die acht Lehrfälle
+# Quellenmatrix für die neun Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.2 · Vitamin B12 und Folat-Grundlagen abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.3 · Vitamin B12, Folat- und B2-Grundlagen abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
-[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
+[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Jod](Jod.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M9** ergänzt M8 (L01 bis L10) um K01 bis K05 zur Folsäure bei Kinderwunsch und Schwangerschaft. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
-- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md) und des [Folatbeispiels für Erwachsene](Folat-und-B2.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M10** ergänzt M9 (K01 bis K05 zur Folsäure) um L11 zum IOM und J01 bis J05 zu Jod. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md) und der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
@@ -245,7 +245,7 @@ Erstabgleich am 23.12.2026. Gesunde Erwachsene in der jeweiligen Bezugsgruppe. D
 
 ## Lehrbeispiele, Einordnung hoher Mengen und Vorschau in 0.9.1
 
-Prüfung am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Das Folatbeispiel einschließlich Umrechnung und Abgrenzung der Obergrenze (L01–L03) hat Jan Engert am 23.12.2026 abgenommen. Vitamin B2 bleibt offen. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
+Prüfung am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Das Folatbeispiel einschließlich Umrechnung und Abgrenzung der Obergrenze (L01–L03) hat Jan Engert am 23.12.2026 abgenommen. Die B2-Grundlagen (L04 und L05) hat er im Stand 0.9.2 abgenommen. Die zusätzliche IOM-Perspektive (L11) bleibt zur Durchsicht. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
 
 | ID | Fundstelle | Zuordnung und Prüfung |
 |---|---|---|
@@ -271,3 +271,16 @@ Gezielter Quellenabgleich am 23.12.2026. Die [Ergänzung](Folat-und-B2.md) zeigt
 | K03 | [DGE/ÖGE, Schwangerschaft und Fußnote c](https://www.dge.de/wissenschaft/referenzwerte/folat/) · [EFSA 2014, Summary, Pregnancy](https://www.efsa.europa.eu/en/efsajournal/pub/3893) | Referenz für Folat in der gesamten Schwangerschaft 550 µg FÄ pro Tag (Empfehlung) bzw. 600 µg DFE pro Tag (AI). Keine Tablettendosen und keine Restmengenrechnung. T-KINDERWUNSCH · T-FOLAT |
 | K04 | [DGE, FAQ 10](https://www.dge.de/gesunde-ernaehrung/faq/folat/) | Bei vorausgegangenem Neuralrohrdefekt Dosis frühzeitig ärztlich klären. Der Atlas zeigt weder eine Hochdosis noch eine individuelle Zielmarke. T-KINDERWUNSCH |
 | K05 | [BfR 22.02.2024, S. 2, Tab. 1 und S. 9](https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-folsaeure-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=2) | Der vorsorgliche allgemeine Höchstmengenvorschlag von 200 µg je Tagesportion eines Produkts ist von der gezielten Prävention zu unterscheiden. Zur Dosierung und zum späten Beginn siehe K01/K02. T-KINDERWUNSCH · T-WISSEN |
+
+## Vitamin B2 und Jod in 0.9.3
+
+Gezielter Quellenabgleich am 23.12.2026 für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Die [B2-Grundlagen](Folat-und-B2.md) sind abgenommen. Die ergänzende IOM-Perspektive und der neue [Jodvergleich](Jod.md) stehen zur Durchsicht. Die Lebensmittelbeispiele prüfen weder die Versorgung einzelner Personen noch einen Bevölkerungsdurchschnitt.
+
+| ID | Fundstelle | Zuordnung und Prüfung |
+|---|---|---|
+| L11 | [IOM, DRIs, Riboflavin, S. 6](https://www.nationalacademies.org/cdn/materials/9fb9fae3-aa7a-4523-b898-888fe844b2dc#page=6) · [Health Canada, Tabelle 2](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html) | RDA ab 19 Jahren weiblich 1,1 mg, männlich 1,3 mg täglich. Gleiche Werte in allen vier erwachsenen Altersgruppen. Auf Wunsch als dritte Perspektive aus Materia, keine Energieanpassung. T-BZWEI · T-MARKEN |
+| J01 | [DGE/ÖGE, Tabelle Jod 2025](https://www.dge.de/wissenschaft/referenzwerte/jod/) · [DGE, FAQ 2 und 3](https://www.dge.de/gesunde-ernaehrung/faq/jod/) | Empfohlene Zufuhr 150 µg täglich aus Radiojod- und Bilanzstudien. Seit 2025 kein länderspezifischer Zuschlag. T-JOD |
+| J02 | [EFSA, DRV for iodine 2014, Abstract](https://www.efsa.europa.eu/en/efsajournal/pub/3660) | AI 150 µg täglich. Beobachtungen zu Schilddrüsenvergrößerungen bei Schulkindern auf Erwachsene übertragen. Eine Linie mit zwei Quellen, keine diagnostische Schwelle. T-JOD · T-MARKEN |
+| J03 | [BfR, Jodversorgung, Gehalt im Jodsalz](https://www.bfr.bund.de/fragen-und-antworten/thema/jodversorgung-in-deutschland-wieder-ruecklaeufig-tipps-fuer-eine-gute-jodversorgung/) | 15–25 mg je kg entsprechen 15–25 µg je g. Der Bereich erklärt die Produktunterschiede. Zum Vergleich der Salzportionen dient allein der BLS. T-JOD |
+| J04 | [BLS 4.0, MRI, Iodid ID](https://doi.org/10.25826/Data20251217-134202-0) · [Rechenweg und Codes](Jod.md) | Identische Menge Würzsalz, optional angereicherter Haferdrink auf beiden Seiten. Restliche Woche unverändert. Unbekannte Beiträge bleiben offen, die Salzdifferenz wird direkt berechnet. Fisch separat. T-JOD · T-BLS |
+| J05 | [DGE, FAQ Jod, Obergrenze und Algen](https://www.dge.de/gesunde-ernaehrung/faq/jod/) | 600 µg täglich für die langfristige Gesamtzufuhr bei Erwachsenen. Kein Ziel und keine Einzeldosis. Stark schwankende Gehalte bei Algen. T-JOD · T-SKALA · T-WISSEN |

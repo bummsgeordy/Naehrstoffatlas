@@ -1,6 +1,6 @@
 # Folat und Vitamin B2 im Wochenvergleich
 
-**23. Dezember 2026 · Atlas 0.9.2 · Folat-Grundlagen abgenommen · Vitamin B2 zur Durchsicht**
+**23. Dezember 2026 · Atlas 0.9.3 · Folat- und B2-Grundlagen abgenommen · IOM und Präventionsinformation zur Durchsicht**
 
 [Folat und Folsäure öffnen](https://naehrstoffatlas.engert.me/#beispiel-folat) · [Vitamin B2 öffnen](https://naehrstoffatlas.engert.me/#beispiel-b2). Beide verwenden dieselben sieben [Modelltage](../vorlage.html) wie Vitamin B12. Sie lesen kein persönliches Protokoll und ändern weder das Profil noch die CSV.
 
@@ -45,17 +45,26 @@ Die Empfehlungen erscheinen als Information. Die Schwangerschafts- und Stillzeit
 
 ## Vitamin B2
 
+Jan Engert hat den B2-Wochenvergleich im Stand 0.9.2 am 23.12.2026 fachlich abgenommen. Dies umfasst den Austausch des Frühstücksdrinks, die DGE/ÖGE- und EFSA-Referenzen sowie den Umgang mit fehlenden Angaben. Die ergänzende IOM-Perspektive in 0.9.3 wird getrennt beurteilt.
+
 **Austausch** · Je 250 g Haferdrink C660000 mit 0,0084 mg Riboflavin/100 g oder angereicherter Sojadrink H841400 mit 0,21 mg/100 g. Die Frühstücksportion trägt damit rund 0,02 bzw. 0,53 mg B2 bei. Im Tagesmittel steigt die Zufuhr um rund 0,5 mg. Gerechnet wird vor dem Runden. Im veganen Plan bleiben 200 g Sojadrink zum Abendessen unverändert. Sie zählen nur zur Tagesmenge, der ausgewiesene Frühstücksbeitrag berücksichtigt allein die 250 g am Morgen. Der [BLS](https://doi.org/10.25826/Data20251217-134202-0) liefert für Reisdrink C650000 keine quantifizierbare B2-Menge. Deshalb bleiben im vegetarischen Plan rund 1,3 mg als Teilsumme. Der gerundete Zahlenwert allein unterscheidet den offenen Fall nicht vom Ausgangsplan.
 
 **Referenzgruppe** · Bei gleichem Essen wechselt der [DGE/ÖGE-Tabellenwert](https://www.dge.de/wissenschaft/referenzwerte/riboflavin/) beim Übergang von 50 auf 51 Jahre. Weiblich von 1,1 auf 1,0 mg und männlich von 1,4 auf 1,3 mg täglich. Hintergrund ist der gruppentypische [Energiebedarf](https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/). Die [EFSA 2017](https://www.efsa.europa.eu/en/efsajournal/pub/4919) leitet aus dem deutlichen Anstieg der Riboflavinausscheidung in vier Interventionsstudien einen mittleren Bedarf von 1,3 mg und einen PRI von 1,6 mg für Erwachsene ab. Laut [EFSA, Abschnitt 2](https://www.efsa.europa.eu/en/efsajournal/pub/4919) reichen die Daten nicht für eine tolerierbare Obergrenze (UL). Daraus folgt keine Freigabe beliebiger Dosierungen.
 
+**IOM als dritte Perspektive** · Das [Institute of Medicine, Riboflavin, S. 6](https://www.nationalacademies.org/cdn/materials/9fb9fae3-aa7a-4523-b898-888fe844b2dc#page=6) nennt für gesunde Erwachsene ab 19 Jahren außerhalb von Schwangerschaft und Stillzeit eine empfohlene Tageszufuhr (RDA) von 1,1 mg für Frauen und 1,3 mg für Männer. Die [kanadische DRI-Tabelle 2](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html) bestätigt die Werte für alle vier Altersgruppen. Der Atlas holt sie aus derselben Materia-Tabelle wie die Analyse. Die individuelle Kalorienzufuhr skaliert diese Werte nicht.
+
+| Gruppe | DGE/ÖGE | EFSA | IOM | Gemeinsame Linie |
+|---|---:|---:|---:|---|
+| Frauen, 19–50 Jahre | 1,1 mg | 1,6 mg | 1,1 mg | DGE/ÖGE und IOM |
+| Frauen, ab 51 Jahren | 1,0 mg | 1,6 mg | 1,1 mg | keine |
+| Männer, 19–50 Jahre | 1,4 mg | 1,6 mg | 1,3 mg | keine |
+| Männer, ab 51 Jahren | 1,3 mg | 1,6 mg | 1,3 mg | DGE/ÖGE und IOM |
+
 ## Annahme oder Änderungsbedarf
 
 - **Kinderwunsch** · Sind die zwei Zeitfenster und die Abgrenzung von Präparatmenge und Folatäquivalenten eindeutig?
-- **Frühstück** · Wird der Unterschied zwischen der B2-Menge aus dem Drink und dem Tagesmittel klar?
-- **B2** · Macht der Wechsel auf 51 Jahre sichtbar, dass die Zufuhr und der EFSA-Wert gleich bleiben?
-- **Fehlender B2-Gehalt** · Wird die offene Menge beim Reisdrink ohne falsche Entwarnung verstanden, wenn beide gerundeten Mengen gleich aussehen?
+- **IOM bei Vitamin B2** · Ist beim Wechsel von 50 auf 51 Jahre verständlich, warum Kreis und Quadrat getrennt stehen oder sich eine Linie teilen?
 
 **Quellenstand vom 23.12.2026** · Gezielte Prüfung der Originaltabellen und Stellungnahmen zu Folatäquivalenten, Folsäure mit und ohne Mahlzeit, Obergrenzen und Riboflavin nach Alter. Bei neuen Referenzen, Änderungen der Definitionen oder einer neuen BLS-Ausgabe erneut prüfen.
 
-[Umsetzung](../folat-b2.js) · [Matrix L01–L05 und K01–K05](Quellenmatrix.md) · [Tests T-FOLAT, T-KINDERWUNSCH und T-BZWEI](../test-quellen.js). Die technische Gegenprobe gibt keine medizinische Empfehlung frei.
+[Umsetzung](../folat-b2.js) · [Matrix L01–L05, L11 und K01–K05](Quellenmatrix.md) · [Tests T-FOLAT, T-KINDERWUNSCH und T-BZWEI](../test-quellen.js). Die technische Gegenprobe gibt keine medizinische Empfehlung frei.

@@ -1,6 +1,6 @@
 # Welche Referenz gilt für wen?
 
-Stand 23. Dezember 2026 · Atlas 0.9.2 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 23. Dezember 2026 · Atlas 0.9.3 · Materia 0.8.0-local · fachliche Freigabe offen
 
 [Vergleich öffnen](https://naehrstoffatlas.engert.me/#vergleich) · [Eisen ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [Vitamin B12 prüfen](https://naehrstoffatlas.engert.me/#vergleich-b12)
 
@@ -45,7 +45,9 @@ Ergänzend erläutert der Atlas Präventionsziele der [WHO](https://www.who.int/
 | 3 · Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser | Welche altersabhängigen Angaben sind tatsächlich vergleichbar? | Lebensphase, Getränke und Wasser in Speisen, Präventionswerte und Salzäquivalente sind getrennt. |
 | 4 · Übrige Vitamine, Spurenelemente und Fettsäuren | Sind Form, Einheit, Bezugsgröße und BLS-Code kompatibel? | Freigabe je Kombination, mit dokumentiertem offenen Fall. Danach pflanzenbasierte Kost und weitere Zielgruppen in der vereinbarten Reihenfolge. |
 
-**Folat und Vitamin B2.** Die Wochenvergleiche für [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) und [B2](https://naehrstoffatlas.engert.me/#beispiel-b2) sind [dokumentiert](Folat-und-B2.md). Der Wochenvergleich und die Folsäureumrechnung für Erwachsene wurden am 23.12.2026 abgenommen. Die Durchsicht von B2 und der [neuen Information bei Kinderwunsch](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch) steht noch aus.
+**Folat und Vitamin B2.** Die Wochenvergleiche für [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) und [B2](https://naehrstoffatlas.engert.me/#beispiel-b2) sind [dokumentiert](Folat-und-B2.md). Die Folat- und B2-Grundlagen für Erwachsene wurden am 23.12.2026 abgenommen. Die Durchsicht der zusätzlichen IOM-Perspektive bei B2 und der [neuen Information bei Kinderwunsch](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch) steht noch aus.
+
+**Jod** · Beim [Salztausch](https://naehrstoffatlas.engert.me/#beispiel-jod) teilen DGE/ÖGE und EFSA den Wert von 150 µg täglich. Die Art und die Herleitung der Referenz unterscheiden sich. Bei gleicher Salzmenge lässt sich der Unterschied auch bei lückenhaften Lebensmittelwerten quantifizieren. [Rechenweg und Prüffragen](Jod.md). Danach folgen Zink mit unterschiedlicher Phytatzufuhr und die Datenlage zu Selen.
 
 **Interaktiver B12-Vergleich, fachlich abgenommen am 23.12.2026.** Im [sechsten Lehrbeispiel](https://naehrstoffatlas.engert.me/#beispiel-b12) lassen sich Frühstücksdrink und Menge variieren. Die Produktkorrektur in der Erfassung ist davon unabhängig. [Rechenwege und Prüffälle](Vitamin-B12.md).
 

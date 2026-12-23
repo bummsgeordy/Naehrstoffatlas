@@ -1,9 +1,22 @@
-# Prüfbuch · 0.9.2 · 23. Dezember 2026
+# Prüfbuch · 0.9.3 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
 - **[Vitamin B12](Vitamin-B12.md)** hat Jan Engert am 23.12.2026 fachlich abgenommen. Diese Entscheidung aktualisiert den offenen Stand aus dem Prüfprotokoll zu 0.8.6.
-- Jan Engert hat am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. B2 und die neue Präventionsinformation bleiben separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
+- Jan Engert hat am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. Die neue Präventionsinformation bleibt separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
+- Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive und [Jod](Jod.md) bleiben zur Durchsicht.
+
+## Vitamin B2 mit IOM und Jod in 0.9.3
+
+- 122 verknüpfte Matrixeinträge, 24 Testgruppen und 345 Quellenschlüssel. Materia 0.8.0-local mit acht Profilvergleichen und 7.140 Lebensmitteln. Das bestehende Foodie-Modul wurde nicht geändert.
+- **T-BZWEI** prüft beide Geschlechtsspalten mit zehn Alterswerten von 19 bis 95 Jahren, darunter die Übergänge der IOM-Gruppen, überlappende Symbole, die offene Teilsumme, Quellenlinks und die weitere Empfehlung in der Analyse.
+- **T-JOD** prüft 18 Kombinationen aus drei Wochen, drei Salzmengen und zwei Haferdrinks. Getrennte Kontrolle von Salz- und Natriummenge, Joddifferenz, Frühstücksbeitrag, fehlenden Lebensmitteldaten, Referenztypen und getrenntem Fischbeispiel. Bei Schwangerschaft und Stillzeit bleiben die persönlichen Marken gesperrt. Manuelle Einträge und CSV bleiben unverändert.
+- Ergänzender lokaler Test mit synthetischen Eingaben in jsdom über die Bedienelemente der gebauten Datei. 30 Bedienfolgen für Folat, 144 für B2 mit und ohne IOM und 18 für Jod.
+- Browser bei 1.208 und 320 CSS-Pixeln sowie 720 Pixeln mit 200 % Schriftgröße. Beide Beispiele ohne horizontales Überlaufen. IOM mit Leertaste zuschalten, Referenzgruppe wechseln, Jod per Tastatur öffnen, Würzsalz, Plan und Drink wechseln, Nachweise öffnen. IOM-Dialog der B2-Zeile bei 320 Pixeln geöffnet und mit Escape zum Ausgangsknopf zurückgekehrt.
+- **Mobile Analyse** · Vorher-Nachher-Vergleich mit den Touch-Regeln bei 402 × 690 CSS-Pixeln und dem unberührten vegetarischen Tagesbeispiel. Die zusammengeklappten Zusammenfassungen für Energie, Protein, Kohlenhydrate und Fett beanspruchen zusammen 606 statt 834 Pixel Höhe (rund 27 % weniger). Die EFSA-Raute sitzt wieder über der Linie. Zusätzliche Empfehlungen einzeln geöffnet, Gesamtansicht bei 402, 390, 375 und 320 Pixeln ohne horizontales Überlaufen. Einzelprüfung mit 200 % Grundschrift bei 720 Pixeln und Desktopkontrolle bei 1.208 Pixeln.
+- **Entfernen** · T-SIM prüft den gemeinsamen Papierkorb, die zugänglichen Namen und die Sperre nach dem vorläufigen Entfernen. Im Browser den Apfel aus der Vorschau entfernt, zurückgenommen, erneut entfernt und übernommen. Die Erfassung enthielt anschließend elf Lebensmittel. Direkte Entfernung der Haferflocken separat geprüft. In beiden Listen liegt das 21 × 21 Pixel große Symbol mittig im 44 × 44 Pixel großen Tippfeld.
+- Offen bleiben Bedienung mit Screenreader, reale Mobilgeräte sowie die fachlichen Freigaben der neuen Inhalte. Der Browsercheck nutzt simulierte Fensterbreiten und eine lokale Kopie mit vergrößerter Grundschrift.
+- SHA-256 der Offline-Datei `1ff5e2ee51f8f1f67222dff4eb4ebbfe3d273a7c9d20011a840c8cf22f6dfa4a`. Quellenexport `d287d3c93f25ceeae841d66ca3698b58bf37b294d77e3eded64264e370f89243`.
 
 ## Folsäure und Frühstücksdrink in 0.9.2
 

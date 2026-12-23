@@ -16,6 +16,9 @@ for(const [id,[titel,url]] of Object.entries(lessonSources)){
  const bereich=['folStart','folPreg','folBfr'].includes(id)?'Folsäure · Kinderwunsch und Schwangerschaft':id.startsWith('fol')?'Folat · Lehrbeispiel':'Vitamin B2 · Lehrbeispiel'
  register.set(id,{id,titel,url,zeilen:[bereich]})
 }
+for(const [id,[titel,url]] of Object.entries(iodineSources)){
+ register.set(id,{id,titel,url,zeilen:['Jod · Lehrbeispiel']})
+}
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
  if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})
 }

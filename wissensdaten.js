@@ -316,7 +316,7 @@ const knowledgeTopics={
  "iodine":{"title":"Jod","group":5,
   "answers":[
    {"grade":"Offen","text":"Dauerhaft zu wenig Jod kann die Schilddrüse vergrößern. Eine individuelle Schwelle in der Kost fehlt.","refs":[196,40]},
-   {"grade":"Moderat","text":"DGE/ÖGE und EFSA nennen 150 µg täglich. Einmal ist es eine empfohlene Zufuhr, einmal ein Schätzwert.","refs":[40,196]},
+   {"grade":"Moderat","text":"Für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit empfehlen DGE/ÖGE 150 µg Jod pro Tag. Die EFSA nennt dieselbe Menge als Schätzwert für eine angemessene Zufuhr.","refs":[40,221]},
    {"grade":"Moderat","text":"Wer Salz verwendet, kann mit Jodsalz zur Versorgung beitragen, ohne die Salzmenge zu erhöhen.","refs":[196,87]},
    {"grade":"Offen","text":"Bei normaler Schilddrüsenfunktion und ausreichender Versorgung ist kein Vorteil höherer Mengen gesichert.","refs":[196,87]},
    {"grade":"Moderat","text":"Der frühere deutsche Wert von 500 µg pro Tag steht noch in älteren Hinweisen. Laut BfR orientieren sich DGE und ÖGE seit 2025 an der europäischen Obergrenze von 600 µg für Erwachsene.","refs":[5,87,89]}],
@@ -903,5 +903,6 @@ const knowledgeSources={
  "217":{"label":"MedlinePlus · L-Tryptophan, Arzneimittelinteraktionen","url":"https://medlineplus.gov/druginfo/natural/326.html"},
  "218":{"label":"WHO · Eisenversorgung","url":"https://www.who.int/publications/i/item/9789240000124"},
  "219":{"label":"NICE · Vitamin B12","url":"https://www.nice.org.uk/guidance/ng239/chapter/Recommendations"},
- "220":{"label":"NIH · Vitamin D","url":"https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"}
+ "220":{"label":"NIH · Vitamin D","url":"https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"},
+ "221":{"label":"EFSA · Jod, Referenzwerte 2014","url":"https://www.efsa.europa.eu/en/efsajournal/pub/3660"}
 }

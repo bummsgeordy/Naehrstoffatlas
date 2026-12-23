@@ -968,6 +968,14 @@
       ]
     },
     {
+      "id": "b2Iom",
+      "titel": "IOM · Riboflavin, Referenztabelle S. 6",
+      "url": "https://www.nationalacademies.org/cdn/materials/9fb9fae3-aa7a-4523-b898-888fe844b2dc#page=6",
+      "zeilen": [
+        "Vitamin B2 · Lehrbeispiel"
+      ]
+    },
+    {
       "id": "b2Faq",
       "titel": "DGE · Riboflavin, Ableitung",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/",
@@ -981,6 +989,32 @@
       "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4919",
       "zeilen": [
         "Vitamin B2 · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "iodFAQ",
+      "titel": "DGE · Jod, Herleitung und Quellen",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/jod/",
+      "zeilen": [
+        "Jod · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "iodEF",
+      "titel": "EFSA · Jod, Referenzwerte 2014",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3660",
+      "zeilen": [
+        "Jod · Lehrbeispiel",
+        "FAQ · Nährstoffversorgung",
+        "Jod"
+      ]
+    },
+    {
+      "id": "iodSalt",
+      "titel": "BfR · Jodsalz in Deutschland",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/jodversorgung-in-deutschland-wieder-ruecklaeufig-tipps-fuer-eine-gute-jodversorgung/",
+      "zeilen": [
+        "Jod · Lehrbeispiel"
       ]
     },
     {
