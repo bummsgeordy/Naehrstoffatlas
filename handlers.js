@@ -6,13 +6,26 @@ document.addEventListener('click',event=>{
  if('bEdit'in d)b12Dialog(+d.bEdit)
  if('bSave'in d)b12Commit(+d.bSave)
  if(b.id==='compareExpand')updateComparison(true)
+ if(d.catalog)jumpWithin('compareIndex')
+ if(d.jumpGroup)jumpWithin(d.jumpGroup)
+ if(b.id==='allRows'){
+   const expand=!!document.querySelector('.row:not([open])')
+   document.querySelectorAll('.row').forEach(row=>row.open=expand)
+   remember();updateBulkLabel()
+ }
+ if(d.opinion){event.preventDefault();showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
+ if(d.extra){event.preventDefault();extraDialog(+d.extra,d.ref)}
  if(d.more){
   event.preventDefault()
-  const card=$('more'+d.more)
-  card.hidden=!card.hidden
-  b.setAttribute('aria-expanded',String(!card.hidden))
+  const i=+d.more,top=b.getBoundingClientRect().top
+  if(moreRows.has(i))moreRows.delete(i);else moreRows.add(i)
+  redraw()
+  const next=document.querySelector('[data-more="'+i+'"]')
+  next.focus({preventScroll:true})
+  const target=$('nut'+i).getBoundingClientRect().top
+  if(target<110)window.scrollBy(0,target-115)
+  else if(next.getBoundingClientRect().top>innerHeight-35)window.scrollBy(0,next.getBoundingClientRect().top-top)
  }
-
  if(d.ddgRead&&p.diabetes&&!unavailable()&&ddgRows[+d.ddgRead])showDialog(ddgReading(+d.ddgRead))
  if('ddgClear'in d){$('ddgSearch').value='';filterDdg('');$('ddgSearch').focus()}
  if('lesson'in d)explore(+d.lesson)
@@ -24,7 +37,7 @@ document.addEventListener('click',event=>{
  if(d.evidence){event.preventDefault();openEvidence(+d.evidence,d.ref)}
  if('reading' in d){expert=d.reading==='1';redraw();document.querySelector('[data-reading="'+d.reading+'"]').focus({preventScroll:true})}
  if(d.clinical)showDialog(clinical())
- if(d.modeSources){allSources=!allSources;hiddenSources.clear();redraw();document.querySelector('[data-mode-sources]').focus({preventScroll:true})}
+ if(d.modeSources){allSources=!allSources;moreRows.clear();hiddenSources.clear();redraw();document.querySelector('[data-mode-sources]').focus({preventScroll:true})}
  if(d.method)explain(d.method)
  if('choose'in d)pickFood(d.choose==='sim'?'sim':+d.choose)
  if(d.use)useFood(+d.use)
@@ -35,7 +48,7 @@ document.addEventListener('click',event=>{
  if('size'in d)portionDialog(+d.size)
  if(d.count){$('units').value=d.count;unitUpdate()}
  if('portion'in d){
-   current()[day][+d.portion][1]=unitUpdate()
+   const row=current()[day][+d.portion];row[1]=unitUpdate();row[3]=+$('weight').value
    edited.add(customKey());$('overlay').close();updateMeal()
  }
  if(d.act==='keep'&&sim&&!sim.placeholder){stack.push(sim);sim={placeholder:true};redraw(true);$('panel').scrollTop=0}
@@ -54,38 +67,31 @@ document.addEventListener('input',e=>{
  if(['units','weight'].includes(e.target.id))unitUpdate()
 })
 document.addEventListener('change',e=>{
- const k=e.target.id
+ const k=e.target.dataset.choice||e.target.id
  if(k==='bUnit'){
   $('bWeight').value='';$('bValue').value=''
   b12Preview()
  }
  if(['bPlan','bDrink','bIom'].includes(k))updateB12Demo()
- if(k==='knowledgeSelect'){
-  const id=e.target.value
-  location.hash=knowledgeRoute(id)?'wissen-'+id:'wissen'
-  return
- }
  if(e.target.dataset.supplement){
   const id=e.target.dataset.supplement
   const selected=[...e.target.closest('fieldset').querySelectorAll('input')].map(el=>el.checked)
   $('supplementResult').innerHTML=supplementResult(id,selected)
   return
  }
- if(k==='showIom')refreshLesson(36,+$('exampleInput').value)
- if(k==='compareNutrient'||k==='compareSex'){
-  updateComparison(false)
-  // Nur öffentliche Artikelnamen im Link. Der Vergleich funktioniert auch lokal über file://.
-  if(k==='compareNutrient'&&location.protocol!=='file:')history.replaceState(null,'','#vergleich-'+e.target.value)
- }
+ if(k==='showIom'||k==='ironExample')refreshLesson(36,+choice('ironExample'))
+ if(k==='compareSex'){compareGender=+choice(k);updateComparison(false)}
  if(k==='visibleSource'){
   if(e.target.checked)hiddenSources.delete(e.target.value)
   else hiddenSources.add(e.target.value)
   if(active==='analyse')redraw()
  }
- if(['iron','phytate'].includes(k)){
+ if(active==='analyse'&&['iron','phytate'].includes(k)){
    p[k]=+e.target.value;profileChanged=true;redraw()
-   $(k)?.focus({preventScroll:true})
+   refocusChoice(k)
    document.querySelector('.flag').textContent=headline()
  }
 })
 
+
+document.addEventListener('toggle',e=>{if(e.target.classList.contains('row'))updateBulkLabel()},true)

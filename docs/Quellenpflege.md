@@ -1,6 +1,6 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 314 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 333 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
 
 ## Nächster Abgleich für Typ-2-Diabetes
 

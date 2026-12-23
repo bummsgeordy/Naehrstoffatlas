@@ -60,7 +60,7 @@ const vitDSources={
 Object.assign(src,vitDSources)
 function vitDPage(){
  const unit20=vitDProse(20)
- const section=(title,body,...keys)=>`<details class="fold"><summary>${title}</summary>${body}<p class="small">${keys.map(cite).join(' · ')}</p></details>`
+ const section=(title,body,...keys)=>`<details class="fold" open><summary>${title}</summary>${body}<p class="small">${keys.map(cite).join(' · ')}</p></details>`
  return `<article class="read article vitGuide">
  <div class="overline">Vitamin D · Besondere Risiken</div>
  <h1>Wann ist eine Ergänzung sinnvoll?</h1>
@@ -101,6 +101,6 @@ function vitDPage(){
  <p>Alle Präparate berücksichtigen, auch Multivitamine und Kombinationsprodukte. Eine vorbeugende Empfehlung und die Behandlung eines festgestellten Mangels beantworten verschiedene Fragen. Bei Erkrankungen oder hohen Dosierungen gehört die Planung in ärztliche Hand.</p>
  <p class="small">Die Endocrine Society zählt bei der Vorbeugung auch angereicherte Lebensmittel und Vitamin-Kombinationspräparate zur zusätzlichen Zufuhr. Eine bedingte Empfehlung lässt Raum für die individuelle Abwägung von Nutzen und Risiken.</p>
  <p class="small">I.E. steht für Internationale Einheiten. Bei Vitamin D₂ und D₃ entspricht 1 µg genau ${fmt(Materia.vitaminDIU(1))} I.E. ${cite('vd')}</p>
- <p class="small">Quellenabgleich am 23. Dezember 2026 · Auswahl häufiger Situationen · Fachliche Freigabe offen</p>
+ <p class="small">Quellenabgleich am 23. Dezember 2026 · Auswahl häufiger Situationen</p>
  <div class="links">${jump('beispiel-vitamin-d','Zum Vitamin-D-Beispiel','btn')}${jump('quellen','Alle Quellen und Rechenwege','btn')}</div></article>`
 }

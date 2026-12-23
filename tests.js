@@ -57,7 +57,7 @@ for(let i of priority){
  const test=refs(i,2000)
  for(let o of test)ok(evidence(o,i).includes('Unsere Einordnung'),'Vierteilige Evidenz')
 }
-console.log('Atlas 0.8 · Quellen, Konflikt, CSV und Vergleichsspuren geprüft.')
+console.log('Atlas 0.9 · Quellen, Konflikt, CSV und Vergleichsspuren geprüft.')
 
 
 p=defaults();diet=1;sim=null;example=true;expert=false;allSources=false
@@ -73,7 +73,7 @@ showDialog=html=>{modal=html}
 openEvidence(4,'efsa')
 ok(modal.indexOf('healthy adults')>=0&&modal.indexOf('healthy adults')<modal.indexOf('Tabelle „Protein“'),'Ausgewählte Quelle zuerst')
 openEvidence(4,'protein')
-ok(modal.includes('Quellenabgleich')&&modal.includes('Freigabe offen')&&modal.indexOf('Tabelle „Protein“')<modal.indexOf('healthy adults'),'Abgleichdatum und Reihenfolge')
+ok(modal.includes('Quellenabgleich')&&modal.includes('23.12.2026')&&modal.indexOf('Tabelle „Protein“')<modal.indexOf('Meine Einordnung')&&modal.indexOf('Tabelle „Protein“')<modal.indexOf('healthy adults'),'Abgleichdatum und Reihenfolge')
 p.age=65
 ok(refs(4)[0].x===70&&smallBasis(4,refs(4)[0]).includes('1,0 g/kg')&&locator(4,refs(4)[0]).includes('a, b, d'),'Ab 65')
 ok(originText(4,refs(4)[1]).includes('0,83 g/kg'),'EFSA')
@@ -84,7 +84,7 @@ ok(originText(7,refs(7,2500)[1]).includes('2.500 kcal')&&refs(7,2500)[1].x===35&
 ok(locator(28,refs(28)[0]).includes('5.19')&&originText(28,refs(28)[0]).includes('2,5'),'ADA Salz')
 for(const d of [0,1,2]){
  diet=d
- ok(modelNotice().includes('kein deutscher Durchschnitt')&&modelNotice().includes('Eisenpräparate')===(d>0)&&modelNotice().includes('Vitamin-B12-Präparat')===(d===2),'Ernährungsform')
+ ok(modelNotice().includes('keinen deutschen Durchschnitt')&&modelNotice().includes('Eisenpräparate')===(d>0)&&modelNotice().includes('Vitamin-B12-Präparat')===(d===2),'Ernährungsform')
 }
 example=false;ok(modelNotice()==='','Eigenes Protokoll')
 const seenKeys=new Set()
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.8.6 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.9.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

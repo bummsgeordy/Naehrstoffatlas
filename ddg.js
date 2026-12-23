@@ -78,7 +78,7 @@ function ddgReading(i){
 }
 function ddgPage(){
  const groups=ddgGroups.map(([title,items])=>
-  `<details class="fold"><summary>${title}</summary><div class="inside">${items.map(ddgTopic).join('')}</div></details>`).join('')
+  `<details class="fold" open><summary>${title}</summary><div class="inside">${items.map(ddgTopic).join('')}</div></details>`).join('')
  return `<div class="read article ddg">
   <div class="overline">${jump('quellen','Quellen')} · Deutsche Diabetes Gesellschaft</div>
   <h1>Ernährung bei Typ-2-Diabetes</h1>
@@ -92,7 +92,7 @@ function ddgPage(){
   <div class="links top"><button class="btn main" data-lesson="7">Ballaststoffe ausprobieren</button>${jump('analyse','Zur Analyse','btn')}</div>
   <section class="gap"><h2>Welche Angaben verwendet der Atlas?</h2>
    <p>Im passenden Erwachsenenprofil erscheint die DDG-Menge für Ballaststoffe als Beratungswert. Alle übrigen Themen dienen der Einordnung. Die Übersicht verwendet keine persönlichen Angaben. Bitte ändere Medikamente oder Therapieziele nur mit deinem Behandlungsteam.</p>
-   <p class="small">Skurk und Mitarbeitende · Diabetologie und Stoffwechsel 2025, Band 20, S259–S277 · ${link(ddgPdf,'Volltext bei der DDG (PDF)')} · ${link('https://doi.org/10.1055/a-2592-8207','DOI')}<br>Quellenabgleich am 23.12.2026 · Fachliche Freigabe offen</p>
+   <p class="small">Skurk und Mitarbeitende · Diabetologie und Stoffwechsel 2025, Band 20, S259–S277 · ${link(ddgPdf,'Volltext bei der DDG (PDF)')} · ${link('https://doi.org/10.1055/a-2592-8207','DOI')}<br>Quellenabgleich am 23.12.2026</p>
   </section></div>`
 }
 function filterDdg(value){
@@ -107,7 +107,7 @@ function filterDdg(value){
    if(!entry.hidden)hits++
   }
   group.hidden=hits===0
-  group.open=!!term&&hits>0
+  group.open=hits>0
   count+=hits
  }
  const update=!!term&&normalize($('ddgUpdate').textContent).includes(term)

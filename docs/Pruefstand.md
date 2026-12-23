@@ -1,4 +1,12 @@
-# Prüfbuch · 0.8.6 · 23. Dezember 2026
+# Prüfbuch · 0.9.0 · 23. Dezember 2026
+
+## Analyse, Erfassung und Wege in 0.9.0
+
+- `python3 build.py --test --quellen` prüft [101 Matrixeinträge](Quellenmatrix.md) mit 18 Testgruppen. Das Register enthält 333 Quellenschlüssel. Die acht Profilvergleiche und der Manifesttest für Materia 0.8.0-local bleiben erhalten.
+- **T-AUSBAU** prüft Alterswechsel, BLS-Einheiten, fehlende Komponenten, Sperren und Bezugsgrößen. **T-MARKEN** prüft zusammenfallende Linien, zusätzliche Bereiche, den getrennten Daumen und die Sicherheitsgrenze. **T-EINGABE** prüft App-Daten, CSV, fehlende Werte, Null, I.E. und Portionen. **T-WEGE** prüft die Verzeichnisse und das Deutschlandbeispiel.
+- Im lokalen Browser standen bei 1.208 × 1.024 CSS-Pixeln im Ausgangsprofil die sieben vollständigen Zeilen der ersten Gruppe auf dem Bildschirm. Manuell geprüft wurden alle Quellen, Detailöffnung, Escape, Rückkehr zur Tabelle, Simulation und direkter Einstieg aus der Sitemap. Bei Mandeln änderte sich eine Portion zu 30 g auf zwei Portionen zu insgesamt 60 g. Der B12-Etikettentest mit 0,38 µg je 100 g ergab bei 250 g einen Beitrag von 0,95 µg.
+- Weitere Durchläufe bei 980, 375, 360 und 320 CSS-Pixeln. Bei 320 Pixeln und 200 Prozent Schriftgröße wurden zwei Breitenfehler korrigiert und erneut geprüft. Bei doppelter Schrift blieben Erfassung, Analyse, Dialog, FAQ, Wissen, Quellen, internationaler Vergleich, Sitemap und Deutschlandbeispiel innerhalb der Fensterbreite.
+- Diese Stichproben ersetzen keine vollständige Prüfung mit Screenreader, physischen Mobilgeräten oder anderen Browser-Engines. Die fachliche Freigabe und der gemeinsame Test mit Foodie stehen aus.
 
 ## Vitamin B12, FAQ und Wochenmittel in 0.8.6
 

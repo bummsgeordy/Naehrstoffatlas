@@ -62,7 +62,7 @@ function compareSet(i,s,b){
  let reasons={}
  const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.k]=isRelevant(i,o,rs[0],[s,b])||reasons[o.k]||''})
  test(was);test(now)
- const keep=(o,j)=>!j||o.t==='ul'||(!hiddenSources.has(o.a)&&(allSources||o.a==='E'||['G','A','B'].includes(o.a)))
+ const keep=(o,j)=>!j||o.t==='ul'||(!hiddenSources.has(o.a)&&(moreOpen(i)||o.a==='E'||['G','A','B'].includes(o.a)))
  return {now:now.filter(keep),was:was.filter(keep),reasons}
 }
 const currentTotals=()=>sim?sum(altered(),1):sum()
@@ -75,13 +75,15 @@ function sourceDock(){
  return `<div class="floating" aria-label="Quellen und Datenqualität"><button data-method="all" aria-label="Quellen und Leseschlüssel">Quellen</button>${activeSources.map(a=>`<button data-method="${a}" class="${hiddenSources.has(a)?'dim':''}" aria-label="${agencies[a][0]} · Einordnung">${badge(a)}</button>`).join('')}${clash()?'<button data-clinical="1">KDIGO · ESPEN</button>':''}</div>`
 }
 function sourceBlock(i,o,reason,shown){
- return `<section class="rulecard"><h3>${badge(o.a)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(hasMark(o)?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}</section>`
+ return `<section class="rulecard"><h3>${badge(o.a)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(o.t!=='context'?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}</section>`
 }
 function openEvidence(i,selected){
  const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])
  const notice=why(i)||scope(i)
- showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}${i===31?vitDLink():i===36&&!unavailable()?ironReading():i===4&&authorApplies()?proteinVoice():''}
- ${clash()&&i===4?clinical():rs.length?rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.k],selection.now.some(r=>r.k===o.k))).join(''):`<p>Es ist kein passender Zahlenwert ausgewählt.</p>${i===36?evidence({k:'fe'},i):p.diabetes&&i===4?cite('easd'):''}`}`)
+ const extra=i===31?vitDLink():i===36&&!unavailable()?ironReading():i===4&&authorApplies()?proteinVoice():''
+ const blocks=rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.k],selection.now.some(r=>r.k===o.k)))
+ const content=clash()&&i===4?clinical():blocks.length?blocks.join(''):`<p>Es ist kein passender Zahlenwert ausgewählt.</p>${i===36?evidence({k:'fe'},i):p.diabetes&&i===4?cite('easd'):''}`
+ showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}${selected?content+extra:extra+content}`)
 }
 function explain(a){
  const all=currentRefs(),keys=[...new Set(all.map(o=>o.a))]

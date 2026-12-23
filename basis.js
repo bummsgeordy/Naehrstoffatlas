@@ -5,12 +5,13 @@ src.eisenInfo=['Eisenpräparate · BfR','https://www.bfr.bund.de/veroeffentlichu
 let expert=false
 function tagged(i,cal,person,rules=materiaRules){
  const {age,kg,activity,sex,iron,phytate}=person
- return rules(i,cal,person).map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
+ return (wider[i]&&rules===materiaRules?additionalRules(i,person):rules(i,cal,person)).map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
 }
 function ageLine(a){
  return a<25?'19 bis unter 25 Jahre':a<51?'25 bis unter 51 Jahre':a<65?'51 bis unter 65 Jahre':'65 Jahre und älter'
 }
 function originText(i,o){
+ if(o.basisText)return o.basisText
  const {kg,cal,age,activity,sex,phytate,iron}=o.basis
  const kcal=cal>0?`${fmt(cal,1)} kcal`:''
  switch(o.k){
@@ -39,6 +40,7 @@ function originText(i,o){
  }
 }
 function locator(i,o){
+ if(o.at)return o.at
  const {age,sex}=o.basis
  const a=ageLine(age)
  const table=title=>`Tabelle „${title}“ · Erwachsene · ${a} · ${sexes[sex].toLowerCase()}`
@@ -82,11 +84,11 @@ function sourceLink(i,o){
  // Text fragments contain only published table labels. All links work without fragment support.
  const fragment=o.k==='protein'?ageLine(o.basis.age):o.k==='fiber'?'Wie hoch ist der Richtwert für die Zufuhr von Ballaststoffen':o.k==='salt'?'Gibt es einen Orientierungswert für die Speisesalzzufuhr':''
  const target=fragment?url+'#:~:text='+encodeURIComponent(fragment):url
- return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich im Entwurf · 23.12.2026 · Fachliche Freigabe offen</small></div>`
+ return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich am 23.12.2026</small></div>`
 }
 function modelNotice(){
- if(!example)return ''
- return `<div class="small modelnote">Beispiel ohne Präparate · selbst zusammengestellt, kein deutscher Durchschnitt.${diet===2?` Bei veganer Ernährung empfiehlt die DGE ein Vitamin-B12-Präparat. ${cite('vegan')}`:''}${diet>0?` Eisenpräparate nur bei festgestellter Unterversorgung und nach ärztlicher Rücksprache. ${cite('eisenInfo')}`:''}</div>`
+ if(!example||manual)return ''
+ return `<div class="small modelnote">Die Beispielpläne sind selbst zusammengestellt und enthalten keine Präparate. Sie bilden keinen deutschen Durchschnitt ab.${diet===2?` Bei veganer Ernährung empfiehlt die DGE ein Vitamin-B12-Präparat. ${cite('vegan')}`:''}${diet>0?` Eisenpräparate nur bei festgestellter Unterversorgung und nach ärztlicher Rücksprache. ${cite('eisenInfo')}`:''}</div>`
 }
 
 src.nvs=['Nationale Verzehrsstudie II','https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsprojekte/nvsii/']

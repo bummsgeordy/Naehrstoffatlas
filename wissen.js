@@ -13,34 +13,24 @@ const knowledgeScope='Orientierung für gesunde, normalgewichtige Erwachsene am 
 const knowledgeGuide=()=>fold('Wie lese ich die Evidenzstufen?',`<p>Die Stufe beschreibt, wie sicher die jeweilige Aussage ist. Ein gut belegtes Ergebnis kann auch heißen, dass eine Zusatzgabe kaum hilft. Für Nutzen und Schaden können unterschiedliche Stufen gelten.</p>
  <p><b>Hoch</b> steht für eine recht verlässliche Aussage. Bei <b>moderat</b> gibt es Einschränkungen. <b>Gering</b> und <b>sehr gering</b> bedeuten zunehmende Unsicherheit, etwa bei kleinen Studien oder nur indirekten Belegen.</p>
  <p><b>Offen</b> heißt, dass sich die Mengenfrage nicht zuverlässig beantworten lässt. Ein Risiko kann dennoch bestehen. <b>Entfällt</b> heißt, dass die Frage hier nicht passt, etwa nach einem Mindestbedarf an freien Zuckern.</p>
- <p>Die Einstufungen stammen aus einer gezielten redaktionellen Literaturübersicht. Der Atlas hat keine eigene systematische Bewertung nach GRADE durchgeführt. Die fachliche Prüfung läuft. Das Zeichen ★ verweist auf eine in der Übersicht zitierte Bewertung aus der jeweiligen Quelle. Sie bezieht sich auf den dort untersuchten Endpunkt.</p>
+ <p>Die Einstufungen stammen aus einer gezielten redaktionellen Literaturübersicht. Der Atlas hat keine eigene systematische Bewertung nach GRADE durchgeführt. Das Zeichen ★ verweist auf eine in der Übersicht zitierte Bewertung aus der jeweiligen Quelle. Sie bezieht sich auf den dort untersuchten Endpunkt.</p>
  ${knowledgeReading([105,106],'Grundlagen der Referenzwerte')}`)
 const knowledgeLimits=()=>fold('Was bedeuten UL, sichere Aufnahme und ADI?',`<p>Der <b>UL</b> ist die Obergrenze für die langfristige tägliche Aufnahme, bei der für die meisten Gesunden kein Schaden erwartet wird. Je nach Stoff zählen alle Quellen oder nur bestimmte Formen. Er ist kein Einnahmeziel.</p>
  <p>Eine <b>als sicher bewertete Aufnahme</b> nennt die EFSA auch dann, wenn die Daten für einen UL nicht reichen. Was darüber passiert, ist weniger klar. Der <b>ADI</b> beschreibt eine lebenslang täglich akzeptable Menge, meist bezogen auf das Körpergewicht.</p>
  <p>Eine einzelne Überschreitung belegt keinen Schaden. Ein fehlender Grenzwert bedeutet keine Entwarnung. Hohe Einzeldosen und Arzneimittel brauchen eine eigene Beurteilung.</p>
  <p>Das <b>Bundesinstitut für Risikobewertung (BfR)</b> macht vorsorgliche Vorschläge für die Tagesportion eines einzelnen Nahrungsergänzungsmittels. Diese Werte sind weder gesetzliche Höchstmengen noch persönliche Dosierungen.</p>${knowledgeReading([5,10,11])}`)
-function knowledgePicker(current){
- return `<label class="label kPick">Thema auswählen<select id="knowledgeSelect">
- <option value="">Alle 45 Themen</option>${knowledgeGroups.map((label,i)=>`<optgroup label="${label}">${Object.entries(knowledgeTopics).filter(([,v])=>v.group===i).map(([id,v])=>`<option value="${id}" ${current===id?'selected':''}>${v.title}</option>`).join('')}</optgroup>`).join('')}
- ${[['aminosaeuren','Aminosäuren'],['praeparate','Präparate und Wechselwirkungen']].map(([id,name])=>`<option value="${id}" ${current===id?'selected':''}>${name}</option>`).join('')}</select></label>`
-}
 const knowledgeCount=j=>{
  const answers=Object.values(knowledgeTopics).map(t=>t.answers[j].grade)
  const count=g=>answers.filter(t=>t===g).length
  return [answers.length-count('Offen')-count('Entfällt'),count('Offen'),count('Entfällt')]
 }
 function knowledgeIndex(){
- return `<h1>Was bringt eine höhere Zufuhr?</h1>
- <p>Welche Menge reicht aus, wann bringt mehr einen Vorteil und wo beginnen Risiken? Wähle einen Nährstoff und vergleiche die Antworten auf fünf Fragen.</p>
- ${knowledgePicker('')}
- <div class="kTiles">${[['b6','Zwei Präparate, ein Vitamin','Vitamin B6 zusammenzählen'],['magnesium','Was zählt zur Obergrenze?','Magnesium ausprobieren'],['praeparate','Risiken und Wechselwirkungen','Zehn Befunde aus der Forschung'],['aminosaeuren','Was steckt im Protein?','Neun Aminosäurewerte vergleichen']].map(([id,title,sub])=>knowledgeLink(id,`<b>${title}</b><span>${sub} →</span>`,'kTile')).join('')}</div>
- <h2 class="gap">Wie viele Fragen lassen sich beantworten?</h2>
+ return `<h2>Wie viele Fragen lassen sich beantworten?</h2>
  <p class="small">Jeder Balken steht für 45 Themen. „Bewertet“ umfasst alle vier Evidenzstufen, auch sehr unsichere Ergebnisse.</p>
  <div class="kSummary">${knowledgeQuestions.map((title,i)=>{
     const counts=knowledgeCount(i)
     return `<div><b>${title}</b><div class="kBar" aria-hidden="true">${counts.map(n=>`<i style="width:${n*100/45}%"></i>`).join('')}</div><div class="kLegend">${counts.map((n,j)=>`<span>${n} ${['bewertet','offen','entfallen'][j]}</span>`).join('')}</div></div>`
  }).join('')}</div>${knowledgeGuide()}
- <h2 class="gap">Alle Themen</h2>${knowledgeGroups.map((label,i)=>fold(label,`<div class="kList">${Object.entries(knowledgeTopics).filter(([,v])=>v.group===i).map(([id,v])=>knowledgeLink(id,v.title)).join('')}</div>`)).join('')}
  <p class="small">${knowledgeScope}</p>`
 }
 function knowledgeAnswers(answers){
@@ -79,9 +69,9 @@ function knowledgeCases(id){
  const relevant=item=>!id||item.ids.includes(id)
  const warnings=knowledgePrecautions.filter(relevant)
  const studies=knowledgeStudies.filter(relevant)
- return (warnings.length?`<h2 class="gap">Worauf bei Kombinationen achten?</h2>${warnings.map(t=>fold(t.title,`<p>${t.note}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')+
+ return (warnings.length?`<h2 class="gap">Worauf bei Kombinationen achten?</h2>${warnings.map(t=>textBlock(t.title,`<p>${t.note}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')+
  (studies.length?`<h2 class="gap">Was wurde untersucht?</h2><p class="small">Ein beobachteter Zusammenhang oder eine Verdachtsmeldung allein belegt keine Ursache. HR vergleicht die Ereignisraten über die Zeit, KI steht für Konfidenzintervall. Die genannten Mengen beschreiben Studien.</p>
- ${studies.map(t=>fold(t.title,`<p>${t.design}</p><p><strong>${t.result}</strong></p><p>${t.scope}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')
+ ${studies.map(t=>textBlock(t.title,`<p>${t.design}</p><p><strong>${t.result}</strong></p><p>${t.scope}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')
 }
 function knowledgeSupplementPage(){
  return `<h1>Präparate und Wechselwirkungen</h1>
@@ -122,9 +112,6 @@ function knowledgeDetail(id){
 function knowledgePage(id=''){
  const index=!knowledgeRoute(id)
  const body=index?knowledgeIndex():id==='praeparate'?knowledgeSupplementPage():id==='aminosaeuren'?knowledgeAminoPage():knowledgeDetail(id)
- return `<article class="read article kPage">
- ${index?'<div class="overline">Wissen · Nährstoffe und Präparate</div>':`<div class="kTop">${knowledgeLink('','← Alle Themen')}${knowledgePicker(id)}</div>`}
- ${body}
- <p class="small top">Stand 23. Dezember 2026 · Fachliche Prüfung läuft. Besprich eine mögliche Einnahme bei Erkrankungen oder Medikamenten mit deiner Ärztin oder deinem Arzt.</p>
- <div class="links">${jump('fragen','Fragen &amp; Antworten','btn')}${jump('analyse','Zur Analyse','btn')}</div></article>`
+ return `<div class="kPage">${body.replace('<h1>','<h2>').replace('</h1>','</h2>')}
+ <p class="small top">Stand 23. Dezember 2026 · Besprich eine mögliche Einnahme bei Erkrankungen oder Medikamenten mit deiner Ärztin oder deinem Arzt.</p></div>`
 }

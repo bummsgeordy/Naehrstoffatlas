@@ -37,7 +37,7 @@ function b12Set(row,entry){
  if(entry.mode==='bls'){row[0]=base;return true}
  const key=b12Next--
  b12Products.set(key,{...entry,base})
- const copy=catalog.food[base].slice()
+ const copy=ensureFood(base).slice()
  copy[0]+=' · '+(entry.mode==='unknown'?'B12 offen':'B12 laut Etikett '+b12Description(entry))
  copy[8]=entry.mode==='unknown'?null:entry.per100
  food[key]=copy
@@ -65,7 +65,7 @@ function b12Dialog(i){
  <div class="overline">${item[0]} · Zeile ${i+1}</div><h2>Vitamin B12 laut Etikett</h2>
  <p>Nur der B12-Wert dieser Zeile ändert sich. Alle übrigen Werte stammen weiter aus dem BLS.</p>
  <p class="small">BLS 4.0 · ${item[1]} · ${original}</p>
- <label>Bezugsmenge<select id="bUnit" autocomplete="off">${Object.entries(modes).map(([m,t])=>`<option value="${m}" ${m===(entry?.mode||'ml')?'selected':''}>${t}</option>`).join('')}</select></label>
+ ${choices('Bezugsmenge','bUnit',Object.entries(modes),entry?.mode||'ml')}
  <div id="bInputs">
  <label>B12 in µg<input id="bValue" type="text" inputmode="decimal" maxlength="12" placeholder="z. B. 0,38" autocomplete="off" value="${entry?.micrograms??''}"></label>
  <label id="bWeightLabel"><span id="bWeightText"></span><input id="bWeight" type="text" inputmode="decimal" maxlength="12" autocomplete="off" value="${entry&&['ml','portion'].includes(entry.mode)?entry.grams:''}"></label>
@@ -75,10 +75,10 @@ function b12Dialog(i){
  <div class="links top"><button type="button" class="btn main" id="bSave" data-b-save="${i}" disabled>Für diese Zeile übernehmen</button><button type="button" class="btn" data-act="close">Abbrechen</button></div>
  </div>`)
  b12Preview()
- $('bUnit').focus()
+ refocusChoice('bUnit')
 }
 function b12Preview(){
- const mode=$('bUnit').value,isLabel=Object.hasOwn(b12Basis,mode)
+ const mode=choice('bUnit'),isLabel=Object.hasOwn(b12Basis,mode)
  $('bInputs').hidden=!isLabel
  $('bWeightLabel').hidden=mode==='g'
  $('bWeightText').textContent=mode==='ml'?'Gewicht von 100 ml in g':'Gewicht einer Portion in g'

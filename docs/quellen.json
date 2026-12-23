@@ -103,6 +103,52 @@
       ]
     },
     {
+      "id": "atlas_60_D",
+      "titel": "DGE/ÖGE · EPA und DHA",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
+      "zeilen": [
+        "EPA und DHA",
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_60_E",
+      "titel": "EFSA · EPA und DHA",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
+      "zeilen": [
+        "EPA und DHA",
+        "Kohlenhydrate",
+        "Ballaststoffe",
+        "Fett insgesamt",
+        "Gesättigte Fettsäuren",
+        "Linolsäure (LA)",
+        "α-Linolensäure (ALA)",
+        "Wasser aus Speisen und Getränken"
+      ]
+    },
+    {
+      "id": "atlas_59_D",
+      "titel": "DGE/ÖGE · Wasser insgesamt",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/wasser/",
+      "zeilen": [
+        "Wasser insgesamt",
+        "Wasser aus Speisen und Getränken",
+        "Evidenz und Risiken",
+        "Wasser"
+      ]
+    },
+    {
+      "id": "atlas_59_E",
+      "titel": "EFSA · Wasser insgesamt",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
+      "zeilen": [
+        "Wasser insgesamt"
+      ]
+    },
+    {
       "id": "b12",
       "titel": "Vitamin B12 · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/",
@@ -218,6 +264,155 @@
       ]
     },
     {
+      "id": "atlas_41_D",
+      "titel": "DGE/ÖGE · Vitamin A · RAE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/",
+      "zeilen": [
+        "Vitamin A · RAE",
+        "Vitamin A",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_42_E",
+      "titel": "EFSA · Vitamin A · RE",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Vitamin A · RE"
+      ]
+    },
+    {
+      "id": "atlas_43_D",
+      "titel": "DGE/ÖGE · Vitamin E",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/",
+      "zeilen": [
+        "Vitamin E",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_43_E",
+      "titel": "EFSA · Vitamin E",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "atlas_44_D",
+      "titel": "DGE/ÖGE · Vitamin K",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/",
+      "zeilen": [
+        "Vitamin K",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_45_E",
+      "titel": "EFSA · Vitamin K1",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Vitamin K1"
+      ]
+    },
+    {
+      "id": "atlas_46_D",
+      "titel": "DGE/ÖGE · Vitamin B1",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/thiamin/",
+      "zeilen": [
+        "Vitamin B1",
+        "Vitamin B1 · Thiamin",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_46_E",
+      "titel": "EFSA · Vitamin B1",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Vitamin B1"
+      ]
+    },
+    {
+      "id": "atlas_47_D",
+      "titel": "DGE/ÖGE · Niacin · B3",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/niacin/",
+      "zeilen": [
+        "Niacin · B3",
+        "Vitamin B3 · Niacin",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_47_E",
+      "titel": "EFSA · Niacin · B3",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Niacin · B3"
+      ]
+    },
+    {
+      "id": "atlas_48_D",
+      "titel": "DGE/ÖGE · Pantothensäure · B5",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/pantothensaeure/",
+      "zeilen": [
+        "Pantothensäure · B5",
+        "Vitamin B5 · Pantothensäure",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_48_E",
+      "titel": "EFSA · Pantothensäure · B5",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Pantothensäure · B5"
+      ]
+    },
+    {
+      "id": "atlas_49_D",
+      "titel": "DGE/ÖGE · Vitamin B6",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/",
+      "zeilen": [
+        "Vitamin B6",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_49_E",
+      "titel": "EFSA · Vitamin B6",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "atlas_50_D",
+      "titel": "DGE/ÖGE · Biotin · B7",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/biotin/",
+      "zeilen": [
+        "Biotin · B7",
+        "Biotin",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_50_E",
+      "titel": "EFSA · Biotin · B7",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Biotin · B7"
+      ]
+    },
+    {
+      "id": "atlas_51_E",
+      "titel": "EFSA · Cholin",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=72",
+      "zeilen": [
+        "Cholin"
+      ]
+    },
+    {
       "id": "salt",
       "titel": "Speisesalz · DGE",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/speisesalz",
@@ -327,6 +522,42 @@
       ]
     },
     {
+      "id": "atlas_52_D",
+      "titel": "DGE/ÖGE · Chlorid",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/chlorid/",
+      "zeilen": [
+        "Chlorid",
+        "Evidenz und Risiken",
+        "Kochsalz"
+      ]
+    },
+    {
+      "id": "atlas_52_E",
+      "titel": "EFSA · Chlorid",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+      "zeilen": [
+        "Chlorid",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_53_D",
+      "titel": "DGE/ÖGE · Phosphor",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/phosphor/",
+      "zeilen": [
+        "Phosphor",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_53_E",
+      "titel": "EFSA · Phosphor",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Phosphor"
+      ]
+    },
+    {
       "id": "iod",
       "titel": "Jod · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/jod/",
@@ -342,6 +573,84 @@
       "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
       "zeilen": [
         "Jod"
+      ]
+    },
+    {
+      "id": "atlas_54_D",
+      "titel": "DGE/ÖGE · Selen",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/selen/",
+      "zeilen": [
+        "Selen",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "atlas_54_E",
+      "titel": "EFSA · Selen",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Selen"
+      ]
+    },
+    {
+      "id": "atlas_55_D",
+      "titel": "DGE/ÖGE · Kupfer",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/",
+      "zeilen": [
+        "Kupfer",
+        "Mangan",
+        "Molybdän",
+        "Chrom",
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "atlas_55_E",
+      "titel": "EFSA · Kupfer",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "atlas_56_D",
+      "titel": "DGE/ÖGE · Mangan",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/",
+      "zeilen": [
+        "Mangan"
+      ]
+    },
+    {
+      "id": "atlas_56_E",
+      "titel": "EFSA · Mangan",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Mangan"
+      ]
+    },
+    {
+      "id": "atlas_57_D",
+      "titel": "DGE/ÖGE · Molybdän",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/",
+      "zeilen": [
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "atlas_57_E",
+      "titel": "EFSA · Molybdän",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45",
+      "zeilen": [
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "atlas_58_D",
+      "titel": "DGE/ÖGE · Chrom",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/",
+      "zeilen": [
+        "Chrom"
       ]
     },
     {
@@ -517,6 +826,12 @@
       "id": "nvs",
       "titel": "Nationale Verzehrsstudie II",
       "url": "https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsprojekte/nvsii/",
+      "zeilen": []
+    },
+    {
+      "id": "nvsRecall",
+      "titel": "Max Rubner-Institut · NVS II, Tabellen 3 und 4",
+      "url": "https://www.mri.bund.de/fileadmin/MRI/Institute/EV/Lebensmittelverzehr_N%C3%A4hrstoffzufuhr_24h-recalls-neu.pdf#page=12",
       "zeilen": []
     },
     {
@@ -840,21 +1155,6 @@
       ]
     },
     {
-      "id": "atlas_E_carb",
-      "titel": "EFSA · Kohlenhydrate",
-      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
-      "zeilen": [
-        "Kohlenhydrate",
-        "Ballaststoffe",
-        "Fett insgesamt",
-        "Gesättigte Fettsäuren",
-        "Linolsäure (LA)",
-        "α-Linolensäure (ALA)",
-        "EPA und DHA",
-        "Wasser aus Speisen und Getränken"
-      ]
-    },
-    {
       "id": "atlas_U_fiber",
       "titel": "Australien/Neuseeland · Ballaststoffe",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/dietary-fibre",
@@ -877,18 +1177,6 @@
       ]
     },
     {
-      "id": "atlas_D_sat",
-      "titel": "DGE/ÖGE · Gesättigte Fettsäuren",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
-      "zeilen": [
-        "Gesättigte Fettsäuren",
-        "Linolsäure (LA)",
-        "α-Linolensäure (ALA)",
-        "EPA und DHA",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_la",
       "titel": "Australien/Neuseeland · Linolsäure (LA)",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/fats-total-fat-fatty-acids",
@@ -896,16 +1184,6 @@
         "Linolsäure (LA)",
         "α-Linolensäure (ALA)",
         "EPA und DHA"
-      ]
-    },
-    {
-      "id": "atlas_D_water",
-      "titel": "DGE/ÖGE · Wasser aus Speisen und Getränken",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/wasser/",
-      "zeilen": [
-        "Wasser aus Speisen und Getränken",
-        "Evidenz und Risiken",
-        "Wasser"
       ]
     },
     {
@@ -924,15 +1202,6 @@
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/water",
       "zeilen": [
         "Wasser aus Speisen und Getränken"
-      ]
-    },
-    {
-      "id": "atlas_D_vita",
-      "titel": "DGE/ÖGE · Vitamin A",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/",
-      "zeilen": [
-        "Vitamin A",
-        "Evidenz und Risiken"
       ]
     },
     {
@@ -1018,15 +1287,6 @@
       ]
     },
     {
-      "id": "atlas_D_vite",
-      "titel": "DGE/ÖGE · Vitamin E",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/",
-      "zeilen": [
-        "Vitamin E",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_vite",
       "titel": "Australien/Neuseeland · Vitamin E",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-e",
@@ -1035,29 +1295,11 @@
       ]
     },
     {
-      "id": "atlas_D_vitk",
-      "titel": "DGE/ÖGE · Vitamin K",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/",
-      "zeilen": [
-        "Vitamin K",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_vitk",
       "titel": "Australien/Neuseeland · Vitamin K",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-k",
       "zeilen": [
         "Vitamin K"
-      ]
-    },
-    {
-      "id": "atlas_D_b1",
-      "titel": "DGE/ÖGE · Vitamin B1 · Thiamin",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/thiamin/",
-      "zeilen": [
-        "Vitamin B1 · Thiamin",
-        "Evidenz und Risiken"
       ]
     },
     {
@@ -1077,29 +1319,11 @@
       ]
     },
     {
-      "id": "atlas_D_b3",
-      "titel": "DGE/ÖGE · Vitamin B3 · Niacin",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/niacin/",
-      "zeilen": [
-        "Vitamin B3 · Niacin",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_b3",
       "titel": "Australien/Neuseeland · Vitamin B3 · Niacin",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/niacin",
       "zeilen": [
         "Vitamin B3 · Niacin"
-      ]
-    },
-    {
-      "id": "atlas_D_b5",
-      "titel": "DGE/ÖGE · Vitamin B5 · Pantothensäure",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/pantothensaeure/",
-      "zeilen": [
-        "Vitamin B5 · Pantothensäure",
-        "Evidenz und Risiken"
       ]
     },
     {
@@ -1111,30 +1335,11 @@
       ]
     },
     {
-      "id": "atlas_D_b6",
-      "titel": "DGE/ÖGE · Vitamin B6",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/",
-      "zeilen": [
-        "Vitamin B6",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_b6",
       "titel": "Australien/Neuseeland · Vitamin B6",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/vitamin-b6",
       "zeilen": [
         "Vitamin B6"
-      ]
-    },
-    {
-      "id": "atlas_D_biotin",
-      "titel": "DGE/ÖGE · Biotin",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/biotin/",
-      "zeilen": [
-        "Biotin",
-        "Evidenz und Risiken",
-        "Biotin · B7"
       ]
     },
     {
@@ -1211,25 +1416,6 @@
       ]
     },
     {
-      "id": "atlas_D_chloride",
-      "titel": "DGE/ÖGE · Chlorid",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/chlorid/",
-      "zeilen": [
-        "Chlorid",
-        "Evidenz und Risiken",
-        "Kochsalz"
-      ]
-    },
-    {
-      "id": "atlas_E_chloride",
-      "titel": "EFSA · Chlorid",
-      "url": "https://doi.org/10.2903/j.efsa.2019.5779",
-      "zeilen": [
-        "Chlorid",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_potassium",
       "titel": "Australien/Neuseeland · Kalium",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/potassium",
@@ -1251,15 +1437,6 @@
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/magnesium",
       "zeilen": [
         "Magnesium"
-      ]
-    },
-    {
-      "id": "atlas_D_phosphorus",
-      "titel": "DGE/ÖGE · Phosphor",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/phosphor/",
-      "zeilen": [
-        "Phosphor",
-        "Evidenz und Risiken"
       ]
     },
     {
@@ -1295,33 +1472,11 @@
       ]
     },
     {
-      "id": "atlas_D_selenium",
-      "titel": "DGE/ÖGE · Selen",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/selen/",
-      "zeilen": [
-        "Selen",
-        "Evidenz und Risiken"
-      ]
-    },
-    {
       "id": "atlas_U_selenium",
       "titel": "Australien/Neuseeland · Selen",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/selenium",
       "zeilen": [
         "Selen"
-      ]
-    },
-    {
-      "id": "atlas_D_copper",
-      "titel": "DGE/ÖGE · Kupfer",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/",
-      "zeilen": [
-        "Kupfer",
-        "Mangan",
-        "Molybdän",
-        "Chrom",
-        "Evidenz und Risiken",
-        "Chrom(III)"
       ]
     },
     {

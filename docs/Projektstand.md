@@ -1,8 +1,16 @@
 # Projektstand am 23. Dezember 2026
 
-**Öffentliche Testversion 0.8.6 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D, Eisen und Vitamin B12. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Öffentliche Version 0.9.0 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D, Eisen und Vitamin B12. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 92 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 101 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.9.0
+
+- [38 Analysezeilen](https://naehrstoffatlas.engert.me/#analyse) in vier Gruppen. Die Werte neben den Linien öffnen ihre genaue Fundstelle. Vergleichbare Zusatzempfehlungen stehen auf derselben Skala. Gleiche Zahlen teilen eine Linie. Persönliche Orientierung, Referenz und Sicherheitsgrenze bleiben unterscheidbar.
+- [Eingabe](../eingabe.js) für Tageswerte und Tagesmittel. Die Analyse zeigt fehlende Angaben ausdrücklich an. Der CSV-Export erhält den Unterschied zur Null. Vitamin D für D₂/D₃ lässt sich in µg und I.E. eingeben. Die Simulation benötigt Lebensmittel.
+- Ein gemeinsamer Portionswert steuert Eingabe und Anzeige. Beispielportion Mandeln 30 g. Angaben zu Präparaten folgen am Ende. [NVS II](https://naehrstoffatlas.engert.me/#deutschland) zeigt historische Vergleichsdaten der 35- bis 50-Jährigen getrennt vom individuellen Verlauf.
+- [Sitemap](https://naehrstoffatlas.engert.me/#sitemap) und sichtbare Themenlisten. Wissen und Wechselwirkungen sind Abschnitte der Fragen und Antworten. Technische Details und Einzelnachweise dürfen eingeklappt sein. Wesentliche Texte und Optionen sind beim ersten Besuch sichtbar.
+- [Materia](../materia/README.md) bleibt unverändert. Die Atlas-Zuordnungen in [erweiterung.js](../erweiterung.js) nutzen die bestehende Lebensmittelauskunft und Vergleichstabelle. Vor einer gemeinsamen Nutzung weiterer Umrechnungen die betreffenden Funktionen mit Tests in Materia übernehmen.
 
 ## Testversion 0.8.6
 

@@ -1,7 +1,7 @@
 
 const catalog=BLSIndex(BLS,quick),food={...catalog.food},safe=catalog.safe
 let pageLimit=36,dialogOrigin=null
-const sizeHint={38147:['Apfel',150],38110:['Scheibe',60],38141:['Ei ohne Schale',60],38277:['Scheibe',30],38205:['Tomate',110],39608:['Brötchen',65],38136:['Glas',250],38969:['Glas',250],38263:['Glas',250],37914:['Portion',60],38563:['Portion',25],41008:['Portion',125]}
+const sizeHint={38147:['Apfel',150],38110:['Scheibe',60],38141:['Ei ohne Schale',60],38277:['Scheibe',30],38205:['Tomate',110],39608:['Brötchen',65],38136:['Glas',250],38969:['Glas',250],38263:['Glas',250],37914:['Portion',60],38563:['Portion',30],41008:['Portion',125]}
 function showDialog(html){
  let d=$('overlay')
  $('dialogContent').innerHTML=html
@@ -49,24 +49,34 @@ function useFood(k){
  if(k!==row[0]){
   const same=b12Base(row[0])===k
   b12Remove(row[0]);row[0]=k
-  if(!same)row[1]=isSalt(k)?1:(sizeHint[k]?.[1]||100)
+  if(!same){row.length=3;row[1]=isSalt(k)?1:(sizeHint[k]?.[1]||100)}
   edited.add(customKey());updateMeal()
  }
  $('meal').querySelector('[data-g="'+dialogOrigin+'"]').focus({preventScroll:true})
 }
+function portionLabel(i){
+ const [id,g,,custom]=current()[day][i],[title,w]=sizeHint[b12Base(id)]
+ const grams=custom??w,count=g/grams
+ if(g==null||g<0)return 'Portion wählen'
+ if(count===1)return '1 '+title+' · '+fmt(g,4)+' g'
+ if(Number.isInteger(count*100))return fmt(count,2)+' × '+fmt(grams,4)+' g'
+ return fmt(g,4)+' g · Portion ändern'
+}
 function portionFields(k,i){
  k=b12Base(k)
  if(!sizeHint[k])return ''
- let [t,w]=sizeHint[k]
- return `<button type="button" class="unitlink" data-size="${i}">1 ${t} ≈ ${w} g</button>`
+ return `<button type="button" class="unitlink" data-size="${i}">${portionLabel(i)}</button>`
 }
 function portionDialog(i){
- let [k,g]=current()[day][i],[t,w]=sizeHint[b12Base(k)]
- showDialog(`<h2>${food[k][0]}</h2><p>Beispielportion · 1 ${t} ≈ ${w} g. Die tatsächliche Größe kann abweichen.</p><div class="inline top">${[.5,1,1.5,2,3].map(q=>`<button class="pill" data-count="${q}">${fmt(q)} ×</button>`).join('')}</div><label class="top label">Anzahl<input type="number" step="any" min="0" max="${5000/w}" value="1" id="units"></label><label class="label">Gramm pro ${t}<input id="weight" type="number" value="${w}" min="0.1" max="5000" step="any"></label><p class="little">Aktuell ${g==null?'offen':portion(g)}</p><button data-portion="${i}" id="commit" class="btn main top">${w} g übernehmen</button><p class="small top">Portionsgrößen sind veränderbare Beispiele. Berechnung und Export verwenden Gramm.</p>`)
+ let [k,g,,custom]=current()[day][i],[t,w]=sizeHint[b12Base(k)]
+ w=custom??w
+ showDialog(`<h2>${food[k][0]}</h2><p>Beispielportion · 1 ${t} ≈ ${fmt(w,4)} g. Die Anzahl entspricht der eingetragenen Grammmenge.</p><div class="inline top">${[.5,1,1.5,2,3].map(q=>`<button class="pill" data-count="${q}">${fmt(q)} ×</button>`).join('')}</div><label class="top label"><span>Anzahl</span><input type="number" step="any" min="0" max="${5000/w}" value="${g==null?1:g/w}" id="units"></label><label class="label"><span>Gramm pro ${t}</span><input id="weight" type="number" value="${w}" min="0.1" max="5000" step="any"></label><p class="little">Bisher eingetragen · ${g==null?'offen':portion(g)}</p><button data-portion="${i}" id="commit" class="btn main top">${portion(g??w)} übernehmen</button><p class="small top">Portionsgrößen sind veränderbare Beispiele. Berechnung und Export verwenden Gramm.</p>`)
+ unitUpdate()
 }
 function unitUpdate(){
+ $('units').max=String(5000/(+$('weight').value||1))
  const g=Math.round(+$('units').value*+$('weight').value*100)/100
- $('commit').disabled=!$('weight').value||!$('units').value||g<0||g>5000||+$('weight').value<=0||+$('units').value<0
+ $('commit').disabled=!$('weight').validity.valid||!$('units').validity.valid||!$('weight').value||!$('units').value||g<0||g>5000||+$('weight').value<=0||+$('units').value<0
  $('commit').textContent=$('commit').disabled?'Mengen prüfen':portion(g)+' übernehmen'
  return g
 }

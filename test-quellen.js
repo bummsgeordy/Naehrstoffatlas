@@ -11,6 +11,7 @@
    p=defaults(); menus={}; diet=1; example=true; day=0; week=false
    edited.clear(); profileChanged=false; sim=null; stack=[]
    hiddenSources.clear(); allSources=false; expert=false
+   manual=false; manualPeriod=0; manualIU=false; manualDraft={}; moreRows.clear()
    try { run() } catch (error) { console.error('Fehler in '+id); throw error }
    tested.add(id)
  }
@@ -465,7 +466,7 @@
    const standard=modelB12()
    assert.match(standard,/6,62 µg.*4,36 µg.*1,22 µg.*0,76 µg · Teilsumme.*Nachweisgrenze/s)
    assert.equal(catalog.component('H861000','VITB12').status,'below-limit')
-   assert.match(comparisonPage('b12'),/value="b12" selected.*Wochenmittel/s)
+   assert.match(comparisonPage('b12'),/data-item="b12".*Wochenmittel/s)
    week=true;diet=2;example=false
    assert.equal(modelB12(),standard)
    week=false;diet=1;example=true
@@ -474,9 +475,9 @@
    const day=sum()
    for(const i of mainIds){
     const comparison=compareSet(i,day,day)
-    assert.deepEqual(comparison.now.filter(o=>o.t!=='ul').map(o=>o.a),['D','E'])
+    assert.deepEqual(comparison.now.filter(o=>o.t!=='ul').map(o=>o.a),wider[i]?[...wider[i][6]]:['D','E'])
     const row=nutrient(i,day,day)
-    assert.match(row,/aria-expanded="false" aria-controls="more/)
+    if(!wider[i]||comparisonExtras(i,refs(i)).length)assert.match(row,/aria-expanded="false" aria-controls="more/)
     assert.doesNotMatch(row,/undefined|NaN|Infinity/)
    }
    assert.match(nutrient(4,day,day),/Meine Einordnung.*Jan Engert.*Mindestmaß.*1,2 g/s)
@@ -531,7 +532,7 @@
     assert.ok(comparisonRead(id,0,false).includes('#wissen-'+knowledgeId(id)))
    }
    const day=sum()
-   for(const i of mainIds)assert.ok(nutrient(i,day,day).includes('#wissen-'+(i===3?'energy':materiaRows[i])))
+   for(const i of mainIds)assert.ok(nutrient(i,day,day).includes('#wissen-'+(i===3?'energy':atlasRows[i])))
    assert.equal(knowledgeRoute('__proto__'),false)
    assert.equal(knowledgeRoute('constructor'),false)
    assert.equal(knowledgePage('<unsafe>'),knowledgePage())
@@ -751,6 +752,110 @@
    assert.equal(food[last],undefined)
    assert.equal(b12Products.size,0)
    menus={}
+ })
+ check('T-AUSBAU',()=>{
+   assert.equal(mainIds.length,38)
+   assert.equal(new Set(mainIds).size,38)
+   const almond=ensureFood(38563)
+   assert.deepEqual(almond.slice(41,46),[10,20,23.9,0,null])
+   assert.equal(almond[49],.024)
+   assert.equal(almond[59],.0053)
+   close(almond[55],.901799)
+   assert.equal(almond[60],0)
+   assert.equal(almond[51],null)
+   assert.equal(almond[54],null)
+   assert.equal(catalog.food[38563].length,41)
+   for(const [i,systems] of [[41,'D'],[42,'E'],[44,'D'],[45,'E'],[51,'E'],[58,'D']])
+    assert.equal(refs(i).map(o=>o.a).join(''),systems)
+   for(const [i,values] of [[43,[8,11]],[48,[5,5]],[49,[1.4,1.6]],[50,[40,40]],[52,[2300,3100]],[53,[550,550]],[54,[60,70]],[55,[[1,1.5],1.3]],[56,[[2,5],3]],[57,[[50,100],65]],[58,[[30,100]]],[60,[250,250]]])
+    assert.deepEqual(refs(i,0).map(o=>o.x),values)
+   for(const [i,density] of [[46,.1],[47,1.6]])for(const kcal of [0,2000,3100])
+    close(refs(i,kcal)[1].x,density*energy()*.004184)
+   for(const [age,a,k,b1,b3,water] of [[19,850,70,1.3,16,2.36],[25,850,70,1.2,15,2.27],[51,850,80,1.2,15,1.97],[65,800,80,1.1,14,1.99]]){
+    p={...defaults(),age,sex:1}
+    assert.deepEqual([41,44,46,47,59].map(i=>ref(i)),[a,k,b1,b3,water])
+   }
+   for(const k of ['kidney','sarc','stage','absorb']){
+    p={...defaults(),[k]:1}
+    for(const i of Object.keys(wider).map(Number))assert.deepEqual(refs(i),[])
+   }
+ })
+ check('T-MARKEN',()=>{
+   const base=sum(),html=i=>nutrient(i,base,base)
+   assert.match(html(4),/data-opinion="1"/)
+   assert.match(html(4),/data-marks="jan"/)
+   assert.doesNotMatch(html(4),/data-extra=/)
+   moreRows.add(4)
+   assert.match(html(4),/data-marks="protein int_N"/)
+   assert.match(html(4),/data-marks="usa"/)
+   assert.match(html(4),/84–112 g/)
+   assert.doesNotMatch(html(7),/data-extra=/)
+   moreRows.clear();allSources=true;p.iron=1;p.phytate=2
+   for(const i of mainIds){
+    const row=html(i)
+    assert.doesNotMatch(row,/NaN|undefined|Infinity/)
+    const keys=[...row.matchAll(/data-marks="([^"]+)"/g)].flatMap(m=>m[1].split(' '))
+    for(const o of comparisonExtras(i,refs(i)))assert.equal(keys.includes(o.k),!o.noMark)
+    for(const o of refs(i))if(o.t==='ul')assert.ok(!keys.includes(o.k))
+   }
+   p.age=65
+   assert.equal(preference(4),null)
+   p={...defaults(),kidney:true}
+   assert.equal(preference(4),null)
+   assert.deepEqual(comparisonExtras(4,refs(4)),[])
+ })
+ check('T-EINGABE',()=>{
+   const k=current()[0].findIndex(x=>x[0]===38563)
+   assert.equal(portionLabel(k),'1 Portion · 30 g')
+   current()[0][k][1]=60
+   assert.equal(portionLabel(k),'2 × 30 g')
+   current()[0][k][3]=20
+   assert.equal(portionLabel(k),'3 × 20 g')
+   const before=JSON.stringify(entries())
+   manual=true
+   assert.equal(sum().provided.size,0)
+   assert.match(analysis(),/Keine Angabe/)
+   assert.equal(csvRows().length,39)
+   manualDraft={4:'0',49:'1,4',54:'60',31:'20'}
+   assert.equal(sum().t[49],1.4)
+   assert.equal(sum().provided.size,4)
+   assert.equal(rowFor(3)[1],'Keine Angabe')
+   assert.match(rowFor(3)[2],/DGE/)
+   assert.equal(rowFor(4)[1],'0 g')
+   assert.equal(rowFor(54)[1],'60 µg')
+   assert.doesNotMatch(nutrient(3,sum(),sum()),/class="bar /)
+   assert.match(nutrient(3,sum(),sum()),/data-marks=/)
+   assert.match(analysis(),/4 von 38/)
+   chooseVitaminUnit(true)
+   assert.equal(manualDraft[31],'800')
+   assert.equal(sum().t[31],20)
+   manualDraft[31]='1000'
+   chooseVitaminUnit(false)
+   assert.equal(manualDraft[31],'25')
+   manualDraft[3]='2000'
+   manualDraft[5]='200'
+   assert.match(rowFor(5)[1],/40 %/)
+   for(const value of ['-2','1.000,1','Infinity','3e3','1/2','<b>']){
+    manualDraft[8]=value
+    assert.deepEqual(invalidManual(),[8])
+    assert.match(analysis(),/Werte prüfen/)
+   }
+   manual=false
+   assert.equal(JSON.stringify(entries()),before)
+   assert.equal(sum().t[49]>0,true)
+ })
+ check('T-WEGE',()=>{
+   const map=sitemap()
+   for(const id of Object.keys(knowledgeTopics))assert.ok(map.includes('href="#wissen-'+id+'"'))
+   for(const id of Object.keys(materiaIndex.rows))assert.ok(map.includes('href="#vergleich-'+id+'"'))
+   for(const i of mainIds)assert.ok(map.includes('href="#analyse-'+i+'"'))
+   for(const page of [map,faq(),faq('b6'),sources(),comparisonPage(),germany()])assert.doesNotMatch(page,/<select|NaN|undefined|Testversion/)
+   assert.match(map,/href="#naehrwerte"/)
+   assert.match(faq(),/id="faqSupplements"/)
+   assert.equal(nvsRows.length,22)
+   assert.deepEqual(nvsRows[4],['Ballaststoffe','g',17,19])
+   assert.match(germany(),/NVS II/)
+   assert.ok(record().indexOf('id="entryEnd"')>record().indexOf('Alles zurücksetzen'))
  })
  console.log('Lehrfälle und Datenweg geprüft · '+[...tested].join(', '))
 }

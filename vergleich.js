@@ -3,14 +3,11 @@ function authorApplies(){
  return p.age<65&&refs(4,0).some(o=>o.k==='protein')
 }
 const proteinOpinion='Für mich sind die aus Stickstoffbilanzen abgeleiteten 0,8 g/kg täglich eher ein Mindestmaß. Ein Optimum ist damit nicht belegt. Gesunden, normalgewichtigen Erwachsenen von 19 bis 64 Jahren empfehle ich als Orientierung 1,2 g/kg täglich, den unteren Rand der US-Ernährungsleitlinie.'
-function proteinSummary(){
- return `<span class="voice voiceShort"><strong>Meine Einordnung · Jan Engert</strong> ${proteinOpinion} <button type="button" class="none" data-evidence="4" data-ref="protein">Zur Datengrundlage</button></span>`
-}
 function proteinVoice(example=false){
  return `<aside class="voice"><strong>Meine Einordnung · Jan Engert</strong>
  <p>${proteinOpinion}</p>
  ${example?'<p>Bei 70 kg wären das 84 g pro Tag.</p>':''}
- <details class="fold"><summary>Wie unterscheiden sich die Aussagen?</summary>
+ <details class="fold" open><summary>Wie unterscheiden sich die Aussagen?</summary>
  <p>Die DGE/ÖGE berücksichtigt einen Zuschlag für die Streuung des Bedarfs. Die 0,8 g/kg sind eine empfohlene Zufuhr für eine Gruppe. „Mindestmaß“ ist meine persönliche Einordnung, keine physiologische Untergrenze. ${cite('dgeBalance')}</p>
  <p>Die nordamerikanische RDA beträgt ebenfalls 0,8 g/kg. Die US-Ernährungsleitlinie 2025–2030 nennt 1,2–1,6 g/kg pro Tag, angepasst an den Energiebedarf. Viele der zugrunde liegenden Studien untersuchten Menschen mit Übergewicht bei verringerter Kalorienzufuhr. Ein optimales Niveau für alle Gesunden lässt sich daraus nicht ableiten.</p>
  <p class="small">${link(materiaIndex.urls.N_protein,'DRI · Protein')} · ${cite('dgaProtein')} · ${cite('dgaStudies')}</p></details></aside>`
@@ -80,20 +77,6 @@ function additionalContext(id){
  if(id==='carb')return fold('Wie viel Zucker ist gemeint?',`<p>Die WHO und die deutschen Fachgesellschaften empfehlen weniger als 10 E% aus freien Zuckern. Dazu zählen auch Zucker in Honig und Fruchtsaft. Die EFSA rät zu einer möglichst geringen Zufuhr im Rahmen einer ausgewogenen Ernährung. ${cite('dgeSugar')} · ${cite('whoDiet')} · ${cite('efSugar')}</p><p>Die US-Leitlinie bezieht sich auf zugesetzten Zucker und nennt höchstens 10 g pro Mahlzeit. Der Gesamtzucker eines Lebensmittels reicht für beide Berechnungen nicht aus. ${cite('dgaSugar')}</p>`)
  return ''
 }
-function otherValues(i,rs){
- if(!rs.some(o=>o.a==='D'))return ''
- const items=materiaMore(i,p)
- const extra=allSources?[]:rs.filter(o=>['W','N'].includes(o.a)&&!hiddenSources.has(o.a))
- if(!items.length&&!extra.length)return ''
- const id='more'+i
- const cards=items.map(r=>`<span class="otherItem"><b>${systemName(r.a)} · ${cellText(r)}</b><small>${cellNote(r)}</small><small>${cellSource(r)}</small></span>`)
- if(i===7||i===30)cards.push(`<span class="otherItem"><b>WHO · Prävention</b><small>${preventionTopics[materiaRows[i]]}</small><small>${cite('whoDiet')}</small></span>`)
- if(i===4&&authorApplies())cards.push(`<span class="otherItem"><b>USA · 1,2–1,6 g/kg</b><small>Ernährungsleitlinie 2025–2030 · je nach Energiebedarf</small><small>${cite('dgaProtein')}</small></span>`)
- for(const o of extra)cards.unshift(`<span class="otherItem"><b>${agencies[o.a][0]} · ${fmtRef(o,i)}</b><small>${kind[o.t]} · ${o.note}</small><button class="none" data-evidence="${i}" data-ref="${o.k}">Fundstelle und Einordnung</button></span>`)
- return `<span class="extraValues"><button type="button" class="expandRefs" data-more="${i}" aria-expanded="${allSources}" aria-controls="${id}">Weitere Empfehlungen (${cards.length})</button>
- <span class="otherGrid" id="${id}" ${allSources?'':'hidden'}>${cards.join('')}</span></span>`
-}
-
 // Die Modellmenüs bleiben von den Eingaben einschließlich eigener Änderungen unabhängig.
 function modelB12(){
  const examples=diets.map((label,j)=>({label,one:sum(menu(0,j),1),avg:sum(days.flatMap((_,i)=>menu(i,j)),7)}))
@@ -108,18 +91,17 @@ function modelB12(){
  <p>Im veganen Beispiel liefert der angereicherte Sojadrink das berechenbare Vitamin B12. Der Gehalt im Tofu liegt unter der Nachweisgrenze. Deshalb ist die gestreifte Menge eine Teilsumme. ${cite('bls')}</p>
  <p class="hint">Die DGE empfiehlt bei veganer Ernährung, dauerhaft ein Vitamin-B12-Präparat einzunehmen. Das Beispiel lässt es bewusst weg. Aus der Zufuhr allein lässt sich kein Mangel feststellen. ${cite('dgeB12FAQ')}</p></section>`
 }
+let compareGender=0
 function comparisonPage(first='protein'){
- const groups=['Makronährstoffe und Wasser','Vitamine und Cholin','Salz und Mineralstoffe','Spurenelemente']
- const options=groups.map((label,j)=>`<optgroup label="${label}">${Object.entries(materiaIndex.rows).filter(([,r])=>r.section===j).map(([id,r])=>`<option value="${id}" ${id===first?'selected':''}>${r.label}</option>`).join('')}</optgroup>`).join('')
  return `<div class="read article comparePage">${jump('quellen','← Quellen und Rechenwege','crumb')}
  <div class="overline top">40 Einträge · sechs Referenzwerke</div><h1>Internationaler Vergleich</h1>
  <p>Wie unterscheiden sich die Referenzwerte? Vergleiche die Angaben pro Tag für eine gesunde, normalgewichtige Person mit 40 Jahren. Angenommen sind Nichtrauchen, keine Schwangerschaft oder Stillzeit und kein besonderes Trainingsziel. Deine Erfassung bleibt unverändert.</p>
- <div class="compareControls"><label for="compareNutrient">Nährstoff<select id="compareNutrient">${options}</select></label>
- <label for="compareSex">Referenzgruppe<select id="compareSex"><option value="0">Weiblich</option><option value="1">Männlich</option></select></label></div>
- <div id="compareRead" aria-live="polite">${comparisonRead(first,0,false)}</div>
+ <div class="benchActions">${pick('Referenzgruppe','compareSex',sexes,compareGender)}<button type="button" class="btn" data-catalog="1">Anderen Nährstoff wählen ↓</button></div>
+ <div id="compareRead" data-item="${first}" aria-live="polite">${comparisonRead(first,compareGender,false)}</div>
+ <section class="directory" id="compareIndex"><h2>Alle Nährstoffe im Vergleich</h2><div class="topicGroup">${referenceMenu(first)}</div></section>
  ${fold('Warum fehlt Fluorid in der Grafik?',`<p>Die DGE nennt für die gesamte Zufuhr 3,0 mg täglich für Frauen und 3,5 mg für Männer. Die EFSA bewertet seit 2025 für Erwachsene 3,3 mg täglich aus allen Quellen als sicher. Dabei zählt auch verschluckte Zahnpasta. Der DGE-Richtwert zur Kariesprävention für Männer liegt darüber.</p><p>Die EFSA-Zahl ist keine scharfe Schadensgrenze. Ein Ernährungsprotokoll deckt zudem nur einen Teil der Quellen ab. Deshalb zeigen wir keinen Balken zum Auffüllen. ${cite('dgeFluoride')} · ${cite('efFluoride')}</p>`)}
  ${fold('Was bedeuten die Abkürzungen?',`<p>PRI, RDA, RI der NNR, RNP, ANC und RDI sind Bezeichnungen für empfohlene Zufuhrmengen. AI, AS und Schätzwert bezeichnen eine für angemessen gehaltene Zufuhr bei begrenzter Datenlage.</p><p>RI-Bereich, IR und AMDR bezeichnen Spannen von Energieanteilen. E% bedeutet Prozent der Nahrungsenergie. Die Grenze eines Bereichs sagt etwas anderes aus als ein Mindestwert oder eine Obergrenze.</p><p>„Offen“ bezeichnet eine Lücke in diesem Vergleich. Sie ist keine Empfehlung, null zuzuführen.</p>`)}
- <p class="small">Stand 23. Dezember 2026 · Fachliche Prüfung offen. Die Grafik vergleicht veröffentlichte Zahlen. Eine längere Linie bedeutet keine bessere Versorgung.</p>
+ <p class="small">Stand 23. Dezember 2026 · Die Grafik vergleicht veröffentlichte Zahlen. Eine längere Linie bedeutet keine bessere Versorgung.</p>
  ${jump('analyse','Zur Analyse','btn')}</div>`
 }
 function comparisonRead(id,sex,show){
@@ -143,6 +125,6 @@ function comparisonRead(id,sex,show){
 }
 function updateComparison(toggle){
  const show=$('compareExpand').getAttribute('aria-expanded')==='true'
- $('compareRead').innerHTML=comparisonRead($('compareNutrient').value,+$('compareSex').value,toggle?!show:show)
+ $('compareRead').innerHTML=comparisonRead($('compareRead').dataset.item,compareGender,toggle?!show:show)
  if(toggle)$('compareExpand').focus({preventScroll:true})
 }

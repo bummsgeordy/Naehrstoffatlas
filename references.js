@@ -25,6 +25,7 @@ for(const [k,[i,a]] of Object.entries(atlasCells)){
  src[k]=[materiaIndex.systems[a]+' · '+row.label,materiaIndex.urls[row.refs[a].src]]
 }
 const editorialSources={
+ nvsRecall:['Max Rubner-Institut · NVS II, Tabellen 3 und 4','https://www.mri.bund.de/fileadmin/MRI/Institute/EV/Lebensmittelverzehr_N%C3%A4hrstoffzufuhr_24h-recalls-neu.pdf#page=12'],
  ironStatus:['Onkopedia · Eisenstoffwechsel, Abschnitt 3.5','https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html'],
  b12Label:['EU · Nährwertkennzeichnung, Anhang XIII Teil A','https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:32011R1169#page=44'],
  b12Met:['MHRA · Metformin und Vitamin B12','https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk'],
@@ -55,9 +56,9 @@ const agencies={
  B:['DDG','■','#835013','Deutsche Diabetes Gesellschaft · 2025','Die DDG nennt bei Typ-2-Diabetes eine Beratungsgröße. Für die genaue Ballaststoffmenge bewertet sie die Evidenz als gering.','ddg'],
  A:['ADA','▼','#864368','American Diabetes Association · 2027','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.23) und Natrium (5.19) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
 }
-const mainIds=[3,4,5,6,7,8,29,31,38,9,28,10,30,11,40,36,37,39]
+const moreRows=new Set()
 const unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
-const kind={gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
+const kind={interval:'Schätzbereich',gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
 const refs=(i,cal=sum().t[3])=>tagged(i,cal,p)
 function scope(i){
@@ -83,7 +84,7 @@ function why(i){
  if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
  return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'
 }
-const fmtRef=(o,i)=>i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+const fmtRef=(o,i)=>o.t==='interval'?o.x.map(x=>fmt(x,2)).join('–')+' '+unit(i):i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null

@@ -18,7 +18,7 @@ function b12Reading(){
  return `<h2 class="gap">Wie kommen die Empfehlungen zustande?</h2>
  <p>DGE/ÖGE und EFSA geben für gesunde Erwachsene übereinstimmend 4 µg pro Tag als angemessene Zufuhr an. Wie viel davon im Körper ankommt, kann unterschiedlich sein.</p>
  ${refs.map(o=>fold(`${o.k==='usb12'?'IOM · Weitere Perspektive':agencies[o.a][0]+' · '+fmtRef(o,8)}`,`<p>${kind[o.t]} · ${fmtRef(o,8)} am Tag</p>${evidence(o,8)}${sourceLink(8,o)}${b12SourceNotes(o.k)}`)).join('')}
- ${fold('Warum kann die Aufnahme verändert sein?',`<p>Manchen Menschen fällt es mit zunehmendem Alter schwerer, Vitamin B12 aus dem Eiweiß der Nahrung zu lösen. Für zugesetztes B12 entfällt dieser erste Schritt. Nach bestimmten Magen- oder Darmoperationen kann die Aufnahme ebenfalls eingeschränkt sein. ${cite('usb12')}</p>
+ ${textBlock('Warum kann die Aufnahme verändert sein?',`<p>Manchen Menschen fällt es mit zunehmendem Alter schwerer, Vitamin B12 aus dem Eiweiß der Nahrung zu lösen. Für zugesetztes B12 entfällt dieser erste Schritt. Nach bestimmten Magen- oder Darmoperationen kann die Aufnahme ebenfalls eingeschränkt sein. ${cite('usb12')}</p>
  <p>Auch Metformin kann die B12-Versorgung beeinträchtigen, vor allem bei längerer Einnahme und höherer Dosis. Die passende Versorgung gehört dann in die ärztliche Beratung. ${cite('b12Met')}</p>`)}
  <div class="links top">${jump('vergleich-b12','Sechs Referenzwerke vergleichen','btn')}${knowledgeLink('b12','Evidenz und Risiken','btn')}</div>`
 }
@@ -76,14 +76,14 @@ function updateB12Demo(){
  const g=+$('bGrams').value
  $('bGlass').textContent=g+' g'
  $('bGrams').setAttribute('aria-valuetext',g+' Gramm')
- $('bGraphic').innerHTML=b12Graphic(+$('bPlan').value,+$('bDrink').value,g,$('bIom').checked)
+ $('bGraphic').innerHTML=b12Graphic(+choice('bPlan'),+choice('bDrink'),g,$('bIom').checked)
 }
 
 function b12AnalysisLink(s,base){
  const own=b12CsvNote(s)||b12CsvNote(base)
  return `<div class="top">
  ${own?'<p class="small">Für mindestens eine Zeile gilt deine Produktangabe zu B12. Die übrigen Nährwerte kommen aus dem BLS. Unter den Lebensmittelbeiträgen siehst du die Herkunft.</p>':''}
- ${example&&diet===2?`<p class="hint">Der vegane Modellplan enthält keine Präparate. Die DGE empfiehlt bei veganer Ernährung eine dauerhafte, zuverlässige B12-Ergänzung. ${cite('vegan')}</p>`:''}
+ ${!manual&&example&&diet===2?`<p class="hint">Der vegane Modellplan enthält keine Präparate. Die DGE empfiehlt bei veganer Ernährung eine dauerhafte, zuverlässige B12-Ergänzung. ${cite('vegan')}</p>`:''}
  <div class="links">${b12Link()}${refs(8,s.t[3]).length?'<button class="btn" data-evidence="8">Evidenz &amp; Quellen</button>':''}</div>
  </div>`
 }

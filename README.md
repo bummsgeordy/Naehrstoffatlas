@@ -2,7 +2,9 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Testversion 0.8.6 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.9.0 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+
+[Seitenübersicht](https://naehrstoffatlas.engert.me/#sitemap) · [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) · [App-Werte eingeben](https://naehrstoffatlas.engert.me/#naehrwerte) · [38 Analysezeilen](https://naehrstoffatlas.engert.me/#analyse) · [Deutschland im Vergleich](https://naehrstoffatlas.engert.me/#deutschland)
 
 [Projektplan mit 29 Abnahmefällen](docs/Projektplan.md) · [Projektstand und offene Entscheidungen](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
 
@@ -32,13 +34,21 @@ Quellmodule, Tests, Dokumentation und die konvertierten BLS-Daten liegen im Repo
 
 Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte bleiben außerhalb der Versionsverwaltung. Keine Gesundheitsdaten in Tests, Issues, Commits oder Anhängen. Bei der Erfassung bleiben Eingaben im Arbeitsspeicher. Eine bewusst gespeicherte CSV ist eine separate lokale Datei.
 
+## Bedienung und Datenstand
+
+Die Erfassung bietet Beispielpläne, eigene Lebensmittel und manuelle Nährwerte. Ein einzelner Tag oder ein bereits berechneter Tagesdurchschnitt lässt sich direkt aus einer App übertragen. Lasse unbekannte Angaben leer. Eine Null ist ein bekannter Wert. Die Lebensmittel bleiben getrennt im Tab. Für einen Austausch einzelner Zutaten zur Lebensmittelliste wechseln. Weder der Seitenwechsel noch die Wahl eines Referenzwerks überträgt das Profil an andere Projekte.
+
+Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.0-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marken nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
+
+Künftige Ansichten zeigen die wesentlichen Einstellungen, Erläuterungen und Alternativen von Anfang an. Eingeklappte Bereiche sind für Quellen, Rechenschritte und weitere Einzelheiten gedacht. Der Atlas zeigt die Analysewerte kompakt. Die Herkunft in Klammern führt mit einem Klick zum Rechenweg. Die [Seitenübersicht](navigation.js) wird aus den vorhandenen Verzeichnissen erstellt.
+
 ## Beispiele und Grenzen
 
 **Vitamin B12 ausprobieren** · Wechsle im [veganen Wochenplan](https://naehrstoffatlas.engert.me/#beispiel-b12) von 250 g Haferdrink ohne Zusatz zu 250 g angereichertem Haferdrink. Die bekannte Menge steigt von 0,76 auf 2,89 µg pro Tag. Warum bleibt es eine Teilsumme? Öffne „Wie wurde gerechnet?“ und vergleiche Montag und Dienstag. In der Erfassung lässt sich der B12-Gehalt von Pflanzendrinks je Zeile korrigieren.
 
 Gehe zu „Analyse“ und öffne „Sechs Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
 
-Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Die persönliche Proteinempfehlung von Jan Engert steht getrennt von den offiziellen Marken. Im Eisenbeispiel lässt sich das IOM zuschalten.
+Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Der Daumen kennzeichnet die persönliche Proteinempfehlung von Jan Engert. Sie ändert weder die Hauptreferenz noch die Bewertung. Im Eisenbeispiel lässt sich das IOM zuschalten.
 
 Die [40 Vergleichszeilen](materia/referenzen.js) gelten für eine gesunde, normalgewichtige Beispielperson mit 40 Jahren. Die [Auswahlregeln](materia/vergleich.js) legen fest, welche Angaben sich in andere Altersgruppen übertragen lassen. Ein offener Eintrag ist kein Nullwert.
 
@@ -73,7 +83,7 @@ Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet 
 
 Materia ist im Ordner `materia/` enthalten. Ein eigenständiges Paket und eine Integration in Foodie folgen erst nach getrennter Prüfung. Die beiden Anwendungen übertragen keine Eingabedaten untereinander. Die Testseite verwendet die GitHub-Pages-Adresse. Es gibt keine eigene Domain und keine zeitgesteuerten Prüfungen.
 
-## Testversion auf GitHub Pages
+## Veröffentlichung auf GitHub Pages
 
 Die [Veröffentlichung](.github/workflows/pages.yml) wird von Hand unter **Actions → Testversion auf GitHub Pages → Run workflow → main** gestartet. Die Quelle unter **Settings → Pages** ist GitHub Actions. Der Build prüft Materia, die Fachregeln, die Zuordnung zur Quellenmatrix und den Stand des generierten Quellenregisters. Nur die erzeugte `index.html` geht an Pages. Die SHA-256-Prüfsumme steht im Buildprotokoll. Ein Push allein veröffentlicht keine neue Version.
 
