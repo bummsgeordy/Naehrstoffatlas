@@ -1,0 +1,147 @@
+# Quellenmatrix für die fünf Lehrfälle
+
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.7.1 · keine fachliche Freigabe**
+
+Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
+
+[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
+
+## Leseschlüssel
+
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M1** gilt für alle Zeilen. Der Versionsschlüssel kombiniert ID, M1 und die jeweils genannte Quellenausgabe. Vorgänger der Matrix gibt es keine. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
+- Der Prototyp verwendet Materia `0.7.0-local`, Regeln `2026-12-23-prototyp` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
+- Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
+
+## Protein
+
+**P-D** · [DGE/ÖGE, Protein](https://www.dge.de/wissenschaft/referenzwerte/protein/), Ableitung 2017, Erwachsene, beide Geschlechtsspalten. Fußnote a betrifft das Normalgewicht, b die absoluten Tagesmengen der Tabelle, d den Schätzwert. [FAQ, Frage 4](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) erläutert Stickstoffbilanzen und Funktionserhalt. Die Tabelle gibt keinen separaten Evidenz- oder Empfehlungsgrad an.
+
+**P-E** · [EFSA, Dietary Reference Values for protein, 09.02.2012](https://doi.org/10.2903/j.efsa.2012.2557), Abstract, Erwachsene. Aus Stickstoffbilanzen und der Streuung des Bedarfs wird die Referenzzufuhr für die Bevölkerung (PRI) abgeleitet. Sie umfasst ausdrücklich auch ältere Erwachsene. Im Abstract ist kein klinischer Empfehlungsgrad ausgewiesen.
+
+| ID | Stelle und Population | Originalbezug | Umsetzung und Prüfung |
+|---|---|---|---|
+| P01 | P-D, 19 bis unter 25, a/b | Empfohlene Zufuhr 0,8 g/kg | `protein` × Normalgewicht · T-PROT |
+| P02 | P-D, 25 bis unter 51, a/b | Empfohlene Zufuhr 0,8 g/kg | Bei 70 kg ergeben sich 56 g · T-PROT, T-TAG, T-BLS |
+| P03 | P-D, 51 bis unter 65, a/b | Empfohlene Zufuhr 0,8 g/kg | Auch mit 64 Jahren 56 g · T-PROT |
+| P04 | P-D, ab 65, a/b/d | Schätzwert 1,0 g/kg | Mit 65 Jahren 70 g, anderer Referenztyp · T-PROT |
+| P05 | P-E, gesunde Erwachsene aller Altersgruppen | PRI 0,83 g/kg | `efsa` ergibt 58,1 g bei 70 kg · T-PROT |
+| P06 | Modellgrenze außerhalb des Normalgewichts | DGE a verlangt bei Übergewicht ein Normalgewicht als Basis | Atlas nutzt das aktuelle Gewicht nur bei 18,5 ≤ BMI < 25. Sonst bleibt der Vergleich offen · T-PROT |
+
+Die **56 g** berechnet der Atlas aus Faktor und Gewicht. Für die weibliche Referenzgruppe 25 bis unter 51 nennt die absolute DGE-Spalte **48 g** auf Basis eines Referenzgewichts. Die Differenz ist durch die unterschiedlichen Gewichte erklärbar. Ein Geburtstag ändert die Gruppenzuordnung. Ein individueller Bedarfssprung lässt sich daraus nicht ableiten.
+
+### Klinische Abgrenzung
+
+Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt. [DNSG/EASD 2023, Abschnitt Protein, Punkte 1–3](https://doi.org/10.1007/s00125-023-05894-8) stuft die Evidenz jeweils als gering ein. Die Prozentangaben beziehen sich auf die Energiezufuhr. Die Nierenfunktionsgrenzen beziehen sich auf die eGFR in ml/min/1,73 m². Der Atlas erhebt keine Laborwerte.
+
+| ID | Originalstelle und Gruppe | Aussage und Ziel | Atlas und Test |
+|---|---|---|---|
+| P07 | DNSG 1, Diabetes, gewichtsstabil, Normalgewicht, unter 65, eGFR > 60 | 10–20 Energie-% | Kontext fehlt · T-PROT |
+| P08 | DNSG 1, gewichtsstabil, Normalgewicht, Diabetes, ab 65 | 15–20 Energie-% für die ältere Gruppe. Nierenfunktion gesondert klären | Keine Berechnung · T-PROT |
+| P09 | DNSG 2, Typ 2, Übergewicht oder Adipositas, eGFR > 60 | 23–32 Energie-% als mögliche Reduktionskost für höchstens zwölf Monate | Kein allgemeiner Zielbereich · T-PROT |
+| P10 | DNSG 3, diabetische Nephropathie, 45 < eGFR < 60 im Text | 10–15 Energie-% | Keine automatische Anwendung · T-KLIN |
+| P11 | [KDIGO 2024](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=42), 3.3.1.1, Erwachsene mit CKD G3–G5 | 0,8 g/kg, Vorschlag 2C, Nierenfunktion berücksichtigen | `ckd` nur als Kontext. Stadium und Dialyse klären · T-KLIN |
+| P12 | KDIGO, Praxispunkt 3.3.1.5, Ältere mit Gebrechlichkeit oder Sarkopenie | Höhere Protein- und Energieziele erwägen, kein gemeinsamer Zahlenwert oder eigener Grad | Individuelle Planung · T-KLIN |
+| P13 | [ESPEN 2022, Geriatrie](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3), R2, ältere Menschen | ≥ 1 g/kg, Grad B, starker Konsens (100 %), individuell an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit anpassen | `senior` im Konfliktdialog · T-KLIN |
+
+**Einordnung.** Die Leitlinien lassen Spielraum. Die Kombination rechtfertigt einen Hinweis auf einen möglichen Konflikt. Ob tatsächlich verschiedene Ziele unvereinbar sind, hängt von der klinischen Situation ab. Beide CSV-Spuren und die Simulation bleiben ohne Zielwert. Der direkte Artikelaufruf ist separat zu sichern (B1).
+
+## Ballaststoffe
+
+**F-D** · [DGE/ÖGE, Ballaststoffe](https://www.dge.de/wissenschaft/referenzwerte/ballaststoffe/), Ableitung 2021, Tabelle Erwachsene, Fußnote a, und [DGE, Frage 5](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/). Primärprävention ist die Grundlage. Die FAQ vergibt für die Zahl keinen separaten Grad. [EFSA 2010, Abstract](https://doi.org/10.2903/j.efsa.2010.1462) bewertet die Darmfunktion, ohne separaten klinischen Grad im Abstract.
+
+**F-G** · [DNSG/EASD, Diabetologia 2023, 66, 965–985](https://doi.org/10.1007/s00125-023-05894-8), Carbohydrates, Empfehlung zur Gesamtmenge. Kontrollierte Studien und Kohorten zu metabolischen und längerfristigen Endpunkten. Moderate Evidenz nach GRADE, kein separater Zahlenwert zur Empfehlungsstärke in dieser Zeile.
+
+**A26 und A27** · ADA, Standards of Care in Diabetes, Kapitel 5, jeweils Tabelle 5.1. [2026, S93](https://doi.org/10.2337/dc26-S005) ist im Programm hinterlegt. [2027, S100](https://doi.org/10.2337/dc27-S005) wurde [am 14.12.2026 veröffentlicht](https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027). Beide Aussagen betreffen Ernährungsberatung. Die ADA kennzeichnet sie jeweils mit **B**. Eine Umrechnung in GRADE ist nicht vorgesehen.
+
+| ID | Stelle und Gruppe | Originalaussage | Atlas und Test |
+|---|---|---|---|
+| F01 | F-D, alle vier Erwachsenenzeilen | Richtwert ≥ 30 g zur Prävention | `fiber` als Tagesmarke · T-FASER |
+| F02 | F-D, zweite Spalte und a | ≥ 14,6 g/1.000 kcal bzw. 3,5 g/MJ, abgeleitet bei 2.050 kcal | Dichte erläutern, bisher keine zweite Rechenregel · T-FASER |
+| F03 | EFSA, 25.03.2010, Erwachsene | 25 g angemessen für die normale Darmentleerung | `efFiber` als AI im Quellenvergleich · T-FASER |
+| F04 | F-G, Menschen mit Diabetes | ≥ 35 g pro Tag | `easd` als feste Hauptmarke bei Typ 2 · T-FASER |
+| F05 | F-G, dieselbe Empfehlung, Klammerangabe | 4 g/1.000 kJ als Dichte | Erläuterung, keine zweite Zielzahl · T-FASER |
+| F06 | A26, 5.24, Diabetes | ≥ 14 g/1.000 kcal, ballaststoffreiche, wenig verarbeitete Kohlenhydratquellen | `ada` × aufgenommene kcal / 1.000, bei 0 kcal keine Umrechnung · T-FASER |
+| F07 | A27, 5.23, Nachfolger von F06 | Gleiche Dichte und Einstufung B | Noch nicht übernommen. Nach Freigabe Titel, Nummer, DOI und Tests gemeinsam umstellen · T-FASER |
+| F08 | [DDG 2025, Skurk et al., S265](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf), „Ballaststoffe allgemein“, Typ 2 | Beratungsgröße 30 g bzw. 15 g/1.000 kcal bei geringer Evidenz laut Kasten | Im Prototyp keine DDG-Marke · T-FASER |
+| F09 | DDG, gleicher Abschnitt, Fließtext | Ausgangsbeispiel 20 g plus 15 g ergibt 35 g | Veränderungsbeispiel getrennt von F08 lesen · T-FASER |
+
+**Rechenprobe.** Die ADA-Marke liegt bei 2.000 kcal bei 28 g und bei 2.500 kcal bei 35 g. Der Tageswert F04 bleibt unverändert. Würde man stattdessen F05 umrechnen, ergäben sich bei 2.500 kcal und 4,184 kJ/kcal rund 41,8 g. Die Übereinstimmung der beiden angezeigten Zahlen bei 2.500 kcal gilt nur für die gewählte Darstellung. Bei der Simulation verwendet der Atlas die Energie jeder Spur vor der Rundung. Das Aktivitätsniveau verändert die Marke nicht.
+
+## Kochsalz und Natrium
+
+Die [DGE-Stellungnahme von 2016](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/speisesalzzufuhr-in-deutschland/) und die [FAQ, Frage 5](https://www.dge.de/gesunde-ernaehrung/faq/speisesalz) nennen einen Orientierungswert. Die [WHO-Leitlinie von 2012, Recommendations and remarks](https://www.ncbi.nlm.nih.gov/books/NBK133292/) und das [WHO-Faktenblatt vom 11.05.2026](https://www.who.int/news-room/fact-sheets/detail/sodium-reduction) beziehen sich auf Blutdruck und kardiovaskuläre Prävention. Die Stärke der Empfehlung gilt für die Intervention. Die Evidenzsicherheit kann je Endpunkt verschieden sein.
+
+| ID | Stelle und Gruppe | Originalaussage | Atlas und Test |
+|---|---|---|---|
+| S01 | DGE, Erwachsene, gesamte Salzzufuhr | Orientierung ≤ 6 g Salz, kein UL und kein gesonderter Grad in der FAQ | `salt`, 6 g noch innerhalb der Orientierung · T-SALZ |
+| S02 | WHO, Erwachsene laut Leitlinie ab 16, hier ab 19 | < 2 g Natrium, starke Empfehlung | Quellengröße von S03, keine zusätzliche Marke · T-SALZ |
+| S03 | WHO, derselbe Endpunkt, als Salz | < 5 g Salz, exakt 5 g fallen nicht mehr darunter | `whosalt`, zweite Marke · T-SALZ |
+| S04 | [DGE/ÖGE, Natrium](https://www.dge.de/wissenschaft/referenzwerte/natrium/), Ableitung 2016, vier Erwachsenenzeilen | Schätzwert für angemessene Zufuhr 1.500 mg, Fußnote a zur mmol-Einheit | `sodium` beantwortet eine eigene Frage · T-SALZ |
+| S05 | A26, 5.20, Diabetes, sofern klinisch geeignet | < 2.300 mg Natrium, B | `ada` bei Typ 2. Der klinische Vorbehalt ist nur textlich abgebildet · T-SALZ |
+| S06 | A27, 5.19, Nachfolger von S05 | Gleiche Grenze, Bedingung und Einstufung B | Noch nicht übernommen · T-SALZ |
+| S07 | MRI, BLS 4.0, Dokumentation S. 20, NACL | Salzäquivalent in g = Natrium in mg × 2,5 / 1.000 | S05 ergibt < 5,75 g als Atlas-Rechnung. Nicht mit Natrium addieren · T-SALZ |
+| S08 | KDIGO 2024, 3.3.2.1, CKD | < 2 g Natrium pro Tag, Vorschlag 2C | Vorläufig gesperrt, auch bei gleichzeitigem Diabetes · T-KLIN |
+
+Die WHO beschreibt Ausnahmen bei Störungen des Wasser- und Natriumhaushalts, entsprechender Medikation und ärztlich geführten Spezialdiäten. Die App erfasst diese Voraussetzungen nicht vollständig. Die DNSG grenzt Natrium in ihrem Methodenteil als anderweitig behandeltes Thema ab. Daraus entsteht keine eigene EASD-Zahl.
+
+**Messgrenze und Salzmenge.** NACL ist bereits im BLS berechnet. In [Befund B2](Projektstand.md) ist dokumentiert, wann ein Zahlenwert trotz nicht quantifizierbaren Natriums vorliegt. Außerdem entspricht 1 g des BLS-Lebensmittels `R111000` anhand von 381,45 mg Natrium rechnerisch 0,953625 g Salzäquivalent. Der Lehrregler addiert dagegen vereinfachend 1 g direkt. Bei 4,5 g Ausgangswert und 0,5 g Zugabe liegen beide Rechnungen auf unterschiedlichen Seiten der WHO-Grenze. Regler als Zuwachs des **Salzäquivalents** kennzeichnen oder die Eingabe als Lebensmittel rechnen.
+
+## Vitamin D
+
+| ID | Stelle und Population | Aussage | Atlas und Test |
+|---|---|---|---|
+| D01 | [DGE/ÖGE 2012](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/), 15 bis unter 65, im Atlas ab 19, a/c | 20 µg bei fehlender endogener Synthese, Schätzwert | `vd` als bedingter Vergleich. Fundstelle im Atlas zu korrigieren · T-D, T-BLS |
+| D02 | DGE/ÖGE, ab 65, a/c | Gleicher Schätzwert 20 µg unter derselben Bedingung | Keine Ableitung der Hautsynthese aus Nahrung · T-D |
+| D03 | [EFSA 08.08.2023, 8145](https://doi.org/10.2903/j.efsa.2023.8145), Abstract, Erwachsene | UL 100 µg Vitamin-D-Äquivalente (VDE) pro Tag für langfristige orale Gesamtzufuhr | `efUL` bleibt beim Ausblenden der EFSA sichtbar. Der Lebensmittelanteil allein reicht für eine Entwarnung nicht aus · T-D |
+
+Die DGE stützt sich auf die Beziehung zwischen Zufuhr und Versorgung bei fehlender Eigenbildung. Kein zusätzlicher formaler Grad in der Tabelle. Die EFSA identifizierte anhaltende Hyperkalziurie als entscheidenden Endpunkt. Aus zwei randomisierten Studien leitete sie 250 µg als niedrigste beobachtete schädliche Dosis und mit Unsicherheitsfaktor 2,5 den UL ab. Das ist eine Sicherheitsbewertung ohne klinischen Empfehlungsgrad.
+
+Der BLS beschreibt VITD als D₂ plus D₃ (Dokumentation S. 19). EFSA berücksichtigt zusätzlich Calcidiol-Monohydrat. Präparate sind im aktuellen Protokoll nicht erfasst. **20 bis 100 µg ist kein Zielbereich.** Die Sicherheitsgrenze ist auch keine Dosierungsempfehlung. Die 20 µg geben keinen Aufschluss über einen individuellen Mangel.
+
+## Eisen
+
+[DGE/ÖGE, Eisen, Ableitung 2023](https://www.dge.de/wissenschaft/referenzwerte/eisen/), Tabelle in mg/Tag, Spalten m und w, Fußnoten d und e. [FAQ, Fragen 3 und 4](https://www.dge.de/gesunde-ernaehrung/faq/eisen/) erläutert Verluste und Bioverfügbarkeit. Die Tabelle weist keinen separaten Evidenz- oder Empfehlungsgrad aus. Alle Mengen beschreiben die empfohlene orale Zufuhr. Der Schlüssel `fe` verwendet Referenzgruppe, Alter und bei Bedarf die Angabe `iron`.
+
+| ID | Gruppe und Zeile | Wert in mg/Tag | Atlas und Test |
+|---|---|---|---|
+| E01 | m, 19 bis unter 25 | 11 | Ohne Zusatzangabe · T-FE |
+| E02 | m, 25 bis unter 51 | 11 | Ohne Zusatzangabe · T-FE |
+| E03 | m, 51 bis unter 65 | 11 | Ohne Zusatzangabe · T-FE |
+| E04 | m, ab 65 | 11 | Ohne Zusatzangabe · T-FE |
+| E05 | w, 19 bis unter 25, menstruierend | 16 | `iron=1`, d · T-FE |
+| E06 | w, 25 bis unter 51, menstruierend | 16 | `iron=1`, d · T-FE |
+| E07 | w, 51 bis unter 65, menstruierend | 16 | `iron=1`, d · T-FE |
+| E08 | w, 19 bis unter 25, keine Menstruation vor der Menopause | 11 | `iron=3`, d · T-FE |
+| E09 | w, 25 bis unter 51, keine Menstruation vor der Menopause | 11 | `iron=3`, d · T-FE |
+| E10 | w, 51 bis unter 65, keine Menstruation vor der Menopause | 11 | `iron=3`, d · T-FE |
+| E11 | w, 19 bis unter 25, Postmenopause | Keine eigene Tabellenzelle | `iron=2` bleibt offen · T-FE |
+| E12 | w, 25 bis unter 51, Postmenopause | 14 | `iron=2` · T-FE |
+| E13 | w, 51 bis unter 65, Postmenopause | 14 | `iron=2` · T-FE |
+| E14 | w, ab 65 | 14 | Eigene Alterszeile, Zusatzfeld entfällt · T-FE |
+| E15 | Nach Geburt, nicht stillend | 16 | `iron=4` unter 65, e. Zeitfenster ungeklärt · T-FE |
+| E16 | Nach Geburt, stillend | 16 | Fußnote e. Persönliche Marke gesperrt · T-FE |
+| E17 | Schwangerschaft | 27 | Eigene Zeile, persönliche Marke gesperrt · T-FE |
+| E18 | w, unter 65, unbekannte Gruppe | Keine Zuordnung möglich | `iron=0` bleibt offen · T-FE |
+| E19 | [EFSA 12.06.2024, 8819](https://doi.org/10.2903/j.efsa.2024.8819), Abstract, Erwachsene | 40 als „safe level of intake“ für die Gesamtzufuhr | Kein UL. Bislang keine Marke. T-FE prüft nur die DGE-Auswahl |
+
+**Einordnung.** Die vier Auswahlmöglichkeiten des Lehrfalls mit 40 Jahren ergeben 16, 14, 11 oder 16 mg bei gleichbleibenden 13 mg Zufuhr. Fußnote e nennt den Ausgleich der Verluste rund um Schwangerschaft und Geburt. Ein belastbares Ende dieses Zeitfensters lässt sich aus dieser Tabellenstelle allein nicht bestimmen. Die EFSA konnte keinen UL festlegen. Das Sicherheitsniveau beruht auf Daten zu zusätzlichem Eisen und Schwarzfärbung des Stuhls. Eine Überschreitung ist kein automatischer Toxizitätsnachweis.
+
+Das [BfR zu Eisenpräparaten](https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/) stützt die ärztliche Abklärung. Für Mengen und Altersgruppen gilt hier die neuere DGE-Tabelle. Aus Ernährungsmuster oder rechnerischer Differenz folgt keine Supplementverordnung. Die [DGE-Aussage zu B12 bei veganer Ernährung](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/) ist davon unabhängig. Die unveränderten Modellhinweise werden zusätzlich in [tests.js](../tests.js) geprüft.
+
+## Suchprotokoll
+
+Am 23.12.2026 lautete die Prüffrage, ob sich die fünf bereits programmierten Erwachsenenbeispiele mit den aktuell auffindbaren Veröffentlichungen, ihren Einheiten, Einschränkungen und Evidenzangaben reproduzieren lassen. Gesucht wurde bei den herausgebenden Institutionen, in PubMed, bei den Fachzeitschriften und nach Titel oder DOI in Verbindung mit „2026“, „2027“, „update“, „correction“, „erratum“, „protein“, „dietary fibre“, „sodium“, „Vitamin D“ und „Eisen“. Fachliche Orientierung durch Übersichtsartikel zu Ernährungserhebung, Ballaststoffen, Vitamin D und Eisen. Die numerischen Angaben oben beruhen auf den jeweils verlinkten Originaldokumenten.
+
+| Prüfpfad | Was sich belegen ließ | Grenze |
+|---|---|---|
+| DGE/ÖGE | Die [Korrekturliste vom Mai 2026](https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/Erratum_Referenzwerte_1_2026.pdf) zur 3. Auflage 2025 korrigiert die Einheit der zweiten Spaltenüberschrift der Ballaststofftabelle 3 auf g/100 g. | Betrifft die Lebensmittelbeispiele. Keine Änderung der hier verwendeten Tageswerte daraus. Geprüft sind die frei zugänglichen Tabellen, FAQ und Korrekturseiten. |
+| EFSA und WHO | [EFSA-Übersicht](https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values), Originalgutachten und WHO-Faktenblatt mit Leitlinie wurden gegengeprüft. | Bei den EFSA-Einzelgutachten wurden die genannten Abschnitte ausgewertet. Keine erneute Bewertung sämtlicher zugrunde liegender Primärstudien. |
+| ADA | Tabelle 5.1 der [Verlagsfassung 2026](https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S89/848861/dc26s005.pdf#page=5) und S100 der [zugänglichen Heftkopie 2027](https://waltersport.com/wp-content/uploads/2026/12/standards-of-care-2027_compressed.pdf#page=106) gelesen. Beide neuen Zeilen stimmen mit dem indexierten Verlagstext überein. | [Verlagsseite 2027](https://diabetesjournals.org/care/article/50/Supplement_1/S95/173034/5-Facilitating-Positive-Health-Behaviors-and-Well) im direkten Volltextabruf nicht verfügbar. Vor Umstellung nochmals direkt prüfen. |
+| DNSG/EASD | Verlagsseite mit Abstract, dazu [zugängliche Kopie der korrigierten Publikation](https://endoinfo.ru/guidelines/s00125-023-05894-8_1.pdf) im Volltext. [ADA/EASD-Konsens 2026](https://doi.org/10.1007/s00125-026-06855-7) und [Korrektur](https://doi.org/10.1007/s00125-026-06911-2) geprüft. Die Korrektur betrifft die ESSENCE-Stichprobe. | Verlagsvolltext der Ernährungsleitlinie 2023 zugangsbeschränkt. Der breitere Konsens liefert keinen belegten Ersatz der angegebenen Dichte. |
+| Deutschland | [NVL Typ-2-Diabetes 3.0, S. 4](https://www.leitlinien.de/themen/diabetes/langfassung/diabetes-vers3-0.pdf#page=4) listet Ernährungstherapie unter ausstehenden Themen. [Versionsseite](https://www.leitlinien.de/themen/diabetes) nennt Gültigkeit bis 15.05.2028. DDG-Praxisempfehlung 2025 im Volltext geprüft. | Kein belastbarer Nachweis einer neueren DDG-Fachfassung. Verlagszugang und Leitlinienverzeichnis waren nur eingeschränkt erreichbar. Eine Patientenbroschüre ersetzt die Fachfassung nicht. |
+| KDIGO und ESPEN | Original-PDFs 2024 und 2022 sowie [ESPEN-Verzeichnis](https://www.espen.org/guidelines-home/espen-guidelines) geprüft. | [KDIGO-Übersicht](https://kdigo.org/guidelines/ckd-evaluation-and-management/) im Direktabruf nicht erreichbar. Hinweise auf ein Arzneimittel-Update 2027 sind keine neue Ernährungsregel. |
+| MRI | [BLS 4.0, MRI 2025](https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsbereiche/bundeslebensmittelschluessel-bls/), DOI [10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0). Lokale Originaldokumentation S. 17–20 und Datenmappe geprüft. | Der [Download](https://blsdb.de/download) war im direkten Webabruf nicht verfügbar. Bytegleichheit gilt für die mitgelieferte Mappe. |
+
+Die Prüfung ist gezielt und keine systematische Literaturübersicht. Interessenkonflikte, Finanzierung, mögliche Rücknahmen und die Übertragbarkeit einzelner Studien sind nicht durchgängig unabhängig bewertet. Die in den Quellen verwendeten Bewertungssysteme bleiben getrennt. Es wurde weder ein eigener Evidenzgrad vergeben noch ein Freigabestatus in der App geändert.

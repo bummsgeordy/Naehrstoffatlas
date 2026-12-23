@@ -1,0 +1,291 @@
+{
+  "zweck": "Öffentliche Startliste für die Quellenbeobachtung. Keine fachliche Freigabe.",
+  "quellen": [
+    {
+      "id": "energy",
+      "titel": "Energie · DGE, Fragen 6 und 7",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/",
+      "zeilen": [
+        "Energie"
+      ]
+    },
+    {
+      "id": "protein",
+      "titel": "Protein · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/protein/",
+      "zeilen": [
+        "Protein"
+      ]
+    },
+    {
+      "id": "efsa",
+      "titel": "Protein · EFSA Journal 2012, 2557",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2557",
+      "zeilen": [
+        "Protein"
+      ]
+    },
+    {
+      "id": "carb",
+      "titel": "Kohlenhydrate · EFSA",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1462",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "fat",
+      "titel": "Fette · EFSA",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+      "zeilen": [
+        "Fett"
+      ]
+    },
+    {
+      "id": "fiber",
+      "titel": "Ballaststoffe · DGE",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "efFiber",
+      "titel": "EFSA · Dietary fibre, 2010",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1462",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "b12",
+      "titel": "Vitamin B12 · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/",
+      "zeilen": [
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "usb12",
+      "titel": "NIH ODS · Vitamin B12, Tabelle 1",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "zeilen": [
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "fol",
+      "titel": "Folat · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/folat/",
+      "zeilen": [
+        "Folat"
+      ]
+    },
+    {
+      "id": "vd",
+      "titel": "Vitamin D · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/",
+      "zeilen": [
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "efUL",
+      "titel": "EFSA · Vitamin D, UL 2023",
+      "url": "https://doi.org/10.2903/j.efsa.2023.8145",
+      "zeilen": [
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "vitc",
+      "titel": "Vitamin C · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-c/",
+      "zeilen": [
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "b2",
+      "titel": "Riboflavin · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/riboflavin/",
+      "zeilen": [
+        "Vitamin B2"
+      ]
+    },
+    {
+      "id": "salt",
+      "titel": "Speisesalz · DGE",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/speisesalz",
+      "zeilen": [
+        "Kochsalz"
+      ]
+    },
+    {
+      "id": "whosalt",
+      "titel": "WHO · Sodium reduction",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+      "zeilen": [
+        "Kochsalz"
+      ]
+    },
+    {
+      "id": "ca",
+      "titel": "Calcium · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/calcium/",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "pot",
+      "titel": "Kalium · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kalium/",
+      "zeilen": [
+        "Kalium"
+      ]
+    },
+    {
+      "id": "mg",
+      "titel": "Magnesium · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/magnesium/",
+      "zeilen": [
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "sodium",
+      "titel": "Natrium · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/natrium/",
+      "zeilen": [
+        "Natrium"
+      ]
+    },
+    {
+      "id": "iod",
+      "titel": "Jod · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/jod/",
+      "zeilen": [
+        "Jod"
+      ]
+    },
+    {
+      "id": "fe",
+      "titel": "Eisen · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
+      "zeilen": [
+        "Eisen"
+      ]
+    },
+    {
+      "id": "zinc",
+      "titel": "Zink · DGE/ÖGE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/zink/",
+      "zeilen": [
+        "Zink"
+      ]
+    },
+    {
+      "id": "easd",
+      "titel": "DNSG/EASD · Ernährung bei Diabetes 2023",
+      "url": "https://doi.org/10.1007/s00125-023-05894-8",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "ada",
+      "titel": "ADA · Standards of Care 2026, 5.20 und 5.24",
+      "url": "https://doi.org/10.2337/dc26-S005",
+      "zeilen": [
+        "Ballaststoffe",
+        "Kochsalz",
+        "Natrium"
+      ]
+    },
+    {
+      "id": "nvs",
+      "titel": "Nationale Verzehrsstudie II",
+      "url": "https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsprojekte/nvsii/",
+      "zeilen": []
+    },
+    {
+      "id": "rbvd",
+      "titel": "RBVD-Studie",
+      "url": "https://www.bfr.bund.de/presseinformation/veganismus-vitamin-b12-wird-gut-ergaenzt-jod-ist-das-sorgenkind",
+      "zeilen": []
+    },
+    {
+      "id": "coplant",
+      "titel": "COPLANT",
+      "url": "https://www.bfr.bund.de/forschung/forschungsfelder/forschung-zu-expositionsschaetzung/coplant-studie/",
+      "zeilen": []
+    },
+    {
+      "id": "method",
+      "titel": "Was sagt ein Referenzwert aus? · DGE",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/",
+      "zeilen": []
+    },
+    {
+      "id": "vegan",
+      "titel": "Vegane Ernährung · DGE",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/",
+      "zeilen": []
+    },
+    {
+      "id": "eisenInfo",
+      "titel": "Eisenpräparate · BfR",
+      "url": "https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/",
+      "zeilen": []
+    },
+    {
+      "id": "ckd",
+      "titel": "Chronische Nierenkrankheit · KDIGO, Kapitel 3.3",
+      "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93",
+      "zeilen": []
+    },
+    {
+      "id": "senior",
+      "titel": "ESPEN · Geriatrie 2022, R2",
+      "url": "https://espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3",
+      "zeilen": []
+    },
+    {
+      "id": "sport",
+      "titel": "Sporternährung · DGE",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf",
+      "zeilen": []
+    },
+    {
+      "id": "diaas",
+      "titel": "Proteinqualität · FAO, Bericht 92",
+      "url": "https://www.fao.org/4/i3124e/i3124e.pdf",
+      "zeilen": []
+    },
+    {
+      "id": "who",
+      "titel": "Aminosäuren · WHO/FAO/UNU, Tabelle 23",
+      "url": "https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164",
+      "zeilen": []
+    },
+    {
+      "id": "bls",
+      "titel": "Bundeslebensmittelschlüssel 4.0",
+      "url": "https://blsdb.de/download",
+      "zeilen": []
+    },
+    {
+      "id": "blsdoc",
+      "titel": "BLS 4.0 · Definitionen, S. 8",
+      "url": "https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00069363/BLS_4_0_Dokumentation_DE.pdf#page=8",
+      "zeilen": []
+    },
+    {
+      "id": "study",
+      "titel": "Krafttraining · Morton et al.",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608",
+      "zeilen": []
+    }
+  ]
+}
