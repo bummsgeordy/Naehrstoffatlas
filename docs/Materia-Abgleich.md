@@ -2,6 +2,10 @@
 
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
+## Ergänzung für Atlas 0.10.0
+
+Die Gegenprobe mit [Foodie 669633e](https://github.com/bummsgeordy/Foodie/commit/669633e8b49b75d31452dee8985b27b503404889) bedient die Sportauswahl in beiden Formularen. Der Atlas verwendet weiterhin denselben Materia-Stand. Bei über fünf Stunden Training ist die aktive Wochenenergie optional. Der [Vergleichstest](../abgleich-foodie.cjs) prüft den offenen Fall und 2.100 kcal zusätzlich pro Woche. Die zweite Eingabe ist eine Erweiterung des Atlas. [Energie und Proteinzufuhr](Protein-und-Sport.md).
+
 ## Stände und Zuständigkeit
 
 | Gegenstand | Beleg |
@@ -18,7 +22,7 @@
 
 ## Gleiche Fälle in zwei Formularen
 
-Eingaben bei 175 cm und 70 kg. Geschlecht über Gruppennamen vergleichen. Die beiden Formulare kodieren weiblich und männlich umgekehrt. Der Atlas erfasst den gesamten PAL, Foodie Alltag und Sport getrennt. Sportwert 0 bedeutet kein Zuschlag, 2 einmalig +0,3, 1 nur den Alltag bei unbeziffertem Training.
+Eingaben bei 175 cm und 70 kg. Geschlecht über Gruppennamen vergleichen. Die beiden Formulare kodieren weiblich und männlich umgekehrt. Der Atlas kann den gesamten PAL oder wie Foodie Alltag und Sport getrennt erfassen. Bei Foodie bedeutet der Sportwert 0 kein Zuschlag, 2 einmalig +0,3, 1 nur den Alltag bei unbeziffertem Training.
 
 | Fall | Geprüftes Ergebnis |
 |---|---|

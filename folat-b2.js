@@ -15,7 +15,7 @@ Object.assign(src,lessonSources)
 Object.assign(findings,{
  fol:['DGE/ÖGE · Folatäquivalente','Für die Beurteilung einer üblichen Zufuhr werden verschiedene Folatformen auf eine Bezugsgröße gebracht.','Wie gut sie aufgenommen werden, hängt auch von der Form und der Mahlzeit ab.','Empfohlene Zufuhr für Erwachsene ohne Mehrbedarf.','Ein schon als Äquivalent angegebener Wert wird nur einmal gezählt.'],
  efFol:['EFSA · Folat, 2014','Aus dem mittleren Bedarf von 250 µg Folatäquivalenten am Tag leitet die EFSA einen höheren Bevölkerungswert ab.','Der Bedarf variiert. Für den Einzelnen lässt sich daraus keine scharfe Grenze ableiten.','Der PRI von 330 µg soll nahezu alle gesunden Erwachsenen abdecken.','Die Differenz zur DGE ist keine zusätzliche Menge.'],
- b2:['DGE/ÖGE · Riboflavin','Die Ableitung berücksichtigt den typischen Energiebedarf der jeweiligen Alters- und Geschlechtsgruppe.','Der tatsächliche Bedarf einzelner Personen kann abweichen.','Empfohlene Zufuhr für die jeweilige Referenzgruppe.','Eine zusätzliche Mahlzeit verschiebt die Vergleichsmarke nicht.'],
+ b2:['DGE/ÖGE · Riboflavin','Die Ableitung berücksichtigt den typischen Energiebedarf der jeweiligen Alters- und Geschlechtsgruppe.','Der tatsächliche Bedarf einzelner Personen kann abweichen.','Empfohlene Zufuhr für die jeweilige Referenzgruppe.','Eine zusätzliche Mahlzeit verschiebt die Vergleichsmarker nicht.'],
  efB2:['EFSA · Riboflavin, 2017','Vier Interventionsstudien lieferten die Grundlage für einen mittleren Bedarf von 1,3 mg pro Tag.','Die EFSA berücksichtigt die Unterschiede zwischen Menschen bei der Ableitung des Bevölkerungswerts.','Für gesunde Erwachsene gilt ein PRI von 1,6 mg pro Tag.','Die EFSA verwendet für alle Erwachsenen denselben Vergleichswert.']
 })
 // Allgemeine Präventionsinformation. Die Mengen gehören weder in tagged() noch in die Bilanz.
@@ -126,7 +126,7 @@ function weeklyLesson(i){
  ${folPregnancy()}`:
  `<p>Die DGE/ÖGE berücksichtigen den typischen Energiebedarf der jeweiligen Gruppe. Die Altersgrenze in der Tabelle beschreibt einen Gruppenwechsel. Der persönliche Bedarf ändert sich am 51. Geburtstag nicht schlagartig. Auch eine einzelne Mahlzeit verschiebt die Empfehlung nicht.</p>
  <p>Die EFSA wertete vier Interventionsstudien aus. Entscheidend war, ab welcher Zufuhr der Körper deutlich mehr Riboflavin ausscheidet. Daraus leitete sie einen <b>mittleren Bedarf von 1,3 mg</b> ab. Die Empfehlung von <b>1,6 mg pro Tag</b> berücksichtigt Unterschiede zwischen Menschen und soll nahezu alle gesunden Erwachsenen abdecken.</p>
- <p>Probiere im vegetarischen Plan den Haferdrink mit 40 Jahren aus. Die Zufuhr bleibt gleich, wenn du zwischen den Referenzgruppen wechselst. Ob jemand persönlich zu wenig B2 bekommt, lässt sich an einem Abstand zur Marke allein nicht erkennen.</p>
+ <p>Probiere im vegetarischen Plan den Haferdrink mit 40 Jahren aus. Die Zufuhr bleibt gleich, wenn du zwischen den Referenzgruppen wechselst. Ob jemand persönlich zu wenig B2 bekommt, lässt sich an einem Abstand zum Marker allein nicht erkennen.</p>
  <p>Für B2 ließ sich keine belastbare Obergrenze festlegen. Daraus folgt keine Empfehlung für hohe Dosen. ${cite('b2')} · ${cite('b2Faq')} · ${cite('b2Pri')} · ${knowledgeRefs([5])}</p>`}
  <div class="detailLinks">${jump(fol?'beispiel-b2':'beispiel-folat',fol?'Weiter zu Vitamin B2':'Zurück zu Folat')}${fol?'':jump('beispiel-jod','Weiter zu Jod')}${jump('vergleich-'+id,'Sechs Referenzwerke vergleichen')}${knowledgeLink(id,'Nutzen und Risiken')}</div></article>`
 }

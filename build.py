@@ -56,3 +56,34 @@ if "--quellen" in sys.argv:
     result = subprocess.run(["node"], input=export, encoding="utf-8", stdout=subprocess.PIPE, check=True)
     (root / "docs").mkdir(exist_ok=True)
     (root / "docs/quellen.json").write_text(result.stdout + "\n", encoding="utf-8")
+
+
+def build_pwa():
+    # Nur diese öffentlichen Dateien ins Pages-Paket schreiben.
+    dist = root / "dist"
+    icons = {"192.png": 192, "512.png": 512, "maskable.png": 512, "apple.png": 180}
+    manifest = json.loads(read("pwa/manifest.webmanifest"))
+    assert manifest["id"] == manifest["scope"] == manifest["start_url"] == "./"
+    assert set(i["src"] for i in manifest["icons"]) == {"./icons/" + f for f in icons if f != "apple.png"}
+    files = {"index.html": (html.encode(), "text/html; charset=utf-8"),
+             "manifest.webmanifest": (read("pwa/manifest.webmanifest").encode(), "application/manifest+json")}
+    for name, size in icons.items():
+        data = (root / "pwa/icons" / name).read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[16:24] == size.to_bytes(4, "big") * 2
+        files["icons/" + name] = (data, "image/png")
+    assets = {"./" if name == "index.html" else name: [hashlib.sha256(data).hexdigest(), mime]
+              for name, (data, mime) in files.items()}
+    worker = read("pwa/worker.js").replace("@@ASSETS@@", json.dumps(assets, indent=2))
+    release = hashlib.sha256(worker.encode()).hexdigest()[:20]
+    worker = worker.replace("@@RELEASE@@", json.dumps(release))
+    if "--test" in sys.argv:
+        subprocess.run(["node", "--check"], input=worker, encoding="utf-8", check=True)
+        subprocess.run(["node", str(root / "test-pwa.cjs")], input=worker, encoding="utf-8", check=True)
+    (dist / "icons").mkdir(exist_ok=True, parents=True)
+    for name, (data, _) in files.items():
+        (dist / name).write_bytes(data)
+    (dist / "sw.js").write_bytes(worker.encode())
+    print(f"Web-App · {release} · {len(files)} geprüfte Dateien und Service Worker", flush=True)
+
+
+build_pwa()

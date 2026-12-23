@@ -10,6 +10,7 @@ export/
 
 # Lokale Übergabe, unveränderter Rohdatenbezug und erzeugte Offline-Datei
 /index.html
+/dist/
 /daten/
 /referenz/
 /SHA256SUMS

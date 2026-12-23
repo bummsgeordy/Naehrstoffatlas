@@ -1,0 +1,28 @@
+# Nährstoffatlas als Web-App
+
+Atlas 0.10.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+
+## Auf dem iPhone
+
+1. Im Safari-Teilenmenü „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, sofern angeboten.
+2. Das neue Symbol mit Netzverbindung öffnen. Auf „App & Offlinebetrieb“ gehen und „Offline bereit“ abwarten. Die Prüfung kontrolliert die Dateien im aktuell genutzten Speicher.
+3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Den Flugmodus anschließend wieder beenden.
+
+Die App hält Eingaben im Arbeitsspeicher. Eine CSV muss vor einem Neustart bewusst exportiert werden. Externe Quellen, Foodie und Aktualisierungen erfordern Netz. Ein installiertes Symbol allein garantiert keine offline verfügbaren Dateien. Die App fragt im eigenständigen Modus beständigen Speicher an. Die Entscheidung liegt beim Browser, siehe [WebKit zum Speicherverhalten](https://webkit.org/blog/14403/updates-to-storage-policy/).
+
+## Paket und Versionswechsel
+
+- [Build](../build.py) erzeugt die autarke HTML-Datei und zusätzlich das Verzeichnis `dist/`. Es enthält dieselbe Seite, das [Manifest](../pwa/manifest.webmanifest), die Symbole für Browser, iOS und maskierte Startbildschirme sowie den generierten Service Worker. Die Icons verwenden das Atlas-Logo. Die Installation erfordert HTTPS oder einen lokalen Entwicklungsserver.
+- Der [Service Worker](../pwa/worker.js) prüft beim Einrichten die SHA-256-Summen aller sechs statischen Dateien. Der Versionsschlüssel berücksichtigt auch die Programmlogik des Workers. Keine Mischung von Asset-Ständen während der Installation. Ein abgebrochener Wechsel lässt die aktive Fassung bestehen.
+- Die Dateien liegen nach Möglichkeit in Cache Storage und IndexedDB. Eine vollständige Kopie genügt. Die Startseite und `index.html` nutzen denselben Eintrag. Der Worker liest ausschließlich die öffentlichen Pfade seiner Freigabeliste. Er speichert weder Profilangaben noch CSV, Suchbegriffe, fremde Seiten oder URL-Parameter.
+- Der [Installationscode](../pwa/install.js) zeigt den geprüften Speicherstatus. „Auf Updates prüfen“ versucht bei unvollständigem Speicher auch eine Reparatur. Eine neue Fassung wartet bei geöffneter App auf Zustimmung oder das Schließen der bisherigen Instanzen. „Später“ erlaubt die weitere Arbeit. „Jetzt neu laden“ verwirft den temporären Zustand nur im bestätigenden Tab. Die vorherige Offline-Fassung wird beim Aktivieren entfernt.
+- Ein Versionswechsel setzt ein neues App-Paket voraus. Für eine Rückkehr eine frühere geprüfte HTML-Fassung mit einem passenden Worker ausliefern. Ein bloßer Austausch von `index.html` erreicht bereits installierte Kopien nicht zuverlässig.
+
+## Lokal prüfen und veröffentlichen
+
+```sh
+python3 build.py --test --quellen
+python3 -m http.server 5205 --bind 127.0.0.1 --directory dist
+```
+
+Unter `http://127.0.0.1:5205/#app` den Status kontrollieren. Für den Offlineversuch den Server anhalten und neu laden. [Automatisierte Worker-Tests](../test-pwa.cjs) und [Prüfbuch](Pruefstand.md) dokumentieren Umfang und Grenzen. Der [Pages-Workflow](../.github/workflows/pages.yml) liefert das Paket aus einem frischen Checkout nach erfolgreicher Prüfung aus. Nach dem Deployment alle sieben öffentlichen Dateien mit dem lokalen Build vergleichen.

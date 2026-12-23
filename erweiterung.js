@@ -72,12 +72,12 @@ for(const [i,[title,id,,,,,systems]] of Object.entries(wider)){
  }
 }
 function additionalRules(i,person){
- const model=Materia.calc(person)
+ const model=trainingModel(person)
  if(!model||person.stage||person.absorb||person.kidney||person.sarc)return []
  const {age,sex}=person
  const [title,id,,,,,systems]=wider[i]
  const band=age<25?0:age<51?1:age<65?2:3
- return [...systems].map(a=>{
+ return [...systems].filter(a=>!(a==='E'&&[46,47].includes(i)&&model.open)).map(a=>{
   const r=materiaCell(id,a,sex)
   let x=r.range?.slice()??r.value
   let t=r.range?'interval':({PRI:'pri',AI:'ai','Sicher und angemessen':'safe','Empfohlene Zufuhr':'point','Schätzwert':'est'})[r.type]||'guide'

@@ -24,7 +24,7 @@ jobs:
           python3 build.py --test --quellen
           git diff --exit-code -- docs/quellen.json
           mkdir _site
-          cp index.html _site/
+          cp -R dist/. _site/
           sha256sum _site/index.html
       - name: Nur die getestete Seite bereitstellen
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

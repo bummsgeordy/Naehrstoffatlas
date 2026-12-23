@@ -3,8 +3,8 @@ const knowledgeRoute=id=>Object.hasOwn(knowledgeTopics,id)||['praeparate','amino
 const knowledgeId=id=>id==='sodiumPrevent'?'sodium':id
 const knowledgeLink=(id,label,style='')=>jump('wissen'+(id?'-'+knowledgeId(id):''),label,style)
 const knowledgeFAQ=`<p>Für viele Nährstoffe gibt es keinen einzelnen Laborwert, der die Versorgung zuverlässig abbildet. Bei Eisen, Vitamin B12 und Vitamin D können gezielte Untersuchungen jedoch hilfreiche Hinweise geben.</p>
- <p><strong>Vitamin B12</strong> · <strong>Holo-Transcobalamin</strong> (Holo-TC) ist die Transportform von Vitamin B12, die den Zellen zur Verfügung steht. Die <strong>Methylmalonsäure</strong> (MMA) kann ergänzend zeigen, ob genügend Vitamin B12 für den Stoffwechsel verfügbar ist.</p>
- <p><strong>Eisen</strong> · <strong>Ferritin</strong> gibt Hinweise auf die Eisenspeicher. <strong>Transferrin</strong> transportiert Eisen im Blut. Die <strong>Transferrinsättigung</strong> zeigt, welcher Anteil seiner Bindungsstellen mit Eisen besetzt ist. Der <strong>lösliche Transferrinrezeptor</strong> (sTfR) kann ergänzend Hinweise darauf geben, ob für die Blutbildung genügend Eisen zur Verfügung steht.</p>
+ <p><strong>Vitamin B12:</strong> <strong>Holo-Transcobalamin</strong> (Holo-TC) ist die Transportform von Vitamin B12, die den Zellen zur Verfügung steht. Die <strong>Methylmalonsäure</strong> (MMA) kann ergänzend zeigen, ob genügend Vitamin B12 für den Stoffwechsel verfügbar ist.</p>
+ <p><strong>Eisen:</strong> <strong>Ferritin</strong> gibt Hinweise auf die Eisenspeicher. <strong>Transferrin</strong> transportiert Eisen im Blut. Die <strong>Transferrinsättigung</strong> zeigt, welcher Anteil seiner Bindungsstellen mit Eisen besetzt ist. Der <strong>lösliche Transferrinrezeptor</strong> (sTfR) kann ergänzend Hinweise darauf geben, ob für die Blutbildung genügend Eisen zur Verfügung steht.</p>
  <p>Einzelne Werte können täuschen. So kann Ferritin bei einer Entzündung erhöht sein und die Methylmalonsäure bei eingeschränkter Nierenfunktion.</p>
  <p>Der Nährstoffatlas schätzt deine Zufuhr über Lebensmittel. Er wertet keine Laborbefunde aus und stellt keine Diagnosen. Welche Untersuchungen für dich sinnvoll sind und wie die Ergebnisse einzuordnen sind, besprich bitte mit deiner Ärztin oder deinem Arzt.</p>`
 const knowledgeRefs=ids=>`<span class="kRefs">${ids.map(i=>link(knowledgeSources[i].url,knowledgeSources[i].label)).join('')}</span>`
@@ -15,8 +15,8 @@ const knowledgeGuide=()=>fold('Wie lese ich die Evidenzstufen?',`<p>Die Stufe be
  <p><b>Offen</b> heißt, dass sich die Mengenfrage nicht zuverlässig beantworten lässt. Ein Risiko kann dennoch bestehen. <b>Entfällt</b> heißt, dass die Frage hier nicht passt, etwa nach einem Mindestbedarf an freien Zuckern.</p>
  <p>Die Einstufungen stammen aus einer gezielten redaktionellen Literaturübersicht. Der Atlas hat keine eigene systematische Bewertung nach GRADE durchgeführt. Das Zeichen ★ verweist auf eine in der Übersicht zitierte Bewertung aus der jeweiligen Quelle. Sie bezieht sich auf den dort untersuchten Endpunkt.</p>
  ${knowledgeReading([105,106],'Grundlagen der Referenzwerte')}`)
-const knowledgeLimits=()=>fold('Was bedeuten UL, sichere Aufnahme und ADI?',`<p>Der <b>UL</b> ist die Obergrenze für die langfristige tägliche Aufnahme, bei der für die meisten Gesunden kein Schaden erwartet wird. Je nach Stoff zählen alle Quellen oder nur bestimmte Formen. Er ist kein Einnahmeziel.</p>
- <p>Eine <b>als sicher bewertete Aufnahme</b> nennt die EFSA auch dann, wenn die Daten für einen UL nicht reichen. Was darüber passiert, ist weniger klar. Der <b>ADI</b> beschreibt eine lebenslang täglich akzeptable Menge, meist bezogen auf das Körpergewicht.</p>
+const knowledgeLimits=()=>fold('Was bedeuten Obergrenze, sichere Aufnahme und ADI?',`<p>Die <b>Obergrenze</b> gibt an, bei welcher langfristigen täglichen Aufnahme für die meisten Gesunden kein Schaden erwartet wird. Je nach Stoff zählen alle Quellen oder nur bestimmte Formen. Sie ist kein Einnahmeziel.</p>
+ <p>Eine <b>als sicher bewertete Aufnahme</b> nennt die EFSA auch dann, wenn die Daten für eine Obergrenze nicht reichen. Was darüber passiert, ist weniger klar. Der <b>ADI</b> beschreibt eine lebenslang täglich akzeptable Menge, meist bezogen auf das Körpergewicht.</p>
  <p>Eine einzelne Überschreitung belegt keinen Schaden. Ein fehlender Grenzwert bedeutet keine Entwarnung. Hohe Einzeldosen und Arzneimittel brauchen eine eigene Beurteilung.</p>
  <p>Das <b>Bundesinstitut für Risikobewertung (BfR)</b> macht vorsorgliche Vorschläge für die Tagesportion eines einzelnen Nahrungsergänzungsmittels. Diese Werte sind weder gesetzliche Höchstmengen noch persönliche Dosierungen.</p>${knowledgeReading([5,10,11])}`)
 const knowledgeCount=j=>{
@@ -52,7 +52,7 @@ function supplementResult(id,selected){
  const {total,counted,ul}=supplementSum(id,selected)
  const meaning=counted>ul?'über':counted===ul?'genau an':'unter'
  return `<div class="spread"><span>Insgesamt</span><strong>${fmt(total)} mg</strong></div>
- <div class="spread"><span>Für den UL zählen</span><strong>${fmt(counted)} mg</strong></div>
+ <div class="spread"><span>Für die Obergrenze zählen</span><strong>${fmt(counted)} mg</strong></div>
  <div class="kGauge" aria-hidden="true"><i style="width:${Math.min(100,counted/ul*80)}%"></i></div>
  <p>Die berücksichtigte Menge liegt <b>${meaning} der Obergrenze von ${ul} mg</b>. ${id==='b6'?'Hier zählt Vitamin B6 aus allen Quellen.':'Das natürliche Magnesium im Essen bleibt bei dieser Grenze außen vor.'}</p>`
 }
@@ -62,7 +62,7 @@ function supplementExample(id){
  <p>Fiktiver Tag · Schalte einzelne Quellen ein oder aus. Alle Angaben betreffen ${knowledgeTopics[id].title}.</p>
  <fieldset><legend>Quellen im Beispiel</legend>${options.map(([title,mg])=>`<label><input type="checkbox" checked data-supplement="${id}"><span>${title} · ${fmt(mg)} mg</span></label>`).join('')}</fieldset>
  <div class="supplementResult" role="status" aria-atomic="true">${supplementResult(id,options.map(()=>true))}</div>
- <div class="small">Der UL bezieht sich auf die regelmäßige Zufuhr. Dieses Beispiel prüft weder ein Produkt noch deine persönliche Versorgung.</div>${knowledgeReading([5,id==='b6'?12:14])}</section>`
+ <div class="small">Die Obergrenze bezieht sich auf die regelmäßige Zufuhr. Dieses Beispiel prüft weder ein Produkt noch deine persönliche Versorgung.</div>${knowledgeReading([5,id==='b6'?12:14])}</section>`
 }
 
 function knowledgeCases(id){
@@ -80,7 +80,7 @@ function knowledgeSupplementPage(){
  ${knowledgeLimits()}${knowledgeCases()}`
 }
 function knowledgeAminoPage(){
- return `<h1>Die Bausteine des Proteins</h1><p>Die WHO-Gruppe und das US-amerikanische Institute of Medicine (IOM) schätzen den mittleren Bedarf. Das IOM leitet daraus auch eine höhere empfohlene Zufuhr ab.</p>
+ return `<h2 id="proteinBausteine">Die Bausteine des Proteins</h2><p>Die WHO-Gruppe und das US-amerikanische Institute of Medicine (IOM) schätzen den mittleren Bedarf. Das IOM leitet daraus auch eine höhere empfohlene Zufuhr ab.</p>
  <p class="small">Zwei Positionen sind Summen. Cystein und Tyrosin sind darin bereits berücksichtigt. Alle Zahlen gelten für Erwachsene.</p>
  <div class="kAmino"><table><caption>Milligramm je Kilogramm Körpergewicht und Tag</caption>
  <thead><tr><th scope="col">Aminosäure</th><th scope="col">WHO</th><th scope="col">IOM<br>EAR</th><th scope="col">IOM<br>RDA</th></tr></thead>
@@ -106,7 +106,7 @@ function knowledgeDetail(id){
  ${knowledgeReading([...new Set([...t.refs,...(product?[11,10]:[])])],'Belege und Bezugsgrößen')}</section>
  ${knowledgeLimits()}
  ${Object.hasOwn(supplementExamples,id)?supplementExample(id):''}
- <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='zinc'?zincLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
+ <div class="links top">${compare}${id==='protein'?jump('protein','Proteinbedarf und Sport','btn')+jump('qualitaet','DIAAS und Verdaulichkeit'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
  <h2 class="gap">Fünf Fragen zu ${t.title}</h2>${knowledgeAnswers(t.answers)}
  ${knowledgeCases(id)}
  <div class="links top">${knowledgeLink('praeparate','Präparate und Wechselwirkungen','btn')}${knowledgeLink('','Alle Themen','btn')}</div>`

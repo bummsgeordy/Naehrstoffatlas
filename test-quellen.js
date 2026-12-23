@@ -255,8 +255,8 @@
      assert.doesNotMatch(html,/NaN|undefined|DGE\/ÖGE/)
      assert.ok(html.includes(fmt(data.val,2)+' g pro Tag'))
      const expected=j<10?/unter allen drei/:j===10?/Genau 5 g erfüllen die WHO-Empfehlung nicht/:
-       j<25?/über der WHO-Marke.*unter der ADA-Marke/:j===25?/Genau 5,75 g entsprechen 2.300 mg Natrium.*ADA empfiehlt weniger/:
-       j<30?/über den Marken von WHO und ADA.*unter dem Orientierungswert/:j===30?/Genau 6 g liegen noch innerhalb/:/über allen drei/
+       j<25?/über dem WHO-Marker.*unter dem ADA-Marker/:j===25?/Genau 5,75 g entsprechen 2.300 mg Natrium.*ADA empfiehlt weniger/:
+       j<30?/über den Markern von WHO und ADA.*unter dem Orientierungswert/:j===30?/Genau 6 g liegen noch innerhalb/:/über allen drei/
      assert.match(data.note,expected)
    }
    const marks=lessonData(28,1.25).rs
@@ -284,7 +284,7 @@
    for (const [x,warn] of [[4.99,false],[5,true],[6,true],[6.01,true]]) {
      values.t[28]=x
      assert.equal(nutrient(28,values,values).includes('Grenze beachten'),warn)
-     // Nur die DGE-Marke steuert die Färbung, beide Quellen steuern den Hinweis.
+     // Nur der DGE-Marker steuert die Färbung, beide Quellen steuern den Hinweis.
      assert.equal(nutrient(28,values,values).includes('class="bar above"'),x>6)
    }
    const salt=foodId('R111000')
@@ -362,7 +362,7 @@
      openEvidence(31,'vd')
      for(const text of [rowFor(31)[2],analysis(),modal])assert.ok(text.includes(expected))
      assert.deepEqual(rulesFor(31),[['vd','est',20],['efVitD','ai',15],['efUL','ul',100]])
-     assert.match(rowFor(31)[2],/fehlende endogene Synthese.*UL 100/)
+     assert.match(rowFor(31)[2],/fehlende endogene Synthese.*Obergrenze 100/)
    }
    p.age=40
    for(let x=0;x<=30;x++){
@@ -384,7 +384,7 @@
    assert.equal(row().match(/class="rmark /g).length,2)
    assert.match(row(),/vitLimit.*efUL.*4\.000 I\.E\./)
    assert.match(rowFor(31)[2],/Angemessene Zufuhr.*minimaler Eigenbildung/)
-   assert.match(rowFor(31)[2],/UL 100 µg VDE · 4\.000 I\.E\. \(nur D₂\/D₃\)/)
+   assert.match(rowFor(31)[2],/Obergrenze 100 µg VDE · 4\.000 I\.E\. \(nur D₂\/D₃\)/)
    assert.match(rowFor(31)[1],/µg · .*I\.E\./)
    hiddenSources.add('E')
    assert.deepEqual(compareSet(31,sum(),sum()).now.map(o=>o.k),['vd','efUL'])
@@ -554,7 +554,7 @@
    assert.deepEqual(supplementSum('magnesium',[true,true]),{total:520,counted:200,ul:250})
    assert.deepEqual(supplementSum('magnesium',[true,false]),{total:320,counted:0,ul:250})
    assert.match(knowledgePage('vitd'),/100 µg.*4.000 I.E.*20 µg.*800 I.E./s)
-   assert.match(knowledgePage('iron'),/40 mg insgesamt als sicher bewertet, kein UL/)
+   assert.match(knowledgePage('iron'),/40 mg insgesamt als sicher bewertet, keine Obergrenze/)
    assert.match(knowledgePage('fluoride'),/3,5 mg.*3,3 mg/)
    assert.match(faq(),/Laborwert.*Eisen, Vitamin B12 und Vitamin D.*Ärztin oder deinem Arzt/s)
    assert.doesNotMatch(ironReading()+modelB12()+vitDPage()+JSON.stringify(findings)+ddgPage()+JSON.stringify(knowledgeTopics),/Ferritin|25\(OH\)D|Methylmalon|Holotranscobalamin|Blutmessung|Laborwert|Calciumausscheidung im Urin/i)
@@ -780,7 +780,7 @@
     for(const i of Object.keys(wider).map(Number))assert.deepEqual(refs(i),[])
    }
  })
- check('T-MARKEN',()=>{
+ check('T-MARKER',()=>{
    const base=sum(),html=i=>nutrient(i,base,base)
    assert.match(html(4),/data-opinion="1"/)
    assert.match(html(4),/data-marks="jan"/)
@@ -970,8 +970,8 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,10)
-   for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink']){
+   assert.equal(lessonLinks().length,11)
+   for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
    }
@@ -1061,6 +1061,10 @@
      assert.equal(totals.gaps[39].size,0)
      assert.deepEqual(values(marks),expected)
      const read=zincReading(plan,sex,phytate)
+     assert.equal(iomMineral(39,sex).x,sex?11:8)
+     const third=zincReading(plan,sex,phytate,true)
+     assert.ok(third.includes((sex?'11':'8')+' mg Zink pro Tag')&&third.includes('RDA des IOM'))
+     assert.ok(!read.includes('RDA des IOM'))
      assert.match(read,/≈ \d+\smg.*25\smg.*Obergrenze.*langfristige Gesamtzufuhr/s)
      assert.equal((read.match(/class="rmark /g)||[]).length,phytate?2:0)
      assert.equal(read.includes('Phytatzufuhr unbekannt'),phytate===0)
@@ -1080,6 +1084,66 @@
     assert.equal(zincContext(2000),'')
     assert.equal(zincDemo(),page)
     assert.deepEqual(csvRows(),before)
+   }
+ })
+ check('T-SELEN',()=>{
+   const saved=csvRows()
+   assert.equal(fullLimits[54],255)
+   assert.ok(!catalog.fields.includes('SE'))
+   for(const sex of [0,1]){
+    assert.deepEqual(tagged(54,0,{...defaults(),sex}).map(o=>o.x),[sex?70:60,70])
+    assert.equal(iomMineral(54,sex).x,55)
+    for(const meal of [null,60])for(const dose of [0,50,200])for(const iom of [false,true]){
+     const text=seleniumReading(sex,meal,dose,iom)
+     assert.equal(text.includes('Gesamtzufuhr offen'),meal===null)
+     assert.equal(text.includes('bar missing'),meal===null&&dose>0)
+     assert.equal(text.includes('bar above'),meal===60&&dose===200)
+     assert.equal(text.includes('5 µg über der Obergrenze'),meal===60&&dose===200)
+     assert.equal(text.includes('55 µg</b>'),iom)
+     assert.doesNotMatch(text,/undefined|NaN|Infinity/)
+    }
+   }
+   for(const block of [zincDemo(),sitemap(),sources(),faq('selenium'),comparisonRead('selenium',0,false),nutrient(54,sum(),sum())])assert.ok(block.includes('#beispiel-selen'),block.slice(0,55))
+   assert.deepEqual(csvRows(),saved)
+ })
+ check('T-SPORT',()=>{
+   for(const [training,netWeek,kcal] of [[0,2100,1980],[3,2100,1980],[2,2100,2400],[1,null,null],[1,0,null],[1,-10,null],[1,1.5,null],[1,2100,2280]]){
+    p={...defaults(),training,netWeek}
+    assert.equal(trainingModel(p).kcal,kcal)
+    assert.equal(ref(3),kcal)
+    assert.deepEqual(ref(4),training===1?[84,140]:56)
+    if(training===1)assert.match(refstr(4),/DGE · Sport 84–140/)
+    if(!kcal){
+     assert.match(why(3),/Gesamtverbrauch offen/)
+     assert.ok(!refs(46).some(o=>o.a==='E'))
+    }else close(refs(46).find(o=>o.a==='E').x,kcal*.004184*.1)
+    if([1,2].includes(training))assert.deepEqual(comparisonExtras(3,refs(3)),[])
+    for(const i of [3,4,6,46,47])assert.doesNotMatch(nutrient(i,sum(),sum())+refstr(i),/undefined|NaN|Infinity/)
+   }
+   for(const opts of [{stage:1},{diabetes:1},{absorb:true},{kidney:true},{sarc:true},{kg:100},{age:17}]){
+    p={...defaults(),training:1,...opts}
+    assert.ok(!refs(4).some(o=>o.k==='sport'))
+    assert.doesNotMatch(trainingResult(),/84–140/)
+   }
+   p=defaults()
+   for(const key of ['opReview','eras','omm','athlete','dgaProtein'])assert.ok(pages.protein().includes(src[key][1]),key)
+   assert.match(pages.protein(),/1,2–1,5 g pro kg Idealgewicht.*1,0–1,5 g pro kg angepasstem Körpergewicht/s)
+   assert.match(usPage(),/1,2–1,6.*10 %.*10 g pro Mahlzeit.*2\.300 mg/s)
+   assert.deepEqual(comparisonExtras(4,refs(4)).find(o=>o.a==='Y').x,[84,112])
+ })
+ check('T-BEDIENUNG',()=>{
+   const text=faq()
+   assert.match(text,/Vitamin B12:<\/strong>.*Eisen:<\/strong>/s)
+   assert.match(text,/Was bedeutet Qualität von Eiweiß\/Proteinen\? Gibt es Unterschiede\?.*proteinBausteine/s)
+   assert.doesNotMatch(text,/href="#wissen-aminosaeuren"/)
+   assert.match(quality(),/grundlagen-proteinqualitaet\.html#diaas/)
+   const ages=pages.protein().split('id="compareAge"')[1].split('</fieldset>')[0]
+   assert.equal((ages.match(/type="radio"/g)||[]).length,2)
+   assert.match(ages,/40 Jahre.*Ab 65 Jahren/s)
+   assert.match(bulkDetails,/:not\(\[id\^="parts"\]\)/)
+   assert.ok(pages.app().includes('Zum Home-Bildschirm')&&sitemap().includes('#app'))
+   for(const html of [text,pages.protein(),quality(),analysis(),sources(),usPage(),seleniumDemo(),zincDemo()]){
+    assert.doesNotMatch(html.replace(/<[^>]+>/g,''),/\bUL\b|\b\w*[Mm]arken?\b/)
    }
  })
  check('T-SIM',()=>{
@@ -1149,7 +1213,7 @@
    const s=sum(),html=i=>nutrient(i,s,s)
    for(const i of mainIds){
     assert.match(html(i),/class="scale"/)
-    assert.doesNotMatch(html(i),/Keine Marke|NaN|Infinity|undefined/)
+    assert.doesNotMatch(html(i),/Kein Marker|NaN|Infinity|undefined/)
    }
    assert.match(html(31),/körpereigene Produktion variabel/)
    assert.match(html(4),/≈ 81 g.*≈ 58 g.*Protein im Nährstoffatlas.*Foodie · Zwei Lebensmittel/s)
@@ -1159,7 +1223,7 @@
    assert.deepEqual(fullLimits,{10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8})
    assert.match(html(10),/data-limit="10"/)
    assert.match(html(54),/255 µg.*Anteil offen/)
-   for(const i of [36,56])assert.match(html(i),/kein UL/)
+   for(const i of [36,56])assert.match(html(i),/keine Obergrenze/)
    for(const i of [11,29,41,42,43,47])assert.doesNotMatch(html(i),/data-limit=/)
    assert.doesNotMatch(faq(),/Wie viele Fragen lassen sich beantworten/)
    assert.match(sources(),/Wie viele Fragen lassen sich beantworten/)

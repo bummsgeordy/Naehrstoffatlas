@@ -37,7 +37,7 @@ ok(compareSet(4,view,view).now.length===2,'Alle Quellen')
 ok(compareSet(7,view,view).now.length===2,'Zusätzliche EFSA')
 allSources=false
 hiddenSources.add('E')
-ok(compareSet(31,view,view).now.some(o=>o.t==='ul'),'UL immer sichtbar')
+ok(compareSet(31,view,view).now.some(o=>o.t==='ul'),'Obergrenze immer sichtbar')
 hiddenSources.clear()
 const alt=sum();alt.t[4]=57
 ok(compareSet(4,view,alt).now.length===2&&compareSet(4,view,alt).was.length===2,'Relevanz beider Spuren')
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.9.4 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.10.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

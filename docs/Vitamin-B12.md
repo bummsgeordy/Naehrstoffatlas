@@ -8,7 +8,7 @@ Die Abnahme gilt für die B12-Darstellung im Atlas mit Wochenvergleich, Referenz
 
 ## Welche Zahlen gehören zusammen?
 
-Die Marken beziehen sich auf die längerfristige Zufuhr gesunder Erwachsener. Die drei Wochen illustrieren den Einfluss der Lebensmittelauswahl. Sie sind weder typische Durchschnittsverläufe noch eine Anleitung zur Bedarfsdeckung.
+Der Markern beziehen sich auf die längerfristige Zufuhr gesunder Erwachsener. Die drei Wochen illustrieren den Einfluss der Lebensmittelauswahl. Sie sind weder typische Durchschnittsverläufe noch eine Anleitung zur Bedarfsdeckung.
 
 | Quelle | Bezugswert | Einordnung |
 |---|---:|---|
@@ -17,7 +17,7 @@ Die Marken beziehen sich auf die längerfristige Zufuhr gesunder Erwachsener. Di
 | [IOM, Kapitel 9](https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable), [NIH, Tabelle 1](https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/) | 2,4 µg/Tag | Zuschaltbare RDA. Ausgehend von 2 µg mittlerem Bedarf und einem angenommenen Variationskoeffizienten von 10 % addiert das IOM zwei Standardabweichungen. |
 | [EU 1169/2011, Anhang XIII Teil A](https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:32011R1169#page=44) | 2,5 µg | Referenzmenge für die Kennzeichnung (NRV). Nur für die Prozentangabe zum Drink. |
 
-Für die drei Ernährungsreferenzen bleibt ein formaler Empfehlungsgrad offen. Aus der Differenz zwischen Zufuhr und Marke lässt sich keine individuelle Präparatdosis ableiten. Die [DGE](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/) empfiehlt bei veganer Ernährung eine dauerhafte, zuverlässige B12-Supplementierung. Diese Empfehlung bleibt auch bei hohen errechneten Beiträgen aus angereicherten Lebensmitteln sichtbar. Hinweise zur Aufnahme im Alter und nach Operationen stützen sich auf das [NIH](https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/), zu Metformin auf die [MHRA](https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk).
+Für die drei Ernährungsreferenzen bleibt ein formaler Empfehlungsgrad offen. Aus der Differenz zwischen Zufuhr und Marker lässt sich keine individuelle Präparatdosis ableiten. Die [DGE](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/) empfiehlt bei veganer Ernährung eine dauerhafte, zuverlässige B12-Supplementierung. Diese Empfehlung bleibt auch bei hohen errechneten Beiträgen aus angereicherten Lebensmitteln sichtbar. Hinweise zur Aufnahme im Alter und nach Operationen stützen sich auf das [NIH](https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/), zu Metformin auf die [MHRA](https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk).
 
 ## So lässt sich das Beispiel prüfen
 

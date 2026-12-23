@@ -10,11 +10,11 @@ function vitDProse(ug){
  return `${fmt(ug,2)} µg (${fmt(Materia.vitaminDIU(ug),2)} I.E.)`
 }
 function vitDRef(o){
- return o.t==='ul'?`UL ${fmt(o.x)} µg VDE · ${fmt(Materia.vitaminDIU(o.x))} I.E. (nur D₂/D₃)`:vitDUnits(o.x)
+ return o.t==='ul'?`Obergrenze ${fmt(o.x)} µg VDE · ${fmt(Materia.vitaminDIU(o.x))} I.E. (nur D₂/D₃)`:vitDUnits(o.x)
 }
 const vitDLink=()=>jump('vitamin-d','Vitamin D bei besonderen Risiken','btn')
 function vitDSafety(o){
- return `<aside class="vitSafety"><strong>EFSA · Tolerierbare Obergrenze (UL)</strong>
+ return `<aside class="vitSafety"><strong>EFSA · Tolerierbare Obergrenze</strong>
   <p>${fmt(o.x)} µg Vitamin-D-Äquivalente (VDE) pro Tag entsprechen bei ausschließlicher Zufuhr von D₂ oder D₃ ${fmt(Materia.vitaminDIU(o.x))} I.E.</p>
   <p>Die Grenze bezieht sich auf die langfristige Gesamtzufuhr über den Mund. Angereicherte Lebensmittel und Präparate zählen mit. Der Atlas erfasst nur Lebensmittel. Die Obergrenze ist kein Zielwert. ${cite(o.k)}</p></aside>`
 }
@@ -32,7 +32,7 @@ function vitDExplanation(x,rs){
  const ef=rs.find(o=>o.k==='efVitD'),dge=rs.find(o=>o.k==='vd')
  if(x<ef.x)return 'Die Nahrung liefert weniger als beide Vergleichswerte. Wie viel Vitamin D die Haut zusätzlich bildet, bleibt offen.'
  if(x===ef.x)return 'Die Menge entspricht der angemessenen Zufuhr der EFSA bei minimaler Eigenbildung. Der Schätzwert der DGE/ÖGE liegt höher.'
- if(x<dge.x)return 'Die Menge liegt zwischen den beiden Werten. Die beiden Marken begrenzen keinen Zielbereich.'
+ if(x<dge.x)return 'Die Menge liegt zwischen den beiden Werten. Die beiden Marker begrenzen keinen Zielbereich.'
  if(x===dge.x)return 'Die Menge entspricht dem Schätzwert der DGE/ÖGE bei fehlender Eigenbildung. Sie liegt über dem Vergleichswert der EFSA.'
  return 'Die Menge liegt über beiden Vergleichswerten. Ob eine Zufuhr auf Dauer zu hoch ist, beurteilt die EFSA gesondert.'
 }

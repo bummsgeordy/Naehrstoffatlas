@@ -132,3 +132,33 @@
 .weekDemo .folPregnancy .hint{line-height:1.47;margin:.75rem 0}
 .weekDemo .folDoses h3{margin:0 0 .45rem}
 .weekDemo .folDoses b{color:var(--navy)}
+
+/* Gemeinsame Hinweise in Rechner und Lehrbeispielen */
+.training{margin-block:1rem}
+.training .choices{margin:0}
+.training #sportHelp,.training #netInput{margin-top:.5rem}
+.training input[type=number]{display:block;width:100%;margin:.3rem 0;font-size:1rem}
+.caseProtein h3,.proteinTopic h2{margin-top:1.15rem}
+.foodieAA{padding:.8rem 1rem;margin:.75rem 0 1rem;border-left:4px solid var(--green);background:var(--fog);border-radius:.2rem .55rem .55rem .2rem}
+.foodieAA .detailLinks{margin:.4rem 0 0;padding:0}
+.foodieAA b,.caseProtein h3{color:var(--navy)}
+#seOutput .seCap{position:absolute;height:1.5rem;top:50%;transform:translate(-100%,-50%);border-right:3px solid #924800}
+.seKey{color:#874800;border-left:3px solid #924800;padding-left:.45rem}
+#seOutput .weekReading .track{margin-inline:0}
+#seOutput .detailLinks{margin:.4rem 0;padding:0}
+#seOutput .weekLines,#znOutput .weekLines{margin:.7rem 0}
+#seOutput .hint{margin:.75rem 0}
+@media(max-width:480px){
+ .weekDemo .weekChoices{margin-block:.75rem;row-gap:.6rem}
+ .caseProtein h3,.proteinTopic h2{margin-top:1rem}
+}
+
+
+/* Installation und Updates */
+.updateBox,.offlineCard{padding-block:1rem}
+.updateBox{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.updateBox>div:first-child{flex:1 1 24rem}
+.offlineCard{margin:1.35rem 0;background:var(--fog);border-left:4px solid var(--green);padding-inline:1rem}
+.offlineCard .flex{margin-top:.7rem}.offlineCard button{min-height:44px}
+.offlineCard p:empty,.offlineCard [hidden],#appUpdate[hidden]{display:none}
+footer{padding-bottom:max(.8rem,env(safe-area-inset-bottom))}

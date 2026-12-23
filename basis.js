@@ -5,7 +5,9 @@ src.eisenInfo=['Eisenpräparate · BfR','https://www.bfr.bund.de/veroeffentlichu
 let expert=false
 function tagged(i,cal,person,rules=materiaRules){
  const {age,kg,activity,sex,iron,phytate}=person
- return (wider[i]&&rules===materiaRules?additionalRules(i,person):rules(i,cal,person)).map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
+ const items=wider[i]&&rules===materiaRules?additionalRules(i,person):rules(i,cal,person)
+ const result=rules===materiaRules?trainingRules(i,person,items):items
+ return result.map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
 }
 function ageLine(a){
  return a<25?'19 bis unter 25 Jahre':a<51?'25 bis unter 51 Jahre':a<65?'51 bis unter 65 Jahre':'65 Jahre und älter'
@@ -71,7 +73,7 @@ function locator(i,o){
  sodium:table('Natrium'),iod:table('Jod'),vitc:table('Vitamin C')+' · Nichtrauchende',
  vd:`Tabelle „Vitamin D“ · ${age<65?'Jugendliche und Erwachsene (15 bis unter 65 Jahre)':'Erwachsene (ab 65 Jahre)'} · fehlende endogene Synthese · Fußnote c`,
  efVitD:'EFSA Journal 2016, 4547 · Abschnitte 5.3.2 und 6.1 · Erwachsene',
- efUL:'EFSA Journal 2023, 8145 · Abstract · UL für Erwachsene, Gesamtzufuhr',
+ efUL:'EFSA Journal 2023, 8145 · Abstract · Obergrenze für Erwachsene, Gesamtzufuhr',
  fe:table('Eisen')+' · '+originText(i,o)+' · Zuordnung und Fußnoten beachten',
  zinc:table('Zink')+' · '+originText(i,o)
  })[o.k]

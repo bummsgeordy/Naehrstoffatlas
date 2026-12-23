@@ -1,20 +1,27 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.9.4 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2 und Jod sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Zehn [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.10.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Elf [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 132 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 142 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.10.0
+
+- Zink-Grundlagen aus 0.9.4 abgenommen. [IOM als zusätzlicher Vergleich](Zink.md) und [Selen](Selen.md) mit unbekannter Zufuhr und Präparaten zur Durchsicht.
+- [Aktivität, Protein und klinische Informationen](Protein-und-Sport.md), [US-Empfehlungen](https://naehrstoffatlas.engert.me/#usa) und vertiefende Foodie-Links. Die Erfassung berücksichtigt Sport getrennt, falls gewünscht. Die Altersauswahl vergleicht 40 Jahre und ab 65 Jahren.
+- „Alles ausklappen“ lässt die Einzelbeiträge der Lebensmittel geschlossen. Die Proteinfrage enthält die Aminosäuren direkt. Quellenmatrix M12 und aktualisierte Bezeichnungen.
+- [Installierbare App](PWA.md) mit geprüftem Offline-Paket. Eingaben bleiben flüchtig. Test auf echter iPhone-Installation ausstehend.
 
 ## Version 0.9.4
 
 - Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die [Ergänzung für Schwangerschaft und Stillzeit](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) unterscheidet die Gesamtzufuhr und den darin enthaltenen Beitrag des Präparats. Bei Schilddrüsenerkrankungen verweist sie auf ärztliche Rücksprache.
-- Im zehnten Beispiel [Zink und Phytat](https://naehrstoffatlas.engert.me/#beispiel-zink) ändert die angenommene Phytatzufuhr die Referenzen. Die Zinkmenge der ausgewählten Woche bleibt gleich. Ohne Annahme entfällt die Zielmarke. [Rechenweg und Prüffragen](Zink.md).
+- Im zehnten Beispiel [Zink und Phytat](https://naehrstoffatlas.engert.me/#beispiel-zink) ändert die angenommene Phytatzufuhr die Referenzen. Die Zinkmenge der ausgewählten Woche bleibt gleich. Ohne Annahme entfällt der Zielmarker. [Rechenweg und Prüffragen](Zink.md).
 - [Quellenmatrix M11](Quellenmatrix.md) mit J06–J10 und Z01–Z05. Die neuen Informationen ändern weder die persönlichen Zielregeln noch Materia oder Foodie.
 
 ## Version 0.9.3
 
 - Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) des Stands 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive nutzt dieselben alters- und geschlechtsbezogenen Werte aus Materia wie die Analyse. Übereinstimmende Referenzen teilen eine Linie.
 - [Jod und Jodsalz](https://naehrstoffatlas.engert.me/#beispiel-jod) als neuntes Beispiel. Der Salztausch bleibt berechenbar, auch wenn Angaben zu anderen Zutaten fehlen. Der Frühstücksdrink lässt sich für beide Seiten wechseln. [Rechenweg, Grenzen und Prüffragen](Jod.md).
-- [Mobile Analyse](https://naehrstoffatlas.engert.me/#analyse) mit dichter gesetzten Referenzwerten, durchgehender Balkenbreite und korrigierter EFSA-Energiemarke. Der Papierkorb in der Vorschau entfernt ein Lebensmittel erst beim Übernehmen aus der Erfassung. In der Erfassung selbst wirkt er sofort.
+- [Mobile Analyse](https://naehrstoffatlas.engert.me/#analyse) mit dichter gesetzten Referenzwerten, durchgehender Balkenbreite und korrigierter EFSA-Energiemarker. Der Papierkorb in der Vorschau entfernt ein Lebensmittel erst beim Übernehmen aus der Erfassung. In der Erfassung selbst wirkt er sofort.
 - [Quellenmatrix M10](Quellenmatrix.md) mit L11 und J01–J05. Keine Änderung der persönlichen Zielregeln, von Materia oder Foodie.
 
 ## Version 0.9.2
@@ -40,7 +47,7 @@
 
 ## Testversion 0.8.6
 
-- [Vitamin B12](Vitamin-B12.md) mit drei Wochenplänen, Tageswerten, Wochenmittel und vier Frühstücksdrinks. Beim Reisdrink ist der B12-Gehalt unbekannt. DGE/ÖGE und EFSA teilen sich die Marke bei 4 µg pro Tag. Das IOM ist zuschaltbar. Die EU-Kennzeichnung wird getrennt erläutert.
+- [Vitamin B12](Vitamin-B12.md) mit drei Wochenplänen, Tageswerten, Wochenmittel und vier Frühstücksdrinks. Beim Reisdrink ist der B12-Gehalt unbekannt. DGE/ÖGE und EFSA teilen sich der Marker bei 4 µg pro Tag. Das IOM ist zuschaltbar. Die EU-Kennzeichnung wird getrennt erläutert.
 - In der Erfassung bei 15 Pflanzendrinks B12 je Zeile ändern, offenlassen oder zurücksetzen. Die Lebensmittelbeiträge in der Wochenanalyse sind jetzt wie die Gesamtzeile auf einen Tag bezogen.
 - Die [FAQ zur Blutuntersuchung](https://naehrstoffatlas.engert.me/#fragen) erläutert ausgewählte Parameter für B12 und Eisen und verweist zur Einordnung auf das ärztliche Gespräch. Keine Befundauswertung.
 - [29 Prüfsituationen](Projektplan.md) · 16 im Kern umgesetzt, sieben teilweise, fünf offen, eine geändert. Der damalige Auftrag für Foodie ist inzwischen technisch abgeschlossen.
@@ -49,17 +56,17 @@
 
 - Die [Testseite](https://naehrstoffatlas.engert.me/) verwendet die eigene Domain. Die [FAQ](https://naehrstoffatlas.engert.me/#fragen) grenzen die geschätzte Zufuhr von der ärztlichen Beurteilung ab. Es gibt keine Laborwerteingabe und keine Befundauswertung.
 - [Wissen](https://naehrstoffatlas.engert.me/#wissen) verbindet 45 Themen mit je fünf Fragen und Quellen. 108 Aussagen haben eine Evidenzstufe, bei 82 bleibt die Mengenfrage offen, für 35 passt die Fragestellung nicht. [Einordnung der Aussagekraft](Wissen.md).
-- [Zehn Befunde und fünf Vorsichtshinweise](https://naehrstoffatlas.engert.me/#wissen-praeparate), neun [Aminosäurepositionen](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) und zwei interaktive Beispiele zu [B6](https://naehrstoffatlas.engert.me/#wissen-b6) und [Magnesium](https://naehrstoffatlas.engert.me/#wissen-magnesium) ergänzen die Lehrfälle. Die Rechenregeln der persönlichen Analyse bleiben unverändert.
+- [Zehn Befunde und fünf Vorsichtshinweise](https://naehrstoffatlas.engert.me/#wissen-praeparate), neun [Aminosäurepositionen](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) und zwei interaktive Beispiele zu [B6](https://naehrstoffatlas.engert.me/#wissen-b6) und [Magnesium](https://naehrstoffatlas.engert.me/#wissen-magnesium) ergänzen die Lehrfälle. Die Rechenregeln der persönlichen Analyse bleiben unverändert.
 - [29 ursprüngliche Prüfsituationen](Projektplan.md) · 15 im Kern umgesetzt, acht teilweise, fünf offen, eine durch die spätere Entscheidung zur Anzeige von DGE/ÖGE und EFSA geändert. Als Nächstes eine eigene Produktangabe am Beispiel der B12-Anreicherung vom Etikett bis zum Wochenmittel durchspielen.
 
 ## Testversion 0.8.4
 
-- **Protein** · Das Lehrbeispiel ist redaktionell abgestimmt. Es unterscheidet den DGE/ÖGE-Schätzwert, den altersübergreifenden EFSA-PRI und die individuell anzupassende ESPEN-Empfehlung. Das persönliche Profil erhält keine zusätzliche Zielmarke.
+- **Protein** · Das Lehrbeispiel ist redaktionell abgestimmt. Es unterscheidet den DGE/ÖGE-Schätzwert, den altersübergreifenden EFSA-PRI und die individuell anzupassende ESPEN-Empfehlung. Das persönliche Profil erhält keinen zusätzlichen Zielmarker.
 - **Ballaststoffe** · 32 g Beispielzufuhr bei variabler Energie. DNSG/EASD steht bei mindestens 35 g pro Tag, die ADA bei mindestens 14 g je 1.000 kcal. Die DDG nennt 30 g zur Beratung bei geringer Evidenz für die Zahl. Dichteangaben der DDG und EASD sind erläutert. Die DDG-Dichte ist auch im Export umgerechnet.
 - **DDG bei Typ-2-Diabetes** · `#ddg` erschließt die 35 Kästen der Praxisempfehlung 2025 in sieben durchsuchbaren Gruppen mit Seitenlinks. Sechs Nährstoffzeilen öffnen passende Passagen aus derselben Übersicht. Der öffentlich zugängliche Änderungshinweis 2026 ist separat ausgewiesen. Für komplexe Therapiesituationen gibt es keine automatischen Zielwerte.
 - **Kochsalz** · Der Regler addiert ein Salzäquivalent. Die drei direkt wählbaren Tagesmengen 5, 5,75 und 6 g zeigen den Unterschied zwischen einer strikten und einer einschließenden Begrenzung. Die ADA gilt in einem eigenen Diabetesbeispiel unter klinischem Vorbehalt.
-- **Vitamin D** · Die EFSA nennt 15 µg (600 I.E.) bei minimaler und DGE/ÖGE 20 µg (800 I.E.) bei fehlender Eigenbildung. Der UL für die langfristige orale Gesamtzufuhr erscheint getrennt. 100 µg Vitamin-D-Äquivalente entsprechen bei reiner D₂-/D₃-Zufuhr 4.000 I.E. Die zehn Abschnitte unter `#vitamin-d` unterscheiden Risikogruppen, Vorbeugung und klinische Abklärung. Sie ändern weder Profile noch Referenzen.
-- **Eisen** · Bei gleichem Essen und 13 mg Zufuhr wechseln die Bezugsgruppen. DGE/ÖGE und EFSA stehen in der Grundansicht, das IOM kommt auf Wunsch hinzu. Fehlende Angaben bleiben sichtbar offen. Nach einer Geburt steht die DGE-Angabe von 16 mg separat. Die EFSA-Sicherheitsbewertung hat keine Zielmarke.
+- **Vitamin D** · Die EFSA nennt 15 µg (600 I.E.) bei minimaler und DGE/ÖGE 20 µg (800 I.E.) bei fehlender Eigenbildung. Die Obergrenze für die langfristige orale Gesamtzufuhr erscheint getrennt. 100 µg Vitamin-D-Äquivalente entsprechen bei reiner D₂-/D₃-Zufuhr 4.000 I.E. Die zehn Abschnitte unter `#vitamin-d` unterscheiden Risikogruppen, Vorbeugung und klinische Abklärung. Sie ändern weder Profile noch Referenzen.
+- **Eisen** · Bei gleichem Essen und 13 mg Zufuhr wechseln die Bezugsgruppen. DGE/ÖGE und EFSA stehen in der Grundansicht, das IOM kommt auf Wunsch hinzu. Fehlende Angaben bleiben sichtbar offen. Nach einer Geburt steht die DGE-Angabe von 16 mg separat. Die EFSA-Sicherheitsbewertung hat keinen Zielmarker.
 - **[Internationaler Vergleich](Vergleich.md)** · 40 Vergleichszeilen für 40-Jährige. 18 Hauptzeilen im persönlichen Profil mit passenden Vergleichen je nach Alter und Voraussetzungen. B12 als erster Entwurf für den nächsten Durchgang. Die Proteineinordnung des Autors ist ausdrücklich gekennzeichnet.
 - **Testbetrieb** · Direkte Einstiege über `#beispiel-protein`, `#beispiel-ballaststoffe`, `#beispiel-salz`, `#beispiel-vitamin-d` und `#beispiel-eisen` verwenden ausschließlich feste Beispieldaten. Der [Pages-Workflow](../.github/workflows/pages.yml) baut aus `main` und veröffentlicht nur die HTML-Datei. Der Stand ist zur Erprobung vorgesehen. Die fachliche, rechtliche und vollständige barrierefreie Prüfung stehen aus.
 
@@ -73,18 +80,18 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 | **B2 · Salz** | Bei 43 BLS-Zeilen liegt eine Zahl für das aus Natrium berechnete Salz vor, obwohl Natrium keine Zahl hat. 33 dieser Salzwerte sind null. | Materia hält den Beitrag beider Felder offen. Bei 100 g Kaktusfeige `F556100` stehen beide Mengen auf „offen“. Mit 1 g Speisesalz `R111000` kommen 0,95 g Salz und 381 mg Natrium als Teilsummen hinzu. Anzeige, Simulation, Wochenmittel und Export unterscheiden offene Mengen und belegte Null. Die Lebensmittelansicht erklärt Spuren und Messgrenzen. Siehe T-BLS und T-SALZ. |
 | **B3 · Vitamin D** | Der allgemeine Tabellenverweis nannte im Alter von 40 Jahren „25 bis unter 51“ und eine Geschlechtsspalte. | Die [DGE-Tabelle](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) nennt eine gemeinsame Zeile für 15 bis unter 65 und eine Zeile ab 65 Jahren. Beide haben Fußnote c. Fachansicht, Dialog und CSV verwenden diese Fundstelle. Der Schätzwert bei fehlender Eigenbildung bleibt 20 µg pro Tag. Siehe T-D. |
 
-**Einordnung des Salzbefunds B2.** Im Original stehen für Natrium 26 fehlende Werte, zehn Angaben unter der Bestimmungsgrenze, drei unter der Nachweisgrenze und vier mit kombinierter Kennzeichnung. Alle 7.140 NACL-Werte tragen die Herkunft „Formelberechnung“. Die Entscheidung für offene Beiträge ist eine vorsichtige Auswertungsregel des Projekts. Sie lässt die BLS-Daten unverändert und unterstellt dem MRI keinen Fehler. Die [Quellenmatrix](Quellenmatrix.md) beschreibt die Umrechnung unter S07. Bei Salz und Natrium werden Rundungen auf eine Vergleichsmarke bei Bedarf mit < oder > gekennzeichnet.
+**Einordnung des Salzbefunds B2.** Im Original stehen für Natrium 26 fehlende Werte, zehn Angaben unter der Bestimmungsgrenze, drei unter der Nachweisgrenze und vier mit kombinierter Kennzeichnung. Alle 7.140 NACL-Werte tragen die Herkunft „Formelberechnung“. Die Entscheidung für offene Beiträge ist eine vorsichtige Auswertungsregel des Projekts. Sie lässt die BLS-Daten unverändert und unterstellt dem MRI keinen Fehler. Die [Quellenmatrix](Quellenmatrix.md) beschreibt die Umrechnung unter S07. Bei Salz und Natrium werden Rundungen auf einen Vergleichsmarker bei Bedarf mit < oder > gekennzeichnet.
 
 ## Fachliche Entscheidungen
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Jod, Zink und B2** · [Schwangerschaft, Stillzeit und Schilddrüse](Jod.md), [Phytat und Zink](Zink.md) sowie die dritte B2-Perspektive prüfen. Die neue Information zu Kinderwunsch und Schwangerschaft gesondert beurteilen. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
+3. **Selen, Protein und Ergänzungen** · [Schwangerschaft, Stillzeit und Schilddrüse](Jod.md), [IOM bei Zink](Zink.md), [Selen](Selen.md), [Protein](Protein-und-Sport.md) sowie die dritte B2-Perspektive prüfen. Die neue Information zu Kinderwunsch und Schwangerschaft gesondert beurteilen. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau
 
-- Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
+- Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marker aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den zehn Lehrbeispielen zunächst Selen, dann die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den elf Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

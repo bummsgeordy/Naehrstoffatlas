@@ -8,7 +8,7 @@ const iodineSources={
 Object.assign(src,iodineSources)
 Object.assign(findings,{
  iod:['DGE/ÖGE · Jod','Die empfohlene Zufuhr beruht auf Untersuchungen zum Jodumsatz und zur Jodbilanz.','Die frühere pauschale Erhöhung für Deutschland und Österreich entfällt seit 2025.','150 µg täglich für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit.','Aus einem unvollständigen Protokoll lässt sich kein persönlicher Fehlbetrag ableiten.'],
- efIod:['EFSA · Jod, 2014','Beobachtungen zur Häufigkeit von Schilddrüsenvergrößerungen bei Schulkindern bilden die Grundlage.','Die EFSA übertrug die Befunde wegen begrenzter Daten auf Erwachsene.','Die EFSA hält 150 µg pro Tag für Erwachsene für angemessen.','Beide Quellen teilen eine Marke, obwohl sie unterschiedlich vorgegangen sind.']
+ efIod:['EFSA · Jod, 2014','Beobachtungen zur Häufigkeit von Schilddrüsenvergrößerungen bei Schulkindern bilden die Grundlage.','Die EFSA übertrug die Befunde wegen begrenzter Daten auf Erwachsene.','Die EFSA hält 150 µg pro Tag für Erwachsene für angemessen.','Beide Quellen teilen einen Marker, obwohl sie unterschiedlich vorgegangen sind.']
 })
 const iodineLink=()=>jump('beispiel-jod','Jodsalz im Wochenplan vergleichen')
 const iodinePregnancyRoute=['jod-schwangerschaft-stillzeit','Jod in Schwangerschaft und Stillzeit']

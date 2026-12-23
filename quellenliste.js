@@ -1,7 +1,7 @@
 
 // Build step only. Use fixed, synthetic fixtures to discover all rule-source pairs.
 const register=new Map()
-for(const x of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults(),sex:1,age:75,phytate:2},{...defaults(),diabetes:true}]){
+for(const x of [defaults(),{...defaults(),training:1},{...defaults(),iron:1,phytate:1},{...defaults(),sex:1,age:75,phytate:2},{...defaults(),diabetes:true}]){
  for(const i of mainIds)for(const o of tagged(i,2000,x)){
   const id=o.k
   if(!register.has(id))register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:[]})
@@ -9,7 +9,7 @@ for(const x of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults(),sex:1
   if(!z.includes(name(i)))z.push(name(i))
  }
 }
-for(const id of [...Object.keys(vitDSources),'ddgUpdate','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','sport','diaas','who','bls','blsdoc','study']){
+for(const id of [...Object.keys(vitDSources),'ddgUpdate','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','diaas','who','bls','blsdoc','study']){
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:Object.hasOwn(vitDSources,id)?['Vitamin D · Besondere Risiken']:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
 for(const [id,[titel,url]] of Object.entries(lessonSources)){
@@ -22,6 +22,8 @@ for(const [id,[titel,url]] of Object.entries(iodineSources)){
 for(const [id,[titel,url]] of Object.entries(zincSources)){
  register.set(id,{id,titel,url,zeilen:['Zink · Lehrbeispiel']})
 }
+for(const [id,[titel,url]] of Object.entries(proteinSources))register.set(id,{id,titel,url,zeilen:['Protein, Training und US-Empfehlungen']})
+for(const [id,[titel,url]] of Object.entries(seleniumSources))register.set(id,{id,titel,url,zeilen:id==='iomElements'?['Zink','Selen']:id==='znNIH'?['Zink']:['Selen']})
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
  if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})
 }

@@ -32,7 +32,7 @@ const knowledgeTopics={
    {"grade":"Gering","text":"Beim Austausch tierischer gegen pflanzliche Quellen sind Vorteile möglich. Eine höhere Grammzahl zur Vorbeugung ist daraus nicht ableitbar.","refs":[108,111]},
    {"grade":"Moderat","marked":true,"text":"Bei Krafttraining nahm die fettfreie Masse mit mehr Protein im Mittel etwas stärker zu. Die optimale Menge bleibt unklar.","refs":[112,4,113,111]},
    {"grade":"Moderat","text":"Die EFSA hält bei gesunden Erwachsenen die doppelte Referenzzufuhr für sicher. Darüber ist die Langzeitsicherheit weniger gut untersucht.","refs":[2,3,17]}],
-  "limit":"EFSA · bis zum Doppelten des PRI als sicher bewertet (1,66 g/kg insgesamt), kein UL","bfr":"–","risk":"Die Bewertung bezieht sich auf die gesamte Zufuhr. Sie stützt sich unter anderem auf Erfahrungen mit Mischkost bei körperlich Aktiven. Bei Nierenkrankheit individuell planen.","refs":[3,2,17]},
+  "limit":"EFSA · bis zum Doppelten des PRI als sicher bewertet (1,66 g/kg insgesamt), keine Obergrenze","bfr":"–","risk":"Die Bewertung bezieht sich auf die gesamte Zufuhr. Sie stützt sich unter anderem auf Erfahrungen mit Mischkost bei körperlich Aktiven. Bei Nierenkrankheit individuell planen.","refs":[3,2,17]},
  "proteinPct":{"title":"Proteinanteil","group":0,
   "answers":[
    {"grade":"Entfällt","text":"Aus dem Energieanteil allein ist die aufgenommene Proteinmenge nicht ersichtlich.","refs":[110]},
@@ -40,7 +40,7 @@ const knowledgeTopics={
    {"grade":"Entfällt","text":"Bei weniger Energie steigt der für die gleiche Proteinmenge nötige Anteil. Eine einzelne Quote zur Vorbeugung fehlt.","refs":[108]},
    {"grade":"Entfällt","text":"Ein Planungswert belegt kein Leistungsoptimum.","refs":[108]},
    {"grade":"Entfällt","text":"Die obere Grenze eines Planungsbereichs beschreibt keine schädliche Dosis.","refs":[18,2]}],
-  "limit":"Kein eigener UL für den Energieanteil","bfr":"–","risk":"Prozentangaben zusammen mit der Gesamtenergie und den Gramm pro Kilogramm Körpergewicht lesen.","refs":[18,2]},
+  "limit":"Keine eigene Obergrenze für den Energieanteil","bfr":"–","risk":"Prozentangaben zusammen mit der Gesamtenergie und den Gramm pro Kilogramm Körpergewicht lesen.","refs":[18,2]},
  "carb":{"title":"Kohlenhydrate gesamt","group":0,
   "answers":[
    {"grade":"Entfällt","text":"Die US-Referenz bezieht sich auf die Glukosenutzung des Gehirns. Sie markiert keine individuelle Mangelschwelle.","refs":[20,18]},
@@ -48,7 +48,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Für Vollkorn, Hülsenfrüchte, Gemüse und Obst spricht mehr als für einen präzisen Kohlenhydratanteil.","refs":[19,115]},
    {"grade":"Offen","text":"Der Bedarf bei Sport hängt von der jeweiligen Belastung ab.","refs":[20,19]},
    {"grade":"Offen","text":"Für die Summe fehlt eine toxikologische Obergrenze.","refs":[2,18]}],
-  "limit":"Kein UL für alle Kohlenhydrate zusammen","bfr":"–","risk":"Beim Austausch von Fett gegen Kohlenhydrate ist wichtig, ob zum Beispiel Vollkorn oder Zucker an seine Stelle tritt.","refs":[19,20,2,18]},
+  "limit":"Keine Obergrenze für alle Kohlenhydrate zusammen","bfr":"–","risk":"Beim Austausch von Fett gegen Kohlenhydrate ist wichtig, ob zum Beispiel Vollkorn oder Zucker an seine Stelle tritt.","refs":[19,20,2,18]},
  "starch":{"title":"Stärke","group":0,
   "answers":[
    {"grade":"Entfällt","text":"Für Stärke allein ist keine Mangelerkrankung beschrieben.","refs":[20,2]},
@@ -88,7 +88,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Die WHO empfiehlt bedingt, den Anteil zur Vermeidung ungewollter Gewichtszunahme auf höchstens 30 % der Energie zu begrenzen.","refs":[27,28]},
    {"grade":"Offen","text":"Für die Wirkung zählt auch, welche Fette andere Nährstoffe ersetzen.","refs":[28,119]},
    {"grade":"Entfällt","text":"Der WHO-Wert ist eine Orientierung zur Vorbeugung. Eine toxikologische Obergrenze fehlt.","refs":[2,27]}],
-  "limit":"Kein UL für Gesamtfett","bfr":"–","risk":"Fett liefert viel Energie auf kleinem Raum. Zusätzliche Öle in die Energiebilanz einbeziehen.","refs":[27,28,2]},
+  "limit":"Keine Obergrenze für Gesamtfett","bfr":"–","risk":"Fett liefert viel Energie auf kleinem Raum. Zusätzliche Öle in die Energiebilanz einbeziehen.","refs":[27,28,2]},
  "sat":{"title":"Gesättigte Fettsäuren","group":1,
   "answers":[
    {"grade":"Entfällt","text":"Eine Mindestzufuhr über die Nahrung ist nicht erforderlich.","refs":[31]},
@@ -168,7 +168,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Vor allem bei hohem Blutdruck oder hoher Natriumzufuhr kann mehr Kalium aus der Kost den Blutdruck senken.","refs":[135,136,131]},
    {"grade":"Offen","text":"Für ausreichend Versorgte fehlt ein zusätzliches Leistungsziel.","refs":[131,136]},
    {"grade":"Offen","text":"Eine eingeschränkte Ausscheidung kann konzentrierte Präparate oder Salzersatz riskant machen.","refs":[5,131,42]}],
-  "limit":"Kein UL festgelegt","bfr":"500 mg","risk":"Bei Nierenproblemen, ACE-Hemmern oder kaliumsparenden Entwässerungsmitteln Kaliumpräparate und Kaliumsalz vorab ärztlich besprechen.","refs":[9,42,43,5,131]},
+  "limit":"Keine Obergrenze festgelegt","bfr":"500 mg","risk":"Bei Nierenproblemen, ACE-Hemmern oder kaliumsparenden Entwässerungsmitteln Kaliumpräparate und Kaliumsalz vorab ärztlich besprechen.","refs":[9,42,43,5,131]},
  "vita":{"title":"Vitamin A","group":3,
   "answers":[
    {"grade":"Offen","text":"Vitamin A ist für das Sehen wichtig. Speicher und die Umwandlung von Vorstufen erschweren eine genaue Untergrenze.","refs":[137]},
@@ -176,7 +176,7 @@ const knowledgeTopics={
    {"grade":"Moderat","marked":true,"text":"Die US-Präventionskommission rät von β-Carotin-Präparaten zur Vorbeugung von Krebs und Herz-Kreislauf-Erkrankungen ab.","refs":[139]},
    {"grade":"Offen","text":"Bei ausreichender Versorgung ist durch mehr Vitamin A keine bessere Sehkraft belegt.","refs":[137,139]},
    {"grade":"Moderat","text":"Die Obergrenze betrifft vorgebildetes Vitamin A wie Retinol und Retinylester.","refs":[44,5]}],
-  "limit":"UL 3.000 µg Retinoläquivalente aus vorgebildetem Vitamin A. Kein UL für β-Carotin","bfr":"Retinol je nach Option kein Zusatz oder 200 µg †, β-Carotin 3,5 mg †","risk":"Hohe Retinolmengen können die Leber und in der Schwangerschaft das ungeborene Kind schädigen. Hoch dosiertes β-Carotin birgt besonders für Rauchende Risiken.","refs":[44,45,46,47,5]},
+  "limit":"Obergrenze 3.000 µg Retinoläquivalente aus vorgebildetem Vitamin A. Keine Obergrenze für β-Carotin","bfr":"Retinol je nach Option kein Zusatz oder 200 µg †, β-Carotin 3,5 mg †","risk":"Hohe Retinolmengen können die Leber und in der Schwangerschaft das ungeborene Kind schädigen. Hoch dosiertes β-Carotin birgt besonders für Rauchende Risiken.","refs":[44,45,46,47,5]},
  "vitd":{"title":"Vitamin D","group":3,
   "answers":[
    {"grade":"Offen","text":"Bei ausgeprägtem Mangel können Knochen erweichen. Die Zufuhr allein erfasst die Bildung in der Haut und die Speicher nicht.","refs":[140,141]},
@@ -184,7 +184,7 @@ const knowledgeTopics={
    {"grade":"Hoch","marked":true,"text":"In Studien überwiegend mit älteren Erwachsenen änderte Vitamin D allein die Häufigkeit von Knochenbrüchen kaum. Die Behandlung eines Mangels ist eine eigene Frage.","refs":[143,144]},
    {"grade":"Sehr gering","marked":true,"text":"Für gesunde Erwachsene unter 50 Jahren sieht die Endocrine Society keinen Anlass für routinemäßige Extragaben über die Referenzzufuhr hinaus.","refs":[145,140]},
    {"grade":"Moderat","text":"Für Vitamin D₂ und D₃ gelten zusammen 100 µg (4.000 I.E.) täglich als Obergrenze. Andere Formen wie Calcidiol separat beurteilen.","refs":[48,5]}],
-  "limit":"UL 100 µg insgesamt (4.000 I.E. bei D₂/D₃)","bfr":"20 µg (800 I.E. bei D₂/D₃)","risk":"Überdosierung kann die Nieren schädigen. Eine hohe Einzeldosis lässt sich nicht durch Umrechnen auf einen Tagesdurchschnitt absichern.","refs":[48,49,50,51,52,5]},
+  "limit":"Obergrenze 100 µg insgesamt (4.000 I.E. bei D₂/D₃)","bfr":"20 µg (800 I.E. bei D₂/D₃)","risk":"Überdosierung kann die Nieren schädigen. Eine hohe Einzeldosis lässt sich nicht durch Umrechnen auf einen Tagesdurchschnitt absichern.","refs":[48,49,50,51,52,5]},
  "vite":{"title":"Vitamin E","group":3,
   "answers":[
    {"grade":"Offen","text":"Ein Mangel allein durch geringe Zufuhr ist bei gesunden Erwachsenen kaum dokumentiert.","refs":[146,147]},
@@ -192,7 +192,7 @@ const knowledgeTopics={
    {"grade":"Moderat","marked":true,"text":"Für Vitamin-E-Präparate sieht die US-Präventionskommission keinen Gesamtnutzen zur Vorbeugung von Krebs oder Herz-Kreislauf-Erkrankungen.","refs":[139,55]},
    {"grade":"Offen","text":"Ein höherer Fettverzehr begründet keine pauschale Extragabe.","refs":[146,147]},
    {"grade":"Moderat","text":"Hohe Mengen α-Tocopherol können die Blutgerinnung beeinträchtigen.","refs":[53,5]}],
-  "limit":"UL 300 mg α-Tocopherol gesamt","bfr":"30 mg †","risk":"Die allgemeine Obergrenze gilt unter anderem bei Gerinnungshemmern, Thrombozytenhemmern oder Störungen der Vitamin-K-Aufnahme nicht.","refs":[53,54,55,56,5]},
+  "limit":"Obergrenze 300 mg α-Tocopherol gesamt","bfr":"30 mg †","risk":"Die allgemeine Obergrenze gilt unter anderem bei Gerinnungshemmern, Thrombozytenhemmern oder Störungen der Vitamin-K-Aufnahme nicht.","refs":[53,54,55,56,5]},
  "vitk":{"title":"Vitamin K","group":3,
   "answers":[
    {"grade":"Offen","text":"Ein schwerer Mangel kann die Blutgerinnung stören. Eine verlässliche Untergrenze in der Kost fehlt.","refs":[149]},
@@ -224,7 +224,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Ein zusätzliches Ernährungsziel zur Vorbeugung ist nicht gesichert.","refs":[160,139]},
    {"grade":"Entfällt","text":"Arzneiliche Anwendungen hoher Mengen Nicotinsäure liefern kein Ernährungsziel.","refs":[160,60]},
    {"grade":"Moderat","text":"Für freie Nicotinsäure und Nicotinamid gelten unterschiedliche Obergrenzen.","refs":[60,5]}],
-  "limit":"UL freie Nicotinsäure 10 mg, Nicotinamid 900 mg","bfr":"Nicotinsäure 4 mg, Nicotinamid 160 mg, Inosithexanicotinat 4,4 mg","risk":"Nicotinsäure kann Hautrötung, Brennen und Juckreiz auslösen. Die Form auf dem Etikett beachten. Niacinäquivalente der Nahrung sind für den Vergleich ungeeignet.","refs":[60,61,62,5]},
+  "limit":"Obergrenze freie Nicotinsäure 10 mg, Nicotinamid 900 mg","bfr":"Nicotinsäure 4 mg, Nicotinamid 160 mg, Inosithexanicotinat 4,4 mg","risk":"Nicotinsäure kann Hautrötung, Brennen und Juckreiz auslösen. Die Form auf dem Etikett beachten. Niacinäquivalente der Nahrung sind für den Vergleich ungeeignet.","refs":[60,61,62,5]},
  "b5":{"title":"Vitamin B5 · Pantothensäure","group":3,
   "answers":[
    {"grade":"Sehr gering","text":"Ein isolierter Mangel ist äußerst selten. Die wenigen Versuche erlauben kaum Rückschlüsse auf den Alltag.","refs":[161]},
@@ -240,7 +240,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Bei Kombinationen von B-Vitaminen zeigte sich keine klare Senkung von Herzinfarkten oder Gesamtsterblichkeit.","refs":[165]},
    {"grade":"Offen","text":"Eine zusätzliche Menge für bessere Funktion bei Gesunden ist nicht gesichert.","refs":[163,165]},
    {"grade":"Moderat","text":"Für die Obergrenze ist das Risiko einer Schädigung peripherer Nerven entscheidend.","refs":[12,5]}],
-  "limit":"UL 12 mg gesamt","bfr":"0,9 mg","risk":"Die tägliche Gesamtmenge und die Dauer zählen. Vitamin B6 kann gleichzeitig in einem Multivitamin und einem Magnesiumprodukt stecken.","refs":[12,65,13,62,5]},
+  "limit":"Obergrenze 12 mg gesamt","bfr":"0,9 mg","risk":"Die tägliche Gesamtmenge und die Dauer zählen. Vitamin B6 kann gleichzeitig in einem Multivitamin und einem Magnesiumprodukt stecken.","refs":[12,65,13,62,5]},
  "biotin":{"title":"Biotin · B7","group":3,
   "answers":[
    {"grade":"Offen","text":"Ein ausgeprägter Mangel kann Haut und Haare betreffen. Eine genaue Untergrenze fehlt.","refs":[166]},
@@ -256,7 +256,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Eine pauschale Zusatzdosis zur Infarktvorbeugung ist nicht belegt. Bei Kinderwunsch gelten eigene Empfehlungen.","refs":[165,171]},
    {"grade":"Offen","text":"Für Gesunde fehlt ein gesichertes Ziel über die Bedarfsdeckung hinaus.","refs":[169,165]},
    {"grade":"Moderat","text":"Nur die erfassten zugesetzten Formen zählen zur Obergrenze.","refs":[68,5]}],
-  "limit":"UL 1.000 µg aus zugesetzter Folsäure und den erfassten 5-MTHF-Salzen. Natürliches Folat ausgenommen","bfr":"200 µg Folsäure","risk":"Viel Folsäure kann Anzeichen eines B12-Mangels verdecken, während die Nerven weiter Schaden nehmen.","refs":[68,69,70,71,64,5]},
+  "limit":"Obergrenze 1.000 µg aus zugesetzter Folsäure und den erfassten 5-MTHF-Salzen. Natürliches Folat ausgenommen","bfr":"200 µg Folsäure","risk":"Viel Folsäure kann Anzeichen eines B12-Mangels verdecken, während die Nerven weiter Schaden nehmen.","refs":[68,69,70,71,64,5]},
  "b12":{"title":"Vitamin B12","group":3,
   "answers":[
    {"grade":"Sehr gering","text":"Historische Daten zur Blutbildung klären nicht hinreichend, welche Menge auch das Nervensystem schützt.","refs":[172,173]},
@@ -264,7 +264,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Bei veganer Ernährung empfiehlt die DGE eine dauerhafte B12-Ergänzung. Die allgemeine Herz-Kreislauf-Prävention ist eine andere Frage.","refs":[72,165,73]},
    {"grade":"Moderat","text":"Ohne manifesten Mangel zeigte sich durch Ergänzung kein überzeugender Vorteil für die geistige Leistungsfähigkeit.","refs":[174]},
    {"grade":"Offen","text":"Es gibt keine festgelegte Obergrenze. Der Körper nimmt aus größeren Einzeldosen nur einen Teil auf.","refs":[5,73]}],
-  "limit":"Offen für einen UL","bfr":"25 µg","risk":"Das bekannte Risiko bei oraler Einnahme ist gering. Die langfristige Sicherheit beliebig hoher Mengen ist damit nicht geklärt.","refs":[72,73,74,70,64,5]},
+  "limit":"Offen für eine Obergrenze","bfr":"25 µg","risk":"Das bekannte Risiko bei oraler Einnahme ist gering. Die langfristige Sicherheit beliebig hoher Mengen ist damit nicht geklärt.","refs":[72,73,74,70,64,5]},
  "vitc":{"title":"Vitamin C","group":3,
   "answers":[
    {"grade":"Gering","text":"Kleine historische Versuche zur Vermeidung von Skorbut beantworten die Frage nach einer ausreichenden Alltagszufuhr nur teilweise.","refs":[175,76]},
@@ -272,7 +272,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Regelmäßige Präparate verhinderten Erkältungen in der Allgemeinbevölkerung kaum.","refs":[178]},
    {"grade":"Moderat","text":"Bei regelmäßiger Einnahme waren Erkältungen im Mittel etwas kürzer. Das ist eine andere Frage als die Häufigkeit.","refs":[178,179]},
    {"grade":"Moderat","text":"Nordamerika begründet die Obergrenze vor allem mit Magen-Darm-Beschwerden.","refs":[5,75,76]}],
-  "limit":"EU offen, USA/Kanada UL 2.000 mg gesamt","bfr":"250 mg","risk":"Hohe Dosen können Durchfall begünstigen. Bei Männern fanden Beobachtungsstudien auch einen Zusammenhang mit Nierensteinen.","refs":[75,76,77,38,5]},
+  "limit":"EU offen, USA/Kanada Obergrenze 2.000 mg gesamt","bfr":"250 mg","risk":"Hohe Dosen können Durchfall begünstigen. Bei Männern fanden Beobachtungsstudien auch einen Zusammenhang mit Nierensteinen.","refs":[75,76,77,38,5]},
  "choline":{"title":"Cholin","group":3,
   "answers":[
    {"grade":"Gering","text":"Unter sehr cholinarmer Versuchskost traten bei einem Teil der Teilnehmenden Leber- oder Muskelschäden auf.","refs":[180,78]},
@@ -280,7 +280,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Die Vermeidung einer Mangelschädigung belegt keine Vorbeugung einer stoffwechselbedingten Fettleber.","refs":[182,78]},
    {"grade":"Offen","text":"Für eine bessere Gedächtnisleistung oder Aufmerksamkeit fehlt ein allgemeines Ziel.","refs":[78,182]},
    {"grade":"Gering","text":"Bei der nordamerikanischen Obergrenze spielen Blutdruckabfall und Körpergeruch eine Rolle.","refs":[78,75]}],
-  "limit":"EU offen, USA/Kanada UL 3.500 mg gesamt","bfr":"–","risk":"Hohe Mengen können unter anderem Schwitzen und fischartigen Körpergeruch verursachen.","refs":[78,75]},
+  "limit":"EU offen, USA/Kanada Obergrenze 3.500 mg gesamt","bfr":"–","risk":"Hohe Mengen können unter anderem Schwitzen und fischartigen Körpergeruch verursachen.","refs":[78,75]},
  "calcium":{"title":"Calcium","group":4,
   "answers":[
    {"grade":"Offen","text":"Auf Dauer kann eine zu geringe Zufuhr die Knochen belasten. Ein einzelner Tag hat dafür wenig Aussagekraft.","refs":[183,184]},
@@ -288,7 +288,7 @@ const knowledgeTopics={
    {"grade":"Moderat","marked":true,"text":"In randomisierten Studien verhinderte Calcium allein kaum oder gar keine Knochenbrüche.","refs":[143]},
    {"grade":"Offen","text":"Bei ausreichender Versorgung fehlt ein gesichertes höheres Ziel für festere Knochen.","refs":[183,143]},
    {"grade":"Moderat","text":"In die Obergrenze gehen Präparate, normale und angereicherte Lebensmittel ein.","refs":[5,2]}],
-  "limit":"UL 2.500 mg gesamt","bfr":"500 mg","risk":"Unter einer Kombination von Calcium und Vitamin D traten in einer großen Studie nach der Menopause häufiger Harnsteine auf.","refs":[79,80,81,5,2]},
+  "limit":"Obergrenze 2.500 mg gesamt","bfr":"500 mg","risk":"Unter einer Kombination von Calcium und Vitamin D traten in einer großen Studie nach der Menopause häufiger Harnsteine auf.","refs":[79,80,81,5,2]},
  "magnesium":{"title":"Magnesium","group":4,
   "answers":[
    {"grade":"Offen","text":"Eine allgemeine Zufuhrgrenze für das Auftreten von Muskelkrämpfen fehlt.","refs":[185,14]},
@@ -296,7 +296,7 @@ const knowledgeTopics={
    {"grade":"Gering","text":"Studien zu Blutdruck und Zuckerstoffwechsel ergeben keine allgemeine Zusatzdosis zur Vorbeugung.","refs":[185]},
    {"grade":"Gering","text":"Bei guter Versorgung ist ein verlässlicher Vorteil für Kraft oder Ausdauer durch zusätzliche Einnahme nicht belegt.","refs":[187,188]},
    {"grade":"Moderat","text":"Die Obergrenze betrifft bestimmte Magnesiumverbindungen aus Präparaten, Wasser und Anreicherung.","refs":[5,14]}],
-  "limit":"UL 250 mg aus leicht löslichen Salzen und Verbindungen wie Magnesiumoxid in Präparaten, Wasser und Zusätzen. Natürliches Magnesium in Lebensmitteln zählt hier nicht mit.","bfr":"250 mg, auf mindestens zwei Portionen verteilen","risk":"Nicht aufgenommene Salze binden Wasser im Darm und können Durchfall auslösen. Bei eingeschränkter Nierenfunktion ist besondere Vorsicht nötig.","refs":[5,14,82,81]},
+  "limit":"Obergrenze 250 mg aus leicht löslichen Salzen und Verbindungen wie Magnesiumoxid in Präparaten, Wasser und Zusätzen. Natürliches Magnesium in Lebensmitteln zählt hier nicht mit.","bfr":"250 mg, auf mindestens zwei Portionen verteilen","risk":"Nicht aufgenommene Salze binden Wasser im Darm und können Durchfall auslösen. Bei eingeschränkter Nierenfunktion ist besondere Vorsicht nötig.","refs":[5,14,82,81]},
  "phosphorus":{"title":"Phosphor","group":4,
   "answers":[
    {"grade":"Offen","text":"Die Versorgung hängt auch von Stoffwechsel und Verteilung im Körper ab.","refs":[189]},
@@ -304,7 +304,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Eine zusätzliche Menge zur Vorbeugung von Herz-Kreislauf- oder Knochenerkrankungen ist nicht gesichert.","refs":[189,83]},
    {"grade":"Offen","text":"Aus der Zusammensetzung des Körpers folgt kein optimales Verhältnis für jede Mahlzeit.","refs":[189]},
    {"grade":"Gering","text":"Die EFSA bewertet Phosphate nach der Menge elementaren Phosphors aus allen Quellen.","refs":[5,7,83]}],
-  "limit":"ADI für Phosphate · 40 mg Phosphor/kg Körpergewicht insgesamt, kein UL","bfr":"Kein Zusatz","risk":"Phosphat aus Zusätzen ist oft gut verfügbar. Der ADI gilt bei mäßig bis stark eingeschränkter Nierenfunktion nicht.","refs":[7,83,81,5]},
+  "limit":"ADI für Phosphate · 40 mg Phosphor/kg Körpergewicht insgesamt, keine Obergrenze","bfr":"Kein Zusatz","risk":"Phosphat aus Zusätzen ist oft gut verfügbar. Der ADI gilt bei mäßig bis stark eingeschränkter Nierenfunktion nicht.","refs":[7,83,81,5]},
  "iron":{"title":"Eisen","group":5,
   "answers":[
    {"grade":"Offen","text":"Speicher, Blutverluste und Aufnahme im Darm beeinflussen die Versorgung.","refs":[192,193]},
@@ -312,7 +312,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Für Gesunde mit ausreichenden Speichern ist eine vorbeugende Zusatzmenge nicht gesichert.","refs":[193,192]},
    {"grade":"Moderat","text":"Bei Eisenmangel ohne Anämie berichteten Teilnehmende weniger Müdigkeit. Messbare körperliche Leistung verbesserte sich weniger eindeutig.","refs":[195]},
    {"grade":"Gering","text":"Die EFSA benennt eine als sicher bewertete Aufnahme. Wie schnell das Risiko darüber steigt, bleibt offen.","refs":[84,5]}],
-  "limit":"40 mg insgesamt als sicher bewertet, kein UL","bfr":"6 mg †","risk":"Präparate können Übelkeit, Bauchschmerzen und Verstopfung verursachen. Bei einer Eisenspeicherkrankheit gelten besondere Risiken.","refs":[84,85,80,86,5]},
+  "limit":"40 mg insgesamt als sicher bewertet, keine Obergrenze","bfr":"6 mg †","risk":"Präparate können Übelkeit, Bauchschmerzen und Verstopfung verursachen. Bei einer Eisenspeicherkrankheit gelten besondere Risiken.","refs":[84,85,80,86,5]},
  "iodine":{"title":"Jod","group":5,
   "answers":[
    {"grade":"Offen","text":"Dauerhaft zu wenig Jod kann die Schilddrüse vergrößern. Eine individuelle Schwelle in der Kost fehlt.","refs":[196,40]},
@@ -320,7 +320,7 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"Wer Salz verwendet, kann mit Jodsalz zur Versorgung beitragen, ohne die Salzmenge zu erhöhen.","refs":[196,87]},
    {"grade":"Offen","text":"Bei normaler Schilddrüsenfunktion und ausreichender Versorgung ist kein Vorteil höherer Mengen gesichert.","refs":[196,87]},
    {"grade":"Moderat","text":"Der frühere deutsche Wert von 500 µg pro Tag steht noch in älteren Hinweisen. Laut BfR orientieren sich DGE und ÖGE seit 2025 an der europäischen Obergrenze von 600 µg für Erwachsene.","refs":[5,87,89]}],
-  "limit":"UL 600 µg gesamt für Erwachsene","bfr":"100 µg","risk":"Ein abrupter Überschuss kann bei Schilddrüsenautonomie eine Überfunktion auslösen. Algenprodukte können sehr unterschiedliche Mengen enthalten.","refs":[87,88,89,86,5,40]},
+  "limit":"Obergrenze 600 µg gesamt für Erwachsene","bfr":"100 µg","risk":"Ein abrupter Überschuss kann bei Schilddrüsenautonomie eine Überfunktion auslösen. Algenprodukte können sehr unterschiedliche Mengen enthalten.","refs":[87,88,89,86,5,40]},
  "zinc":{"title":"Zink","group":5,
   "answers":[
    {"grade":"Offen","text":"Wie viel Zink verfügbar ist, hängt auch von der Zusammensetzung der Mahlzeiten ab.","refs":[197,90]},
@@ -328,7 +328,7 @@ const knowledgeTopics={
    {"grade":"Gering","text":"Vorbeugend eingenommenes Zink verhindert Erkältungen wohl kaum.","refs":[199]},
    {"grade":"Gering","text":"Studien zur Dauer einer bereits bestehenden Erkältung liefern kein Ziel für den Alltag.","refs":[199,90]},
    {"grade":"Moderat","text":"Anhaltend hohe Mengen können die Aufnahme von Kupfer hemmen.","refs":[5,90]}],
-  "limit":"UL 25 mg gesamt","bfr":"6,5 mg","risk":"Bei längerer Einnahme hoch dosierter Präparate kann ein Kupfermangel entstehen. Auch Zink aus Kombinationsprodukten berücksichtigen.","refs":[90,91,92,5]},
+  "limit":"Obergrenze 25 mg gesamt","bfr":"6,5 mg","risk":"Bei längerer Einnahme hoch dosierter Präparate kann ein Kupfermangel entstehen. Auch Zink aus Kombinationsprodukten berücksichtigen.","refs":[90,91,92,5]},
  "selenium":{"title":"Selen","group":5,
   "answers":[
    {"grade":"Offen","text":"Erfahrungen aus sehr selenarmen Regionen ergeben keine allgemeine individuelle Untergrenze.","refs":[200]},
@@ -336,7 +336,7 @@ const knowledgeTopics={
    {"grade":"Hoch","marked":true,"text":"In Studien mit geringem Verzerrungsrisiko sank die Zahl neuer Krebserkrankungen durch zusätzliche Einnahme nicht.","refs":[202]},
    {"grade":"Offen","text":"Aus der Rolle selenhaltiger Proteine folgt kein gesicherter Zusatznutzen für Schilddrüse oder Immunsystem.","refs":[200,202]},
    {"grade":"Moderat","text":"Bei der Ableitung der europäischen Obergrenze spielte Haarausfall eine zentrale Rolle.","refs":[93,5]}],
-  "limit":"UL 255 µg gesamt","bfr":"40 µg","risk":"Chronisch hohe Mengen können unter anderem Haarausfall und brüchige Nägel verursachen.","refs":[93,94,92,5]},
+  "limit":"Obergrenze 255 µg gesamt","bfr":"40 µg","risk":"Chronisch hohe Mengen können unter anderem Haarausfall und brüchige Nägel verursachen.","refs":[93,94,92,5]},
  "copper":{"title":"Kupfer","group":5,
   "answers":[
    {"grade":"Offen","text":"Auch eine dauerhaft hohe Zinkzufuhr kann einen Kupfermangel begünstigen.","refs":[203,90]},
@@ -344,7 +344,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Eine höhere Menge zur Vorbeugung ist nicht belegt.","refs":[203,139]},
    {"grade":"Offen","text":"Die Rolle kupferabhängiger Enzyme belegt keinen Vorteil einer Extragabe.","refs":[203]},
    {"grade":"Moderat","text":"Die EFSA berücksichtigt bei ihrer gewichtsbezogenen Bewertung, wie viel Kupfer im Körper verbleibt.","refs":[5,95]}],
-  "limit":"UL 5 mg insgesamt (2003) und ADI 0,07 mg/kg Körpergewicht (2023)","bfr":"1 mg für Erwachsene","risk":"Bei anhaltendem Überschuss kann sich Kupfer in der Leber anreichern. Die verschiedenen Sicherheitswerte sind alternative Bewertungen und werden nicht addiert.","refs":[95,96,92,5]},
+  "limit":"Obergrenze 5 mg insgesamt (2003) und ADI 0,07 mg/kg Körpergewicht (2023)","bfr":"1 mg für Erwachsene","risk":"Bei anhaltendem Überschuss kann sich Kupfer in der Leber anreichern. Die verschiedenen Sicherheitswerte sind alternative Bewertungen und werden nicht addiert.","refs":[95,96,92,5]},
  "manganese":{"title":"Mangan","group":5,
   "answers":[
    {"grade":"Sehr gering","text":"Kleine Versuche mit stark eingeschränkter Zufuhr reichen für eine individuelle Untergrenze nicht aus.","refs":[205]},
@@ -352,7 +352,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Beobachtungen zu Knochen und Stoffwechsel belegen keinen Nutzen einer höheren Zufuhr.","refs":[205]},
    {"grade":"Offen","text":"Ein zusätzlicher Vorteil für die Funktion von Enzymen oder Nerven ist offen.","refs":[205]},
    {"grade":"Gering","text":"Die EFSA orientiert sich an hohen üblichen Verzehrmengen. Der Verlauf des Risikos bei höheren Mengen ist unklar.","refs":[97,5]}],
-  "limit":"8 mg insgesamt als sicher bewertet, kein UL","bfr":"0,5 mg †","risk":"Hohe Expositionen können das Nervensystem schädigen. Erkenntnisse aus dem Einatmen lassen sich nicht direkt auf Präparate übertragen.","refs":[97,98,5]},
+  "limit":"8 mg insgesamt als sicher bewertet, keine Obergrenze","bfr":"0,5 mg †","risk":"Hohe Expositionen können das Nervensystem schädigen. Erkenntnisse aus dem Einatmen lassen sich nicht direkt auf Präparate übertragen.","refs":[97,98,5]},
  "molybdenum":{"title":"Molybdän","group":5,
   "answers":[
    {"grade":"Sehr gering","text":"Die wenigen Berichte zu Mangel betreffen vor allem spezielle Formen künstlicher Ernährung.","refs":[206,100]},
@@ -360,7 +360,7 @@ const knowledgeTopics={
    {"grade":"Offen","text":"Eine höhere Menge zur Vorbeugung ist nicht belegt.","refs":[206]},
    {"grade":"Offen","text":"Für eine gezielte Steigerung der Enzymaktivität durch zusätzliche Einnahme fehlt ein belegter klinischer Nutzen.","refs":[206]},
    {"grade":"Gering","text":"Die Obergrenze stützt sich wesentlich auf Tierversuche.","refs":[5,99]}],
-  "limit":"UL 600 µg gesamt","bfr":"80 µg","risk":"Befunde aus Tierstudien zur Fortpflanzung und Entwicklung lassen sich nur eingeschränkt auf Menschen übertragen.","refs":[99,100,98,5]},
+  "limit":"Obergrenze 600 µg gesamt","bfr":"80 µg","risk":"Befunde aus Tierstudien zur Fortpflanzung und Entwicklung lassen sich nur eingeschränkt auf Menschen übertragen.","refs":[99,100,98,5]},
  "chromium":{"title":"Chrom(III)","group":5,
   "answers":[
    {"grade":"Entfällt","text":"Ob gesunde Menschen dreiwertiges Chrom zwingend über die Nahrung benötigen, ist ungeklärt.","refs":[102,207]},
@@ -376,7 +376,7 @@ const knowledgeTopics={
    {"grade":"Gering","text":"Für eine exakte Menge über die Ernährung ist die Evidenz begrenzt. Auch die lokale Wirkung an den Zähnen zählt.","refs":[208,104]},
    {"grade":"Entfällt","text":"Es gibt kein zusätzliches Funktionsziel für Erwachsene.","refs":[208]},
    {"grade":"Gering","text":"Die EFSA berücksichtigt alle aufgenommenen Quellen einschließlich verschluckter Zahnpflegemittel.","refs":[103,5]}],
-  "limit":"3,3 mg insgesamt als sicher bewertet, kein UL für Erwachsene","bfr":"Kein Zusatz †","risk":"Der DGE-Richtwert für Männer von 3,5 mg und der EFSA-Sicherheitswert von 3,3 mg haben unterschiedliche Zwecke. Aus dem Abstand lässt sich keine Menge zum Ergänzen ableiten.","refs":[103,104,86,5]}
+  "limit":"3,3 mg insgesamt als sicher bewertet, keine Obergrenze für Erwachsene","bfr":"Kein Zusatz †","risk":"Der DGE-Richtwert für Männer von 3,5 mg und der EFSA-Sicherheitswert von 3,3 mg haben unterschiedliche Zwecke. Aus dem Abstand lässt sich keine Menge zum Ergänzen ableiten.","refs":[103,104,86,5]}
 }
 
 const knowledgeAminos=[
@@ -695,7 +695,7 @@ const knowledgeSources={
  "9":{"label":"NIH Office of Dietary Supplements · Kalium","url":"https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"},
  "10":{"label":"BfR · Übersichtsseite zu Höchstmengen, 9. März 2026","url":"https://www.bfr.bund.de/veroeffentlichung/tabelle-hoechstmengenempfehlungen-des-bfr/"},
  "11":{"label":"BfR · Höchstmengenempfehlungen für Vitamine und Mineralstoffe, Gesamttabelle","url":"https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf"},
- "12":{"label":"EFSA 2023 · UL Vitamin B6 und Neuropathie","url":"https://doi.org/10.2903/j.efsa.2023.8006"},
+ "12":{"label":"EFSA 2023 · Obergrenze Vitamin B6 und Neuropathie","url":"https://doi.org/10.2903/j.efsa.2023.8006"},
  "13":{"label":"BfR · Höchstmengen für Vitamin B6, Stellungnahme 008/2024","url":"https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-vitamin-b6-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf"},
  "14":{"label":"NIH · Magnesium","url":"https://ods.od.nih.gov/factsheets/magnesium-HealthProfessional/"},
  "15":{"label":"Nordic Nutrition Recommendations 2023 · Energy","url":"https://pub.norden.org/nord2023-003/energy.html"},
@@ -727,16 +727,16 @@ const knowledgeSources={
  "41":{"label":"EFSA · Referenzwerte für Chlorid","url":"https://doi.org/10.2903/j.efsa.2019.5779"},
  "42":{"label":"WHO · Salzersatz","url":"https://www.who.int/publications/i/item/9789240105591"},
  "43":{"label":"BfR · Höchstmengen je Tagesportion, S. 8","url":"https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=8"},
- "44":{"label":"EFSA 2024 · UL vorgebildetes Vitamin A und β-Carotin","url":"https://doi.org/10.2903/j.efsa.2024.8814"},
+ "44":{"label":"EFSA 2024 · Obergrenze vorgebildetes Vitamin A und β-Carotin","url":"https://doi.org/10.2903/j.efsa.2024.8814"},
  "45":{"label":"NIH Office of Dietary Supplements · Vitamin A","url":"https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"},
  "46":{"label":"ATBC Study Group, NEJM 1994 · β-Carotin und Lungenkrebs","url":"https://www.nejm.org/doi/10.1056/NEJM199404143301501"},
  "47":{"label":"BfR · Höchstmengen je Tagesportion, S. 1","url":"https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=1"},
- "48":{"label":"EFSA 2023 · UL Vitamin D und Calcidiol","url":"https://doi.org/10.2903/j.efsa.2023.8145"},
+ "48":{"label":"EFSA 2023 · Obergrenze Vitamin D und Calcidiol","url":"https://doi.org/10.2903/j.efsa.2023.8145"},
  "49":{"label":"Burt et al., JAMA 2019 · Vitamin D und volumetrische Knochendichte","url":"https://jamanetwork.com/journals/jama/fullarticle/2748796"},
  "50":{"label":"Sanders et al., JAMA 2010 · Vitamin-D-Jahresbolus, Stürze und Frakturen","url":"https://jamanetwork.com/journals/jama/fullarticle/185854"},
  "51":{"label":"BfR · Höchstmengen je Tagesportion, S. 2","url":"https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=2"},
  "52":{"label":"NIH Office of Dietary Supplements · Vitamin D","url":"https://ods.od.nih.gov/factsheets/Vitamind-HealthProfessional/"},
- "53":{"label":"EFSA 2024 · UL Vitamin E","url":"https://doi.org/10.2903/j.efsa.2024.8953"},
+ "53":{"label":"EFSA 2024 · Obergrenze Vitamin E","url":"https://doi.org/10.2903/j.efsa.2024.8953"},
  "54":{"label":"NIH Office of Dietary Supplements · Vitamin E","url":"https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/"},
  "55":{"label":"Klein et al., JAMA 2011 · SELECT, Vitamin E und Prostatakrebs","url":"https://pubmed.ncbi.nlm.nih.gov/21990298/"},
  "56":{"label":"BfR · Höchstmengen je Tagesportion, S. 3","url":"https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=3"},
@@ -751,7 +751,7 @@ const knowledgeSources={
  "65":{"label":"TGA Australien · Sicherheitsmitteilung zu B6 und peripherer Neuropathie, Meldefälle 2022","url":"https://www.tga.gov.au/news/safety-updates/peripheral-neuropathy-supplementary-vitamin-b6-pyridoxine"},
  "66":{"label":"Zhang et al., Medicine 2020 · Biotin","url":"https://pubmed.ncbi.nlm.nih.gov/32118725/"},
  "67":{"label":"Li et al., JAMA 2017 · Biotin","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5818818/"},
- "68":{"label":"EFSA 2023 · UL Folat, erfasste Verbindungen","url":"https://doi.org/10.2903/j.efsa.2023.8353"},
+ "68":{"label":"EFSA 2023 · Obergrenze Folat, erfasste Verbindungen","url":"https://doi.org/10.2903/j.efsa.2023.8353"},
  "69":{"label":"NIH Office of Dietary Supplements · Folat","url":"https://ods.od.nih.gov/factsheets/folate-healthprofessional/"},
  "70":{"label":"Oliai Araghi et al., Cancer Epidemiol Biomarkers Prev 2019 · B-PROOF, Krebsinzidenz","url":"https://aacrjournals.org/cebp/article/28/2/275/71897/Folic-Acid-and-Vitamin-B12-Supplementation-and-the"},
  "71":{"label":"Vollset et al., Lancet 2013 · Folsäure und Krebs, Metaanalyse randomisierter Studien","url":"https://pubmed.ncbi.nlm.nih.gov/23352552/"},
@@ -776,7 +776,7 @@ const knowledgeSources={
  "90":{"label":"NIH · Zink","url":"https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"},
  "91":{"label":"BfR · Höchstmengenvorschläge für Zink","url":"https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-zink-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf"},
  "92":{"label":"BfR · Höchstmengen je Tagesportion, S. 11","url":"https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=11"},
- "93":{"label":"EFSA 2023 · UL Selen und Alopezie","url":"https://doi.org/10.2903/j.efsa.2023.7704"},
+ "93":{"label":"EFSA 2023 · Obergrenze Selen und Alopezie","url":"https://doi.org/10.2903/j.efsa.2023.7704"},
  "94":{"label":"NIH Office of Dietary Supplements · Selen","url":"https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/"},
  "95":{"label":"EFSA 2023 · Kupferretention und ADI","url":"https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level"},
  "96":{"label":"NIH Office of Dietary Supplements · Kupfer","url":"https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/"},
@@ -796,7 +796,7 @@ const knowledgeSources={
  "110":{"label":"DGE · Protein und unentbehrliche Aminosäuren, FAQ","url":"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/"},
  "111":{"label":"USA · Scientific Report, Protein, S. 37–38","url":"https://cdn.realfood.gov/Scientific%20Report_1.8.26.pdf#page=59"},
  "112":{"label":"Nunes et al., 2022 · Proteinzufuhr, Muskelmasse und Kraft, Metaanalyse","url":"https://doi.org/10.1002/jcsm.12922"},
- "113":{"label":"Dietary Guidelines for Americans 2025–2030","url":"https://www.realfood.gov/documents/DGA.pdf#page=4"},
+ "113":{"label":"Dietary Guidelines for Americans 2025–2030","url":"https://cdn.realfood.gov/DGA_508.pdf#page=4"},
  "114":{"label":"DGE/ÖGE · Referenzwerte für Kohlenhydrate","url":"https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/"},
  "115":{"label":"Reynolds et al.","url":"https://pubmed.ncbi.nlm.nih.gov/30638909/"},
  "116":{"label":"DGE/DAG/DDG","url":"https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/"},

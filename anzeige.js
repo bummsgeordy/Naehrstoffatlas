@@ -40,20 +40,21 @@ function missingGuide(i,refs){
  if(refs.length)return ''
  if(unavailable())return clash()&&i===4?'Nierenkrankheit und Muskelabbau erfordern individuelle Ziele.':'Keine freigegebene Referenz für diese Situation.'
  if(i===36)return p.iron===4?'Nach Geburt ist der Zeitraum offen.':p.iron===2?'Für diese Altersgruppe ohne Menstruation fehlt ein passender Wert.':'Für die Eisenreferenz fehlt die Angabe zur Menstruation.'
+ if(i===3&&trainingModel(p)?.open)return 'Trainingsenergie fehlt.'
  if(i===39)return valid()?'Für den Zinkbedarf fehlt die Phytatstufe.':'Für die Zinkreferenz fehlen gültige Profilangaben.'
  if(i===4&&!normal())return 'Bezugsgewicht außerhalb des Normalbereichs.'
  if(p.diabetes)return i===4?'Nierenfunktion und Gewichtsziel müssen berücksichtigt werden.':'Bei Diabetes wird die Verteilung individuell vereinbart.'
  return 'Keine passende Referenz für diese Gruppe.'
 }
-// EFSA/SCF, Tabellen 1–3. Nur vergleichbare Gesamtmengen, keine formgebundenen UL.
+// EFSA/SCF, Tabellen 1–3. Nur vergleichbare Gesamtmengen, keine formgebundenen Obergrenzen.
 const fullLimits={10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8}
 const safetyNote={
  11:'Die Obergrenze gilt nur für bestimmte Magnesiumverbindungen aus Zusätzen, Präparaten und Wasser.',
- 29:'Der UL zählt zugesetzte Folsäure und bestimmte 5-MTHF-Salze. Die Summe in FÄ ist damit nicht vergleichbar.',
- 41:'Der UL zählt nur vorgebildetes Vitamin A.',42:'Der UL zählt nur vorgebildetes Vitamin A.',
- 43:'Der UL für α-Tocopherol gilt unter anderem bei Gerinnungshemmern, Plättchenhemmern, kardiovaskulärer Sekundärprävention oder Vitamin-K-Malabsorption nicht.',
+ 29:'Die Obergrenze zählt zugesetzte Folsäure und bestimmte 5-MTHF-Salze. Die Summe in FÄ ist damit nicht vergleichbar.',
+ 41:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',42:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',
+ 43:'Die Obergrenze für α-Tocopherol gilt unter anderem bei Gerinnungshemmern, Plättchenhemmern, kardiovaskulärer Sekundärprävention oder Vitamin-K-Malabsorption nicht.',
  47:'Nicotinsäure und Nicotinamid haben unterschiedliche Obergrenzen.',
- 55:'Die EFSA beurteilt Kupfer seit 2023 auch nach dem Körpergewicht. Der ältere UL und der ADI sind unterschiedliche Größen.'
+ 55:'Die EFSA beurteilt Kupfer seit 2023 auch nach dem Körpergewicht. Die frühere Obergrenze und der ADI sind unterschiedliche Größen.'
 }
 function limitContext(i){
  const topic=knowledgeTopics[atlasRows[i]]
@@ -65,7 +66,7 @@ function limitDistance(i,high,s=currentTotals()){
  return amount(s,i).status?'<p>Die Gesamtmenge ist offen. Deshalb fehlt die Abstandsangabe.</p>':
  `<p>${sim?'Vorschau':'Erfasst'} · ${shownAmount(s,i)} · ${diff<1e-8?'auf der Linie':estimate(diff,i)+(v<high?' darunter':' darüber' )}</p>${bar(v,max,high,false,'',unit(i))}`
 }
-const limitTitle=i=>[36,56].includes(i)?'Sichere Aufnahme · kein UL':'Obergrenze (UL)'
+const limitTitle=i=>[36,56].includes(i)?'Sichere Aufnahme · keine Obergrenze':'Obergrenze'
 function limitView(i,s,ul){
  if(!ul&&!usable())return ''
  const high=ul?.x??fullLimits[i]
@@ -74,13 +75,13 @@ function limitView(i,s,ul){
  const rate=100*s.t[i]/high
  const reading=missing?'Anteil offen':(rate===0?'0':rate<1?'< 1':rate>99&&rate<100?'< 100':rate>100&&rate<101?'> 100':'≈ '+fmt(rate,0))+' %'
  const source=ul?'data-evidence="31" data-ref="'+ul.k+'"':'data-limit="'+i+'"'
- const title=ul?'Sicherheitsgrenze · '+fmtRef(ul,i):limitTitle(i)+' · '+show(high,i)
+ const title=ul?fmtRef(ul,i):limitTitle(i)+' · '+show(high,i)
  return `<button type="button" class="vitLimit" ${source}>${title} (EFSA) <strong>${reading}</strong></button>`
 }
 function explainLimit(i){
  const high=fullLimits[i]
  showDialog(`<h2>${name(i)} · ${limitTitle(i)}</h2>
- <p>${show(high,i)} pro Tag aus allen Quellen für gesunde Erwachsene. ${[36,56].includes(i)?'Oberhalb dieser Menge lässt sich das Risiko nicht sicher einschätzen. Die Daten reichen für einen UL nicht aus.':'Der UL bezieht sich auf die langfristige Gesamtzufuhr. Eine einzelne Überschreitung belegt keinen Schaden.'}</p>
+ <p>${show(high,i)} pro Tag aus allen Quellen für gesunde Erwachsene. ${[36,56].includes(i)?'Oberhalb dieser Menge lässt sich das Risiko nicht sicher einschätzen. Die Daten reichen für eine Obergrenze nicht aus.':'Die Obergrenze bezieht sich auf die langfristige Gesamtzufuhr. Eine einzelne Überschreitung belegt keinen Schaden.'}</p>
  ${limitDistance(i,high)}
  <p>Die Linie ist kein Einnahmeziel. Das Protokoll kann Quellen wie Präparate auslassen. Aus dem Abstand lässt sich keine Dosis ableiten.</p>
  <p>${knowledgeRefs(i===37?[5,89]:[5])}</p><p>${knowledgeLink(atlasRows[i],'Evidenz und Risiken zu '+name(i))}</p>`)

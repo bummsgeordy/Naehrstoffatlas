@@ -21,7 +21,7 @@ function fixture(html,url,script,marker,probe){
 }
 const html=read(atlas,'index.html')
 const a=fixture(html,'https://atlas.invalid/#erfassen',html.split('<script>')[1].split('</script>')[0],
- '\nrender()\n})();','Materia,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
+ '\nrender()\n','Materia,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
 const f=fixture(read(foodie,'grundlagen-eiweiss.html'),'https://foodie.invalid/grundlagen-eiweiss.html',
  read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find')
 const A=a.probe,F=f.probe
@@ -64,7 +64,18 @@ try{
    assert.equal(A.Materia.normalized(A.profile()).referenceGroup,group)
    for(const training of [0,2,1]){
     setF('Training',training)
+    setA('training',training)
     const right=F.dailyEnergy({...profile,sex,activity,training})
+    const atlasDay=A.trainingModel(A.profile())
+    near(atlasDay.raw,right.raw)
+    assert.equal(shownA(),shownF())
+    assert.equal(atlasDay.open,training===1)
+    if(training===1){
+     assert.deepEqual(Array.from(A.refs(4)[0].x),[84,140])
+     setA('netWeek',2100)
+     assert.equal(shownA(),shownF()+300)
+     setA('netWeek','')
+    }
     near(left.rest,right.rest)
     near(right.raw,left.raw+(training===2?.3*left.rest:0))
     assert.equal(shownF(),right.kcal)
@@ -72,7 +83,7 @@ try{
     assert.equal(output(f,'fxProtein').includes('Alltag ohne Training'),training===1)
    }
   }
-  setF('Activity',2);setF('Training',2)
+  setA('training',0);setF('Activity',2);setF('Training',2)
   near(A.Materia.calc(A.profile()).raw,F.dailyEnergy({...profile,sex,activity:2,training:2}).raw)
   assert.equal(shownA(),shownF())
   if(group==='female')assert.equal(shownF(),2970)

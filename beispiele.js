@@ -2,7 +2,7 @@
 const saltBase=4.5
 const lessons={
  4:['Was ändert sich mit 65?','Gesundes Beispielprofil · 70 kg, 175 cm · 60 g Protein täglich','Alter',40,85,1,64,'Jahre'],
- 7:['Warum bewegt sich nur eine Marke?','Typ-2-Diabetes · 32 g Ballaststoffe täglich','Energie aus der Nahrung',1200,3200,50,2000,'kcal'],
+ 7:['Warum bewegt sich nur ein Marker?','Typ-2-Diabetes · 32 g Ballaststoffe täglich','Energie aus der Nahrung',1200,3200,50,2000,'kcal'],
  28:['Wann ist die Salzmenge zu hoch?',`Erwachsene · ${fmt(saltBase)} g Salzäquivalent aus Lebensmitteln pro Tag`,'Zusätzliches Salzäquivalent',0,4,.05,1,'g'],
  31:['Was sagt die Menge im Essen aus?','Gesunde Erwachsene · Unter UV-B-Licht kann die Haut selbst Vitamin D bilden. Der Regler erfasst nur Lebensmittel.','Aus Lebensmitteln pro Tag',0,30,1,5,'µg'],
  36:['Reichen 13 mg Eisen am Tag?','Weibliche Referenzgruppe · 40 Jahre · 13 mg Eisen täglich','Bezugsgruppe',1,3,1,1,'']
@@ -12,14 +12,14 @@ function ironReading(){
  return `<section class="little"><h3>Was kommt im Körper an?</h3>
  <p>Zu Linsen passt zum Beispiel Paprika. Ihr Vitamin C fördert die Aufnahme von Nicht-Häm-Eisen. Phytat und Polyphenole, etwa in Tee oder Kaffee, können die Aufnahme hemmen. ${cite('ironFAQ')}</p>
  <p>Der Speiseplan allein belegt keinen Eisenmangel. Ob ein Präparat sinnvoll ist, sollte ärztlich geklärt werden. ${cite('eisenInfo')}</p>
- <div class="info top"><strong>Nach der Geburt · 16 mg pro Tag</strong><p>Die DGE/ÖGE nennt für Stillende und Nichtstillende denselben Wert zum Ausgleich der Verluste. Fußnote e legt keine feste Dauer fest. Deshalb bleibt die persönliche Marke offen. In der Schwangerschaft gilt ein eigener Wert von 27 mg. ${cite('fe')}</p></div>
+ <div class="info top"><strong>Nach der Geburt · 16 mg pro Tag</strong><p>Die DGE/ÖGE nennt für Stillende und Nichtstillende denselben Wert zum Ausgleich der Verluste. Fußnote e legt keine feste Dauer fest. Deshalb bleibt der persönliche Marker offen. In der Schwangerschaft gilt ein eigener Wert von 27 mg. ${cite('fe')}</p></div>
  <details class="fold top" open data-ref="ironWhy"><summary>Warum weichen die Zahlen ab?</summary><p>Die Quellen treffen unterschiedliche Annahmen zu den Verlusten und der Aufnahme im Darm. Bei der EFSA sollen 16 mg den Bedarf von 95 % der prämenopausalen Frauen decken. Die DGE/ÖGE führt eine eigene Spalte für die Zeit nach der Menopause. Das IOM beschreibt sie im Text. Die zusammengefasste US-Alterstabelle allein würde bei einer 40-Jährigen zu einer anderen Zuordnung führen.</p><p class="small">${cite('fe')} · ${cite('efFe')} · ${cite('iomFe')}</p></details>
- <details class="fold" data-ref="ironSafe"><summary>Wie ordnet die EFSA 40 mg pro Tag ein?</summary><p>Für Erwachsene bewertet die EFSA 40 mg Eisen täglich aus allen Quellen als sichere Zufuhr. Für eine tolerierbare Obergrenze (UL) reichten die Daten nicht. Der Wert ist kein Ziel. Oberhalb davon lässt sich das Risiko aus dieser Zahl allein nicht bestimmen. ${cite('efFeSafe')}</p></details></section>`
+ <details class="fold" data-ref="ironSafe"><summary>Wie ordnet die EFSA 40 mg pro Tag ein?</summary><p>Für Erwachsene bewertet die EFSA 40 mg Eisen täglich aus allen Quellen als sichere Zufuhr. Für eine tolerierbare Obergrenze reichten die Daten nicht. Der Wert ist kein Ziel. Oberhalb davon lässt sich das Risiko aus dieser Zahl allein nicht bestimmen. ${cite('efFeSafe')}</p></details></section>`
 }
 function ironExplanation(x,iom){
- if(x===3)return 'Ohne Menstruation vor der Menopause nennt die DGE/ÖGE in Fußnote d 11 mg. Die 13 mg liegen darüber. Für genau diese Situation weisen EFSA und IOM in den verwendeten Ableitungen keinen eigenen Wert aus. Wir lassen beide Marken offen.'
+ if(x===3)return 'Ohne Menstruation vor der Menopause nennt die DGE/ÖGE in Fußnote d 11 mg. Die 13 mg liegen darüber. Für genau diese Situation weisen EFSA und IOM in den verwendeten Ableitungen keinen eigenen Wert aus. Wir lassen beide Marker offen.'
  if(x===2)return 'Nach der Menopause liegen 13 mg zwischen den Empfehlungen. Die DGE/ÖGE nennt 14 mg, die EFSA 11 mg.'+(iom?' Das IOM nennt für die Postmenopause ausdrücklich 8 mg. Die reine Zuordnung nach dem Alter von 40 Jahren würde hier in die Irre führen.':'')
- return 'Bei Menstruation liegen 13 mg unter der gemeinsamen Marke von DGE/ÖGE und EFSA bei 16 mg.'+(iom?' Das IOM nennt 18 mg. Dafür nehmen wir in diesem Beispiel an, dass keine oralen Kontrazeptiva verwendet werden.':'')+' Wie verändert sich das Bild, wenn die Blutung ausbleibt?'
+ return 'Bei Menstruation liegen 13 mg unter dem gemeinsamen Marker von DGE/ÖGE und EFSA bei 16 mg.'+(iom?' Das IOM nennt 18 mg. Dafür nehmen wir in diesem Beispiel an, dass keine oralen Kontrazeptiva verwendet werden.':'')+' Wie verändert sich das Bild, wenn die Blutung ausbleibt?'
 }
 function lessonBadge(o){
  return badge(o.a,o.k==='salt'?'DGE':undefined)
@@ -34,13 +34,13 @@ function saltButtons(rs){
 function saltExplanation(val,rs){
  const [dge,who,ada]=rs
  const g=o=>fmt(o.x,2)+' g'
- if(val<who.x)return 'Die Tagesmenge liegt unter allen drei Marken. Die Angaben dienen der Begrenzung. Es besteht kein Anlass, bis zu einer Marke nachzusalzen.'
- if(val===who.x)return `Genau ${g(who)} erfüllen die WHO-Empfehlung nicht. Sie verlangt weniger als ${g(who)}. Die Menge liegt noch unter den Marken von ADA und DGE.`
- if(val<ada.x)return 'Die Tagesmenge liegt über der WHO-Marke. Sie bleibt innerhalb der DGE-Orientierung und unter der ADA-Marke für Menschen mit Diabetes.'
- if(val===ada.x)return `Genau ${g(ada)} entsprechen ${fmt(ada.sodiumMg,0)} mg Natrium. Die ADA empfiehlt weniger als diese Menge. Die WHO-Marke ist überschritten, die DGE-Orientierung noch eingehalten.`
- if(val<dge.x)return 'Die Tagesmenge liegt über den Marken von WHO und ADA, aber noch unter dem Orientierungswert der DGE.'
- if(val===dge.x)return `Genau ${g(dge)} liegen noch innerhalb der DGE-Orientierung. „Bis zu“ schließt die Marke ein. Die Werte von WHO und ADA sind überschritten.`
- return 'Die Tagesmenge liegt über allen drei Marken.'
+ if(val<who.x)return 'Die Tagesmenge liegt unter allen drei Markern. Die Angaben dienen der Begrenzung. Es besteht kein Anlass, bis zu einem Marker nachzusalzen.'
+ if(val===who.x)return `Genau ${g(who)} erfüllen die WHO-Empfehlung nicht. Sie verlangt weniger als ${g(who)}. Die Menge liegt noch unter den Markern von ADA und DGE.`
+ if(val<ada.x)return 'Die Tagesmenge liegt über dem WHO-Marker. Sie bleibt innerhalb der DGE-Orientierung und unter dem ADA-Marker für Menschen mit Diabetes.'
+ if(val===ada.x)return `Genau ${g(ada)} entsprechen ${fmt(ada.sodiumMg,0)} mg Natrium. Die ADA empfiehlt weniger als diese Menge. Der WHO-Marker ist überschritten, die DGE-Orientierung noch eingehalten.`
+ if(val<dge.x)return 'Die Tagesmenge liegt über den Markern von WHO und ADA, aber noch unter dem Orientierungswert der DGE.'
+ if(val===dge.x)return `Genau ${g(dge)} liegen noch innerhalb der DGE-Orientierung. „Bis zu“ schließt den Marker ein. Die Werte von WHO und ADA sind überschritten.`
+ return 'Die Tagesmenge liegt über allen drei Markern.'
 }
 function saltReading(rs){
  const ada=rs.find(o=>o.k==='ada')
@@ -74,7 +74,7 @@ function lessonData(i,x,iom=false){
   note+='</p><p>Der tatsächliche Proteinbedarf steigt nicht plötzlich am Geburtstag. Eine Zufuhr unter dem Schätzwert allein belegt keinen Proteinmangel.'
  }else if(i===7){
   const [easd,ada,ddg]=rs
-  const difference=ada.x===easd.x?'EASD und ADA stimmen bei dieser Energiezufuhr überein. 32 g liegen unter der gemeinsamen Marke.':
+  const difference=ada.x===easd.x?'EASD und ADA stimmen bei dieser Energiezufuhr überein. 32 g liegen unter dem gemeinsamen Marker.':
     val>=ada.x?'Die 32 g erreichen die ADA-Mindestmenge und liegen unter der Tagesangabe der EASD.':'Die 32 g liegen unter den Mindestmengen von ADA und EASD.'
   note=`${difference} Die ADA bezieht sich auf die Energie aus dem Essen. Die EASD nennt eine feste Tagesmenge.</p><p><strong>Was bedeuten die ${fmt(ddg.x)} g?</strong> Die DDG nennt sie als Orientierung für die Beratung. Für die genaue Menge ist die Evidenz gering. ${ddg.densityAmount===ddg.x?'Bei dieser Energiezufuhr passen Tagesangabe und Dichte genau zusammen.':'Tagesangabe und Dichte passen nur bei 2.000 kcal genau zusammen.'}</p><p class="small">Für DDG und EASD zeigt die Grafik jeweils die Tagesangabe. Die Dichte steht zum Vergleich darunter.`
  }else if(i===28){

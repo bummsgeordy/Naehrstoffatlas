@@ -221,7 +221,7 @@
     },
     {
       "id": "efUL",
-      "titel": "EFSA · Vitamin D, UL 2023",
+      "titel": "EFSA · Vitamin D, Obergrenze 2023",
       "url": "https://doi.org/10.2903/j.efsa.2023.8145",
       "zeilen": [
         "Vitamin D",
@@ -654,6 +654,14 @@
       ]
     },
     {
+      "id": "sport",
+      "titel": "Sporternährung · DGE",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf",
+      "zeilen": [
+        "Protein"
+      ]
+    },
+    {
       "id": "fe",
       "titel": "Eisen · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
@@ -879,12 +887,6 @@
       ]
     },
     {
-      "id": "sport",
-      "titel": "Sporternährung · DGE",
-      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf",
-      "zeilen": []
-    },
-    {
       "id": "diaas",
       "titel": "Proteinqualität · FAO, Bericht 92",
       "url": "https://www.fao.org/4/i3124e/i3124e.pdf",
@@ -1034,6 +1036,112 @@
       ]
     },
     {
+      "id": "opReview",
+      "titel": "Übersicht zur Nachsorge nach bariatrischer Operation · 2026",
+      "url": "https://link.springer.com/article/10.1186/s12986-026-01115-2",
+      "zeilen": [
+        "Protein, Training und US-Empfehlungen"
+      ]
+    },
+    {
+      "id": "eras",
+      "titel": "ERAS · Ernährung nach bariatrischen Eingriffen",
+      "url": "https://link.springer.com/article/10.1007/s00268-021-06394-9",
+      "zeilen": [
+        "Protein, Training und US-Empfehlungen"
+      ]
+    },
+    {
+      "id": "omm",
+      "titel": "EASO und ESPEN · Ernährung unter Adipositasmedikation 2026",
+      "url": "https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf",
+      "zeilen": [
+        "Protein, Training und US-Empfehlungen"
+      ]
+    },
+    {
+      "id": "athlete",
+      "titel": "DGE · Sport über fünf Stunden pro Woche",
+      "url": "https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/",
+      "zeilen": [
+        "Protein, Training und US-Empfehlungen"
+      ]
+    },
+    {
+      "id": "usDga",
+      "titel": "Dietary Guidelines for Americans 2025–2030",
+      "url": "https://cdn.realfood.gov/DGA_508.pdf",
+      "zeilen": [
+        "Protein, Training und US-Empfehlungen"
+      ]
+    },
+    {
+      "id": "iomElements",
+      "titel": "IOM · Referenzwerte der USA und Kanadas, Tabelle 3",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
+      "zeilen": [
+        "Zink",
+        "Selen",
+        "Kochsalz",
+        "Natrium · Zufuhr",
+        "Natrium · Prävention und Grenzen",
+        "Chlorid",
+        "Kalium",
+        "Calcium",
+        "Magnesium",
+        "Phosphor",
+        "Eisen",
+        "Jod",
+        "Kupfer",
+        "Mangan",
+        "Molybdän",
+        "Chrom"
+      ]
+    },
+    {
+      "id": "znNIH",
+      "titel": "NIH · Zink, Tabelle 1",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "zeilen": [
+        "Zink",
+        "Evidenz und Risiken",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "seNIH",
+      "titel": "NIH · Selen, Tabelle 1",
+      "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+      "zeilen": [
+        "Selen",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "seFAQ",
+      "titel": "DGE · Selen in Lebensmitteln",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/selen/",
+      "zeilen": [
+        "Selen"
+      ]
+    },
+    {
+      "id": "seEF",
+      "titel": "EFSA · Ableitung für Selen, S. 40–41",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=41",
+      "zeilen": [
+        "Selen"
+      ]
+    },
+    {
+      "id": "seLimit",
+      "titel": "EFSA · Obergrenze für Selen, Tabelle 1",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=2",
+      "zeilen": [
+        "Selen"
+      ]
+    },
+    {
       "id": "ironStatus",
       "titel": "Onkopedia · Eisenstoffwechsel, Abschnitt 3.5",
       "url": "https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html",
@@ -1104,7 +1212,7 @@
     {
       "id": "dgaSugar",
       "titel": "US-Ernährungsleitlinie · Zucker",
-      "url": "https://www.realfood.gov/documents/DGA.pdf#page=5",
+      "url": "https://cdn.realfood.gov/DGA_508.pdf#page=5",
       "zeilen": [
         "Vergleich und Hintergrund"
       ]
@@ -1159,7 +1267,7 @@
     {
       "id": "dgaProtein",
       "titel": "US-Ernährungsleitlinie 2025–2030 · Protein",
-      "url": "https://www.realfood.gov/documents/DGA.pdf#page=3",
+      "url": "https://cdn.realfood.gov/DGA_508.pdf#page=3",
       "zeilen": [
         "Vergleich und Hintergrund"
       ]
@@ -1497,29 +1605,6 @@
       ]
     },
     {
-      "id": "atlas_N_salt",
-      "titel": "DRI USA/Kanada · Kochsalz",
-      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
-      "zeilen": [
-        "Kochsalz",
-        "Natrium · Zufuhr",
-        "Natrium · Prävention und Grenzen",
-        "Chlorid",
-        "Kalium",
-        "Calcium",
-        "Magnesium",
-        "Phosphor",
-        "Eisen",
-        "Jod",
-        "Zink",
-        "Selen",
-        "Kupfer",
-        "Mangan",
-        "Molybdän",
-        "Chrom"
-      ]
-    },
-    {
       "id": "atlas_U_salt",
       "titel": "Australien/Neuseeland · Kochsalz",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/sodium",
@@ -1762,7 +1847,7 @@
     },
     {
       "id": "wissen_12",
-      "titel": "EFSA 2023 · UL Vitamin B6 und Neuropathie",
+      "titel": "EFSA 2023 · Obergrenze Vitamin B6 und Neuropathie",
       "url": "https://doi.org/10.2903/j.efsa.2023.8006",
       "zeilen": [
         "Evidenz und Risiken",
@@ -1996,7 +2081,7 @@
     },
     {
       "id": "wissen_44",
-      "titel": "EFSA 2024 · UL vorgebildetes Vitamin A und β-Carotin",
+      "titel": "EFSA 2024 · Obergrenze vorgebildetes Vitamin A und β-Carotin",
       "url": "https://doi.org/10.2903/j.efsa.2024.8814",
       "zeilen": [
         "Evidenz und Risiken",
@@ -2068,7 +2153,7 @@
     },
     {
       "id": "wissen_53",
-      "titel": "EFSA 2024 · UL Vitamin E",
+      "titel": "EFSA 2024 · Obergrenze Vitamin E",
       "url": "https://doi.org/10.2903/j.efsa.2024.8953",
       "zeilen": [
         "Evidenz und Risiken",
@@ -2209,7 +2294,7 @@
     },
     {
       "id": "wissen_68",
-      "titel": "EFSA 2023 · UL Folat, erfasste Verbindungen",
+      "titel": "EFSA 2023 · Obergrenze Folat, erfasste Verbindungen",
       "url": "https://doi.org/10.2903/j.efsa.2023.8353",
       "zeilen": [
         "Evidenz und Risiken",
@@ -2385,16 +2470,6 @@
       ]
     },
     {
-      "id": "wissen_90",
-      "titel": "NIH · Zink",
-      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Zink",
-        "Kupfer"
-      ]
-    },
-    {
       "id": "wissen_91",
       "titel": "BfR · Höchstmengenvorschläge für Zink",
       "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-zink-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf",
@@ -2416,17 +2491,8 @@
     },
     {
       "id": "wissen_93",
-      "titel": "EFSA 2023 · UL Selen und Alopezie",
+      "titel": "EFSA 2023 · Obergrenze Selen und Alopezie",
       "url": "https://doi.org/10.2903/j.efsa.2023.7704",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Selen"
-      ]
-    },
-    {
-      "id": "wissen_94",
-      "titel": "NIH Office of Dietary Supplements · Selen",
-      "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
       "zeilen": [
         "Evidenz und Risiken",
         "Selen"
@@ -2562,7 +2628,7 @@
     {
       "id": "wissen_113",
       "titel": "Dietary Guidelines for Americans 2025–2030",
-      "url": "https://www.realfood.gov/documents/DGA.pdf#page=4",
+      "url": "https://cdn.realfood.gov/DGA_508.pdf#page=4",
       "zeilen": [
         "Evidenz und Risiken",
         "Protein"

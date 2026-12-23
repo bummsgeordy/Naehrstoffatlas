@@ -10,7 +10,7 @@ Object.assign(src,{
  whosalt:['WHO · Sodium reduction','https://www.who.int/news-room/fact-sheets/detail/sodium-reduction'],
  usb12:['NIH ODS · Vitamin B12, Tabelle 1','https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/'],
  efVitD:['EFSA · Vitamin D, angemessene Zufuhr 2016','https://doi.org/10.2903/j.efsa.2016.4547'],
- efUL:['EFSA · Vitamin D, UL 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
+ efUL:['EFSA · Vitamin D, Obergrenze 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
  easd:['DNSG/EASD · Ernährung bei Diabetes 2023','https://doi.org/10.1007/s00125-023-05894-8'],
  ddg:['DDG · Ernährung bei Typ-2-Diabetes 2025, S265','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8'],
  ddgUpdate:['DDG · Änderungshinweis 2026','https://doi.org/10.1055/a-2874-4254'],
@@ -34,7 +34,7 @@ const editorialSources={
  whoDiet:['WHO · Healthy diet','https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
  dgeSugar:['DGE, DAG und DDG · Freie Zucker','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/'],
  efSugar:['EFSA · Bewertung von Zucker','https://www.efsa.europa.eu/de/news/added-and-free-sugars-should-be-low-possible'],
- dgaSugar:['US-Ernährungsleitlinie · Zucker','https://www.realfood.gov/documents/DGA.pdf#page=5'],
+ dgaSugar:['US-Ernährungsleitlinie · Zucker','https://cdn.realfood.gov/DGA_508.pdf#page=5'],
  dgeFluoride:['DGE · Fluoridgesamtzufuhr','https://www.dge.de/gesunde-ernaehrung/faq/fluorid'],
  efFluoride:['EFSA · Sicherheitsbewertung 2025','https://www.efsa.europa.eu/en/news/fluoride-safety-updated-intake-levels-all-ages'],
  efEnergy:['EFSA · Energie, Tabelle 1','https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=22'],
@@ -42,14 +42,14 @@ const editorialSources={
  ironFAQ:['DGE · Eisen in Lebensmitteln','https://www.dge.de/gesunde-ernaehrung/faq/eisen/'],
  efFeSafe:['EFSA · Sichere Eisenaufnahme (2024)','https://doi.org/10.2903/j.efsa.2024.8819'],
  dgeBalance:['DGE · Stickstoffbilanz und Bedarf','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/'],
- dgaProtein:['US-Ernährungsleitlinie 2025–2030 · Protein','https://www.realfood.gov/documents/DGA.pdf#page=3'],
+ dgaProtein:['US-Ernährungsleitlinie 2025–2030 · Protein','https://cdn.realfood.gov/DGA_508.pdf#page=3'],
  dgaStudies:['Wissenschaftlicher Bericht · Protein','https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=58']
 }
 Object.assign(src,editorialSources)
 const agencies={
  S:['ESPEN','■','#21664f','Europäische Gesellschaft für klinische Ernährung und Stoffwechsel','Geriatrische Leitlinie mit individueller Anpassung.','senior'],
  D:['DGE/ÖGE','●','#234d72','Referenzwerte für Deutschland und Österreich','Für gesunde Bevölkerungsgruppen. Eine empfohlene Zufuhr berücksichtigt die Streuung des Bedarfs. Ein Schätzwert beruht auf einer weniger genauen Bedarfsableitung. Richtwerte geben Orientierung. Für Speisesalz und Energie gelten eigene Veröffentlichungen der DGE.','method'],
- E:['EFSA','◆','#93456f','Europäische Behörde für Lebensmittelsicherheit','Die EFSA beurteilt Nährstoffbedarf und Sicherheit getrennt. Der PRI orientiert sich am Bedarf fast aller Gesunden einer Gruppe. Ein UL bewertet Risiken dauerhaft hoher Zufuhr und ist kein Ziel.','efsa'],
+ E:['EFSA','◆','#93456f','Europäische Behörde für Lebensmittelsicherheit','Die EFSA beurteilt Nährstoffbedarf und Sicherheit getrennt. Der PRI orientiert sich am Bedarf fast aller Gesunden einer Gruppe. Eine Obergrenze bewertet Risiken dauerhaft hoher Zufuhr und ist kein Ziel.','efsa'],
  W:['WHO','▲','#98620f','Weltgesundheitsorganisation','Das bevölkerungsbezogene Ziel für Natrium dient der Blutdruck- und Herz-Kreislauf-Prävention. Unter 2 g Natrium entsprechen weniger als 5 g Salz. Die WHO gibt eine starke Empfehlung für Erwachsene.','whosalt'],
  N:['IOM','■','#206d68','Institute of Medicine · USA und Kanada','Die Recommended Dietary Allowance (RDA) ist eine Referenz für gesunde Bevölkerungsgruppen. Für Eisen folgt der Atlas den physiologischen Gruppen im IOM-Bericht. Für Vitamin B12 fasst das NIH die Werte zusammen.','iomFe'],
  G:['EASD','✦','#18605c','Europäische Diabetesgesellschaft · DNSG 2023','Die Arbeitsgruppe bewertet die Evidenz je Empfehlung. Für mindestens 35 g Ballaststoffe pro Tag stuft sie die Evidenz als moderat ein. Für die bedingten Proteinbereiche ist die Evidenz gering.','easd'],
@@ -70,6 +70,8 @@ function scope(i){
   if([5,6].includes(i))return 'Individuelle Verteilung'
   return 'Allgemeiner Vergleich'
  }
+ if(i===3&&trainingModel(p)?.open)return 'Gesamtverbrauch offen'
+ if(i===4&&p.training===1&&normal())return 'Sport · über 5 Std./Woche'
  if(i===4&&!normal())return 'Bezugsgewicht offen'
  if(i===36&&!refs(36,0).length)return p.iron===4?'Nach Geburt · Zeitraum offen':p.iron===2?'Gruppe offen':'Angabe fehlt'
  if(i===39&&!p.phytate)return 'Phytat offen'
@@ -78,16 +80,20 @@ function scope(i){
 function why(i){
  if(i===4&&p.kidney&&p.sarc)return 'Eine persönliche Zielmenge lässt sich hier nicht ableiten.'
  if(unavailable())return 'Für diese Kombination ist noch keine Regel freigegeben. Deshalb erscheint nur die Zufuhr.'
+ if(p.training===1&&trainingModel(p)?.open){
+  if(i===3)return 'Für den Alltag allein sind es etwa '+fmt(trainingModel(p).baseKcal,0)+' kcal pro Tag. Ohne zusätzliche Trainingsenergie ist der Gesamtverbrauch offen.'
+  if([46,47].includes(i))return 'Die EFSA rechnet pro Energieeinheit. Dafür fehlt die Trainingsenergie.'
+ }
  if(!p.diabetes)return ''
- if(i===4)return 'Für die Proteinbereiche von EASD und DDG sind unter anderem Nierenfunktion und Gewichtsziel wichtig. Ohne diese Einordnung bleibt die Marke offen. Laborwerte werden hier nicht erhoben.'
+ if(i===4)return 'Für die Proteinbereiche von EASD und DDG sind unter anderem Nierenfunktion und Gewichtsziel wichtig. Ohne diese Einordnung bleibt der Marker offen. Laborwerte werden hier nicht erhoben.'
  if([5,6].includes(i))return 'Für Typ-2-Diabetes ist hier keine pauschale Makronährstoffverteilung hinterlegt. Die Auswahl der Lebensmittel und die individuelle Therapie sind mitentscheidend.'
  if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
  return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'
 }
-const fmtRef=(o,i)=>o.t==='interval'?o.x.map(x=>fmt(x,2)).join('–')+' '+unit(i):i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+const fmtRef=(o,i)=>o.t==='interval'?o.x.map(x=>fmt(x,2)).join('–')+' '+unit(i):i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'Obergrenze ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
-const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>agencies[o.a][0]+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
+const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
 const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`

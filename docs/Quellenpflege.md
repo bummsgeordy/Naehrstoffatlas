@@ -1,11 +1,16 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 347 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 355 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Selen und Protein
+
+- [H01–H03](Selen.md) und T-SELEN gemeinsam prüfen, sobald sich Referenzen, die Sicherheitsbewertung oder der Datenbestand für Selen ändern. Bei IOM-Änderungen auch Z06 beachten.
+- [P14–P18](Protein-und-Sport.md) und T-SPORT betreffen PAL, Training, Operationen, Inkretine und US-Vorgaben für die Essensplanung. Bezugsgewichte und Gruppen getrennt nachhalten. Bei neuer Materia-Version beide Formularmodule erneut vergleichen.
 
 ## Jod in Schwangerschaft und Stillzeit und Zink
 
 - [J06–J10](Jod.md) und T-JODPLUS bei Änderungen von DGE/ÖGE, EFSA, BfR oder ATA gemeinsam prüfen. Die Fußnoten b und c der Jodtabelle mit den allgemeinen Ernährungshinweisen abgleichen. Gesamtzufuhr, Ergänzung und Produktvorschlag getrennt halten. Die Übertragbarkeit bei Schilddrüsenerkrankungen erneut bewerten.
-- [Z01–Z05](Zink.md), T-ZINK und T-PLAN bei geänderten Zinkreferenzen, Obergrenzen, Phytatannahmen oder BLS-Daten prüfen. Beide Geschlechtsspalten, drei Stufen und die fehlende Zuordnung bei unbekannter Zufuhr kontrollieren.
+- [Z01–Z06](Zink.md), T-ZINK und T-PLAN bei geänderten Zinkreferenzen, Obergrenzen, Phytatannahmen oder BLS-Daten prüfen. Beide Geschlechtsspalten, drei Stufen und die fehlende Zuordnung bei unbekannter Zufuhr kontrollieren.
 
 ## Jod und IOM bei Vitamin B2
 
@@ -21,20 +26,20 @@ Die [DDG-Ausgabe 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 er
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die zehn Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die elf Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|
 | Identität | stabile Regel-ID, Versions-ID, Stoff, Stoffform, Ziel, Population, Ausschlüsse |
 | Primärbeleg | Institution, Titel, Ausgabe, Datum, Link oder DOI, genaue Fundstelle mit Fußnote |
 | Originalaussage | Operator, Wert bzw. Bereich, Originaleinheit, Nenner, Zeitbasis, Referenztyp, Erhebungs- oder Ableitungsmethode |
-| Anwendung | Eingabefelder und Voraussetzungen, Umrechnung, Rundung, Konfliktsperren, Zuordnung zur angezeigten Marke |
+| Anwendung | Eingabefelder und Voraussetzungen, Umrechnung, Rundung, Konfliktsperren, Zuordnung zur angezeigten Marker |
 | Evidenz | Datengrundlage, Evidenzsicherheit, Stärke im Originalsystem, davon getrennte eigene Einordnung |
 | Pflege | Abrufdatum, Datum des inhaltlichen Abgleichs, Datum und Verantwortliche der fachlichen Freigabe oder offen, nächste Prüfung, Vorgängerversion, Test-ID |
 
 **Kontrollfall Protein** · [DGE/ÖGE, Tabelle Protein](https://www.dge.de/wissenschaft/referenzwerte/protein/#:~:text=25%20bis%20unter%2051%20Jahre), Erwachsene, 25 bis unter 51 Jahre, g/kg Körpergewicht und Tag, Fußnoten a und b. Die Rechnung 0,8 × 70 ergibt 56 g/Tag für das normalgewichtige Beispiel. Die absoluten Tabellenspalten mit Referenzgewichten beschreiben einen anderen Rechenbezug. Ab 65 Jahren Fußnote d beachten. [EFSA 2012](https://www.efsa.europa.eu/en/efsajournal/pub/2557) separat als PRI behandeln. Die allgemeine DGE/ÖGE-Regel ist keine DDG-Therapieempfehlung.
 
-**Weitere Prüffälle** · [Ballaststoffe, DGE Frage 5](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/) und [Salz, DGE Frage 5](https://www.dge.de/gesunde-ernaehrung/faq/speisesalz) mit den Diabetesempfehlungen abgleichen. [ADA 2026](https://doi.org/10.2337/dc26-S005), Tabelle 5.1, Empfehlungen 5.20 und 5.24 und [DNSG/EASD 2023](https://doi.org/10.1007/s00125-023-05894-8), Abschnitt Carbohydrates, beschreiben unterschiedliche Bezugsgrößen. Für den Einsatz nach Nachfolgefassungen suchen. Bei [Vitamin D](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) die Annahme fehlender körpereigener Synthese und den [UL für die langfristige Gesamtzufuhr](https://doi.org/10.2903/j.efsa.2023.8145) trennen. Bei [Eisen](https://www.dge.de/wissenschaft/referenzwerte/eisen/) die Zuordnung zu Menstruation, Postmenopause, nach Geburt und Altersgruppen prüfen. Aus dem Protokoll keinen Speicherstatus ableiten.
+**Weitere Prüffälle** · [Ballaststoffe, DGE Frage 5](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/) und [Salz, DGE Frage 5](https://www.dge.de/gesunde-ernaehrung/faq/speisesalz) mit den Diabetesempfehlungen abgleichen. [ADA 2026](https://doi.org/10.2337/dc26-S005), Tabelle 5.1, Empfehlungen 5.20 und 5.24 und [DNSG/EASD 2023](https://doi.org/10.1007/s00125-023-05894-8), Abschnitt Carbohydrates, beschreiben unterschiedliche Bezugsgrößen. Für den Einsatz nach Nachfolgefassungen suchen. Bei [Vitamin D](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) die Annahme fehlender körpereigener Synthese und die [Obergrenze für die langfristige Gesamtzufuhr](https://doi.org/10.2903/j.efsa.2023.8145) trennen. Bei [Eisen](https://www.dge.de/wissenschaft/referenzwerte/eisen/) die Zuordnung zu Menstruation, Postmenopause, nach Geburt und Altersgruppen prüfen. Aus dem Protokoll keinen Speicherstatus ableiten.
 
 ## Modellpläne für Deutschland
 

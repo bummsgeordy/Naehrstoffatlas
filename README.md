@@ -1,16 +1,22 @@
 # Nährstoffatlas
 
-Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
+Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.9.4 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md) und [Jodsalzvergleich](docs/Jod.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.10.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md) und [Zink-Grundlagen](docs/Zink.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
 [Abgleich mit dem veröffentlichten Foodie](docs/Materia-Abgleich.md) · [Folat und Vitamin B2](docs/Folat-und-B2.md) · [Jod und Jodsalz](docs/Jod.md) · [Zink und Phytat](docs/Zink.md) · [Prüfbuch](docs/Pruefstand.md).
+
+**[App installieren und offline nutzen](https://naehrstoffatlas.engert.me/#app)** · Im Browser oder über das neue Symbol einmal mit Netz öffnen. Auf „Offline bereit“ warten. Nur öffentliche Inhalte werden für die Offline-Nutzung hinterlegt. [Technik und Aktualisierungen](docs/PWA.md).
+
+**[Protein und Sport](docs/Protein-und-Sport.md)** · Der [Rechner](https://naehrstoffatlas.engert.me/#erfassen) trennt bei Bedarf Alltag und Training. Die Proteinseite erklärt zusätzlich die Bezugsgewichte nach bariatrischer Operation und unter Inkretinen. [US-Empfehlungen 2025–2030](https://naehrstoffatlas.engert.me/#usa).
+
+**[Selen](https://naehrstoffatlas.engert.me/#beispiel-selen)** · Fehlender BLS-Wert, fiktiver App-Wert und Präparat lassen sich getrennt betrachten. [Quellen und Prüffragen](docs/Selen.md).
 
 **[Folsäure bei Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch)** · Die allgemeine Empfehlung zur Vorbeugung steht getrennt von den Referenzwerten für die Folatzufuhr. Die persönliche Auswertung bleibt bei Schwangerschaft und Stillzeit auf die Zufuhr beschränkt.
 
 **[Jod in Schwangerschaft und Stillzeit](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit)** · Empfehlungen für Gesamtzufuhr und Präparate, Hinweise zu Schilddrüsenerkrankungen und eine getrennte Erläuterung der Produktvorschläge in den FAQ. Der Atlas berechnet keine individuelle Dosis.
 
-**[Zink und Phytat](https://naehrstoffatlas.engert.me/#beispiel-zink)** · Bei gleicher Beispielwoche die Phytatzufuhr von „Niedrig“ auf „Hoch“ umstellen. Beide Referenzen ändern sich. Bei „Unbekannt“ bleiben die Zinkmenge und die Obergrenze sichtbar.
+**[Zink und Phytat](https://naehrstoffatlas.engert.me/#beispiel-zink)** · Bei gleicher Beispielwoche die Phytatzufuhr von „Niedrig“ auf „Hoch“ umstellen. Beide europäischen Referenzen ändern sich. Die zuschaltbare Referenz des IOM bleibt je Gruppe gleich. Bei „Unbekannt“ bleiben die Zinkmenge und die Obergrenze sichtbar.
 
 **Ausprobieren** · Bei [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) „Nur Möhren“ wählen und danach die Einnahmezeit der Folsäure wechseln. Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) das IOM hinzuschalten, zwischen 50 und 51 Jahren wechseln und den Reisdrink wählen. Bei [Jod](https://naehrstoffatlas.engert.me/#beispiel-jod) dieselbe Menge Würzsalz mit und ohne Jodzusatz vergleichen und den Haferdrink wechseln. Die eigene Erfassung bleibt unverändert.
 
@@ -22,7 +28,7 @@ Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Refe
 
 [Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich) · [Vitamin B12 im Wochenvergleich](https://naehrstoffatlas.engert.me/#beispiel-b12) · [B12-Rechenwege und Prüffälle](docs/Vitamin-B12.md) · [Datenbasis und nächste Prüfungen](docs/Vergleich.md)
 
-[Evidenz zu 45 Themen](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Methodik und Grenzen](docs/Wissen.md)
+[Evidenz zu 45 Themen](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Methodik und Grenzen](docs/Wissen.md)
 
 ## Lokal starten
 
@@ -34,9 +40,9 @@ python3 build.py --test --quellen
 
 Danach die erzeugte `index.html` im Browser öffnen. Die gespeicherte Datei enthält alle für die Analyse benötigten Daten. Der Build benötigt keine Paketinstallation und keine Internetverbindung. Ausgehende Links öffnen externe Seiten erst nach Auswahl.
 
-**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel rund 81 g Protein, im Export 80,7 g. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Zehn Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
+**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel rund 81 g Protein, im Export 80,7 g. Der Marker bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Elf Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
 
-Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die früheren Hinweise B1 bis B3 sind jetzt verpflichtende Tests. Sie prüfen den Schutz des Proteinvergleichs, unsichere Salzwerte und die Fundstelle für Vitamin D. Die medizinischen Referenzmengen sind unverändert.
+Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die früheren Hinweise B1 bis B3 sind jetzt verpflichtende Tests. Sie prüfen den Schutz des Proteinvergleichs, unsichere Salzwerte und die Fundstelle für Vitamin D. Die Prüfung der Referenzen ergänzt eine separate Gegenprobe der Offline-Funktionen.
 
 ## Was wird versioniert?
 
@@ -48,17 +54,17 @@ Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte ble
 
 Die Erfassung bietet Beispielpläne, eigene Lebensmittel und manuelle Nährwerte. Ein einzelner Tag oder ein bereits berechneter Tagesdurchschnitt lässt sich direkt aus einer App übertragen. Lasse unbekannte Angaben leer. Eine Null ist ein bekannter Wert. Die Lebensmittel bleiben getrennt im Tab. Für einen Austausch einzelner Zutaten zur Lebensmittelliste wechseln. Weder der Seitenwechsel noch die Wahl eines Referenzwerks überträgt das Profil an andere Projekte.
 
-Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.0-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marken nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
+Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.0-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marker nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
 
 Künftige Ansichten zeigen die wesentlichen Einstellungen, Erläuterungen und Alternativen von Anfang an. Eingeklappte Bereiche sind für Quellen, Rechenschritte und weitere Einzelheiten gedacht. Der Atlas zeigt die Analysewerte kompakt. Die Herkunft in Klammern führt mit einem Klick zum Rechenweg. Die [Seitenübersicht](navigation.js) wird aus den vorhandenen Verzeichnissen erstellt.
 
-Die Skala zeigt je Zeile den Endwert mit Einheit. „≈“ kennzeichnet geschätzte Mengen. Originalangaben und strikte Grenzen bleiben genau. Über „Alles ausklappen“ erscheinen zusätzliche Marken, Quellen und Lebensmittelbeiträge. Die getrennte Sicherheitsangabe lässt sich für den Abstand öffnen. Bei fehlenden Werten oder inkompatiblen Formen entfällt der rechnerische Abstand. Unter „Fragen & Antworten“ sind die Präparatebeispiele direkt bedienbar. Unter „Quellen“ führt „Evidenz“ zur Bilanz der 225 Fragen.
+Die Skala zeigt je Zeile den Endwert mit Einheit. „≈“ kennzeichnet geschätzte Mengen. Originalangaben und strikte Grenzen bleiben genau. Über „Alles ausklappen“ erscheinen zusätzliche Marker und Quellen. „Welche Lebensmittel tragen dazu bei?“ öffnet sich nur einzeln. Die getrennte Sicherheitsangabe lässt sich für den Abstand öffnen. Bei fehlenden Werten oder inkompatiblen Formen entfällt der rechnerische Abstand. Unter „Fragen & Antworten“ sind die Präparatebeispiele direkt bedienbar. Unter „Quellen“ führt „Evidenz“ zur Bilanz der 225 Fragen.
 
 ## Beispiele und Grenzen
 
 **Vitamin B12 ausprobieren** · Wechsle im [veganen Wochenplan](https://naehrstoffatlas.engert.me/#beispiel-b12) von 250 g Haferdrink ohne Zusatz zu 250 g angereichertem Haferdrink. Die bekannte Menge steigt von 0,76 auf 2,89 µg pro Tag. Warum bleibt es eine Teilsumme? Öffne „Wie wurde gerechnet?“ und vergleiche Montag und Dienstag. In der Erfassung lässt sich der B12-Gehalt von Pflanzendrinks je Zeile korrigieren.
 
-Gehe zu „Analyse“ und öffne „Zehn Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
+Gehe zu „Analyse“ und öffne „Elf Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
 
 Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Der Daumen kennzeichnet die persönliche Proteinempfehlung von Jan Engert. Sie ändert weder die Hauptreferenz noch die Bewertung. Im Eisenbeispiel lässt sich das IOM zuschalten.
 
@@ -97,7 +103,7 @@ Foodie verwendet seit [59b76f4](https://github.com/bummsgeordy/Foodie/commit/59b
 
 ## Veröffentlichung auf GitHub Pages
 
-Die [Veröffentlichung](.github/workflows/pages.yml) wird von Hand unter **Actions → Testversion auf GitHub Pages → Run workflow → main** gestartet. Die Quelle unter **Settings → Pages** ist GitHub Actions. Der Build prüft Materia, die Fachregeln, die Zuordnung zur Quellenmatrix und den Stand des generierten Quellenregisters. Nur die erzeugte `index.html` geht an Pages. Die SHA-256-Prüfsumme steht im Buildprotokoll. Ein Push allein veröffentlicht keine neue Version.
+Die [Veröffentlichung](.github/workflows/pages.yml) wird von Hand unter **Actions → Testversion auf GitHub Pages → Run workflow → main** gestartet. Die Quelle unter **Settings → Pages** ist GitHub Actions. Der Build prüft Materia, die Fachregeln, die Zuordnung zur Quellenmatrix und den Stand des generierten Quellenregisters. Das geprüfte Paket in `dist/` mit HTML-Datei, Manifest, App-Symbolen und Service Worker geht an Pages. Die SHA-256-Prüfsumme steht im Buildprotokoll. Ein Push allein veröffentlicht keine neue Version.
 
 Die Seite ist öffentlich. `noindex` bittet Suchmaschinen, diese Testfassung nicht zu listen. Bitte ausschließlich mit Beispieldaten testen. [GitHub protokolliert beim Seitenaufruf die IP-Adresse](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Alle Eingaben und Berechnungen bleiben im Tab. Die eingebetteten BLS-Daten machen den ersten Abruf rund 10 MB groß. Bei einem Fehler kann ein zuvor geprüfter Stand auf `main` wiederhergestellt und der Vorgang erneut manuell gestartet werden.
 
