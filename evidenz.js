@@ -1,0 +1,81 @@
+
+const priority=[4,7,28,31,36]
+const titles={4:'Protein',7:'Ballaststoffe',28:'Kochsalz',31:'Vitamin D',36:'Eisen',0:'Zielkonflikt'}
+const findings={
+ protein:['DGE/ÖGE · Tabelle Erwachsene, Fußnote d ab 65 Jahren','Die Ableitung für jüngere Erwachsene stützt sich unter anderem auf Stickstoffbilanzen. Im höheren Alter spielen auch Funktion und Muskelerhalt eine Rolle.','Die Tabelle nennt keinen formalen Evidenzgrad. Ab 65 Jahren reicht die Grundlage nur für einen Schätzwert.','Empfohlene Zufuhr unter 65 Jahren, danach Schätzwert. In dieser Tabelle ist kein separater Empfehlungsgrad angegeben.','Das Alter grenzt Gruppen ab. Der tatsächliche Bedarf springt nicht am Geburtstag. Ein Trainingsziel braucht eine eigene Einordnung.'],
+ efsa:['EFSA · Protein, 2012','Stickstoffbilanzen bei Erwachsenen bilden eine Grundlage für die Ableitung des Bevölkerungswertes.','Kein gesonderter Evidenzgrad in der verlinkten Zusammenfassung. Die Übertragung auf ältere Menschen ist eine eigene Annahme.','PRI bezeichnet eine Referenzzufuhr für die Bevölkerung. Die EFSA nennt hier keinen klinischen Empfehlungsgrad.','Bei einem Vergleich im höheren Alter lohnt sich der Blick auf das Ziel der Ableitung. Der PRI ist keine Obergrenze.'],
+ fiber:['DGE · FAQ Ballaststoffe, Richtwert','Die DGE berücksichtigt unter anderem Beobachtungsstudien zu langfristigen Erkrankungsrisiken und Daten zur Darmfunktion.','Die einzelne Zahl trägt in der FAQ keinen eigenen Evidenzgrad. Die untersuchten Endpunkte sind verschieden.','Richtwert für Erwachsene. Kein individueller Schwellenwert für einen Mangel.','Die übliche Ernährung über mehrere Tage ist für diese Frage aussagekräftiger als eine einzelne Mahlzeit.'],
+ efFiber:['EFSA · Kohlenhydrate und Ballaststoffe, 2010','Untersuchungen zum Zusammenhang zwischen Ballaststoffzufuhr und normaler Darmfunktion bei Erwachsenen.','Kein gesonderter Empfehlungsgrad für diesen AI in der Zusammenfassung. Die Wirkung kann je nach Faserart variieren.','AI bezeichnet eine als angemessen angesehene Zufuhr. Der Wert hat einen anderen Bezugsrahmen als ein Mindestziel.','Hier wird die Darmfunktion betrachtet. Ein niedrigerer Wert widerlegt die breiter angelegte DGE-Empfehlung nicht.'],
+ easd:['DNSG/EASD · 2023, Abschnitt „Carbohydrates“','Die Leitlinie wertet kontrollierte Studien und Kohorten zu Ballaststoffen, Stoffwechsel und Langzeitergebnissen bei Diabetes aus.','Die Arbeitsgruppe bewertet die Evidenz für die Ballaststoffempfehlung als moderat.','Mindestmenge. Im zitierten Abschnitt ist die Evidenz ausgewiesen, eine eigene numerische Stärke der Empfehlung ist nicht angegeben.','Der Tageswert und die ebenfalls genannte Dichte von 4 g je 1.000 kJ sind nicht für jede Energiezufuhr äquivalent. Hier zeigen wir den Tageswert.'],
+ ada:['ADA · 2026, Kapitel 5','Die Standards bewerten die Auswahl ballaststoffreicher Kohlenhydratquellen und die Begrenzung der Natriumzufuhr getrennt.','Beide Aussagen sind im ADA-System mit B ausgewiesen. Eine Gleichsetzung mit anderen Systemen wäre irreführend.','5.24 nennt eine Mindestdichte für Ballaststoffe. 5.20 nennt eine Natriumbegrenzung unter dem Vorbehalt der klinischen Eignung.','Eine höhere Energiezufuhr verschiebt den Ballaststoffvergleich. Bei Natrium muss die Umrechnung auf Salz sichtbar bleiben.'],
+ salt:['DGE · FAQ Speisesalz','Die Bewertung berücksichtigt unter anderem den Einfluss der Natriumzufuhr auf den Blutdruck und das Herz-Kreislauf-Risiko.','Für die konkrete Orientierungsmenge nennt die FAQ keinen eigenen Evidenzgrad.','Orientierung zur Begrenzung. Es handelt sich weder um einen Bedarf noch um eine toxikologische Grenze.','Salz aus Brot, Käse und verarbeiteten Lebensmitteln zählt mit. Fehlende Angaben zum Nachsalzen können die Bilanz verschieben.'],
+ whosalt:['WHO · Sodium reduction, Erwachsene','Grundlage sind Bewertungen zur Natriumreduktion und zum Blutdruck sowie zu Herz-Kreislauf-Erkrankungen.','Die Evidenz hängt vom Endpunkt ab. Das Faktenblatt enthält keinen gemeinsamen Grad für alle Endpunkte.','Die WHO empfiehlt Erwachsenen weniger als 2 g Natrium pro Tag, entsprechend weniger als 5 g Salz.','Das WHO-Ziel ist strenger als die deutsche Orientierung. Zwei Obermarken ergeben keinen empfohlenen Korridor.'],
+ vd:['DGE/ÖGE · Vitamin D, Tabelle und Fußnoten','Die Ableitung verknüpft Vitamin-D-Zufuhr und Versorgung bei angenommener fehlender körpereigener Synthese.','Schätzwert ohne zusätzlichen Evidenzgrad in der Tabelle. Die tatsächliche Eigenbildung ist im Protokoll unbekannt.','Der Schätzwert gilt nur bei fehlender Eigenbildung. Er ist keine Empfehlung für die Dosierung eines Präparats.','Aus der erfassten Nahrung allein lässt sich kein Vitamin-D-Mangel ableiten. Die App schätzt keine Hautsynthese.'],
+ efUL:['EFSA · Neubewertung Vitamin D, 2023','Die Sicherheitsbewertung berücksichtigt kontrollierte Studien, insbesondere zu anhaltend erhöhter Calciumausscheidung im Urin.','Die Ableitung berücksichtigt Unsicherheit. Ein UL hat keinen therapeutischen Empfehlungsgrad.','Obergrenze für die langfristige orale Gesamtzufuhr bei Erwachsenen. Lebensmittel und Supplemente zählen zusammen.','Der Atlas erfasst hier nur Lebensmittel. Auch unterhalb dieser Linie bleibt die Gesamtzufuhr offen, falls Präparate hinzukommen.'],
+ fe:['DGE/ÖGE · Eisen, Tabelle und Fußnoten d und e','Die Ableitung berücksichtigt typische Eisenverluste, zum Beispiel über die Menstruation, und Annahmen zur Aufnahme aus der Nahrung.','Die Referenztabelle nennt keinen separaten Evidenzgrad. Individuelle Verluste und Bioverfügbarkeit können erheblich variieren.','Empfohlene Zufuhr je Referenzgruppe. Die Tabelle weist keinen gesonderten Empfehlungsgrad aus.','Gleiche Mengen im Essen bedeuten nicht die gleiche aufgenommene Menge. Ein Protokoll lässt keine Aussage über die Eisenspeicher zu.']
+}
+function evidence(o,i){
+ let f=findings[o.k]
+ if(!f)return `<p class="small">Für diese Aussage ist die vertiefte Einordnung noch offen.</p>${o.basis?"":cite(o.k)}`
+ const parts=f.slice(1)
+ if(o.k==='ada'){
+  parts[1]='Evidenzgrad B im Bewertungssystem der ADA. Dieser ist nicht direkt mit einer GRADE-Stufe vergleichbar.'
+  parts[2]=i===7?'Abschnitt 5.24 empfiehlt eine Mindestdichte von 14 g je 1.000 kcal. Kein zusätzlicher Grad der Empfehlungsstärke in der Tabelle.':'Abschnitt 5.20 empfiehlt eine Begrenzung auf unter 2.300 mg Natrium pro Tag, sofern klinisch geeignet.'
+ }
+ return `<div class="evidence"><small>${f[0]}</small><dl>${['Datengrundlage','Sicherheit der Evidenz','Stärke der Empfehlung','Unsere Einordnung'].map((h,j)=>`<dt>${h}</dt><dd>${parts[j]}</dd>`).join('')}</dl>${o.basis?"":cite(o.k)}</div>`
+}
+const clash=()=>p.kidney&&p.sarc
+function clinical(){
+ return `<div class="clinical"><strong>⚠ Möglicher Zielkonflikt bei Protein</strong><p>Bei einer chronischen Nierenkrankheit und gleichzeitigem Muskelabbau können unterschiedliche Ziele wichtig sein. Hier bleibt die persönliche Zielmenge offen.</p><p>Bitte besprich die Empfehlungen mit deiner Ärztin oder deinem Arzt und plane die passende Zufuhr gemeinsam.</p></div>
+ <h3 class="top">Was sagen die Leitlinien?</h3>
+ <section class="rulecard"><strong>Nierenfunktion berücksichtigen</strong><p>KDIGO 2024 beschreibt für Erwachsene mit chronischer Nierenkrankheit in den Stadien G3–G5 eine Orientierung von 0,8 g/kg am Tag. Empfehlung 3.3.1.1 trägt den Grad 2C. Praxispunkt 3.3.1.5 nennt für ältere Menschen mit Gebrechlichkeit oder Sarkopenie ausdrücklich die Möglichkeit höherer Protein- und Energieziele.</p>${cite('ckd')}</section>
+ <section class="rulecard"><strong>Muskelfunktion erhalten</strong><p>ESPEN 2022 nennt für ältere Menschen allgemein mindestens 1 g/kg am Tag und fordert die individuelle Anpassung an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit. Empfehlung R2 hat Grad B und starken Konsens.</p>${cite('senior')}</section>
+ <div class="info"><strong>Was bleibt zu klären?</strong><p>Die Leitlinien lassen Spielraum. Stadium, Dialyse, Ernährungszustand und Behandlungsziel sind entscheidend. Die Zahlen oben beschreiben die jeweiligen Gruppen. Daraus berechnen wir keinen persönlichen Mittelwert.</p></div>`
+}
+function isRelevant(i,o,main,states){
+ if(!main||o===main)return 'Hauptquelle für diese Fragestellung.'
+ if(o.t==='ul')return 'Sicherheitsgrenze für die langfristige Zufuhr. Sie bleibt unabhängig vom gewählten Vergleich sichtbar.'
+ if(i===7&&o.a==='A')return 'Die ADA bezieht die Empfehlung auf die Energie der Mahlzeiten. Bei einer Änderung verschiebt sich die Marke.'
+ if(i===4&&main.t==='est')return 'Die DGE wechselt ab 65 Jahren zum Schätzwert. Die EFSA verwendet weiterhin ihren Referenzwert für Erwachsene.'
+ if(i===28&&o.a==='W')return 'Die WHO empfiehlt eine strengere Begrenzung als die DGE. Beide beziehen sich auf die tägliche Gesamtmenge.'
+ if(i===8&&o.a==='N')return 'Die US-RDA und der deutsche Schätzwert beruhen auf unterschiedlichen Ableitungen.'
+ if(i===4&&states.some(s=>!s.gaps[i].size&&s.t[i]>Math.min(main.x,o.x)+.05&&s.t[i]<Math.max(main.x,o.x)-.05))return 'Die Zufuhr liegt zwischen beiden Planungswerten. Daraus folgt keine Mangeldiagnose.'
+ return ''
+}
+function compareSet(i,s,b){
+ const pickFor=u=>refs(i,u.t[3])
+ const now=pickFor(s),was=pickFor(b)
+ let reasons={}
+ const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.a]=isRelevant(i,o,rs[0],[s,b])||reasons[o.a]||''})
+ test(was);test(now)
+ const keep=(o,j)=>!j||o.t==='ul'||(!hiddenSources.has(o.a)&&(allSources||reasons[o.a]))
+ return {now:now.filter(keep),was:was.filter(keep),reasons}
+}
+const currentTotals=()=>sim?sum(altered(),1):sum()
+function currentRefs(){
+ const t=currentTotals().t[3]
+ return mainIds.flatMap(i=>refs(i,t).map(o=>({...o,i})))
+}
+function sourceDock(){
+ const activeSources=[...new Set(currentRefs().map(o=>o.a))]
+ return `<div class="floating" aria-label="Quellen und Datenqualität"><button data-method="all" aria-label="Quellen und Leseschlüssel">Quellen</button>${activeSources.map(a=>`<button data-method="${a}" class="${hiddenSources.has(a)?'dim':''}" aria-label="${agencies[a][0]} · Einordnung">${badge(a)}</button>`).join('')}${clash()?'<button data-clinical="1">KDIGO · ESPEN</button>':''}</div>`
+}
+function sourceBlock(i,o,reason,shown){
+ return `<section class="rulecard"><h3>${badge(o.a)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${shown?'im Diagramm':'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}</section>`
+}
+function openEvidence(i,selected){
+ const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])
+ const notice=why(i)||scope(i)
+ showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}
+ ${clash()&&i===4?clinical():rs.length?rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.a],selection.now.some(r=>r.a===o.a))).join(''):`<p>Es ist kein passender Zahlenwert ausgewählt.</p>${i===36?evidence({k:'fe'},i):p.diabetes&&i===4?cite('easd'):''}`}`)
+}
+function explain(a){
+ const all=currentRefs(),keys=[...new Set(all.map(o=>o.a))]
+ const group=agencies[a]
+ const text=group?`<h3>${group[3]}</h3><p>${group[4]}</p><p>${cite(group[5])}</p>
+ ${all.some(o=>o.a===a&&refs(o.i)[0]?.a!==a&&o.t!=='ul')?`<label class="check"><input type="checkbox" id="visibleSource" value="${a}" ${hiddenSources.has(a)?'':'checked'}>Diese Quelle im automatischen Vergleich zulassen</label><p class="small">Hauptquellen und Sicherheitsgrenzen bleiben immer sichtbar.</p>`:''}
+ ${all.filter(o=>o.a===a).map(o=>`<button class="jumpRule" data-evidence="${o.i}" data-ref="${o.k}"><span>${name(o.i)}<small>${kind[o.t]}</small>${smallBasis(o.i,o)}</span><b>${fmtRef(o,o.i)} ›</b></button>`).join('')}`:
+ `<h3>Wie lese ich die Marken?</h3><p>Die Form zeigt die Quelle. Die Zahl nennt die Richtung und die Art der Empfehlung. Der Balken entspricht der erfassten Zufuhr.</p><div class="rulecard"><b>│ Einzelwert · ┆ Schätzung</b><p>Beide sind Orientierungspunkte. Die gestrichelte Linie kann auch eine Modellschätzung wie den Energieverbrauch zeigen.</p></div><div class="rulecard"><b>≥ Mindestens · ≤ Bis zu · &lt; Unter</b><p>Ein Querstrich zeigt in die empfohlene Richtung. Ein farbiges Band steht für einen ausdrücklich angegebenen Bereich.</p></div><div class="rulecard"><b>UL · Tolerierbare Obergrenze</b><p>Eine doppelte Linie kennzeichnet die langfristige Sicherheitsgrenze. Der Abstand zur Empfehlung ist kein Idealbereich.</p></div><h3>Wie sicher ist das Ergebnis?</h3><p>Die Sicherheit einer Aussage hängt von der Datenlage und der untersuchten Gruppe ab. Der Abstand zwischen zwei Marken ist kein Konfidenzintervall.</p><p>Schraffur zeigt eine unvollständige Lebensmittelsumme. Sorten, Portionsgrößen und Zubereitung beeinflussen auch vollständige Werte.</p>${cite('method')}`
+ showDialog(`<h2>Quellen & Datenqualität</h2><p class="small">${sim?'Simulation · ':''}${allSources?'Alle passenden Quellen':'Hauptquelle und relevante Unterschiede'}</p><div class="sourcebuttons"><button class="pill" data-method="all">Leseschlüssel</button>${keys.map(x=>`<button class="pill ${x===a?'chosen':''}" data-method="${x}">${badge(x)}</button>`).join('')}</div>${text}`)
+}
+

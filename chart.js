@@ -1,0 +1,30 @@
+function nutrient(i,s,base){
+ let v=s.t[i],before=base.t[i],miss=s.gaps[i].size,prevMiss=base.gaps[i].size,band=[5,6].includes(i),selection=compareSet(i,s,base),rs=selection.now,oldrefs=selection.was,r=rs[0]
+ let mx=band?100:Math.max(v*1.1,before*1.1,...[...rs,...oldrefs].map(o=>o.x*(o.t==='ul'?1.09:1.43)),1)
+ function draw(u,old){
+  const marks=old?oldrefs:rs
+  let val=u.t[i],ratio=share(val,i,u.t[3]),missing=u.gaps[i].size
+  let c=missing?'missing':old?'old':sim?'intake':r&&['max','lt'].includes(r.t)&&(val>r.x||r.t==='lt'&&val===r.x)?'above':r&&!band&&i!==31&&['point','min','pri'].includes(r.t)&&val>=r.x?'reach':''
+  if(band&&!u.t[3])return '<div class="track" style="background:none"></div>'
+  if(!marks.length&&!sim)return '<div class="noRef">Keine Marke</div>'
+  return `<div class="track chartline" aria-hidden="true"><i class="bar ${c}" style="width:${pct(band?ratio:100*val/mx)}"></i>${marks.map((o,j)=>{
+   const [label,shape,color]=agencies[o.a]
+   if(o.t==='band')return `<i class="zone" style="left:${o.x[0]}%;width:${o.x[1]-o.x[0]}%;opacity:.9"></i><b class="midshape" style="left:${(o.x[1]+o.x[0])/2}%;color:${color}">${shape}</b>`
+   return `<i class="rmark ${o.t} ${j?'second':''}" style="left:${pct(o.x*100/mx)};color:${color}"><b>${shape}</b></i>`
+  }).join('')}${band?`<i class="spot" style="left:${pct(ratio)}"></i>`:''}</div>`
+ }
+ const showAmount=u=>`${u.items.some(([k])=>food[k][i]!=null)?show(u.t[i],i):'offen'}${u.gaps[i].size?'<small>Teilsumme</small>':band?'<small>'+(u.t[3]?fmt(share(u.t[i],i,u.t[3]))+' % Energie':'Anteil offen')+'</small>':''}`
+ const note=({4:'Aminosäuren',5:'Zucker und Stärke',6:'Fettsäuren',7:'Löslich und unlöslich',29:'Folatäquivalente',31:'aus Lebensmitteln',37:'als Iodid'})[i]
+ const lines=rs.map((o,j)=>`<button type="button" class="refline" data-evidence="${i}" data-ref="${o.k}" title="Rechenweg und Fundstelle öffnen"><b style="color:${agencies[o.a][2]}">${agencies[o.a][1]}</b> ${oldrefs[j]&&sim&&fmtRef(oldrefs[j],i)!==fmtRef(o,i)?fmtRef(oldrefs[j],i)+' → ':''}${fmtRef(o,i)}<small>${agencies[o.a][0]} · ${o.t==='ul'?'Obergrenze gesamt':i===31?'ohne Eigenbildung':o.t==='min'?(o.a==='D'?'Richtwert':'Mindestmenge'):o.t==='max'?'Orientierung':o.t==='lt'?'Begrenzung':kind[o.t]}</small>${smallBasis(i,o)}${expert?`<small class="where">${locator(i,o)}</small>`:''}</button>`).join('')
+ const problem=refs(i,s.t[3]).some(o=>o.t==='lt'?v>=o.x:['max','ul'].includes(o.t)&&v>o.x)
+ const status=scope(i) || (i===31?'Nur ohne Eigenbildung':'')
+ const context=i===36&&!p.sex&&p.age<65&&!unavailable()?`<div class="little">${pick('Bezugsgruppe für Eisen','iron',['Noch offen','Menstruation','Postmenopause','Keine Menstruation vor der Menopause','Nach einer Geburt'],p.iron)}${p.age<25&&p.iron===2?'<p class="hint">Für diese Kombination ist in der verwendeten Tabelle kein eigener Wert ausgewiesen.</p>':''}<p class="small">Für menstruierende Erwachsene der weiblichen Referenzgruppe gelten 16 mg, nach der Menopause 14 mg. Ohne Menstruation vor der Menopause sind es 11 mg. Nach einer Geburt gilt eine eigene Regel.</p></div>`:i===39&&!unavailable()?`<div class="little">${pick('Phytatzufuhr','phytate',['Unbekannt','Niedrig','Mittel','Hoch'],p.phytate)}<p class="small">Je nach Phytatzufuhr nennt die DGE ${p.sex?'11, 14 oder 16':'7, 8 oder 10'} mg. Phytat kommt zum Beispiel in Vollkorn und Hülsenfrüchten vor. Die Ernährungsform allein entscheidet die Stufe nicht.</p></div>`:''
+ const msg=unavailable()?'':p.diabetes&&[4,5,6,7,28,40].includes(i)?({7:'Für die EASD zeigen wir die Tagesangabe. Der ADA-Wert wird aus der Energie der jeweiligen Auswahl berechnet.',28:'Die ADA gibt Natrium an. Hier wird der Wert mit dem BLS-Faktor 2,5 in Salzäquivalente umgerechnet.',40:'Natrium und Kochsalz sind zwei Sichtweisen auf dieselbe Zufuhr und werden nicht addiert.'})[i]||'':extraMeaning[i]||meaning[i-3]||''
+ return `<details id="nut${i}" class="row ${sim?'paired':''}" ${openRows.includes(i)?'open':''}><summary><span class="nm">${name(i)}${note?'<small>'+note+'</small>':''}${status?`<small class="status">${status}</small>`:''}</span><span class="amt">${sim?`<span class="was">${showAmount(base)}</span>`:''}${showAmount(s)}</span><span class="tracks">${sim?draw(base,true):''}${draw(s,false)}</span><span class="goal">${lines||'Offen'}${problem?'<small class="amber">Grenze beachten</small>':''}</span></summary>
+ <div class="rowbody">${priority.includes(i)?`<div class="learn"><button class="none" data-lesson="${i}">Beispiel ausprobieren ${icon('go')}</button>${rs.length||clash()&&i===4||i===36&&!unavailable()?'<button class="btn" data-evidence="'+i+'">Evidenz &amp; Quellen</button>':''}</div>`:''}${sim?`<p class="hint little">Simulation · ${miss||prevMiss?'Vergleich unvollständig':delta(displayed(v,i)-displayed(before,i),i)} gegenüber der Erfassung. Untergruppen zeigen die Simulation.</p>`:''}${why(i)?`<p class="hint little">${why(i)}</p>`:''}${msg?`<p>${msg}</p>`:''}${context}
+ ${miss?`<p class="hint note little">Nicht quantifizierbar für ${[...s.gaps[i]].join(', ')}. Nur bekannte Mengen zählen.</p>`:''}
+ ${i===4?`<div class="links top">${special()?'':jump('protein','Protein verstehen '+icon('go'),'btn')}${cite('foodPro')}</div>`:i===10&&!special()?`<div class="top">${jump('calcium','Calcium verstehen · eigenes Rechenbeispiel '+icon('go'),'btn')}</div>`:''}
+ ${subDetails(i,s)}<div class="top">${fold('Welche Lebensmittel tragen dazu bei?',contributions(i,s.items),'parts'+i)}</div>
+ ${clash()&&i===4?'<button class="btn" data-clinical="1">Warum bleibt das Ziel offen?</button>':''}${rs.map(o=>`<div class="rulecard"><button class="none" data-evidence="${i}" data-ref="${o.k}">${badge(o.a)} · ${kind[o.t]}</button><p class="small">${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'} ${cite(o.k)}</p>${selection.reasons[o.a]?'<small>Warum diese Marke? '+selection.reasons[o.a]+'</small>':''}</div>`).join('')}${!rs.length&&!unavailable()?cite(p.diabetes&&[4,5,6].includes(i)?'easd':key(i)):''}</div></details>`
+}
+

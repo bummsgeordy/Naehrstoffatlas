@@ -1,0 +1,56 @@
+
+const dgeBase='https://www.dge.de/wissenschaft/referenzwerte/'
+Object.assign(src,{
+ fiber:['Ballaststoffe · DGE','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/'],
+ efFiber:['EFSA · Dietary fibre, 2010','https://doi.org/10.2903/j.efsa.2010.1462'],
+ senior:['ESPEN · Geriatrie 2022, R2','https://espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3'],
+ salt:['Speisesalz · DGE','https://www.dge.de/gesunde-ernaehrung/faq/speisesalz'],
+ fe:['Eisen · DGE/ÖGE',dgeBase+'eisen/'],iod:['Jod · DGE/ÖGE',dgeBase+'jod/'],vitc:['Vitamin C · DGE/ÖGE',dgeBase+'vitamin-c/'],zinc:['Zink · DGE/ÖGE',dgeBase+'zink/'],sodium:['Natrium · DGE/ÖGE',dgeBase+'natrium/'],
+ method:['Was sagt ein Referenzwert aus? · DGE','https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/'],
+ whosalt:['WHO · Sodium reduction','https://www.who.int/news-room/fact-sheets/detail/sodium-reduction'],
+ usb12:['NIH ODS · Vitamin B12, Tabelle 1','https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/'],
+ efUL:['EFSA · Vitamin D, UL 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
+ easd:['DNSG/EASD · Ernährung bei Diabetes 2023','https://doi.org/10.1007/s00125-023-05894-8'],
+ ada:['ADA · Standards of Care 2026, 5.20 und 5.24','https://doi.org/10.2337/dc26-S005']
+})
+const agencies={
+ D:['DGE/ÖGE','●','#234d72','Referenzwerte für Deutschland und Österreich','Für gesunde Bevölkerungsgruppen. Eine empfohlene Zufuhr berücksichtigt die Streuung des Bedarfs. Ein Schätzwert beruht auf einer weniger genauen Bedarfsableitung. Richtwerte geben Orientierung. Für Speisesalz und Energie gelten eigene Veröffentlichungen der DGE.','method'],
+ E:['EFSA','◆','#93456f','Europäische Behörde für Lebensmittelsicherheit','Die EFSA beurteilt Nährstoffbedarf und Sicherheit getrennt. Der PRI orientiert sich am Bedarf fast aller Gesunden einer Gruppe. Ein UL bewertet Risiken dauerhaft hoher Zufuhr und ist kein Ziel.','efsa'],
+ W:['WHO','▲','#98620f','Weltgesundheitsorganisation','Das bevölkerungsbezogene Ziel für Natrium dient der Blutdruck- und Herz-Kreislauf-Prävention. Unter 2 g Natrium entsprechen weniger als 5 g Salz. Die WHO gibt eine starke Empfehlung für Erwachsene.','whosalt'],
+ N:['USA','■','#206d68','US-Referenzwerte · National Academies','Das Food and Nutrition Board leitet eine RDA für gesunde Menschen ab. Das NIH veröffentlicht die Tabellen. Die RDA für B12 und der DGE-Schätzwert haben unterschiedliche Herleitungen. Der Abstand beschreibt keine Messunsicherheit.','usb12'],
+ G:['EASD','✦','#18605c','Europäische Diabetesgesellschaft · DNSG 2023','Die Arbeitsgruppe bewertet die Evidenz je Empfehlung. Für mindestens 35 g Ballaststoffe pro Tag stuft sie die Evidenz als moderat ein. Für die bedingten Proteinbereiche ist die Evidenz gering.','easd'],
+ A:['ADA','▼','#864368','American Diabetes Association · 2026','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.24) und Natrium (5.20) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
+}
+const mainIds=[3,4,5,6,7,8,29,31,38,9,28,10,30,11,40,36,37,39]
+const unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
+const kind={ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
+let allSources=false, hiddenSources=new Set()
+const refs=(i,cal=sum().t[3])=>tagged(i,cal,p)
+function scope(i){
+ if(i===4&&p.kidney&&p.sarc)return 'Möglicher Zielkonflikt'
+ if(unavailable())return 'Klinische Einordnung offen'
+ if(p.diabetes){
+  if([7,28,40].includes(i))return 'Diabetes-spezifisch'
+  if(i===4)return 'Voraussetzungen offen'
+  if([5,6].includes(i))return 'Individuelle Verteilung'
+  return 'Allgemeiner Vergleich'
+ }
+ if(i===4&&!normal())return 'Bezugsgewicht offen'
+ if(i===36&&!refs(36,0).length)return 'Angabe fehlt'
+ if(i===39&&!p.phytate)return 'Phytat offen'
+ return ''
+}
+function why(i){
+ if(i===4&&p.kidney&&p.sarc)return 'Eine persönliche Zielmenge lässt sich hier nicht ableiten.'
+ if(unavailable())return 'Für diese Kombination ist noch keine Regel freigegeben. Deshalb erscheint nur die Zufuhr.'
+ if(!p.diabetes)return ''
+ if(i===4)return 'Die EASD knüpft die Bereiche unter anderem an Nierenfunktion und Gewichtsziel. Ohne diese Einordnung bleibt die Marke offen. Laborwerte werden hier nicht erhoben.'
+ if([5,6].includes(i))return 'Für Typ-2-Diabetes ist hier keine pauschale Makronährstoffverteilung hinterlegt. Die Auswahl der Lebensmittel und die individuelle Therapie sind mitentscheidend.'
+ if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
+ return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'
+}
+const fmtRef=(o,i)=>o.t==='band'?o.x.join('–')+' %':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+const ref=i=>refs(i)[0]?.x??null
+const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>agencies[o.a][0]+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
+const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
+const badge=a=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${agencies[a][0]}`

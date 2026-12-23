@@ -1,0 +1,67 @@
+# Nährstoffatlas
+
+Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
+
+**Offline-Prototyp 0.7.1 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+
+[Projektstand und offene Befunde](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
+
+## Lokal starten
+
+Python 3 und Node.js ab 18 genügen. Im Projektverzeichnis ausführen.
+
+```sh
+python3 build.py --test --quellen
+```
+
+Danach die erzeugte `index.html` im Browser öffnen. Die gespeicherte Datei enthält alle für die Analyse benötigten Daten. Der Build benötigt keine Paketinstallation und keine Internetverbindung. Ausgehende Links öffnen externe Seiten erst nach Auswahl.
+
+**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel 80,7 g Protein. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Fünf Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
+
+Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die Hinweise B1 bis B3 benennen bekannte, noch offene Probleme. Die Anwendung und der medizinische Regelsatz blieben bei dieser Bestandsaufnahme unverändert.
+
+## Was wird versioniert?
+
+Quellmodule, Tests, Dokumentation und die konvertierten BLS-Daten liegen im Repository. `index.html` entsteht aus `vorlage.html` und wird lokal erzeugt. [docs/quellen.json](docs/quellen.json) wird aus den hinterlegten Schlüsseln neu geschrieben. Die Quellenmatrix beschreibt auch spätere Ausgaben, die in der App noch nicht aktiviert sind.
+
+Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte bleiben außerhalb der Versionsverwaltung. Keine Gesundheitsdaten in Tests, Issues, Commits oder Anhängen. Bei der Erfassung bleiben Eingaben im Arbeitsspeicher. Eine bewusst gespeicherte CSV ist eine separate lokale Datei.
+
+## Beispiele und Grenzen
+
+Gehe zu „Analyse“ und öffne „Fünf Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und spiele mit der zusätzlichen Salzmenge. Prüfe dann Vitamin D und die Eisenbezugsgruppe. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
+
+In der eigentlichen Analyse liefert „Alle passenden Quellen“ den vollständigen Vergleich der hinterlegten Referenzen. Die automatische Auswahl priorisiert Hauptquelle und Sicherheitsgrenzen. Weitere Marken erscheinen nach Regeln zu Alter, Bezugsgröße oder praktischer Abweichung. Bei den allgemeinen Proteinmarken schützt der halbe Anzeigeschritt von 0,05 g vor einer Unterscheidung allein durch die Ausgaberundung. Das ist keine medizinische Relevanzschwelle. Die Regeln gelten als Arbeitsentwurf.
+
+Die Kombination Nierenkrankheit und Sarkopenie führt zu einer vorsichtigen Warnung mit KDIGO und ESPEN, ohne eine Zielzahl abzuleiten. Bei bisher unzureichend modellierten Situationen bleibt der persönliche Vergleich im ganzen Profil offen. Ein medizinisch geprüftes System für beliebige Kombinationen existiert noch nicht.
+
+## Weitere Tests
+
+1. Gehe direkt zur Analyse des vegetarischen Beispiels. Vergleiche Protein, Vitamin B12 und Kochsalz über die Quellenleiste. Öffne bei Vitamin D die Erklärung zur Sicherheitsgrenze.
+2. Tausche den Haferdrink aus. Kombiniere über „Weitere Änderung“ eine zweite Idee. Nimm sie einzeln zurück. Der Vergleich ändert die Erfassung nicht. Beim erneuten Öffnen der Erfassung endet die Simulation.
+3. Wähle in der Erfassung Typ-2-Diabetes und gehe wieder zur Analyse. Prüfe die Herkunft der beiden Ballaststoffwerte. Die Marke der ADA bewegt sich in der Simulation mit der Energie der Nahrung. Bei der EASD wird die Tagesangabe verwendet.
+4. Über einen Lebensmittelnamen öffnest du die 34 Vorschläge und die Suche. Teste „Papaya“ und öffne „Daten“. Die 138 Komponenten gehören zur Lebensmitteldatenbank. Die Analyse zeigt eine Auswahl. Stückgewichte sind veränderbare Beispiele.
+5. Die Rechnerkomponente lässt sich separat unter materia/beispiel.html ausprobieren. Sie verwendet dieselben Dateien wie der Atlas. Die Seite ist ein Einbaubeispiel für gesunde Erwachsene, kein Bestandteil des öffentlichen Foodie.
+
+## Entwicklung
+
+Bearbeite vorlage.html und die eingebundenen Module. Erzeuge index.html im Paketordner mit `python3 build.py`. Mit installiertem Node.js ab 18 prüft `python3 build.py --test` zusätzlich Syntax, Datenstruktur, Referenzfälle, Tages- und Wochensummen und Simulation. Die Ausbauplanung steht in [docs/Projektstand.md](docs/Projektstand.md).
+
+Die Module materia/rechner.js und materia/rechner.css enthalten Darstellung, Eingabeprüfung und Berechnung. Die Eingaben sind age in Jahren, sex als Tabellenindex 0 weiblich und 1 männlich, cm, kg und activity als Index der vier Beschreibungen. Die Modelleingrenzung muss jede aufrufende Anwendung vor dem Anzeigen prüfen. Bei identischen Angaben gelten dieselbe DGE-Formel, dieselbe Rundung auf 10 kcal und dieselbe Aktivitätszuordnung. Übernimm die Darstellungs- und Rechenkomponente gemeinsam. Im Zielsystem pro Seite eine Instanz mit eindeutigen Feld-IDs verwenden.
+
+materia/bls.js enthält die öffentliche Lebensmittelbasis, materia/auswahl.js die 34 Kurzbezeichnungen und materia/lebensmittel.js den Suchindex sowie eine Projektion für die Analyse. Identität über Datenversion und BLS-Code sichern. Lokale Zahlen-IDs können sich bei einer Neuauflage ändern. Trenne produktspezifische Daten und Foodie-Preise von generischen BLS-Angaben. materia/regeln.js enthält den vorläufigen Regelsatz. references.js und evidenz.js enthalten die Beschriftung, Zuordnung und Einordnung der Belege. Vor Freigabe müssen Originalstelle, Geltungsbereich, Aktualität und Evidenz jeder Regel unabhängig geprüft werden.
+
+## Materia 0.7.0-local
+
+Das Verzeichnis materia ist die lokale Bibliothek. Das Manifest enthält die genauen Dateiprüfsummen. Teste die Bibliothek mit `node materia/test.cjs`. Der Befehl für den Atlas führt diese Tests ebenfalls aus. Die acht Kompatibilitätsfälle vergleichen zwei Eingabezuordnungen lokal. Eine laufende Foodie-Installation ist nicht Bestandteil dieses Tests.
+
+Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet die beiden historischen Eingabeformate ab. `Materia.form` und `Materia.result` sind die lokale Darstellung für den Atlas. Die eigenständige Beispielseite verwendet dieselbe Darstellung. `materiaRules` liefert die Prototyp-Regeln für das Atlasprofil. Klinische Modellgrenzen stehen im [Prüfbuch](docs/Pruefstand.md).
+
+## Projektgrenzen
+
+Materia ist im Ordner `materia/` enthalten. Ein eigenständiges Paket und eine Integration in Foodie folgen erst nach getrennter Prüfung. Die beiden Anwendungen übertragen keine Eingabedaten untereinander. Dieses Repository richtet keine Website, DNS-Einträge oder zeitgesteuerten Prüfungen ein.
+
+## Daten und Nutzungsbedingungen
+
+Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, Karlsruhe. DOI 10.25826/Data20251217-134202-0. Download über https://blsdb.de/download unter https://creativecommons.org/licenses/by/4.0/ . Die Lizenzangabe bezieht sich auf den BLS. 7.140 Einträge mit je 138 Komponenten. Die Umwandlung der Originaltabelle in JavaScript fasst wiederholte Herkunfts- und Referenzangaben in einem Index zusammen. Für die kurze Auswahl wurden Namen aus dem Schwesterprojekt übernommen und Speisesalz ergänzt. Die Rohdaten der einzelnen Komponenten sind in der Detailansicht einsehbar. Platzhalter und Spuren gehen nicht als gesicherte Null ein.
+
+Optional kann das unveränderte MRI-Archiv als `daten/BLS_4_0_2025_DE.zip` lokal abgelegt und mit `python3 extract.py` verarbeitet werden. Alternativ die Originaldatei mit `python3 extract.py Pfad/zur/BLS.xlsx` im Paketordner neu konvertieren. Dafür wurde openpyxl 3.1.5 verwendet. Dieser optionale Schritt überschreibt `materia/bls.js` und sollte in einer Arbeitskopie erfolgen. Die Prüfsumme der verarbeiteten Arbeitsmappe steht unter BLS.sha256. Vor Austausch der Datenbank Felddefinitionen, Versionsnamen, Codezuordnungen und Tests prüfen. Bei einer neuen BLS-Ausgabe die versionsspezifischen Annahmen im Konverter anpassen.

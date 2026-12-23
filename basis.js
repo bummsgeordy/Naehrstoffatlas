@@ -1,0 +1,70 @@
+
+// Only public reference material. Profile and intake stay in memory.
+src.efsa=['Protein · EFSA Journal 2012, 2557','https://www.efsa.europa.eu/en/efsajournal/pub/2557']
+src.eisenInfo=['Eisenpräparate · BfR','https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/']
+let expert=false
+function tagged(i,cal,person){
+ const {age,kg,activity,sex,iron,phytate}=person
+ return materiaRules(i,cal,person).map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
+}
+function ageLine(a){
+ return a<25?'19 bis unter 25 Jahre':a<51?'25 bis unter 51 Jahre':a<65?'51 bis unter 65 Jahre':'65 Jahre und älter'
+}
+function originText(i,o){
+ const {kg,cal,age,activity,sex,phytate,iron}=o.basis
+ const kcal=cal>0?`${fmt(cal,1)} kcal`:''
+ switch(o.k){
+ case 'protein':case 'efsa':return `${o.k==='efsa'?'0,83':age>=65?'1,0':'0,8'} g/kg Körpergewicht × ${fmt(kg,3)} kg`
+ case 'energy':return `${fmt(kg,3)} kg · ${age} Jahre · ${sexes[sex].toLowerCase()} · ${['überwiegend sitzend','sitzend mit Gehpausen','stehend oder gehend','körperlich schwere Arbeit'][activity]}`
+ case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
+ case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?'Natrium unter 2.300 mg · Salzfaktor 2,5':'bei klinischer Eignung'
+ case 'easd':return 'Tageswert · zusätzlich 4 g je 1.000 kJ in der Quelle'
+ case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr'
+ case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
+ default:return ''
+ }
+}
+function locator(i,o){
+ const {age,sex}=o.basis
+ const a=ageLine(age)
+ const table=title=>`Tabelle „${title}“ · Erwachsene · ${a} · ${sexes[sex].toLowerCase()}`
+ return ({
+ protein:`${table('Protein')} · Spalte g/kg Körpergewicht pro Tag · Fußnoten a, b${age>=65?', d':''}`,
+ efsa:'Scientific Opinion on Dietary Reference Values for protein · Abstract · healthy adults · PRI',
+ energy:'FAQ Energiezufuhr · Fragen 6 und 7 · Ruheenergieverbrauch und körperliche Aktivität',
+ carb:'EFSA Journal 2010, 1462 · Abstract · Reference Intake range for carbohydrates',
+ fat:'EFSA Journal 2010, 1461 · Abstract · total fat, adults',
+ fiber:'FAQ Ballaststoffe · Frage 5 · Richtwert für Erwachsene',
+ efFiber:'EFSA Journal 2010, 1462 · Abstract · dietary fibre, normal laxation in adults',
+ easd:'DNSG/EASD 2023 · Carbohydrates · Empfehlung zur Ballaststoffzufuhr bei Diabetes',
+ ada:`Standards of Care 2026 · Kapitel 5 · Tabelle 5.1 · ${i===7?'Empfehlung 5.24 zu Ballaststoffen':'Empfehlung 5.20 zu Natrium'}`,
+ salt:'FAQ Speisesalz · Frage 5 · Orientierungswert für die Speisesalzzufuhr',
+ whosalt:'Sodium reduction · WHO recommendations · Adults · Natrium und Salzäquivalent',
+ b12:table('Vitamin B12'),usb12:'Vitamin B12 · Health Professional Fact Sheet · Tabelle 1 · 19+ years',
+ b2:table('Riboflavin'),ca:table('Calcium'),mg:table('Magnesium'),pot:table('Kalium'),fol:table('Folat')+' · Folatäquivalente',
+ sodium:table('Natrium'),iod:table('Jod'),vitc:table('Vitamin C')+' · Nichtrauchende',
+ vd:table('Vitamin D')+' · fehlende endogene Synthese',
+ efUL:'EFSA Journal 2023, 8145 · Abstract · UL für Erwachsene, Gesamtzufuhr',
+ fe:table('Eisen')+' · '+originText(i,o)+' · Zuordnung und Fußnoten beachten',
+ zinc:table('Zink')+' · '+originText(i,o)
+ })[o.k]
+}
+function smallBasis(i,o){
+ const t=originText(i,o)
+ return t?`<small class="basis">(${t})</small>`:''
+}
+function sourceLink(i,o){
+ const [title,url]=src[o.k]
+ // Text fragments contain only published table labels. All links work without fragment support.
+ const fragment=o.k==='protein'?ageLine(o.basis.age):o.k==='fiber'?'Wie hoch ist der Richtwert für die Zufuhr von Ballaststoffen':o.k==='salt'?'Gibt es einen Orientierungswert für die Speisesalzzufuhr':''
+ const target=fragment?url+'#:~:text='+encodeURIComponent(fragment):url
+ return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich im Entwurf · 23.12.2026 · Fachliche Freigabe offen</small></div>`
+}
+function modelNotice(){
+ if(!example)return ''
+ return `<div class="small modelnote">Beispiel ohne Präparate · selbst zusammengestellt, kein deutscher Durchschnitt.${diet===2?` Bei veganer Ernährung empfiehlt die DGE ein Vitamin-B12-Präparat. ${cite('vegan')}`:''}${diet>0?` Eisenpräparate nur bei festgestellter Unterversorgung und nach ärztlicher Rücksprache. ${cite('eisenInfo')}`:''}</div>`
+}
+
+src.nvs=['Nationale Verzehrsstudie II','https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsprojekte/nvsii/']
+src.rbvd=['RBVD-Studie','https://www.bfr.bund.de/presseinformation/veganismus-vitamin-b12-wird-gut-ergaenzt-jod-ist-das-sorgenkind']
+src.coplant=['COPLANT','https://www.bfr.bund.de/forschung/forschungsfelder/forschung-zu-expositionsschaetzung/coplant-studie/']
