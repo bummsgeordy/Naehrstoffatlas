@@ -1,5 +1,10 @@
 // Unabhängige Lehrprofile. Kein Trink- oder Natriumziel aus der individuellen Erfassung.
 const fluidSources={
+ waterBalance:['Institute of Medicine · Durst und Wasserhaushalt','https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk'],
+ waterAgeing:['DGE · Durstgefühl im Alter','https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/'],
+ waterKidney:['IQWiG · Trinken bei chronischer Nierenkrankheit','https://www.gesundheitsinformation.de/ernaehrung-und-bewegung-bei-einer-chronischen-nierenkrankheit.html'],
+ waterHeart:['IQWiG · Herzschwäche','https://www.gesundheitsinformation.de/herzschwaeche.html'],
+ waterControl:['IQWiG · Regulation und Flüssigkeitsmangel','https://www.gesundheitsinformation.de/fluessigkeitsmangel-dehydration.html'],
  sodiumLabel:['EU-Lebensmittelinformation · Anhang I Nr. 11, Salzäquivalent','https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=de'],
  sodiumKDIGO:['KDIGO 2024 · Natrium, Empfehlung und Praxispunkt 3.3.2.1','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=42'],
  waterDrinks:['DGE · Getränke im Alltag','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/getraenke/'],
@@ -67,7 +72,8 @@ function waterReading(age,sex,glasses){
 function waterPage(){
  return `<article class="read article mineralLesson"><div class="faqTrail">${jump('quellen','Quellen')} › Lehrbeispiele › Wasser</div>
  <h1>Wie viel Wasser esse ich mit?</h1>
- <p>Für gesunde Erwachsene sind rund 1,5 Liter Getränke am Tag eine praktische Orientierung. Wasser steckt auch in Obst, Gemüse und vielen anderen Speisen. Deshalb liegen die Referenzwerte für Wasser insgesamt höher.</p>
+ <p>Wenn du gesund bist, regulieren Durst und Nieren deinen Wasserhaushalt über einen weiten Bereich. Deine Nieren sparen Wasser oder scheiden mehr davon aus. Im Alltag reicht es meist, zu den Mahlzeiten und nach Durst zu trinken.</p>
+ <p>Rund <b>1,5 Liter Getränke</b> am Tag geben dir eine Orientierung. Du musst gewöhnlich keine genaue Literzahl erreichen. Auch mit Obst, Gemüse und anderen Speisen nimmst du Wasser auf.</p>
  <section class="chart mineralLab"><h2>Ein Tag mit Wassergläsern</h2>
  <p class="small">Rechenbeispiel für gesunde Erwachsene. Für die Speisen verwende ich den geschätzten Wasseranteil der Altersgruppe. Deine eigene Erfassung bleibt unverändert.</p>
  ${choices('Beispielalter','waterAge',[21,40,60,70].map(a=>[a,a+' Jahre']),40)}
@@ -77,7 +83,9 @@ function waterPage(){
  <h2>Was zählt in deiner Analyse?</h2>
  <p>Ich addiere das Wasser aus deinen erfassten Getränken und Lebensmitteln. In der DGE-Tabelle kommt in der letzten Summe noch Wasser hinzu, das dein Körper beim Stoffwechsel bildet. Dieses Oxidationswasser zähle ich in der Analyse nicht mit. Wenn du aus einer App nur die Trinkmenge kennst, lass „Wasser aus Speisen und Getränken“ in der manuellen Eingabe offen.</p>
  <p>Die EFSA-Werte gelten bei mäßigen Temperaturen und moderater Aktivität. Bei Hitze oder starkem Schwitzen kann der Bedarf steigen. Der Abstand zur Linie ist keine Aufforderung, genau diese Menge nachzutrinken.</p>
- ${kpRefs('waterDrinks','atlas_59_D','waterEfsa')}
- <aside class="clinicalNote"><h2>Wenn die Trinkmenge begrenzt ist</h2>
- <p>Bei Hämodialyse hängt die Trinkmenge unter anderem davon ab, wie viel Urin die Nieren noch bilden. Halte dich an deine individuelle Vereinbarung mit dem Behandlungsteam. Die allgemeinen Richtwerte und das Gläserbeispiel eignen sich dafür nicht.</p>${kpRefs('renalDgfn')}</aside>${fluidLinks(59)}</article>`
+ ${kpRefs('waterBalance','waterControl','waterDrinks','atlas_59_D','waterEfsa')}
+ <aside class="clinicalNote"><h2>Wann lohnt es sich, genauer hinzusehen?</h2>
+ <p><b>Im höheren Alter</b> kann der Durst nachlassen. Stell dir Getränke in Sichtweite und trink regelmäßig, etwa zu jeder Mahlzeit. Bei Fieber, Erbrechen oder Durchfall kann der Körper zusätzlich Flüssigkeit verlieren.</p>
+ <p><b>Bei Nierenschwäche</b> ist anfangs oft keine Begrenzung nötig. Wenn du weniger Urin ausscheidest oder eine fortgeschrittene Herzschwäche hast, kann zu viel Flüssigkeit belasten. Besprich dann mit deiner Ärztin oder deinem Arzt, welche Menge für dich passt.</p>
+ <p>Bei Hämodialyse hängt die Trinkmenge unter anderem davon ab, wie viel Urin die Nieren noch bilden. Halte dich an deine individuelle Vereinbarung mit dem Behandlungsteam. Die allgemeinen Richtwerte und das Gläserbeispiel eignen sich dafür nicht.</p>${kpRefs('waterAgeing','waterKidney','waterHeart','renalDgfn')}</aside>${fluidLinks(59)}</article>`
 }

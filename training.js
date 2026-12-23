@@ -1,36 +1,41 @@
-// Das Profil bleibt im Atlas. Materia berechnet wie bei Foodie Ruheumsatz und PAL.
-const activityModes=[
- [0,'Sport bereits enthalten'],[3,'Bis 5 Std. ohne Zuschlag'],
- [2,'4–5 × 30–60 Min.'],[1,'Über 5 Std. Training']
-]
+// Materia liefert den Ruheumsatz und den gewählten Aktivitätsfaktor.
+// Nur getrennt erfasste, zusätzliche Trainingsenergie wird addiert.
+const highTraining=x=>x.training===1
+const separateEnergy=x=>highTraining(x)&&x.splitSport===true
 function trainingModel(person){
- const mode=person.training??0
+ const separate=separateEnergy(person)
  const base=Materia.normalized(person)
- const v=Materia.calculate(mode===0?base:{...base,activityIncludesTraining:false,training:({1:'unquantified',2:'example',3:'none'})[mode]})
+ const v=Materia.calculate(separate?{...base,activityIncludesTraining:false,training:'unquantified'}:base)
  if(!v.ok)return null
- const separate=mode===1
  const bonus=separate&&Number.isSafeInteger(person.netWeek)&&person.netWeek>0?person.netWeek/7:0
  const kcal=separate?(bonus?Math.round((v.raw+bonus)/10)*10:null):v.kcal
  return {...v,baseKcal:v.kcal,kcal,bonus,pal:v.raw/v.rest,open:kcal===null}
 }
 function trainingProfile(){
- return `<section class="training"><div>${choices('Sport pro Woche','training',activityModes,p.training,true)}</div>
- <p class="small" id="sportHelp">${trainingHint()}</p>
- <div id="netInput" ${p.training===1?'':'hidden'}><label class="label">Zusätzliche Trainingsenergie in kcal pro Woche (optional)
- <input type="number" id="netWeek" autocomplete="off" inputmode="numeric" min="1" step="1" value="${p.netWeek??''}" aria-describedby="netNote"></label>
- <small id="netNote">Nur aktive Kalorien der Sporteinheiten über den Alltag hinaus. Keine Ruhekalorien oder Tagesgesamtwerte. Bei Unsicherheit leer lassen.</small></div></section>`
+ return `<section id="sportBlock" class="training" ${unavailable()?'hidden':''}>
+ <label class="check"><input type="checkbox" autocomplete="off" id="training" aria-controls="sportOptions" ${highTraining(p)?'checked':''}><b>Ich trainiere mehr als 5 Stunden pro Woche</b></label>
+ <div id="sportOptions" ${highTraining(p)?'':'hidden'}>
+ ${check('splitSport','Trainingskalorien getrennt erfassen')}
+ <div id="netInput" ${separateEnergy(p)?'':'hidden'}><label class="label">Aktive Trainingskalorien pro Woche (kcal)
+ <input type="number" id="netWeek" autocomplete="off" inputmode="numeric" min="1" step="1" value="${p.netWeek??''}" aria-describedby="sportHelp"></label></div></div>
+ <p class="small" id="sportHelp">${trainingHint()}</p></section>`
 }
 function trainingHint(){
- return ['Wähle die Gesamtaktivität einschließlich Sport. Es gibt keinen weiteren Zuschlag.',
- 'Wähle oben nur deinen Alltag. Die Stundenzahl allein verrät den Verbrauch nicht. Aus einer Wochensumme berechne ich den Tagesdurchschnitt.',
- 'Wähle oben nur deinen Alltag. Für dieses Wochenbeispiel erhöht sich der Aktivitätsfaktor (PAL) einmalig um 0,3.',
- 'Wähle oben deinen Alltag. Die Rechnung enthält keinen zusätzlichen Sportverbrauch.'][p.training]
+ if(separateEnergy(p))return 'Wähle oben nur deinen Alltag ohne Training. Trage hier den zusätzlichen Verbrauch deiner Einheiten ein. Ich teile die Wochenmenge durch sieben.'
+ if(highTraining(p))return 'Wähle oben die Aktivität einschließlich Training. Die Stunden ändern den Proteinvergleich. Für den Energieverbrauch zählt deine Gesamtaktivität.'
+ return 'Wähle deine durchschnittliche Aktivität mit Beruf, Freizeit und Sport. Bis einschließlich fünf Stunden ist keine weitere Angabe nötig.'
 }
 function syncTraining(){
- $('activity').querySelector('legend').textContent=p.training?'Alltag ohne Sport':'Alltag einschließlich Sport'
- $('netInput').hidden=p.training!==1
+ const sport=highTraining(p)
+ $('sportBlock').hidden=unavailable()
+ if(!sport){p.splitSport=false;$('splitSport').checked=false}
+ const separate=separateEnergy(p)
+ $('activity').querySelector('legend').textContent=separate?'Alltag ohne Training':'Alltag einschließlich Sport'
+ $('sportOptions').hidden=!sport
+ $('netInput').hidden=!separate
+ $('netWeek').disabled=!separate
  $('sportHelp').textContent=trainingHint()
- if(p.training!==1){p.netWeek=null;$('netWeek').value=''}
+ if(!separate){p.netWeek=null;$('netWeek').value=''}
 }
 const trainingRange=kg=>[1.2*kg,2*kg]
 function trainingResult(){
@@ -38,16 +43,17 @@ function trainingResult(){
  if(!v||unavailable())return Materia.result(p,unavailable())
  const energy=v.open?'Alltag ohne Training':'Geschätzter Verbrauch'
  const calculation=`≈ ${fmt(v.rest,0)} kcal in Ruhe × PAL ${fmt(v.pal)}${v.bonus?' + ≈ '+fmt(v.bonus,0)+' kcal Training pro Tag':''}`
- const sport=p.training===1
- const weight=proteinWeight(p)
- const protein=weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:sport&&suitable()?`<p><b>Sport · ${trainingRange(p.kg).map(x=>fmt(x,0)).join('–')} g Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('sport')}</p>`:sport?'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>':''
+ const weight=proteinWeight(p),target=refs(4,0)[0]
+ const protein=weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:
+  target?.k==='sport'?`<p><b>Sport · ${fmtRef(target,4)} Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('athlete')}</p>`:
+  target?`<p><b>Protein · ${fmtRef(target,4)} pro Tag</b> (DGE/ÖGE)</p>`:'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>'
  return `<div class="materia-output"><div>${energy}<b>≈ ${fmt(v.kcal??v.baseKcal,0)} kcal/Tag</b></div><div>BMI<b>≈ ${fmt(v.bmi,1)} kg/m²</b></div></div>
- <div class="materia-note">${calculation}. ${v.open?(p.netWeek==null?'Gesamtverbrauch offen.':'Bitte eine positive ganze Zahl angeben. Gesamtverbrauch offen.'):''}${protein}</div>`
+ <div class="materia-note">${calculation}. ${v.open?'Gesamtverbrauch offen. Gib positive ganze kcal pro Woche an oder deaktiviere die getrennte Erfassung.':''}${protein}</div>`
 }
 function trainingRules(i,person,rs){
  if(!rs.length||![3,4,6].includes(i))return rs
  if(i===4){
-  if(person.training!==1||!rs.some(o=>o.k==='protein'))return rs
+  if(!highTraining(person)||!rs.some(o=>o.k==='protein'))return rs
   return [{a:'D',k:'sport',agency:'DGE · Sport',t:'interval',x:trainingRange(person.kg),basisText:`Über 5 Std. Training pro Woche · 1,2–2,0 g/kg × ${fmt(person.kg,3)} kg`,
    at:'DGE · Position zur Proteinzufuhr im Sport · Trainingsumfang über fünf Stunden pro Woche',
    note:'Die Spanne hängt von Trainingszustand, Belastung und Ziel ab. Die allgemeinen Referenzen dienen der Einordnung.'},...rs]
@@ -55,19 +61,17 @@ function trainingRules(i,person,rs){
  const v=trainingModel(person)
  if(!v)return []
  if(i===6){
-  if(person.training===1||v.pal>1.70001)return rs.map(o=>o.k==='dgeFat'?{...o,t:'context'}:o)
+  if(v.open||(v.raw+v.bonus)/v.rest>1.70001)return rs.map(o=>o.k==='dgeFat'?{...o,t:'context'}:o)
   return rs
  }
- const primary=rs[0]
- if(!person.training||person.training===3)return rs.map(o=>o.a==='E'?{...o,note:'Gruppenmittel mit eigenen Referenzgewichten. Es dient der Einordnung.'}:person.training===3?{...o,note:'Alltag ohne zusätzlichen Sportzuschlag.'}:o)
+ if(!separateEnergy(person))return rs.map(o=>o.a==='E'?{...o,note:'Gruppenmittel mit eigenen Referenzgewichten. Es dient der Einordnung.'}:o)
  if(v.open)return []
- const what=v.bonus?`+ ${fmt(person.netWeek,0)} kcal/Woche ÷ 7`:'inklusive 0,3 PAL für Sport'
- return [{...primary,x:v.kcal,basisText:`${fmt(person.kg,3)} kg · ${person.age} Jahre · ${sexes[person.sex]} · ≈ ${fmt(v.rest,0)} kcal × PAL ${fmt(v.pal)} ${what}`,
+ return [{...rs[0],x:v.kcal,basisText:`${fmt(person.kg,3)} kg · ${person.age} Jahre · ${sexes[person.sex]} · ≈ ${fmt(v.rest,0)} kcal × PAL ${fmt(v.pal)} ohne Training + ${fmt(person.netWeek,0)} kcal/Woche ÷ 7`,
   note:'Auf 10 kcal gerundetes Tagesmittel. Die Vergleichstabellen mit festen Aktivitätsstufen passen nicht zum gesonderten Trainingszuschlag.'}]
 }
 function trainingContext(){
- if(!p.training||!valid()||unavailable())return ''
- return ' · '+activityModes.find(([id])=>id===p.training)[1]+(trainingModel(p).open?' · Trainingsenergie offen':'')
+ if(!highTraining(p)||!valid()||unavailable())return ''
+ return ' · Über 5 Std. Training/Woche'+(separateEnergy(p)?trainingModel(p).open?' · Trainingsenergie offen':' · Training separat':' · im Alltag enthalten')
 }
 const usRoute=['usa','US-Empfehlungen 2025–2030']
 const proteinSources={
@@ -84,7 +88,7 @@ function proteinSituations(){
  <h3 id="sportProtein">Sport und Muskelaufbau</h3>
  <p>Bis fünf Stunden Sport pro Woche gilt für gesunde Erwachsene die übliche altersabhängige Empfehlung. Bei <b>mehr als fünf Stunden Training</b> nennt die DGE <b>1,2–2,0 g pro kg Körpergewicht am Tag</b>. Entscheidend sind Belastung, Trainingsphase und Ziel. Mehr ist nicht automatisch besser. ${cite('athlete')}</p>
  <div class="detailLinks">${jump('erfassen','Sport im Rechner angeben')}${link('https://foodie.engert.me/grundlagen-eiweiss.html','Zum Eiweißrechner bei Foodie')}</div>
- <h3 id="surgeryProtein">Nach einer bariatrischen Operation</h3>
+ <h3 id="surgeryProtein">Nach einer Magenverkleinerung oder Magenbypass-Operation</h3>
  <p>Bei kleinen Essensmengen ist es oft schwer, genug Protein aufzunehmen. Nach Schlauchmagen oder Roux-en-Y-Magenbypass nennt eine Übersicht von 2026 als Orientierung <b>mindestens 60 g täglich</b> und für die Planung <b>1,2–1,5 g pro kg Idealgewicht am Tag</b>. Maßgeblich sind OP-Verfahren, Kostaufbau, Verträglichkeit und das Nachsorgeteam. Bei stärker eingeschränkter Aufnahme kann der Bedarf abweichen. ${cite('opReview')} · ${cite('eras')}</p>
  <h3 id="incretinProtein">Beim Abnehmen mit Inkretinen</h3>
  <p>Unter GLP-1- oder GIP/GLP-1-Medikamenten wie Semaglutid oder Tirzepatid sinkt oft der Appetit. Proteinreiche kleine Mahlzeiten und angepasstes Krafttraining helfen, die Muskulatur zu erhalten. EASO und ESPEN nennen 2026 als Orientierung <b>1,0–1,5 g pro kg angepasstem Körpergewicht am Tag</b>, mindestens 60 g täglich. ${cite('omm')}</p>

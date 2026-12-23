@@ -2,7 +2,7 @@
 
 [Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
 
-**23. Dezember 2026 · Atlas 0.14.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
+**23. Dezember 2026 · Atlas 0.15.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
 
 ## Von der Übersicht zur Einzelfrage
 
@@ -10,7 +10,7 @@
 
 Die [Kontaktmöglichkeit](https://naehrstoffatlas.engert.me/#frage-stellen) öffnet einen E-Mail-Entwurf an likelihood@engert.me. Nur der selbst geschriebene Text wird übernommen. Das Formular nimmt auch Korrekturen und Anregungen auf. Lange Rückmeldungen kannst du vollständig kopieren. Der Atlas legt keinen Eintrag in einem öffentlichen Ticketsystem an.
 
-Neben den Fragen zu Natrium und Wasser gibt es [zwei Rechenbeispiele](Natrium-und-Wasser.md). Der [Portionsvergleich](https://naehrstoffatlas.engert.me/#kalium-liste) zeigt Kalium und Phosphor aus derselben Datenbasis. Die Evidenzfragen behalten ihre bisherigen Einstufungen.
+Die Wissenstexte zu [Vitamin C und B1](Vitamin-C-und-B1.md) verweisen direkt auf die neuen Portionsbeispiele. Neben den Fragen zu Natrium und Wasser gibt es [zwei Rechenbeispiele](Natrium-und-Wasser.md). Der [Portionsvergleich](https://naehrstoffatlas.engert.me/#kalium-liste) zeigt Kalium und Phosphor aus derselben Datenbasis. Die Evidenzfragen behalten ihre bisherigen Einstufungen.
 
 Die Einträge zu [Kalium](https://naehrstoffatlas.engert.me/#wissen-potassium) und [Phosphor](https://naehrstoffatlas.engert.me/#wissen-phosphorus) verlinken auf die [beiden Lehrbeispiele](Kalium-und-Phosphor.md). Der Rückweg führt zum jeweiligen Thema.
 

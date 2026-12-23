@@ -1,6 +1,6 @@
-# Quellenmatrix für die siebzehn Lehrfälle
+# Quellenmatrix für die neunzehn Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.14.0 · Vitamin B12, Calcium, Magnesium, Kalium und Phosphor sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.15.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -10,7 +10,7 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M14** ergänzt M01–M04, L14–L15 und W07. M13 ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M17** aktualisiert P14 und M12 und ergänzt M13 und V01–V02. M15–M16 ergänzen M05–M12. M14 ergänzt M01–M04, L14–L15 und W07. M13 ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md), der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md), des [Jodvergleichs](Jod.md) und des [Zinkvergleichs](Zink.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marker. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
@@ -314,7 +314,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | H01 | [DGE/ÖGE, Selen](https://www.dge.de/wissenschaft/referenzwerte/selen/) · [EFSA, S. 40–41](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=41) | Frauen und Männer 60 bzw. 70 µg/Tag als Schätzwert, EFSA 70 µg/Tag für beide als angemessene Zufuhr. T-SELEN |
 | H02 | [IOM, Tabelle 3](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html) · [NIH, Tabelle 1](https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/) | RDA Selen 55 µg/Tag. Eigener Schalter für die dritte Perspektive. T-SELEN |
 | H03 | [EFSA, Tabelle 1](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=2) · [DGE, FAQ Selen](https://www.dge.de/gesunde-ernaehrung/faq/selen/) | Obergrenze 255 µg täglich aus allen Quellen. Fehlende BLS-Werte bleiben offen, Gehalte von Paranüssen schwanken. T-SELEN |
-| P14 | [DGE, Energie, Fragen 6 und 7](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) | Trainingsbeispiel erhöht den PAL um 0,3. Alternative echte zusätzliche Wochenenergie geteilt durch sieben. Keine Doppelzählung. T-SPORT |
+| P14 | [DGE, Energie, Fragen 6, 7 und 9](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) | Gesamtaktivität einschließlich Sport oder Alltag plus zusätzliche Wochenenergie geteilt durch sieben. Keine Doppelzählung. T-SPORT |
 | P15 | [DGE, Sport, Positionspapier](https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf) | Über fünf Trainingsstunden wöchentlich 1,2–2,0 g/kg täglich, gesunde Erwachsene mit geeignetem Bezugsgewicht. T-SPORT |
 | P16 | [Bariatrische Nachsorge 2026](https://link.springer.com/article/10.1186/s12986-026-01115-2) · [ERAS 2021](https://link.springer.com/article/10.1007/s00268-021-06394-9) | Schlauchmagen und Roux-en-Y, mindestens 60 g und 1,2–1,5 g/kg Idealgewicht täglich laut Übersicht. Reiner Informationstext. T-SPORT |
 | P17 | [EASO/ESPEN 2026](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf) | Gewichtsabnahme mit Adipositasmedikation, mindestens 60 g täglich und 1,0–1,5 g/kg angepasstes Gewicht. Nur Kontext. T-SPORT |
@@ -350,7 +350,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M06 | [DGE/ÖGE Phosphor](https://www.dge.de/wissenschaft/referenzwerte/phosphor/) · [EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/4185) · [IOM 1997](https://www.nationalacademies.org/read/5776/chapter/7) · [Sicherheit](https://doi.org/10.2903/j.efsa.2019.5674) | Gouda und Schmelzkäsezubereitung. ADI separat. Keine individuelle Obergrenze. T-TAUSCH |
 | M07 | [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) · [NAM 2015](https://nam.edu/wp-content/uploads/2016/06/NAM-Annual-Report-2015.pdf#page=7) · [Datenbasis](../markenprofil.js) | Quellen und Seitenziele, IOM und NASEM, klinischer Hinweis und Rückmeldung. T-HERKUNFT |
 
-## Lebensmittel bei Nierenkrankheit sowie Natrium und Wasser in 0.14.0
+## Lebensmittel bei Nierenkrankheit sowie Natrium und Wasser in 0.15.0
 
 | ID | Quelle | Anwendung und Test |
 |---|---|---|
@@ -358,4 +358,12 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M09 | [KDIGO, Praxispunkte 3.11.5.1–2](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=46) · [KDIGO 4.1.8](https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2017-CKD-MBD-Guideline.pdf#page=17) · [DGfN](https://www.dgfn.eu/haemodialyse.html) | Nahrungsquellen, individuelle Entscheidungen, Trennung von Zufuhr und Aufnahme. T-PORTION |
 | M10 | [DGE Natrium](https://www.dge.de/wissenschaft/referenzwerte/natrium/) · [EFSA](https://doi.org/10.2903/j.efsa.2019.5778) · [WHO](https://www.who.int/news-room/fact-sheets/detail/sodium-reduction) · [EU Anhang I Nr. 11](https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=de) | Salzäquivalent und Prävention, KDIGO 3.3.2.1. T-FLUID |
 | M11 | [DGE Wasser](https://www.dge.de/wissenschaft/referenzwerte/wasser/) · [EFSA Abschnitt 3.5](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=20) | Vier Altersgruppen ohne Oxidationswasser, Getränke und Speisen. T-FLUID |
-| M12 | [Materia und Inselküche](../marken/README.md) | Offline-Bilder und Lernhinweis zu fehlenden Angaben. T-INSEL |
+| M12 | [Materia](../marken/README.md) | Eingebettete Grafiken, Navigation und Orientierung. T-EINSTIEG |
+
+## Neue Lehrfälle und Präzisierungen in 0.15.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M13 | [DGE Wasser](https://www.dge.de/wissenschaft/referenzwerte/wasser/) · [IQWiG](https://www.gesundheitsinformation.de/fluessigkeitsmangel-dehydration.html) · [Natrium und Wasser](Natrium-und-Wasser.md) | Durst, Flüssigkeitsbilanz, höheres Alter, Herz und Nieren. T-EINSTIEG |
+| V01 | [DGE Vitamin C, Fußnote b](https://www.dge.de/wissenschaft/referenzwerte/vitamin-c/) · [EFSA](https://doi.org/10.2903/j.efsa.2013.3418) | 95 und 110 mg pro Tag. Nur im Lehrfall für Rauchende 135 und 155 mg nach DGE/ÖGE. T-CB |
+| V02 | [DGE Thiamin](https://www.dge.de/wissenschaft/referenzwerte/thiamin/) · [EFSA](https://doi.org/10.2903/j.efsa.2016.4653) | Altersgruppen und 0,1 mg pro MJ Energiebedarf. T-CB |

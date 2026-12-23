@@ -1158,6 +1158,81 @@
       ]
     },
     {
+      "id": "cBasics",
+      "titel": "DGE · Vitamin C, Aufgaben und Lebensmittel",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-c/",
+      "zeilen": [
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "cEfsa",
+      "titel": "EFSA · Ableitung für Vitamin C",
+      "url": "https://doi.org/10.2903/j.efsa.2013.3418",
+      "zeilen": [
+        "Vitamin C",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "b1Efsa",
+      "titel": "EFSA · Thiamin und Energiebedarf",
+      "url": "https://www.efsa.europa.eu/en/press/news/161219",
+      "zeilen": [
+        "Vitamin B1"
+      ]
+    },
+    {
+      "id": "b1Report",
+      "titel": "EFSA · Referenzwerte für Thiamin",
+      "url": "https://doi.org/10.2903/j.efsa.2016.4653",
+      "zeilen": [
+        "Vitamin B1",
+        "Evidenz und Risiken",
+        "Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "waterBalance",
+      "titel": "Institute of Medicine · Durst und Wasserhaushalt",
+      "url": "https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
+      "id": "waterAgeing",
+      "titel": "DGE · Durstgefühl im Alter",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
+      "id": "waterKidney",
+      "titel": "IQWiG · Trinken bei chronischer Nierenkrankheit",
+      "url": "https://www.gesundheitsinformation.de/ernaehrung-und-bewegung-bei-einer-chronischen-nierenkrankheit.html",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
+      "id": "waterHeart",
+      "titel": "IQWiG · Herzschwäche",
+      "url": "https://www.gesundheitsinformation.de/herzschwaeche.html",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
+      "id": "waterControl",
+      "titel": "IQWiG · Regulation und Flüssigkeitsmangel",
+      "url": "https://www.gesundheitsinformation.de/fluessigkeitsmangel-dehydration.html",
+      "zeilen": [
+        "Wasser"
+      ]
+    },
+    {
       "id": "sodiumLabel",
       "titel": "EU-Lebensmittelinformation · Anhang I Nr. 11, Salzäquivalent",
       "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=de",
@@ -3101,15 +3176,6 @@
       ]
     },
     {
-      "id": "wissen_151",
-      "titel": "EFSA · Referenzwerte für Thiamin",
-      "url": "https://doi.org/10.2903/j.efsa.2016.4653",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin B1 · Thiamin"
-      ]
-    },
-    {
       "id": "wissen_152",
       "titel": "Nordic Nutrition Recommendations 2023 · Thiamin vitamin b1",
       "url": "https://pub.norden.org/nord2023-003/thiamin-vitamin-b1-.html",
@@ -3250,15 +3316,6 @@
       "id": "wissen_175",
       "titel": "Sheffield-Studie · Vitamin C",
       "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3ECC9D3AFDC4A83DC4FBF48B48721E40/S0029665153000553a.pdf/the-sheffield-experiment-on-the-vitamin-c-requirement-of-human-adults.pdf#page=2",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin C"
-      ]
-    },
-    {
-      "id": "wissen_177",
-      "titel": "EFSA · Referenzwerte für Vitamin C",
-      "url": "https://doi.org/10.2903/j.efsa.2013.3418",
       "zeilen": [
         "Evidenz und Risiken",
         "Vitamin C"

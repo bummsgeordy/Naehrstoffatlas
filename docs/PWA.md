@@ -1,10 +1,10 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.14.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.15.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 
-Beim ersten regulären Aufruf im Browser erscheint eine Anleitung für das erkannte Gerät. Ein vom Browser angebotener Installationsdialog wird erst nach Auswahl des Installationsknopfs geöffnet. Mit Escape oder „Im Browser fortfahren“ lässt sich der Hinweis schließen. Die Anleitung bleibt im Fußbereich unter „App & Offlinebetrieb“ erreichbar.
+Beim Einstieg über die Startseite bleibt die Begrüßung frei. Die einmalige Anleitung erscheint beim ersten Seitenwechsel. Beim direkten Aufruf einer Inhaltsseite kann sie bereits dort erscheinen. Ein vom Browser angebotener Installationsdialog wird erst nach Auswahl des Installationsknopfs geöffnet. Mit Escape oder „Im Browser fortfahren“ lässt sich der Hinweis schließen. Die Anleitung bleibt im Fußbereich unter „App & Offlinebetrieb“ erreichbar.
 
 Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versionswechsel hinweg je Browser und Website. Bei blockiertem dauerhaftem Speicher wird der Sitzungsspeicher versucht. Wenn beides gesperrt ist, entfällt der Hinweis. Das Löschen der Websitedaten setzt ihn zurück. Die installierte App, der direkte Aufruf von `#app`, eingebettete Ansichten, ein bereits offener Lehrdialog und die lokale HTML-Datei sind ausgenommen. Ein Browser kann nicht immer erkennen, ob auf demselben Gerät bereits eine separate App installiert wurde.
 
@@ -12,7 +12,7 @@ Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versions
 
 1. Im Safari-Teilenmenü „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, sofern angeboten.
 2. Das neue Symbol mit Netzverbindung öffnen. Auf „App & Offlinebetrieb“ gehen und „Offline bereit“ abwarten. Die Prüfung kontrolliert die Dateien im aktuell genutzten Speicher.
-3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Unter Kalium die Portion ändern. Unter Materia die Inselküche mit Mako öffnen und die Lupe benutzen. Den Flugmodus anschließend wieder beenden.
+3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Unter Kalium die Portion ändern. Unter Materia die eingebettete Illustration prüfen. Das Vitamin-B1-Beispiel ausprobieren. Den Flugmodus anschließend wieder beenden.
 
 Die App hält Eingaben im Arbeitsspeicher. Eine CSV muss vor einem Neustart bewusst exportiert werden. Externe Quellen, Foodie und Aktualisierungen erfordern Netz. Ein installiertes Symbol allein garantiert keine offline verfügbaren Dateien. Die App fragt im eigenständigen Modus beständigen Speicher an. Die Entscheidung liegt beim Browser, siehe [WebKit zum Speicherverhalten](https://webkit.org/blog/14403/updates-to-storage-policy/).
 

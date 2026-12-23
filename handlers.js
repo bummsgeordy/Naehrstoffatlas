@@ -3,8 +3,8 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.profileJump)jumpWithin(d.profileJump)
  if(active==='kalium-liste'||active==='phosphor-liste')renalAction(d)
- if('island' in d)islandAnswer(b)
  if('aaBack' in d)document.querySelector('[data-amino][aria-pressed="true"]').focus()
  if('amino' in d)selectAmino(b)
  if('aaGrade' in d){
@@ -92,6 +92,7 @@ document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
  if(['minPlan','minSex','minAge','minDrink','minGrams','minDose'].includes(k))updateMinerals()
  if(['renalUnit','renalGroup'].includes(k))updateRenal()
+ if(['vitFood','vitPortion','vitSex','vitAge','vitActivity','vitSmoking'].includes(k))refreshVitaminLesson()
  if(['naSlices','naFood'].includes(k))$('naOutput').innerHTML=breadReading(+choice('naSlices'),+choice('naFood'))
  if(['waterSex','waterAge','waterCount'].includes(k))$('waterOutput').innerHTML=waterReading(+choice('waterAge'),+choice('waterSex'),+choice('waterCount'))
  if(['kpSex','kpFood','kpGrams'].includes(k))updateKP()

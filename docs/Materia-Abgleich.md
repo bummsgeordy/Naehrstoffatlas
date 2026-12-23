@@ -2,6 +2,10 @@
 
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
+## Gegenprobe für Atlas 0.15.0
+
+Lokal mit Foodie 4b1c2b6 geprüft. Die gemeinsame Materia-Fassung bleibt unverändert. Im Atlas werden die Gesamtaktivität oder bei über fünf Trainingsstunden optional die zusätzlichen aktiven Wochenkalorien verwendet. Beim Umschalten bleibt die allgemeine Kalorienschätzung erhalten, solange der Sport bereits in der Aktivität enthalten ist. Die Proteinspanne wird nur bei passendem Profil angezeigt.
+
 ## Gegenprobe für Atlas 0.12.0
 
 [Foodie 4fa058c](https://github.com/bummsgeordy/Foodie/commit/4fa058c051b665ad1a2ed8dc36656eb1db449ccf) wurde lokal mit `node abgleich-foodie.cjs` erneut geprüft. Die gemeinsamen Dateien für Rechner, Lebensmittel und Manifest stimmen überein. Bestanden sind acht Grundprofile, 24 Sportfälle, zwei PAL-Gleichwerte, 97 Lebensmittel mit je 138 Komponenten, 679 Hauptfelder, 194 B2- und Folatportionen sowie 14 Lebensmittelprüfungen in den Ansichten und im CSV.
@@ -38,7 +42,7 @@ Eingaben bei 175 cm und 70 kg. Geschlecht über Gruppennamen vergleichen. Die be
 | 95 → 96 → leer → 40 Jahre | Atlas löscht das Ergebnis außerhalb seiner Grenzen. Foodie zeigt bei 96 Jahren ausdrücklich die bisherige Schätzung, bei leerer Angabe keinen alten Wert. Beide rechnen nach gültiger Eingabe erneut. |
 | Risikofall | Foodie verwirft den Tageswert. Der Atlas sperrt bei Nierenerkrankung und Sarkopenie das persönliche Proteinziel einschließlich Vergleich und CSV. |
 
-Acht Grundprofile, 24 Sportkombinationen und zwei weitere Vergleiche bei gleichem effektivem PAL. Rohwerte mit Toleranz unter 10⁻⁸, angezeigte kcal exakt. Die 87 kcal im Apfeltest sind Zufuhr, die oben genannten kcal geschätzter Verbrauch.
+Acht Grundprofile, 16 Sportfälle in beiden Formularen, acht direkte Prüfungen des Foodie-Zuschlags von 0,3 PAL mit Materia und zwei weitere Vergleiche bei gleichem effektivem PAL. Rohwerte mit Toleranz unter 10⁻⁸, angezeigte kcal exakt. Die 87 kcal im Apfeltest sind Zufuhr, die oben genannten kcal geschätzter Verbrauch.
 
 **Übrige Doppelpflege** · Der [Foodie-Randpfad](https://github.com/bummsgeordy/Foodie/blob/97beca4b2ebbbe74592a023e33f3612bfb974f42/erweiterung.js) verwendet dieselbe Ruheenergieformel, denselben PAL-Zuschlag und dieselbe Rundung wie [Materia](../materia/rechner.js). Der Unterschied liegt im Anwendungsbereich. Atlas 19–95 Jahre, 130–220 cm, 35–220 kg. Foodie 19–110 Jahre, 120–230 cm, 30–300 kg. Beim nächsten Versionswechsel den arithmetischen Teil auslagern und zwei ausdrücklich begrenzte Eingabeprüfungen vorschalten. Eine gemeinsame breite Freigabe würde Atlas-Sperren aufheben. Abnahmekriterien sind gleiche Rohwerte, erhaltene Hinweise und leere Ausgaben bei ungültigen oder gesperrten Angaben.
 

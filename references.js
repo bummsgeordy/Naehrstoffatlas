@@ -64,13 +64,13 @@ const refs=(i,cal=sum().t[3])=>tagged(i,cal,p)
 function scope(i){
  if(i===4&&p.kidney&&p.sarc)return 'Möglicher Zielkonflikt'
  if(unavailable())return 'Klinische Einordnung offen'
+ if(i===3&&trainingModel(p)?.open)return 'Gesamtverbrauch offen'
  if(p.diabetes){
   if([7,28,40].includes(i))return 'Diabetes-spezifisch'
   if(i===4)return 'Voraussetzungen offen'
   if([5,6].includes(i))return 'Individuelle Verteilung'
   return 'Allgemeiner Vergleich'
  }
- if(i===3&&trainingModel(p)?.open)return 'Gesamtverbrauch offen'
  if(i===4&&p.training===1&&normal())return 'Sport · über 5 Std./Woche'
  if(i===4&&proteinWeight(p))return 'Korrigiert · ≈ '+fmt(proteinWeight(p).adjusted,1)+' kg'
  if(i===4&&!normal())return 'Bezugsgewicht offen'

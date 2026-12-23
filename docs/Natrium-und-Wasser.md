@@ -1,6 +1,6 @@
 # Natrium und Wasser
 
-**Zur fachlichen Abnahme · 23. Dezember 2026 · Atlas 0.14.0**
+**Lehrfälle aus 0.14.0 abgenommen · 23. Dezember 2026 · Atlas 0.15.0**
 
 [Brotzeit](https://naehrstoffatlas.engert.me/#natrium) · [Trinkgläser](https://naehrstoffatlas.engert.me/#wasser) · [Rechenweg](../natrium-wasser.js) · [Quellenmatrix M10 und M11](Quellenmatrix.md)
 
@@ -17,7 +17,7 @@ Beide Beispiele arbeiten mit einem eigenen Profil. Sie verändern weder die erfa
 
 Für die Brotzeit nehme ich 60 g Roggenvollkornbrot (B121000) und je 30 g Belag pro Scheibe. Zwei Scheiben mit Gouda (M402600) liefern laut [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) zusammen etwa 1.050 mg Natrium. Als Salzäquivalent sind das rund 2,6 g. Die Angabe für Salz umfasst das gesamte Natrium, auch aus anderen Verbindungen. [EU 1169/2011, Anhang I Nr. 11](https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=de) verwendet den Faktor 2,5. Beide Angaben dürfen deshalb nicht addiert werden.
 
-**Bitte prüfen** · Ist beim Wechsel zwischen Gouda, Salami, Magerquark und Schmelzkäsezubereitung klar, dass der Balken eine Mahlzeit und die Linie das Präventionsziel für den ganzen Tag zeigen?
+Der Balken zeigt eine Mahlzeit. Die Linie ist auf den ganzen Tag bezogen.
 
 ## Wasser in Getränken und Speisen
 
@@ -34,4 +34,8 @@ Die [DGE-Alltagsorientierung von rund 1,5 Litern](https://www.dge.de/gesunde-ern
 
 Mit 40 Jahren ergeben sechs Gläser à 250 ml und geschätzte 860 ml im Essen zusammen 2.360 ml. In der persönlichen Analyse werden nur erfasste Quellen summiert. Eine reine Trinkangabe aus einer anderen App ist unvollständig. Bei [Hämodialyse](https://www.dgfn.eu/haemodialyse.html) ist die individuelle Vereinbarung unter Berücksichtigung der Restausscheidung maßgeblich.
 
-**Bitte prüfen** · Ist der geschätzte Anteil im Essen klar von den tatsächlich gewählten Gläsern getrennt? Der Abstand zu einem Richtwert ist keine berechnete Nachtrinkmenge.
+## Wasserhaushalt im Alltag
+
+Bei gesunden Erwachsenen regulieren [Durst und Nieren](https://www.gesundheitsinformation.de/fluessigkeitsmangel-dehydration.html) die Flüssigkeitsbilanz. [Das Institute of Medicine](https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk) beschreibt, dass Trinken nach Durst und zu den Mahlzeiten bei den meisten Gesunden ausreicht. Im Alltag ist das genaue Erreichen eines Tageswerts meist entbehrlich. Hitze, starkes Schwitzen und akute Verluste sind gesondert zu berücksichtigen.
+
+Bei [nachlassendem Durst im Alter](https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/) können feste Trinkgelegenheiten helfen. Bei [chronischer Nierenkrankheit](https://www.gesundheitsinformation.de/ernaehrung-und-bewegung-bei-einer-chronischen-nierenkrankheit.html) oder [fortgeschrittener Herzschwäche](https://www.gesundheitsinformation.de/herzschwaeche.html) kann eine individuelle Mengenvereinbarung erforderlich sein. Es gibt keine automatische Litergrenze aus dem Beispiel.

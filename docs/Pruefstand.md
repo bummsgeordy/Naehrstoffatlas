@@ -1,4 +1,4 @@
-# Prüfbuch · 0.14.0 · 23. Dezember 2026
+# Prüfbuch · 0.15.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -10,6 +10,14 @@
 - Am 23.12.2026 habe ich [Calcium und Magnesium](Calcium-und-Magnesium.md) einschließlich der Aussage zur Frakturprävention abgenommen. Die individuelle Planung bei Calcium ist farblich hervorgehoben.
 
 - Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
+
+- [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
+
+## Prüfung von 0.15.0
+
+- [Vitamin C und Vitamin B1](Vitamin-C-und-B1.md) zur Durchsicht. T-CB prüft beide Berechnungen. T-EINSTIEG prüft Hinweistexte, Begrüßung und Marken. T-SPORT deckt enthaltenes Training, getrennte Energie und klinische Ausnahmen ab. 164 Regel-IDs, 42 Testgruppen, 394 öffentliche Quellenschlüssel.
+- Der DOM-Test hat 195 Unterseiten und Sprungziele, den Fokus bei der Rückkehr zur Frage, Umschalten, Leeren, Sperren sowie Tabellen- und Dialogfunktionen geprüft. [Foodie-Abgleich](Materia-Abgleich.md) mit acht Grundprofilen, 16 Sportfällen und acht zusätzlichen Prüfungen des Foodie-Zuschlags im gemeinsamen Rechenkern.
+- Browser bei 320, 390 und 1.180 Pixeln sowie 740 Pixeln mit 200 % Schriftgröße geprüft. Bei den geprüften Ansichten kein horizontaler Überlauf. Installationshinweis nach Verlassen der Begrüßung, Tastatur, Schnellzugang zum Profil, Rückweg und App-Update geprüft. Kein Test auf einem physischen iPhone.
 
 ## Prüfung von 0.14.0
 

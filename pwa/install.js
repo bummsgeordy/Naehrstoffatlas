@@ -125,7 +125,9 @@ function setupOffline(){
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;buttons()})
  window.addEventListener('appinstalled',()=>{installed=true;offer=null;dismiss();buttons();feedback('Die App wurde installiert.')})
  if(!sw){offlineInfo();return}
- invite()
+ // Die Begrüßung bleibt beim Erstbesuch frei. Erst nach dem ersten Schritt einladen.
+ if(active==='start')window.addEventListener('hashchange',invite,{once:true})
+ else invite()
  sw.addEventListener('controllerchange',()=>{
   if(refresh)return location.reload()
   if(previous&&previous!==sw.controller){versionChanged=true;updateNotice()}

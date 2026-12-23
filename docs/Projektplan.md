@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**23. Dezember 2026 · [Atlas 0.14.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium und Phosphor sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**23. Dezember 2026 · [Atlas 0.15.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,7 +9,7 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
-| Wie gut ist das begründet? | [Siebzehn Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
+| Wie gut ist das begründet? | [Neunzehn Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, geprüfte Importe und Wiederöffnen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
 | Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Häufigkeiten pro Woche, Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
@@ -64,9 +64,9 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## Roadmap ab 0.14.0
+## Roadmap ab 0.15.0
 
-**Nächster fachlicher Schritt ist die Abnahme von [Natrium und Wasser](Natrium-und-Wasser.md).** Bitte dabei die unterschiedlichen Bedeutungen der beiden Angaben zu 2.000 mg Natrium und den geschätzten Wasseranteil im Essen prüfen. Die Lehrfälle zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sind abgenommen. Die ergänzenden nephrologischen Hinweise und Portionsbeispiele liegen zur Durchsicht vor.
+**Nächster fachlicher Schritt ist die Abnahme von [Vitamin C und Vitamin B1](Vitamin-C-und-B1.md).** Bitte die Sonderwerte für Rauchende und den Unterschied zwischen Energiebedarf und protokollierter Energie prüfen. Die bisherigen Beispiele für Natrium und Wasser sind abgenommen.
 
 **Nächster technischer Schritt ist das lokale Wiederöffnen.** Wer eine Woche erfasst hat, verliert beim Neuladen den bearbeitbaren Stand. Die installierbare App hält die Webdateien offline bereit. Die heutige CSV enthält Ergebnisse. Für den Wiedereinstieg brauchen wir eine bewusst gespeicherte lokale Datei mit den zugrunde liegenden Eingaben und einem überprüfbaren Datenstand.
 
@@ -82,7 +82,7 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizinische Grenzen** | [Bezugsgewicht](Protein-bei-Adipositas.md) mit und ohne Ausschluss prüfen. Ergänzungen zu [Jod](Jod.md), [Folsäure und B2/IOM](Folat-und-B2.md) gesondert beurteilen. Fälle 6, 21, 27 und 28. | Für jede Regel sind Population, Stichtag, Quelle, Grad oder fehlender Originalgrad und verantwortliche Prüfung dokumentiert. Bei Konflikten bleibt die Warnung in beiden Ansichten, beim Quellenwechsel, in der Vorschau und im Export sichtbar. |
 | **P0 · Mobil und Datenschutz** | [App auf einem echten iPhone](PWA.md) über das Symbol starten, offline neu öffnen, wieder online aktualisieren. Den Kontaktweg in Mail mit einem fiktiven Text bis zur Vorschau prüfen. Fall 9. | Offline bleiben Suche und Analyse nutzbar. Es gibt keine Übertragung von Profil oder Mahlzeiten. Im Entwurf erscheinen nur Empfänger, Betreff und eingegebene Frage. Das Update warnt vor Verlust flüchtiger Eingaben. |
-| **P1 · Natrium und Wasser** | [Brotzeit und Trinkgläser](Natrium-und-Wasser.md) prüfen. | Mahlzeit und Tagesbezug, Getränke und Wasser in Speisen bleiben unterscheidbar. Keine pauschale Trinkmenge bei Dialyse. |
+| **P1 · Vitamin C und Vitamin B1** | [Obst, Gemüse, Getreide und Aktivität](Vitamin-C-und-B1.md) prüfen. | Die Portion beeinflusst nur die Zufuhr. Fehlende Trainingsenergie bleibt erkennbar. |
 | **P1 · Eigenes Protokoll** | Lokale Datei mit Version, Tagen, Mahlzeiten, Einheiten, BLS-Codes, eigenen Produktwerten und manuellen Lücken. Keine automatische Speicherung. Fälle 8, 9 und 16. | Nach Export, neuem Tab und Wiederöffnen stimmen Werte, Datenlücken und Quellen. Bei ungültiger oder neuerer Datei bleibt der aktuelle Stand erhalten. Erst danach Fddb, MyFitnessPal und YAZIO mit anonymisierten Formatmustern erproben. |
 | **P2 · Wochenplanung** | Modellanteile sichtbar trennen und Häufigkeiten pro Wochentag wählen. Fälle 11, 12 und 22. | Eine Änderung von drei auf fünf Tage ergibt genau zwei zusätzliche Portionen. Zurücknehmen stellt den früheren Stand vollständig her. |
 | **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Unterschiedliche Schwellen, unsichere Zufuhr und echte Konflikte getrennt erklären. Fälle 13, 25 und 27. | Ein Zielwechsel verändert die Zufuhr nicht. Bei 30 und zwei Mindestwerten von 25 und 35 werden die Aussagen getrennt. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
@@ -92,5 +92,5 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 
 - **Materia und Foodie** · Die gemeinsame Basis ist [erneut geprüft](Materia-Abgleich.md). Beim nächsten Versionswechsel FOL und RIBF im Foodie-Auszug prüfen. Die Gewichtsannahme bleibt vorerst im Atlas. Gemeinsame Faktoren werden in Materia gepflegt.
 - **Quellen** · Die 43 offenen Salzbeiträge, den DDG-Volltext 2026 gegenüber 2025 und den Stand der Originalgrade verfolgen. Keine feste Quote für „bewertete“ Fragen anstreben. Unter den 225 Fragen sind auch sachlich unpassende Fragestellungen. Änderungen benötigen einen belegten Grund.
-- **Weitere Beispiele** · Nach Natrium und Wasser folgen weitere Vitamine, Spurenelemente und Fettsäuren nach [Prüfreihenfolge](Vergleich.md).
+- **Weitere Beispiele** · Nach Vitamin C und Vitamin B1 folgen weitere Vitamine, Spurenelemente und Fettsäuren nach [Prüfreihenfolge](Vergleich.md).
 - **Zielgruppen** · Für gesunde Erwachsene zuerst die Grundlagen vervollständigen. Dann pflanzliche Ernährung, Sport und Gewichtsreduktion vertiefen. Klinische Konstellationen benötigen eigene Regeln. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen bleiben gesonderte Aufgaben.

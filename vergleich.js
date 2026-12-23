@@ -1,6 +1,6 @@
 // Fachliche Einordnung und Darstellung. Die Berechnung bleibt in Materia.
 function authorApplies(){
- return suitable()&&p.age<65&&refs(4,0).some(o=>o.k==='protein')
+ return !highTraining(p)&&suitable()&&p.age<65&&refs(4,0).some(o=>o.k==='protein')
 }
 const proteinOpinion='Für mich sind die aus Stickstoffbilanzen abgeleiteten 0,8 g/kg täglich eher ein Mindestmaß. Ein Optimum ist damit nicht belegt. Gesunden, normalgewichtigen Erwachsenen von 19 bis 64 Jahren empfehle ich als Orientierung 1,2 g/kg täglich, den unteren Rand der US-Ernährungsleitlinie.'
 function proteinVoice(example=false){
@@ -129,7 +129,7 @@ function comparisonRead(id,sex,show=true){
  <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">${show?'Auf DGE/ÖGE und EFSA reduzieren':'Alle sechs Referenzwerke zeigen'}</button>
  <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
  <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p class="small">${iomGuide()}</p><p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
- ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='calcium'?mineralLink(10):id==='magnesium'?mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):id==='sodium'||id==='sodiumPrevent'?fluidLink(40):id==='water'?fluidLink(59):''}
+ ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='calcium'?mineralLink(10):id==='magnesium'?mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):id==='sodium'||id==='sodiumPrevent'?fluidLink(40):id==='water'?fluidLink(59):id==='vitc'?vitaminLink(38):id==='b1'?vitaminLink(46):''}
  ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
  ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
 }

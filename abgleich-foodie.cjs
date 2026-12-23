@@ -64,9 +64,23 @@ try{
    assert.equal(A.Materia.normalized(A.profile()).referenceGroup,group)
    for(const training of [0,2,1]){
     setF('Training',training)
-    setA('training',training)
+    setA('training',training===1)
+    if(training===1){
+     assert.equal(shownA(),left.kcal)
+     assert.deepEqual(Array.from(A.refs(4)[0].x),[84,140])
+     setA('splitSport',true)
+    }
     const right=F.dailyEnergy({...profile,sex,activity,training})
     const atlasDay=A.trainingModel(A.profile())
+    if(training===2){
+     // Der DGE-Zuschlag ist ein eigenes Foodie-Beispiel. Nur die gemeinsame Materia-Funktion gegenprüfen.
+     const calc=A.Materia.calculate({...A.Materia.normalized(A.profile()),activityIncludesTraining:false,training:'example'})
+     near(calc.raw,right.raw)
+     near(right.raw,left.raw+.3*left.rest)
+     assert.equal(calc.kcal,shownF())
+     assert.equal(shownA(),left.kcal)
+     continue
+    }
     near(atlasDay.raw,right.raw)
     assert.equal(shownA(),shownF())
     assert.equal(atlasDay.open,training===1)
@@ -77,9 +91,8 @@ try{
      setA('netWeek','')
     }
     near(left.rest,right.rest)
-    near(right.raw,left.raw+(training===2?.3*left.rest:0))
     assert.equal(shownF(),right.kcal)
-    if(training!==2)assert.equal(left.raw,right.raw)
+    assert.equal(left.raw,right.raw)
     assert.equal(output(f,'fxProtein').includes('Alltag ohne Training'),training===1)
    }
   }
@@ -164,5 +177,5 @@ try{
   assert.equal(total([salt,[code,0]],'s'),total([salt],'s'))
  }
  assert.deepEqual(errors,[])
- console.log('OK · zwei Formularmodule, 8 Grundprofile, 24 Sportfälle, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 679 Hauptfelder, 194 B2-/Folatportionen, 14 Lebensmittelprüfungen in beiden Ansichten und CSV.')
+ console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Sportfälle und 8 Materia-Vergleiche mit dem Foodie-Zuschlag, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 679 Hauptfelder, 194 B2-/Folatportionen, 14 Lebensmittelprüfungen in beiden Ansichten und CSV.')
 }finally{a.close();f.close()}

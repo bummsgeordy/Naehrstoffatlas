@@ -1,7 +1,7 @@
 function nutrient(i,s,base){
  const v=s.t[i],before=base.t[i],miss=s.gaps[i].size,prevMiss=base.gaps[i].size,band=[5,6].includes(i),selection=compareSet(i,s,base)
  const all=refs(i,s.t[3]),expandedRefs=moreOpen(i),extras=comparisonExtras(i,all)
- const extrasCount=extras.length+all.filter((o,n)=>n&&['W','N'].includes(o.a)&&!hiddenSources.has(o.a)).length
+ const extrasCount=extras.length+all.filter((o,n)=>n&&!visibleReference(o,n,false)&&!hiddenSources.has(o.a)).length
  const personal=preference(i)
  const referenceList=arr=>[...arr.filter(o=>o.t!=='ul'&&o.t!=='context'),...(expandedRefs?extras.filter(o=>!o.noMark):[]),...(personal?[personal]:[])]
  const rs=referenceList(selection.now),oldrefs=referenceList(selection.was),r=selection.now.find(hasMark)
@@ -42,7 +42,7 @@ function nutrient(i,s,base){
  ${i===28&&(miss||sim&&prevMiss)?'<p class="small">Der BLS berechnet Salz aus Natrium. Wenn für Natrium keine Menge vorliegt, bleibt auch der Salzbeitrag offen.</p>':''}
  <div class="detailLinks">
  ${i===4&&modelEligible(p)?jump(...weightRoute):''}
- ${i===4?jump('protein','Protein im Nährstoffatlas · Grundlagen'):[10,11].includes(i)?mineralLink(i):[30,53].includes(i)?kpLink(i)+renalLink(i):[40,59].includes(i)?fluidLink(i):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
+ ${i===4?jump('protein','Protein im Nährstoffatlas · Grundlagen'):[10,11].includes(i)?mineralLink(i):[30,53].includes(i)?kpLink(i)+renalLink(i):[38,46].includes(i)?vitaminLink(i):[40,59].includes(i)?fluidLink(i):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
  ${i===29?jump(...folPregnancyRoute):i===37?iodineLink()+jump(...iodinePregnancyRoute):i===39?zincLink():i===54?seleniumLink():''}
  ${expert&&[4,5,6,40].includes(i)?jump(...usRoute):''}
  ${priority.includes(i)?`<button class="none" data-lesson="${i}">Beispiel ausprobieren</button>`:''}

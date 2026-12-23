@@ -977,7 +977,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,17)
+   assert.equal(lessonLinks().length,19)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1114,8 +1114,9 @@
    assert.deepEqual(csvRows(),saved)
  })
  check('T-SPORT',()=>{
-   for(const [training,netWeek,kcal] of [[0,2100,1980],[3,2100,1980],[2,2100,2400],[1,null,null],[1,0,null],[1,-10,null],[1,1.5,null],[1,2100,2280]]){
-    p={...defaults(),training,netWeek}
+   assert.doesNotMatch(trainingProfile(),/4–5 ×|Bis 5 Std|Sport bereits enthalten/)
+   for(const [training,splitSport,netWeek,kcal] of [[0,false,2100,1980],[0,true,2100,1980],[1,false,null,1980],[1,false,2100,1980],[1,true,null,null],[1,true,0,null],[1,true,-10,null],[1,true,1.5,null],[1,true,2100,2280]]){
+    p={...defaults(),training,splitSport,netWeek}
     assert.equal(trainingModel(p).kcal,kcal)
     assert.equal(ref(3),kcal)
     assert.deepEqual(ref(4),training===1?[84,140]:56)
@@ -1124,9 +1125,19 @@
      assert.match(why(3),/Gesamtverbrauch offen/)
      assert.ok(!refs(46).some(o=>o.a==='E'))
     }else close(refs(46).find(o=>o.a==='E').x,kcal*.004184*.1)
-    if([1,2].includes(training))assert.deepEqual(comparisonExtras(3,refs(3)),[])
+    if(training&&splitSport)assert.deepEqual(comparisonExtras(3,refs(3)),[])
     for(const i of [3,4,6,46,47])assert.doesNotMatch(nutrient(i,sum(),sum())+refstr(i),/undefined|NaN|Infinity/)
    }
+   p={...defaults(),training:1,age:66}
+   assert.equal(preference(4),null)
+   const open=allSources
+   allSources=false
+   moreRows.clear()
+   const count=comparisonExtras(4,refs(4)).length+1
+   assert.ok(nutrient(4,sum(),sum()).includes('Weitere Empfehlungen ('+count+')'))
+   moreRows.add(4)
+   assert.ok(compareSet(4,sum(),sum()).now.some(o=>o.k==='protein'))
+   moreRows.clear();allSources=open
    for(const opts of [{stage:1},{diabetes:1},{absorb:true},{kidney:true},{sarc:true},{kg:100},{age:17}]){
     p={...defaults(),training:1,...opts}
     assert.ok(!refs(4).some(o=>o.k==='sport'))
@@ -1190,7 +1201,7 @@
    assert.match(pages.protein(),/Robinson.*Krenitsky/s)
    assert.match(sources(),/href="#protein-bezugsgewicht"/)
    const target=refs(4)[0].x
-   p.training=1;p.netWeek=1400
+   p.training=1;p.splitSport=true;p.netWeek=1400
    close(refs(4)[0].x,target)
    assert.ok(energy()>calories)
    sim={from:38147,to:38147,g:80}
@@ -1476,13 +1487,44 @@
    assert.match(sodiumPage(),/2,5 g Salz.*KDIGO.*2C.*Einschränkung meist ungeeignet/s)
    assert.equal(JSON.stringify(entries()),before)
  })
- check('T-INSEL',()=>{
-   assert.match(materiaProfile(),/href="#mako".*Inselküche.*Mako/s)
-   assert.ok(sitemap().includes('#mako'))
-   assert.equal((pages.mako().match(/data-island=/g)||[]).length,3)
-   assert.match(pages.mako(),/href="#materia".*Benutze Lupe mit Erbse/s)
-   assert.match(islandReplies[1][1],/Spur.*Keine Angabe/)
-   assert.doesNotMatch(pages.mako()+materiaProfile(),/%%|<img[^>]*src="http/)
+ check('T-EINSTIEG',()=>{
+   assert.match(start(),/Makronährstoffe.*Mikronährstoffe.*Ernährung erfassen.*Zur Analyse.*Foodie.*Materia/s)
+   assert.match(profile(),/Magenverkleinerung, Magenbypass-Operation oder Aufnahmestörung des Darms/)
+   assert.ok(!pages.mako)
+   assert.doesNotMatch(sitemap()+sources()+materiaProfile(),/href="#mako"|data-island|%%|<img[^>]*src="http/)
+   assert.equal(pageGuide('start',''),'')
+   for(const key of Object.keys(pages).filter(k=>k!=='start')){
+    assert.ok(Object.hasOwn(guidance,key),key)
+    assert.match(pageGuide(key,key),/guideLine/)
+   }
+   assert.match(waterPage(),/Durst und Nieren.*genaue Literzahl.*höheren Alter.*Nierenschwäche.*Herzschwäche/s)
+ })
+ check('T-CB',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const i of [38,46]){
+    const link=i===38?'#vitamin-c':'#vitamin-b1'
+    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true)])assert.ok(html.includes(link),link)
+    for(const [j,[code]] of vitaminFoods[i].entries())for(const g of (i===38?[50,100,150]:[30,60,120])){
+     const amount=vitaminExample(i,j,g,0,40,0,0)
+     close(amount.value,catalog.component(code,i===38?'VITC':'THIA').value*g/100)
+     assert.doesNotMatch(vitaminReading(i,j,g,0,40,0,0),/undefined|NaN|Infinity/)
+    }
+    for(const key of tagged(i,0,defaults()).map(o=>o.k))assert.ok(findings[key])
+    for(const opts of [{stage:1},{absorb:1},{kidney:1},{sarc:1}])assert.equal(tagged(i,0,{...defaults(),...opts}).length,0)
+   }
+   for(const sex of [0,1]){
+    for(const smoking of [0,1]){
+     const v=vitaminExample(38,0,100,sex,40,0,smoking)
+     assert.equal(v.target,[[95,110],[135,155]][smoking][sex])
+     assert.equal(v.efsa,smoking?null:v.target)
+    }
+    for(const age of [19,24,25,40,50,51,64,65,95])for(const activity of [0,1,2,3]){
+     const v=vitaminExample(46,0,60,sex,age,activity,false)
+     assert.equal(v.target,!sex?1:age<25?1.3:age<65?1.2:1.1)
+     close(v.efsa,.1*.004184*Materia.calc({...defaults(),sex,age,activity}).kcal)
+    }
+   }
+   assert.equal(JSON.stringify([p,entries()]),before)
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())

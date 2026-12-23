@@ -58,13 +58,16 @@ function isRelevant(i,o,main,states){
  if(i===4&&states.some(s=>!s.gaps[i].size&&s.t[i]>Math.min(main.x,o.x)+.05&&s.t[i]<Math.max(main.x,o.x)-.05))return 'Die Zufuhr liegt zwischen beiden Planungswerten. Daraus folgt keine Mangeldiagnose.'
  return ''
 }
+function visibleReference(o,j,expanded){
+ return !j||o.t==='ul'||(!hiddenSources.has(o.a)&&(expanded||['E','G','A','B'].includes(o.a)))
+}
 function compareSet(i,s,b){
  const pickFor=u=>refs(i,u.t[3])
  const now=pickFor(s),was=pickFor(b)
  let reasons={}
  const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.k]=isRelevant(i,o,rs[0],[s,b])||reasons[o.k]||''})
  test(was);test(now)
- const keep=(o,j)=>!j||o.t==='ul'||(!hiddenSources.has(o.a)&&(moreOpen(i)||o.a==='E'||['G','A','B'].includes(o.a)))
+ const keep=(o,j)=>visibleReference(o,j,moreOpen(i))
  return {now:now.filter(keep),was:was.filter(keep),reasons}
 }
 const currentTotals=()=>sim?sum(altered(),1):sum()

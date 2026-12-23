@@ -1,23 +1,22 @@
 # Protein, Sport und unterschiedliche Bezugsgewichte
 
-23. Dezember 2026 · Atlas 0.11.0 · [Proteinseite](https://naehrstoffatlas.engert.me/#protein) · [Rechner](https://naehrstoffatlas.engert.me/#erfassen) · Inhalte aus 0.10.0 übernommen
+23. Dezember 2026 · Atlas 0.15.0 · [Proteinseite](https://naehrstoffatlas.engert.me/#protein) · [Rechner](https://naehrstoffatlas.engert.me/#erfassen) · Inhalte aus 0.10.0 übernommen
 
 Das [Atlas-Modell ab BMI 30](Protein-bei-Adipositas.md) benutzt ein korrigiertes Gewicht. Die Sportspanne und der persönliche Marker gelten dort nicht.
 
 ## Alltag und Sport
 
-Die Voreinstellung berücksichtigt Sport bereits in der Aktivitätsangabe. Bei getrennter Angabe liefert die gemeinsame Materia-Funktion den Verbrauch für den Alltag und das gewählte Trainingsmodell. Alle Ergebnisse sind Schätzungen. Bei der Analyse bleiben Energieverbrauch und Energiezufuhr getrennt.
+Die Voreinstellung berücksichtigt Beruf, Freizeit und Sport im gewählten Aktivitätsfaktor (PAL). Der Rechner zeigt dieselbe Proteinreferenz wie die Analyse. Eine einzige Frage klärt den Trainingsumfang.
 
-| Auswahl | Geschätzter Energieverbrauch | Protein bei gesunden Erwachsenen mit geeignetem Gewicht |
+| Auswahl | Energie | Protein bei gesunden normalgewichtigen Erwachsenen |
 |---|---|---|
-| Sport bereits enthalten | Gesamtaktivität ohne weiteren Zuschlag | Allgemeine altersabhängige Referenzen |
-| Bis 5 Stunden ohne Zuschlag | Alltagsaktivität | Allgemeine Referenzen |
-| 4–5 Mal je 30–60 Minuten | Alltagsaktivität und einmalig 0,3 PAL nach dem [Beispiel der DGE](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) | Allgemeine Referenzen |
-| Über 5 Stunden wöchentlich | Ohne weitere Angabe ist nur der Alltag schätzbar. Optional aktive Trainingsenergie pro Woche geteilt durch sieben zum ungerundeten Alltagswert addieren. | [DGE-Position](https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf) mit 1,2–2,0 g/kg täglich, abhängig von Training und Ziel |
+| Bis einschließlich fünf Stunden | Gesamtaktivität | Altersabhängiger Referenzwert |
+| Über fünf Stunden | Gesamtaktivität inklusive Training | [DGE, abhängig von Training und Ziel](https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/) · 1,2–2,0 g/kg täglich |
+| Über fünf Stunden, Energie getrennt | Alltag ohne Training plus zusätzliche aktive Wochenenergie geteilt durch sieben | Derselbe Sportbereich |
 
-Die optionale Wochenenergie ist eine Rechenhilfe des Atlas. Sie setzt einen zusätzlichen Nettoverbrauch voraus. Die Auswahl der Stunden allein erlaubt keine Schätzung der Trainingskalorien. Keine zweite PAL-Zugabe. Abgerundet oder aufgerundet wird erst das Ergebnis auf 10 kcal. Bei fehlender Gesamtenergie bleiben davon abhängige Vergleiche offen. Ernährungsanteile beziehen sich weiter auf die erfasste Nahrungsenergie.
+Eine höhere Stundenzahl allein erlaubt keine Kalorienschätzung. Bleibt die getrennt angeforderte Wochenenergie leer oder ungültig, zeige ich nur den Alltagsverbrauch. Die Gesamtenergie sowie energieabhängige EFSA-Vergleiche für B1 und Niacin bleiben offen. Ausschalten der Option leert die Wochenenergie. Der separate Zuschlag ist eine Rechenhilfe des Atlas. Das [DGE-Beispiel mit +0,3 PAL](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) für 4–5 Einheiten à 30–60 Minuten wird im Atlas nicht zusätzlich angeboten.
 
-Beispiel mit 40 Jahren, weiblicher Referenzgruppe, 70 kg, 175 cm und PAL 1,4. Im Alltag ca. 1.980 kcal, mit dem DGE-Beispiel ca. 2.400 kcal. Bei über fünf Stunden und 2.100 aktiven kcal pro Woche ca. 2.280 kcal und 84–140 g Protein täglich. Die sportbezogene Spanne wird nur bei gültiger allgemeiner Proteinregel ergänzt. Die Basissperren gelten auch für Vergleich, Simulation und Export.
+Bei 40 Jahren, weiblicher Referenzgruppe, 70 kg, 175 cm und PAL 1,4 ergibt sich ein Tageswert von etwa 1.980 kcal. Der Proteinvergleich wechselt von 56 g auf 84–140 g, wenn die Trainingsschwelle überschritten ist. Bei PAL 1,4 ohne Training und zusätzlich 2.100 aktiven kcal pro Woche ergeben sich rund 2.280 kcal. Erst die Summe wird auf 10 kcal gerundet.
 
 ## Klinische Einordnung
 

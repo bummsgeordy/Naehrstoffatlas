@@ -1,0 +1,124 @@
+/* Orientierung und Einstieg */
+.welcome{padding-block:clamp(1rem,2.4vw,2rem);line-height:1.45}
+.welcome p,.welcome dd{margin:.32rem 0 0;max-width:none;line-height:1.45}
+.welcome h1,.welcome h2,.welcome h3{margin:0}
+.greeting{display:grid;grid-template-columns:1fr minmax(12rem,30%);column-gap:3%;align-items:center}
+.greeting>img{grid-area:1/2/3/3;width:100%;height:auto;max-height:15rem;object-fit:contain}
+.welcomeText p{font-size:clamp(1.02rem,1.56vw,1.28rem);margin:.55rem 0 0}
+.primer,.firstSteps ol,.pairIntro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.primer{margin:1rem 0 0;font-size:.96rem}
+.primer dt{font-weight:680;color:var(--dark)}
+.primer dd{margin-top:.12rem}
+.firstSteps,.together,.learnMore{margin-top:clamp(1.2rem,2.6vw,2.3rem)}
+.welcome h2{font-size:clamp(1.34rem,2.15vw,1.7rem)}
+.firstSteps ol{list-style:none;padding:0;margin:.73rem 0 0;gap:1rem}
+.firstSteps li{padding:.75rem 1rem .85rem;border-top:3px solid var(--green);background:#eff7f3;border-radius:.2rem .2rem .6rem .6rem}
+.firstSteps li+li{background:#eff5fa;border-color:var(--blue)}
+.firstSteps a,.pairIntro h3,.sharedLine{display:flex;align-items:center;gap:.56rem}
+.firstSteps a{font-size:1.13rem;line-height:1.24;font-weight:650;min-height:2.35rem;text-decoration:none}
+.firstSteps a:hover{text-decoration:underline}
+.firstSteps li+li a{color:var(--navy)}
+.firstSteps a span{display:grid;place-items:center;flex:none;width:1.8rem;aspect-ratio:1;border-radius:50%;background:var(--green);color:white;font-size:1rem}
+.firstSteps li+li a span{background:var(--blue)}
+.firstSteps svg{margin-left:auto;flex:none;width:1.2rem}
+.firstSteps p,.pairIntro p{font-size:1rem}
+.together{border:1px solid #bdd5ca;border-radius:.8rem;padding:1.15rem 1.35rem}
+.pairIntro{margin:.86rem 0;gap:2rem}
+.pairIntro>div+div{padding-left:1.35rem;border-left:1px solid #c2d7cf}
+.pairIntro h3{font-size:1.24rem;color:var(--navy)}
+.pairIntro h3 .ico{width:2rem;height:2rem}
+.pairIntro>div+div h3{color:var(--dark)}
+.pairIntro p{margin-bottom:.35rem}
+.welcome .detailLinks{display:flex;flex-flow:row wrap;gap:.22rem 1rem;border:0;margin:0;padding:0}
+.welcome .learnMore .detailLinks{margin-top:.4rem}
+.welcome :is(.pairIntro,.detailLinks) a{font-size:.95rem;font-weight:570}
+.sharedLine{font-size:.93rem;color:#355853;border-top:1px solid var(--line);padding-top:.68rem}
+.guideLine{display:flex;align-items:center;gap:.48rem;color:#26564a;background:#edf6f1;border-left:3px solid #519275;border-radius:0 .4rem .4rem 0;font-size:.9rem;line-height:1.32;padding:.42rem .68rem;margin:.5rem 0;grid-column:1/-1;overflow-wrap:anywhere}
+#page [data-profile-jump]{display:none}
+.profileNav{display:flex;flex-flow:row wrap;gap:.05rem .85rem;justify-content:space-between}
+.lifeStage .topicLinks{margin-block:.45rem;gap:.15rem .6rem}
+@media(max-width:1060px){
+ #page [data-profile-jump]{display:inline-flex;align-items:center;font-size:.92rem;min-height:1.95rem;color:var(--dark)}
+}
+.guideLine .ico{flex:none;width:1.14rem;height:1.14rem}
+#page>.guideLine{width:min(87%,74rem);margin:.75rem auto 0}
+#page:has(>.read)>.guideLine{width:min(87%,53rem)}
+#page>.guideLine+.article,#page>.guideLine+.atlasMap,#page>.guideLine+.overview,#page>.guideLine+.wrap>.headline{padding-top:.85rem;margin-top:0}
+#sportBlock .check{margin:.35rem 0;line-height:1.35}
+#sportOptions:not([hidden]){border-left:3px solid #58a089;padding-left:.6rem}
+.training [hidden],#sportBlock[hidden]{display:none}
+#sportBlock #sportHelp{line-height:1.35;margin:.33rem 0 0}
+#calc .materia-note p{margin-top:.3rem}
+#calc .materia-output b{overflow-wrap:anywhere}
+@media(max-width:1060px){
+ #page>.guideLine,#page:has(>.read)>.guideLine{width:min(90%,53rem)}
+ .greeting{grid-template-columns:1fr 24%}
+ .greeting>img{grid-area:1/2}
+ .primer{grid-column:1/-1;margin-top:.7rem}
+}
+@media(max-width:740px){
+ .welcome{width:93%;padding-block:.8rem}
+ .welcomeText p,.welcome p,.welcome dd{line-height:1.36}
+ .welcomeText p{font-size:1rem;margin-top:.32rem}
+ .welcome h1{font-size:clamp(1.54rem,6.6vw,2rem);text-wrap:initial}
+ .greeting{display:block}
+ .greeting>img{display:none}
+ .primer,.firstSteps ol,.pairIntro{grid-template-columns:minmax(0,1fr);gap:.45rem}
+ .primer{margin-top:.52rem;font-size:.935rem;line-height:1.28}
+ .primer dd{margin-top:0}
+ .firstSteps,.together,.learnMore{margin-top:1rem}
+ .firstSteps ol{margin-top:.48rem}
+ .firstSteps a{font-size:1.04rem;gap:.41rem}
+ .firstSteps a span{width:1.55rem;font-size:.91rem}
+ .firstSteps li{padding:.26rem .65rem .55rem}
+ .firstSteps p,.pairIntro p{font-size:.95rem;margin-top:.12rem}
+ .pairIntro{margin-block:.52rem}
+ .pairIntro>div+div{padding:.45rem 0 0;border-left:0;border-top:1px solid var(--line)}
+ .together{padding:.68rem}
+ .pairIntro h3{font-size:1.06rem}
+ .pairIntro h3 img,.pairIntro h3 .ico{width:1.65rem;height:1.65rem}
+ .sharedLine{font-size:.86rem;padding-top:.45rem}
+ .guideLine,#page>.guideLine,#page:has(>.read)>.guideLine{margin:.32rem auto;padding:.28rem .42rem;gap:.3rem;font-size:.84rem;line-height:1.26}
+ #page>.guideLine,#page:has(>.read)>.guideLine{width:94%}
+ #page>.guideLine+.article,#page>.guideLine+.atlasMap,#page>.guideLine+.overview,#page>.guideLine+.wrap>.headline{padding-top:.18rem}
+ #page .article,#page .read{width:93%;line-height:1.44}
+ #page .article h1,#page .headline h1,#page .atlasMap h1{font-size:1.56rem;line-height:1.14;margin:0 0 .28rem}
+ #page .article h2,#page .atlasMap h2{font-size:1.25rem;margin:.83rem 0 .3rem}
+ #page .article h3{margin:.6rem 0 .2rem;line-height:1.25}
+ #page .article p,#page .profile p{margin:.32rem 0;line-height:1.4}
+ #page .article :is(.chart,.clinicalNote,.hint,.info){margin-block:.54rem;padding:.65rem}
+ #page .article :is(.chart,.clinicalNote,.info,.directory)>:first-child{margin-top:0}
+ #page :is(.article,.profile) .detailLinks{padding-block:.25rem;gap:.18rem .76rem;margin-block:.38rem}
+ #page .article :is(.faqArea,.proseBlock,.directory,.topicGroup,.section,.gap){margin-block:.65rem;padding-block:.3rem}
+ #page :is(.topicLinks,.shortcuts){gap:.25rem;margin-block:.38rem}
+ #page .article .faqTrail{margin:.1rem 0 .34rem}
+ #page .article .choices,#page .profile .health .choices{margin-block:.48rem}
+ #page .choices>div{gap:.26rem}
+ #page .choices legend{padding-bottom:.22rem}
+ #page .choices label span{padding:.33rem .51rem;min-height:2.23rem;line-height:1.24}
+ #page .renalTools .choices label span{padding:.23rem .4rem;min-height:2rem}
+ #page .profile .materia-inputs{gap:.48rem}
+ #page .profile .health{padding-block:.6rem}
+ #page .profile .top,#page .training,#page .profile .result{margin-block:.62rem}
+ #page .profile .check{min-height:1.85rem;margin-block:.21rem;line-height:1.35}
+ #page .headline{padding-bottom:.55rem}
+ #page .headline .context{margin-top:.22rem}
+ #page :is(.entryTabs,.entryOptions,.mealblock){margin-bottom:.5rem;gap:.3rem}
+ #page .mealblock{margin-top:.52rem}
+ #page .cols{gap:.75rem}
+ #page .overview .headline{padding-bottom:.26rem}
+ #page .overview .headline h1{font-size:1.26rem;margin:0}
+ #page .profileNav .context{font-size:.87rem}
+ #page #meal h2,#page #dayProfile h2{font-size:1.24rem;margin:.1rem 0 .36rem}
+ #page .entryTabs .pill{min-height:2.22rem;padding:.27rem .5rem;font-size:.89rem}
+ #page .entryOptions+.small{margin-block:.3rem}
+ #page #meal .spread.top{margin-top:.5rem}
+ #page .profile #activity label{flex:1 1 43%}
+ #page .profile #activity label>span{height:100%}
+ #page .overview .rowbody p{margin-block:.26rem;line-height:1.38}
+}
+@media(max-width:365px){
+ .firstSteps a{flex-wrap:wrap}
+ .firstSteps svg{display:none}
+ .firstSteps a,.welcome h1,.pairIntro h3{overflow-wrap:anywhere}
+}

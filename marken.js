@@ -5,7 +5,7 @@ const moreOpen=i=>allSources!==moreRows.has(i)
 function comparisonExtras(i,rs){
  if(!rs.length||unavailable()||!valid()||rs[0].t==='adjusted')return []
  if(!wider[i]&&!rs.some(o=>o.a==='D'))return []
- if(i===3&&[1,2].includes(p.training))return []
+ if(i===3&&separateEnergy(p))return []
  const id=atlasRows[i]
  // Für die neue Projektion sind die zusätzlichen Länder nur im belegten 40-Jahre-Beispiel zulässig.
  const cells=wider[i]?p.age===40&&normal()&&!special()?['R','N','F','U'].map(a=>materiaCell(id,a,p.sex)).filter(r=>r&&!r.text&&r.src):[]:materiaMore(i,p)

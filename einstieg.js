@@ -1,0 +1,85 @@
+const start=()=>`<div class="wrap welcome">
+ <section class="greeting"><div class="welcomeText"><h1>Was braucht dein Körper?</h1>
+ <p>Im Nährstoffatlas zeige ich dir, welche Nährstoffe dein Körper braucht und welche Lebensmittel sie dir liefern.</p></div>
+ ${welcomeImage}
+ <dl class="primer"><div><dt>Makronährstoffe</dt><dd>Eiweiß, Fett und Kohlenhydrate liefern Energie und Bausteine für deinen Körper.</dd></div>
+ <div><dt>Mikronährstoffe</dt><dd>Vitamine und Mineralstoffe brauchst du in kleinen Mengen, etwa für Nerven und Knochen.</dd></div></dl></section>
+ <section class="firstSteps"><h2>So probierst du den Atlas aus</h2>
+ <ol><li><a href="#erfassen"><span>1</span>Ernährung erfassen ${icon('go')}</a>
+ <p>Beschreibe deinen Alltag und trage ein, was du isst und trinkst. Oder starte mit einem meiner Beispieltage für Mischkost, vegetarische oder vegane Ernährung.</p></li>
+ <li><a href="#analyse"><span>2</span>Zur Analyse ${icon('go')}</a>
+ <p>Die Balken zeigen, wie viel du aufnimmst. An den Markern siehst du, wie nah du den Empfehlungen verschiedener Fachgesellschaften kommst und wo sie sich unterscheiden.</p></li></ol></section>
+ ${foodieIntro()}
+ <section class="learnMore"><h2>Wie sicher sind die Empfehlungen?</h2>
+ <p>Ich erkläre dir, für wen die Werte gelten und wie gut sie belegt sind. Die geschätzte Zufuhr allein zeigt dir nicht, ob dir ein Nährstoff fehlt.</p>
+ <div class="detailLinks">${jump('fragen','Fragen & Antworten')}${jump('quellen','Quellen und Rechenwege')}${jump('sitemap','Seitenübersicht')}</div></section></div>`
+const foodieIntro=()=>`<section class="together" aria-labelledby="foodieTitle">
+ <h2 id="foodieTitle">Vom Nährstoff zum Rezept</h2>
+ <div class="pairIntro">
+ <div><h3><img width="34" height="34" src="%%atlas.svg%%" alt="">Nährstoffatlas</h3><p>Verstehe deinen Bedarf und finde heraus, welche Lebensmittel zu deiner Versorgung beitragen.</p>
+ ${jump('vitamin-c','Beispiel · Vitamin C in Paprika')}</div>
+ <div><h3><img width="34" height="34" src="%%foodie.svg%%" alt="">Foodie</h3>
+ <p>Finde Rezepte nach deinem Geschmack. Vergleiche Nährstoffquellen, Kosten und Umweltbelastung für deinen Alltag.</p>
+ <div class="detailLinks">${link('https://foodie.engert.me/alltag-kochbuch.html','Rezepte entdecken')}${link('https://foodie.engert.me/gesundheit-naehrstoffquellen.html','Nährstoffquellen vergleichen')}</div></div></div>
+ <p class="sharedLine"><img width="27" height="27" src="%%materia.svg%%" alt=""><span>Beide Projekte rechnen mit ${jump('materia','Materia')}, der gemeinsamen Datenbasis für Lebensmittel und Nährwerte.</span></p></section>`
+
+// Der Hinweis folgt dem Ziel eines Direktlinks. Er bleibt außerhalb von Tabellen und Bedienelementen.
+const guidance={
+ erfassen:'1 · Wähle ein Beispiel oder erfasse deinen Tag.',
+ naehrwerte:'1 · Übertrage App-Werte. Leere Felder bleiben in der Analyse offen.',
+ analyse:'2 · Vergleiche deine Zufuhr mit den Empfehlungen.',
+ fragen:'Hier erkläre ich die Begriffe und Empfehlungen aus der Analyse.',
+ quellen:'Prüfe, wie die Werte in der Analyse zustande kommen.',
+ sitemap:'Finde alle Wege von deiner Eingabe bis zur Originalquelle.',
+ wissen:'Lies nach, was über Wirkung und Risiken der Nährstoffe bekannt ist.',
+ 'wissen-praeparate':'Prüfe, wann Präparate sinnvoll sind und worauf du achten solltest.',
+ 'frage-stellen':'Schick mir eine Frage oder einen Hinweis zum Atlas.',
+ protein:'Ordne die Proteinwerte deiner Analyse nach Alter, Gewicht und Situation ein.',
+ qualitaet:'Erfahre, was die Aminosäuren über die Qualität von Protein aussagen.',
+ evidenz:'Prüfe, welche Fragen ich beantworten kann und warum andere offenbleiben.',
+ vergleich:'Vergleiche Empfehlungen für das gleiche Beispielprofil mit 40 Jahren.',
+ usa:'Ordne die US-Ernährungsleitlinie und die Referenzwerte im Atlas ein.',
+ ddg:'Sieh nach, wie Diabetes die Empfehlungen in der Analyse verändert.',
+ 'vitamin-d':'Erfahre, wann bei Vitamin D besondere Empfehlungen gelten.',
+ deutschland:'Ordne deine Zufuhr mit der deutschen Verzehrsstudie von 2005 bis 2007 ein.',
+ materia:'So rechnen der Nährstoffatlas und Foodie mit denselben Lebensmitteldaten.',
+ iom:'Hier findest du die Herkunft der Referenzwerte für die USA und Kanada.',
+ themen:'Wähle zu jedem Thema die Analyse, das Wissen oder den Ländervergleich.',
+ info:'Erfahre, wer hinter dem Atlas steht und wie deine Eingaben geschützt sind.',
+ app:'Richte den Atlas für unterwegs ein und prüfe den Offlinebetrieb.',
+ 'kalium-liste':'Vergleiche Kalium und Phosphor nach Portion oder pro 100 g.',
+ 'phosphor-liste':'Vergleiche Phosphor und Kalium nach Portion oder pro 100 g.',
+ calcium:'Vergleiche Getränke und erfahre, wann Calcium individuell geplant wird.',
+ magnesium:'Unterscheide Magnesium aus Lebensmitteln und aus Präparaten.',
+ kalium:'Tausche Obst im Beispiel und vergleiche die Kaliumzufuhr.',
+ phosphor:'Vergleiche Käsesorten und ordne Phosphatzusätze ein.',
+ natrium:'Vergleiche das Natrium einer Brotzeit mit den Angaben für einen Tag.',
+ wasser:'Entdecke, wie Getränke und Essen zur Wasserzufuhr beitragen.',
+ 'vitamin-c':'Vergleiche den Vitamin-C-Gehalt von Obst und Gemüse mit dem Tageswert.',
+ 'vitamin-b1':'Teste, wie sich dein Energiebedarf auf den B1-Vergleich auswirkt.',
+ 'beispiel-b12':'Vergleiche Vitamin B12 aus Essen und angereicherten Produkten.',
+ 'beispiel-folat':'Probiere aus, wie Lebensmittel die Folatzufuhr der Woche verändern.',
+ 'beispiel-b2':'Vergleiche die B2-Zufuhr einer Woche mit den Werten für dein Alter.',
+ 'beispiel-jod':'Teste den Einfluss von Jodsalz auf die Jodzufuhr.',
+ 'beispiel-zink':'Erfahre, warum die Ernährung den Zinkbedarf beeinflusst.',
+ 'beispiel-selen':'Vergleiche Lebensmittel und Präparate mit der Obergrenze für Selen.'
+}
+function pageGuide(path,hash){
+ if(path==='start')return ''
+ const message=Object.hasOwn(guidance,hash)?guidance[hash]:guidance[path]
+ return `<aside id="viewGuide" class="guideLine" aria-label="Orientierung">${icon('book')}<span>${message}</span></aside>`
+}
+function placeGuide(path,hash,target){
+ if(path==='start')return
+ const page=$('page')
+ const point=target&&$(target)
+ const head=point||page.firstElementChild
+ if(!head)return
+ const html=pageGuide(path,hash)
+ if(point){
+  point.insertAdjacentHTML('beforebegin',html)
+  jumpWithin('viewGuide')
+  point.setAttribute('tabindex','-1')
+  point.focus({preventScroll:true})
+ }else head.insertAdjacentHTML('beforebegin',html)
+}

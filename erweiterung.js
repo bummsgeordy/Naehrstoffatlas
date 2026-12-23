@@ -41,7 +41,7 @@ const fieldHint={
  51:'Die EFSA gibt eine angemessene Zufuhr an. Für Cholin enthält der BLS 4.0 keine eigene Spalte.',
  54:'Im BLS 4.0 fehlt eine eigene Spalte für Selen. Ein Tageswert kann manuell eingetragen werden.',
  58:'Die DGE veröffentlicht einen Schätzbereich. Die EFSA hat für Chrom keinen Referenzwert abgeleitet.',
- 59:'Wasser aus Getränken und Speisen zusammen. Der DGE-Wert addiert beide Anteile ohne Oxidationswasser. Die Menge ist kein reines Trinkziel.',
+ 59:'Hier zählt Wasser aus Getränken und Speisen. Wenn du gesund bist, regulieren Durst und Nieren die Flüssigkeitsbilanz. Eine exakte Trinkmenge musst du meist nicht erreichen.',
  60:'Summe der langkettigen Omega-3-Fettsäuren EPA und DHA. Bei fehlendem Einzelwert ist der Beitrag des Lebensmittels offen.'
 }
 function projectedFood(original){

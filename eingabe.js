@@ -59,7 +59,7 @@ function germany(){
  <p>Das Max Rubner-Institut schätzte die übliche Zufuhr aus zwei Befragungen zu den jeweils vergangenen 24 Stunden. Ernährungsgewohnheiten und Produkte können sich seither geändert haben. Die Werte werden getrennt von deinen Eingaben angezeigt.</p>
  <p>${cite('nvsRecall')} · ${cite('nvs')}</p><div class="links top">${jump('beispiel-b12','Modellwochen vergleichen','btn')}${jump('analyse','Zur Analyse','btn')}</div></article>`
 }
-const entryEnd=()=>`<div class="entryNotes"><h2>Zum Vergleich</h2><p>Wie hoch war die typische Zufuhr in Deutschland? ${jump('deutschland','22 Tageswerte aus der Nationalen Verzehrsstudie II ansehen →')}</p>${modelNotice()}</div>`
+const entryEnd=()=>`<div class="entryNotes">${manual?'':'<p>Du kannst den B12-Gehalt von Pflanzendrinks vom Etikett übernehmen. Trage zusätzliches Salz bei Bedarf als „Speisesalz“ ein.</p>'}<h2>Zum Vergleich</h2><p>Wie hoch war die typische Zufuhr in Deutschland? ${jump('deutschland','22 Tageswerte aus der Nationalen Verzehrsstudie II ansehen →')}</p>${modelNotice()}</div>`
 function choices(t,k,choices,value,wide=false){
  return `<fieldset id="${k}" class="choices ${wide?'wide':''}"><legend>${t}</legend><div>${choices.map(([v,label])=>`<label><input type="radio" name="${k}" value="${v}" data-choice="${k}" autocomplete="off" ${String(value)===String(v)?'checked':''}><span>${label}</span></label>`).join('')}</div></fieldset>`
 }

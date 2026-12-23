@@ -36,28 +36,9 @@ label[for=renalGrams]{display:block;font-weight:650;margin-bottom:.3rem}
 .waterKey span:before{content:"";display:inline-block;width:.74rem;height:.65rem;border-radius:.15rem;background:#366c98;margin-right:.3rem}
 .waterKey span:nth-child(2):before{background:#2b7c60}
 .waterKey span:last-child:before{background:var(--navy);width:.16rem;height:.8rem}
-#materiaProfile .makoLink{display:flex;align-items:center;gap:.85rem;padding:.75rem 1rem;background:#092f38;border-radius:.8rem;color:#ecfcf7;font-size:.93rem;font-weight:400;text-decoration:none;margin:.8rem 0}
-.makoLink b{color:#9df4d4}
-.toIsland:hover img,.makoLink:hover{outline:3px solid #388671;outline-offset:3px}
-.island{color:#e5fff6;background:radial-gradient(ellipse at 68% 30%,#194849,transparent 58%),#071d2a;padding:clamp(1rem,3vw,2.4rem);margin-block:1.5rem;border-radius:1.2rem;line-height:1.5}
-.island a{color:#abf5de}
-.islandIntro,.islandGame{display:grid;grid-template-columns:4fr 6fr;gap:1.7rem;align-items:center;margin:1.3rem 0}
-.islandIntro>img{width:100%;height:auto;border-radius:1rem;border:1px solid #6b947a}
-.islandTitle{display:flex;gap:.75rem;align-items:center}
-.island small,.island button{font:700 .88rem/1.45 ui-monospace,monospace;letter-spacing:.065em;color:#9bffdf}
-.island small{text-transform:uppercase}
-.island h1{font-size:clamp(3.9rem,8vw,7.3rem);letter-spacing:-.07em;margin:.1em 0;line-height:1;color:#92ffd9}
-.island h2{color:#fff4bf;font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.17;margin:.52em 0}
-.island p{color:#c3e3df;line-height:1.5;margin:.65em 0}
-.islandGame{grid-template-columns:1fr 1fr;background:#082932;border:1px solid #40736c;padding:1.25rem;border-radius:1rem}
-.island button{border:1px solid #98ebc4;background:#123d3d;color:#dcffeb;border-radius:.38rem;padding:.58rem .76rem;cursor:pointer;margin:.35rem .24rem 0 0;letter-spacing:.015em;font-size:1rem;white-space:normal}
-.island button:is(:hover,:focus-visible,[aria-pressed=true]){background:#ffdf88;color:#123238}
-.island :focus-visible{outline:3px solid #ffd78b;outline-offset:3px}
-.islandExit{font-size:.91rem}
-#islandAnswer p{font-size:1.12rem;margin:.45rem 0 0}
+#materiaProfile figcaption{display:flex;align-items:center;gap:.45rem}
+#materiaProfile figcaption img{width:29px;height:29px}
 @media(max-width:780px){
- .islandIntro,.islandGame{grid-template-columns:minmax(0,1fr);gap:1rem}
- .islandGame{padding:.75rem}
  .renalTools{padding:.45rem .48rem;margin:.45rem 0}
  .renalTools .choices>div{gap:.23rem}
  .renalTools #renalQuery{padding:.35rem .45rem}
@@ -68,6 +49,6 @@ label[for=renalGrams]{display:block;font-weight:650;margin-bottom:.3rem}
  .renalFood caption{font-size:.8rem}
  .renalFood td,.renalFood th{width:27%;padding:.25rem .22rem;font-size:.9rem}
  .renalFood th:first-child{width:46%}
- .renalFood th,.island{hyphens:auto;overflow-wrap:anywhere}
+ .renalFood th{hyphens:auto;overflow-wrap:anywhere}
  .renalFood thead button{font-size:.85rem}
 }
