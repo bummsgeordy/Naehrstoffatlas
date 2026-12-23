@@ -1,8 +1,14 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.9.1 für Erwachsene. Das B12-Modul ist abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Acht [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.9.2 für Erwachsene. Vitamin B12 und die Folat-Grundlagen sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Acht [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 111 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 116 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.9.2
+
+- [Folsäure bei Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch) mit getrennten Hinweisen für den rechtzeitigen und späteren Beginn. Die Empfehlungen zur Vorbeugung und die Referenzwerte für die Zufuhr werden getrennt erläutert. Individuelle Ziele bleiben gesperrt.
+- [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) mit dem Beitrag des Frühstücksdrinks neben dem Wochenmittel, auch bei gleicher Zutat am Abend. Die Ableitung des EFSA-Werts wird im Beispiel erläutert.
+- [Prüfung der Ergänzungen](Pruefstand.md) und [Quellenmatrix K01–K05](Quellenmatrix.md). Keine Änderung an Materia oder Foodie.
 
 ## Version 0.9.1
 
@@ -60,7 +66,7 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Folat und Vitamin B2** · Zuerst die beiden Bezugsgrößen für Folsäure prüfen, anschließend den Wechsel der B2-Referenzgruppe und die offene Teilsumme beim Reisdrink. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
+3. **Vitamin B2** · Den Beitrag des Frühstücksdrinks, den Wechsel der B2-Referenzgruppe und die Teilsumme beim Reisdrink prüfen. Die neue Information zu Kinderwunsch und Schwangerschaft gesondert beurteilen. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau

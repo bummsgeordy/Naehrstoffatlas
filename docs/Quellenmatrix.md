@@ -1,6 +1,6 @@
 # Quellenmatrix für die acht Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.1 · Vitamin B12 abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.2 · Vitamin B12 und Folat-Grundlagen abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -8,8 +8,8 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M8** ergänzt M7 (U01 bis U09) um L01 bis L10 für zwei Lehrbeispiele, Vergleichsmaßstäbe, Sicherheit und Vorschau. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
-- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die [Abnahme von Vitamin B12](Vitamin-B12.md) ist auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M9** ergänzt M8 (L01 bis L10) um K01 bis K05 zur Folsäure bei Kinderwunsch und Schwangerschaft. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md) und des [Folatbeispiels für Erwachsene](Folat-und-B2.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
@@ -245,7 +245,7 @@ Erstabgleich am 23.12.2026. Gesunde Erwachsene in der jeweiligen Bezugsgruppe. D
 
 ## Lehrbeispiele, Einordnung hoher Mengen und Vorschau in 0.9.1
 
-Prüfung am 23.12.2026. Gesunde Erwachsene, außerhalb von Schwangerschaft und Stillzeit. Fachliche Abnahme offen. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
+Prüfung am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Das Folatbeispiel einschließlich Umrechnung und Abgrenzung der Obergrenze (L01–L03) hat Jan Engert am 23.12.2026 abgenommen. Vitamin B2 bleibt offen. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
 
 | ID | Fundstelle | Zuordnung und Prüfung |
 |---|---|---|
@@ -259,3 +259,15 @@ Prüfung am 23.12.2026. Gesunde Erwachsene, außerhalb von Schwangerschaft und S
 | L08 | [BfR 19.12.2025, Abschnitt 2.1, S. 3–4](https://doi.org/10.17590/20251219-142600-0) | Jod für Erwachsene, europäischer UL 600 µg am Tag. Frühere deutsche Orientierung 500 µg ist historisch. Produktvorschlag nicht übertragen. T-SKALA |
 | L09 | [EFSA 2024 · Vitamin E, Zusammenfassung](https://www.efsa.europa.eu/en/efsajournal/pub/8953) und [EFSA/SCF · Tabellen 1 und 3, Fußnoten](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf) | Bei besonderen Ausschlüssen, abweichenden Formen oder Bezugsgrößen keine automatischen Abstände. Skalenende und gerundete Werte sind Darstellungsgrößen. T-SKALA |
 | L10 | [Erfassung und Vorschau](../sim.js) · [Materia und Foodie](Materia-Abgleich.md) | Tagesmittel, Verteilung, Rücknahme, Übernahme, Produktidentität, Messgrenzen und Leertagsperre. T-SIM · T-ETIKETT · T-SALZ |
+
+## Folsäure bei Kinderwunsch und Schwangerschaft in 0.9.2
+
+Gezielter Quellenabgleich am 23.12.2026. Die [Ergänzung](Folat-und-B2.md) zeigt allgemeine deutsche Empfehlungen. Die redaktionelle Durchsicht der neuen Texte bleibt offen. Keine personenbezogene Berechnung, Umrechnung von Präparaten, Behandlung von Risikokonstellationen oder Aktivierung von Schwangerschaftsregeln in Materia.
+
+| ID | Fundstelle | Zuordnung und Prüfung |
+|---|---|---|
+| K01 | [Netzwerk Gesund ins Leben, Handlungsempfehlungen 2026, Supplement Folsäure](https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-folsaeure/) | Allgemeine Prävention von Neuralrohrdefekten. Ab Kinderwunsch mindestens vier Wochen vor Empfängnis beginnen, täglich 400 µg Folsäure zusätzlich zur folatreichen Ernährung bis Ende der 12. Schwangerschaftswoche. T-KINDERWUNSCH |
+| K02 | [DGE, Handlungsempfehlungen 2026, Supplemente](https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/) und K01 | Beginn weniger als vier Wochen vor Empfängnis oder in der Frühschwangerschaft. Insgesamt 800 µg Folsäure pro Tag als Präparat bis Ende der 12. Woche, kein Aufaddieren. Gleichwertige andere zugelassene Folate sind möglich. Die Begründung ist die raschere Verbesserung der Versorgung. Keine Aussage über eine Verdopplung der Schutzwirkung. T-KINDERWUNSCH |
+| K03 | [DGE/ÖGE, Schwangerschaft und Fußnote c](https://www.dge.de/wissenschaft/referenzwerte/folat/) · [EFSA 2014, Summary, Pregnancy](https://www.efsa.europa.eu/en/efsajournal/pub/3893) | Referenz für Folat in der gesamten Schwangerschaft 550 µg FÄ pro Tag (Empfehlung) bzw. 600 µg DFE pro Tag (AI). Keine Tablettendosen und keine Restmengenrechnung. T-KINDERWUNSCH · T-FOLAT |
+| K04 | [DGE, FAQ 10](https://www.dge.de/gesunde-ernaehrung/faq/folat/) | Bei vorausgegangenem Neuralrohrdefekt Dosis frühzeitig ärztlich klären. Der Atlas zeigt weder eine Hochdosis noch eine individuelle Zielmarke. T-KINDERWUNSCH |
+| K05 | [BfR 22.02.2024, S. 2, Tab. 1 und S. 9](https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-folsaeure-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=2) | Der vorsorgliche allgemeine Höchstmengenvorschlag von 200 µg je Tagesportion eines Produkts ist von der gezielten Prävention zu unterscheiden. Zur Dosierung und zum späten Beginn siehe K01/K02. T-KINDERWUNSCH · T-WISSEN |

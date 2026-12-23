@@ -4,6 +4,9 @@ const lessonSources={
  folFaq:['DGE · Folat, Umrechnung','https://www.dge.de/gesunde-ernaehrung/faq/folat/'],
  folPri:['EFSA · Folat, 2014','https://www.efsa.europa.eu/en/efsajournal/pub/3893'],
  folUL:['EFSA · Obergrenze für zugesetzte Folatformen, 2023','https://www.efsa.europa.eu/en/efsajournal/pub/8353'],
+ folStart:['Gesund ins Leben · Folsäure, Empfehlungen 2026','https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-folsaeure/'],
+ folPreg:['DGE · Empfehlungen vor und während der Schwangerschaft','https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/'],
+ folBfr:['BfR · Folsäure, Tabelle 1','https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-folsaeure-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=2'],
  b2Faq:['DGE · Riboflavin, Ableitung','https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/'],
  b2Pri:['EFSA · Riboflavin, 2017','https://www.efsa.europa.eu/en/efsajournal/pub/4919']
 }
@@ -14,6 +17,26 @@ Object.assign(findings,{
  b2:['DGE/ÖGE · Riboflavin','Die Ableitung berücksichtigt den typischen Energiebedarf der jeweiligen Alters- und Geschlechtsgruppe.','Der tatsächliche Bedarf einzelner Personen kann abweichen.','Empfohlene Zufuhr für die jeweilige Referenzgruppe.','Eine zusätzliche Mahlzeit verschiebt die Vergleichsmarke nicht.'],
  efB2:['EFSA · Riboflavin, 2017','Vier Interventionsstudien lieferten die Grundlage für einen mittleren Bedarf von 1,3 mg pro Tag.','Die EFSA berücksichtigt die Unterschiede zwischen Menschen bei der Ableitung des Bevölkerungswerts.','Für gesunde Erwachsene gilt ein PRI von 1,6 mg pro Tag.','Die EFSA verwendet für alle Erwachsenen denselben Vergleichswert.']
 })
+// Allgemeine Präventionsinformation. Die Mengen gehören weder in tagged() noch in die Bilanz.
+const folPregnancyRoute=['folsaeure-kinderwunsch','Folsäure bei Kinderwunsch und Schwangerschaft']
+function folPregnancy(){
+ return `<section class="folPregnancy" aria-labelledby="folPregTitle">
+ <h2 id="folPregTitle">${folPregnancyRoute[1]}</h2>
+ <p>Das Neuralrohr schließt sich meist schon vier Wochen nach der Empfängnis. Daraus entwickeln sich Gehirn und Rückenmark. Eine frühe Einnahme von Folsäure senkt das Risiko für Neuralrohrdefekte wie einen offenen Rücken.</p>
+ <p>In Deutschland empfiehlt das Netzwerk Gesund ins Leben zusätzlich zur folatreichen Ernährung ein Präparat. Entscheidend für die Tagesdosis ist der Beginn der Einnahme.</p>
+ <div class="folDoses">
+ <div><h3>Ab Kinderwunsch</h3><strong>400 µg Folsäure täglich</strong><p>Mindestens vier Wochen vor der Empfängnis beginnen.</p></div>
+ <div><h3>Bei späterem Beginn</h3><strong>800 µg Folsäure täglich</strong><p>Wenn die Einnahme weniger als vier Wochen vor der Empfängnis oder erst in der Frühschwangerschaft beginnt.</p></div>
+ </div>
+ <p><b>Bis zum Ende der 12. Schwangerschaftswoche</b> gilt jeweils eine der beiden Mengen. Bei spätem Start ersetzen die 800 µg die 400 µg. Die höhere Dosis soll die Folatversorgung schneller verbessern. Auch gleichwertige Mengen anderer zugelassener Folate sind möglich.</p>
+ <p>Gab es bereits eine Schwangerschaft mit einem Neuralrohrdefekt, sollte die Dosis schon bei erneutem Kinderwunsch ärztlich festgelegt werden.</p>
+ <h3>Wie passen dazu die Folatwerte für Schwangere?</h3>
+ <p>Für die gesamte Schwangerschaft empfehlen DGE/ÖGE <b>550 µg Folatäquivalente (FÄ) pro Tag</b>. Die EFSA schätzt <b>600 µg FÄ pro Tag</b> als angemessen ein. Diese Zahlen beschreiben die Folatzufuhr und sind keine Tablettendosen. Die Empfehlung zur Vorbeugung gilt auch bei folatreicher Ernährung. Die Folatmenge aus dem Essen wird dabei nicht abgezogen.</p>
+ <p class="small">Der Atlas berechnet für Schwangerschaft und Stillzeit keine persönlichen Zielwerte.</p>
+ <div class="detailLinks">${cite('folStart')}${cite('folPreg')}</div>
+ ${fold('Belege zu Folatwerten und besonderen Risiken',`<p>${cite('fol')} · ${cite('folPri')} · ${cite('folFaq')}</p>`)}
+ </section>`
+}
 const folateDemo=()=>weeklyLesson(29)
 const riboDemo=()=>weeklyLesson(9)
 const planSwap=i=>i===29?['Wie im Plan','Spinat, gekocht','Nur Möhren','Beilage ohne Folatangabe']:['Haferdrink','Sojadrink, angereichert','Reisdrink ohne B2-Angabe']
@@ -24,7 +47,7 @@ function weeklyAmounts(i,plan,variant,age,sex){
  const from=codes.slice(0,fol?2:1).map(code=>catalog.codes[code])
  const replacement=fol?[null,'G210132','G620100',null][variant]:codes[variant]
  const sample=original.map(rows=>rows.flatMap(row=>{
-  if(!variant||!from.includes(row[0]))return [row]
+  if(!variant||!from.includes(row[0])||row[2]!==(fol?1:0))return [row]
   if(!replacement)return [] // Fiktive Beilage, deren Beitrag separat als offen geführt wird
   return [[catalog.codes[replacement],row[1],row[2]]]
  }))
@@ -42,8 +65,14 @@ function folicText(n,fasting){
 function weeklyRead(i,plan,variant,age,sex){
  const {start,end,marks,codes}=weeklyAmounts(i,plan,variant,age,sex)
  const fol=i===29,max=fol?600:2.4,partial=end.gaps[i].size>0,label=fol?'µg FÄ':'mg'
- const row=(title,u)=>`<div class="weekReading"><div class="spread"><b>${title}</b><strong>${estimate(u.t[i],i)}${fol?' FÄ':''}${u.gaps[i].size?' · Teilsumme':''}</strong></div>
- <div class="track chartline lessontrack" aria-hidden="true"><i class="bar ${u.gaps[i].size?'missing':''}" style="width:${pct(100*u.t[i]/max)}"></i>${referenceMarks(marks,max)}</div>${axis(max,label)}</div>`
+ const drinkPart=(u,code)=>{
+  // Der vegane Plan enthält denselben Sojadrink zusätzlich zum Abendessen.
+  const rows=u.items.filter(([k,,meal])=>meal===0&&k===catalog.codes[code])
+  const part=sum(rows,u.daysCount)
+  return `<small class="drinkPart">${!rows.length||part.gaps[i].size?'Beitrag des Drinks offen':'Davon aus dem Frühstücksdrink '+estimate(part.t[i],i)}</small>`
+ }
+ const row=(title,u,code)=>`<div class="weekReading"><div class="spread"><b>${title}</b><strong>${estimate(u.t[i],i)}${fol?' FÄ':''}${u.gaps[i].size?' · Teilsumme':''}</strong></div>
+ <div class="track chartline lessontrack" aria-hidden="true"><i class="bar ${u.gaps[i].size?'missing':''}" style="width:${pct(100*u.t[i]/max)}"></i>${referenceMarks(marks,max)}</div>${axis(max,label)}${fol?'':drinkPart(u,code)}</div>`
  const meaning=partial?
   (fol?'Der Folatgehalt der Beilage fehlt.':'Der B2-Gehalt des Reisdrinks fehlt.')+
   (estimate(start.t[i],i)===estimate(end.t[i],i)?' Die gerundeten Werte sehen gleich aus, obwohl der zweite Wert nur eine Teilsumme ist.':'')+
@@ -51,10 +80,10 @@ function weeklyRead(i,plan,variant,age,sex){
   variant===0?'Beide Balken zeigen denselben Plan. Tausche eine Zutat und beobachte den zweiten Balken.':
   'Im Tagesmittel sind das '+estimate(Math.abs(end.t[i]-start.t[i]),i)+(fol?' FÄ':'')+(end.t[i]>start.t[i]?' mehr.':' weniger.')
  const between=!partial&&marks.length===2&&end.t[i]>marks[0].x&&end.t[i]<marks[1].x
- return `<div class="weekLines">${row(fol?'Paprika und Möhren':'Haferdrink',start)}${row(planSwap(i)[variant],end)}</div>
+ return `<div class="weekLines">${row(fol?'Paprika und Möhren':'Haferdrink',start,codes[0])}${row(planSwap(i)[variant],end,codes[variant])}</div>
  <div class="detailLinks">${marks.map(o=>`<span>${badge(o.a)} · <b>${fmtRef(o,i)}${fol?' FÄ':''}</b></span>`).join('')}</div>
  <p>${meaning}${between?' Das Tagesmittel liegt zwischen den Empfehlungen von DGE/ÖGE und EFSA. Daraus allein lässt sich kein Mangel ableiten.':''}</p>
- <p class="small">${fol?'Im Ausgangsplan gibt es an vier Tagen rote Paprika und an drei Tagen Möhren. Der Tausch gilt für alle sieben Tage. Die Beilage ohne Folatangabe ist fiktiv.':'Für die Anreicherung zählt das konkrete Produkt. Beim Wechsel von 50 auf 51 Jahre ändert sich nur der DGE/ÖGE-Wert. Zufuhr und EFSA-Wert bleiben gleich.'}</p>
+ <p class="small">${fol?'Im Ausgangsplan gibt es an vier Tagen rote Paprika und an drei Tagen Möhren. Der Tausch gilt für alle sieben Tage. Die Beilage ohne Folatangabe ist fiktiv.':'Der B2-Gehalt hängt vom Produkt ab. Beim Wechsel von 50 auf 51 Jahre ändert sich nur der DGE/ÖGE-Wert. Zufuhr und EFSA-Wert bleiben gleich.'}</p>
  ${fold('Lebensmittel und Rechenweg',`<p>Jede Tagesmenge in Gramm wird mit dem Gehalt pro 100 g multipliziert und durch 100 geteilt. Die Wochensumme wird durch sieben geteilt.</p>${codes.map(code=>{
   const k=catalog.codes[code]
   return `<p>${food[k][0]} · ${code} · ${food[k][i]==null?'offen':fmt(food[k][i],4)+' '+label} je 100 g</p>`
@@ -63,8 +92,9 @@ function weeklyRead(i,plan,variant,age,sex){
 function weeklyLesson(i){
  const fol=i===29,id=atlasRows[i]
  return `<article class="read article weekDemo" data-nutrient="${i}">
- ${back()}<h1>${fol?'Folat und Folsäure':'Vitamin B2 · Riboflavin'}</h1>
+ ${back()}<h1>${fol?'Folat und Folsäure':'Vitamin B2 (Riboflavin)'}</h1>
  <p>${fol?'Wie viel Folat liefert dieselbe Portion Spinat oder Möhren? Folatäquivalente (FÄ) machen die verschiedenen Folatformen vergleichbar.':'Was ändert der Frühstücksdrink? Vitamin B2 hilft dem Körper, die Energie der Nahrung zu nutzen.'} Die Balken zeigen Tagesmittel einer Beispielwoche für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Deine Erfassung bleibt unverändert.</p>
+ ${fol?`<button class="none" data-jump-group="folPregTitle">${folPregnancyRoute[1]} ↓</button>`:''}
  <div class="weekChoices">${pick('Ausgangsplan','microPlan',diets,1)}
  ${pick(fol?'150 g Gemüse pro Tag':'250 g Frühstücksdrink pro Tag','microSwap',planSwap(i),1)}
  ${fol?'':pick('Referenzgruppe','microSex',sexes,0)+choices('Alter in Jahren','microAge',[[40,'40'],[50,'50'],[51,'51'],[65,'65']],40)}</div>
@@ -78,9 +108,11 @@ function weeklyLesson(i){
  <div id="folResult" role="status">${folicText(100,false)}</div>
  <p>Die EFSA-Obergrenze für Erwachsene gilt für die langfristige Summe von zugesetzter Folsäure und bestimmten 5-MTHF-Salzen in angereicherten Lebensmitteln und Präparaten. Natürliches Folat zählt dabei nicht mit. Die Rechenfaktoren hier gelten nur für Folsäure.</p>
  <p>Der BLS enthält bereits Folatäquivalente. Trage auch beim manuellen Erfassen den Gesamtwert in FÄ nur einmal ein. Aus dem Gesamtwert allein geht der Anteil der Zusätze nicht hervor.</p>
- <p>Bei Kinderwunsch, Schwangerschaft und Stillzeit gelten gesonderte Empfehlungen. Das Rechenbeispiel ist keine Dosierungsempfehlung. ${cite('folFaq')} · ${cite('folUL')}</p>`:
+ <p>Das Rechenbeispiel ist keine Dosierungsempfehlung. ${cite('folFaq')} · ${cite('folUL')}</p>
+ ${folPregnancy()}`:
  `<p>Die DGE/ÖGE berücksichtigen den typischen Energiebedarf der jeweiligen Gruppe. Die Altersgrenze in der Tabelle beschreibt einen Gruppenwechsel. Der persönliche Bedarf ändert sich am 51. Geburtstag nicht schlagartig. Auch eine einzelne Mahlzeit verschiebt die Empfehlung nicht.</p>
- <p>Die EFSA wertete vier Interventionsstudien aus. Sie nimmt im Mittel 1,3 mg an und setzt für nahezu alle gesunden Erwachsenen 1,6 mg pro Tag an. Eine persönliche Unterversorgung lässt sich aus einem Abstand nicht ableiten.</p>
+ <p>Die EFSA wertete vier Interventionsstudien aus. Entscheidend war, ab welcher Zufuhr der Körper deutlich mehr Riboflavin ausscheidet. Daraus leitete sie einen <b>mittleren Bedarf von 1,3 mg</b> ab. Die Empfehlung von <b>1,6 mg pro Tag</b> berücksichtigt Unterschiede zwischen Menschen und soll nahezu alle gesunden Erwachsenen abdecken.</p>
+ <p>Probiere im vegetarischen Plan den Haferdrink mit 40 Jahren aus. Die Zufuhr bleibt gleich, wenn du zwischen den Referenzgruppen wechselst. Ob jemand persönlich zu wenig B2 bekommt, lässt sich an einem Abstand zur Marke allein nicht erkennen.</p>
  <p>Für B2 ließ sich keine belastbare Obergrenze festlegen. Daraus folgt keine Empfehlung für hohe Dosen. ${cite('b2')} · ${cite('b2Faq')} · ${cite('b2Pri')} · ${knowledgeRefs([5])}</p>`}
  <div class="detailLinks">${jump(fol?'beispiel-b2':'beispiel-folat',fol?'Weiter zu Vitamin B2':'Zurück zu Folat')}${jump('vergleich-'+id,'Sechs Referenzwerke vergleichen')}${knowledgeLink(id,'Nutzen und Risiken')}</div></article>`
 }

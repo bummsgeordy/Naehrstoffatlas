@@ -41,6 +41,7 @@ function nutrient(i,s,base){
  ${i===28&&(miss||sim&&prevMiss)?'<p class="small">Der BLS berechnet Salz aus Natrium. Wenn für Natrium keine Menge vorliegt, bleibt auch der Salzbeitrag offen.</p>':''}
  <div class="detailLinks">
  ${i===4&&!special()?jump('protein','Protein im Nährstoffatlas · Grundlagen'):i===10&&!special()?jump('calcium','Calcium im Glas'):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
+ ${i===29?jump(...folPregnancyRoute):''}
  ${priority.includes(i)?`<button class="none" data-lesson="${i}">Beispiel ausprobieren</button>`:''}
  ${atlasRows[i]&&!unavailable()&&all.length?jump('vergleich-'+atlasRows[i],'Internationaler Vergleich · 40 Jahre'):''}
  ${knowledgeLink(i===3?'energy':atlasRows[i],'Nutzen und Risiken')}

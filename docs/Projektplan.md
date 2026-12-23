@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**23. Dezember 2026 · [Atlas 0.9.1](https://naehrstoffatlas.engert.me/) · Vitamin B12 abgenommen · Gesamtfreigabe offen**
+**23. Dezember 2026 · [Atlas 0.9.2](https://naehrstoffatlas.engert.me/) · Vitamin B12 und Folat-Grundlagen abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -66,14 +66,14 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 ## In welcher Reihenfolge weiterarbeiten?
 
-**Abgeschlossen am 23.12.2026** · Jan Engert hat [Vitamin B12](Vitamin-B12.md) fachlich abgenommen. Der technische Abgleich mit Foodie ist für die [dokumentierten Stände](Materia-Abgleich.md) abgeschlossen.
+**Abgeschlossen am 23.12.2026** · Jan Engert hat [Vitamin B12](Vitamin-B12.md) und [Folat bei Erwachsenen](Folat-und-B2.md#folat-bei-erwachsenen) fachlich abgenommen. Der technische Abgleich mit Foodie ist für die [dokumentierten Stände](Materia-Abgleich.md) abgeschlossen.
 
-**Jetzt prüfen** · Die [beiden neuen Wochenbeispiele](Folat-und-B2.md) einzeln bewerten. Die Tests T-FOLAT und T-BZWEI sind bestanden. Die fachlichen Entscheidungen stehen noch aus.
+**Jetzt prüfen** · Im [B2-Beispiel](Folat-und-B2.md#vitamin-b2) Getränkebeitrag, Wechsel der Referenzgruppe und Teilsummen fachlich prüfen. Die ergänzende Präventionsinformation zur Folsäure bleibt von der individuellen Zielwertberechnung getrennt.
 
 | Priorität | Was zuerst zu tun ist | Woran wir die Fertigstellung erkennen |
 |---|---|---|
-| **P0 · Folat** | [Gemüse und Folsäure vergleichen](https://naehrstoffatlas.engert.me/#beispiel-folat). | 312 µg FÄ sind für die vegetarische Möhrenwoche nachvollziehbar. Die Einnahmezeit ändert die Äquivalente, die zugesetzte Menge bleibt gleich. |
 | **P0 · Vitamin B2** | [Alter und Frühstücksdrink wechseln](https://naehrstoffatlas.engert.me/#beispiel-b2). | Der Wechsel auf 51 Jahre ändert allein die DGE/ÖGE-Marke. Beim Reisdrink ist die Teilsumme trotz gleicher Rundung erkennbar. |
+| **P0 · Neue Präventionsinformation** | [Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch) redaktionell prüfen. | Die beiden Einnahmezeiten lassen sich ohne Verwechslung mit den Folatreferenzen erkennen. Keine individuelle Dosis im Profil, in der Vorschau oder in der CSV. |
 | **P1 · Materia beim nächsten Versionswechsel** | Gemeinsame Energieformel mit zwei Eingabeprüfungen. FOL und RIBF als erste zusätzliche Foodie-Felder aus dem Auszug ableiten. | Alle bisherigen Grenz- und Profilfälle sowie 194 Portionsvergleiche stimmen weiter. Freigabe, Datenherkunft und Rückweg für beide Projekte dokumentiert. |
 | **P1 · Produktangaben erweitern** | Weitere Produkte und Anreicherungen mit Herkunft und Bezugsmenge erfassen. B6 und Magnesium als Gegenprobe für Sicherheitsgrenzen nutzen. | Bei gleicher Gesamtmenge kann sich der relevante Anteil für eine Grenze unterscheiden. Unbekannte Mengen bleiben offen. Originalwerte sind wiederherstellbar. Fall 5. |
 | **P2 · Eigene Protokolle** | Lokales Wiederöffnen vor externen Importen. Anonymisierte Muster zunächst für Fddb, dann für MyFitnessPal und YAZIO bei belegtem Format. | Export und Wiederöffnen unter gleicher Version erhalten Herkunft, Status und Ergebnis. Keine Schätzung ohne Kennzeichnung. Leere Tage, Zurücksetzen, Tabwechsel, Netzwerk und Speicher geprüft. Fälle 8, 9 und 11. |
@@ -81,7 +81,7 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 | **P4 · Zeit und Quellen** | Eigenen Verlauf, Leitlinienstand und BLS-Version getrennt zeigen. Fehler an der Quelle melden können. | Bei festgehaltenem Essen ist die Ursache einer Änderung erkennbar. Ein Meldetext enthält nur öffentliche Angaben. Fälle 7 und 15. |
 | **P4 · Klinische Kombinationen** | Unsicherheit bei verschiedenen Zielwerten und bei unvereinbaren Unter- und Obergrenzen in allen Ansichten berücksichtigen. | Für 30 bei Vorgaben von 25 und 35 beide Ergebnisse mit Unsicherheit zeigen. Bei unlösbarem Konflikt bleiben Zielzahl und Ausweichwert auch in Simulation und Export gesperrt. Fälle 25 und 27. |
 
-### Nach der Prüfung von Folat und Vitamin B2
+### Nach der Prüfung von Vitamin B2
 
 **Weitere Themen** · Für gesunde Erwachsene folgen gemäß [Prüfreihenfolge](Vergleich.md) Jod, Zink und Selen, weitere Mineralstoffe sowie die übrigen Vitamine, Spurenelemente und Fettsäuren. Die sechs geplanten Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung.
 

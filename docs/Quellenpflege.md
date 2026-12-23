@@ -1,6 +1,10 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 338 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 341 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Folsäure bei Kinderwunsch
+
+Bei Änderungen der [deutschen Handlungsempfehlungen](https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-folsaeure/) die Dosis je Startzeitpunkt und das Ende der Einnahme separat mit der DGE abgleichen. Auch den Link zum allgemeinen BfR-Produktvorschlag in der FAQ prüfen. Änderungen an Referenzwerten für Folat erfordern einen getrennten Abgleich. Siehe [K01–K05](Quellenmatrix.md).
 
 ## Nächster Abgleich für Typ-2-Diabetes
 

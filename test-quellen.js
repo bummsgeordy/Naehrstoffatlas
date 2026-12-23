@@ -892,6 +892,33 @@
    assert.equal(sum().t[29],300)
    assert.doesNotMatch(nutrient(29,sum(),sum()),/data-limit=/)
  })
+ check('T-KINDERWUNSCH',()=>{
+   const page=folateDemo(),section=folPregnancy(),href='href="#folsaeure-kinderwunsch"'
+   assert.equal(page.split(section).length,2)
+   assert.match(section,/id="folPregTitle".*400\sµg Folsäure täglich.*Mindestens vier Wochen.*800\sµg Folsäure täglich.*weniger als vier Wochen.*Ende der 12\. Schwangerschaftswoche/s)
+   assert.match(section,/ersetzen die 800\sµg die 400\sµg/)
+   assert.match(section,/550\sµg Folatäquivalente.*600\sµg FÄ.*keine Tablettendosen/s)
+   assert.match(section,/Neuralrohrdefekt.*ärztlich/s)
+   assert.doesNotMatch(section.split('<details')[0],/<input|data-ref=|data-limit=|hidden|<select/)
+   for(const k of ['folStart','folPreg','fol','folPri','folFaq'])assert.ok(section.includes(src[k][1]),k)
+   for(const block of [faq('folate'),profile(),sitemap(),sources(),comparisonRead('folate',0,false),nutrient(29,sum(),sum())])assert.ok(block.includes(href),'Einstieg Kinderwunsch')
+   assert.ok(knowledgeDetail('folate').includes(src.folBfr[1]))
+   for(const stage of [1,2]){
+    p={...defaults(),stage}
+    for(const entry of [false,true]){
+     manual=entry;manualDraft={29:'550',9:'1,6'}
+     if(manual){assert.equal(sum().t[29],550);assert.equal(sum().t[9],1.6)}
+     const original=csvRows()
+     assert.equal(folateDemo(),page)
+     for(const i of [9,29]){
+      assert.deepEqual(refs(i),[])
+      assert.doesNotMatch(nutrient(i,sum(),sum()),/data-ref=|data-limit=|400\sµg Folsäure|800\sµg Folsäure/)
+      assert.doesNotMatch(rowFor(i).join(' '),/400\sµg Folsäure|800\sµg Folsäure|DGE\/ÖGE|EFSA/)
+     }
+     assert.deepEqual(csvRows(),original)
+    }
+   }
+ })
  check('T-BZWEI',()=>{
    for(const sex of [0,1])for(const age of [19,40,50,51,65,95]){
     const {marks}=weeklyAmounts(9,1,1,age,sex)
@@ -902,12 +929,17 @@
     close(start.t[9],[1.5256264285714283,1.274957142857143,1.2877][j])
     close(end.t[9]-start.t[9],.504)
     assert.ok(!end.gaps[9].size&&end.t[9]<2.4)
+    const breakfast=end.items.filter(([k,,meal])=>k===catalog.codes.H841400&&meal===0)
+    assert.equal(breakfast.length,7)
+    close(sum(breakfast,7).t[9],.525)
+    assert.deepEqual(end.items.filter(r=>r[2]!==0),start.items.filter(r=>r[2]!==0))
+    assert.match(weeklyRead(9,j,1,40,0),/Frühstücksdrink ≈ 0,02\smg.*Frühstücksdrink ≈ 0,53\smg/s)
     const gap=weeklyAmounts(9,j,2,51,1).end
     assert.ok(gap.gaps[9].size&&gap.t[3]>0)
     close(gap.t[9],start.t[9]-.0084*2.5)
     assert.equal(estimate(gap.t[9],9),estimate(start.t[9],9))
     const unknown=weeklyRead(9,j,2,51,1)
-    assert.match(unknown,/Teilsumme.*B2-Gehalt des Reisdrinks fehlt.*gerundeten Werte.*offen/s)
+    assert.match(unknown,/Teilsumme.*Beitrag des Drinks offen.*B2-Gehalt des Reisdrinks fehlt.*gerundeten Werte.*offen/s)
     assert.doesNotMatch(unknown,/zwischen den Empfehlungen|Tagesmittel sind das/)
     for(const variant of [0,1,2])close(weeklyAmounts(9,j,variant,51,1).end.t[9],weeklyAmounts(9,j,variant,50,1).end.t[9])
    }

@@ -13,7 +13,8 @@ for(const id of [...Object.keys(vitDSources),'ddgUpdate','dgeMeat','dgeAlcohol',
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:Object.hasOwn(vitDSources,id)?['Vitamin D · Besondere Risiken']:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
 for(const [id,[titel,url]] of Object.entries(lessonSources)){
- register.set(id,{id,titel,url,zeilen:[id.startsWith('fol')?'Folat · Lehrbeispiel':'Vitamin B2 · Lehrbeispiel']})
+ const bereich=['folStart','folPreg','folBfr'].includes(id)?'Folsäure · Kinderwunsch und Schwangerschaft':id.startsWith('fol')?'Folat · Lehrbeispiel':'Vitamin B2 · Lehrbeispiel'
+ register.set(id,{id,titel,url,zeilen:[bereich]})
 }
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
  if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})

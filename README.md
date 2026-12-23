@@ -2,11 +2,13 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.9.1 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.9.2 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md) und [Folat-Grundlagen](docs/Folat-und-B2.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
 [Abgleich mit dem veröffentlichten Foodie](docs/Materia-Abgleich.md) · [Folat und Vitamin B2](docs/Folat-und-B2.md) · [Prüfbuch](docs/Pruefstand.md).
 
-**Neu ausprobieren** · Bei [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) „Nur Möhren“ wählen und danach die Einnahmezeit der Folsäure wechseln. Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) 50 und 51 Jahre vergleichen und den Reisdrink wählen. Beide Beispiele lassen die eigene Erfassung unverändert.
+**[Folsäure bei Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch)** · Die allgemeine Empfehlung zur Vorbeugung steht getrennt von den Referenzwerten für die Folatzufuhr. Die persönliche Auswertung bleibt bei Schwangerschaft und Stillzeit auf die Zufuhr beschränkt.
+
+**Ausprobieren** · Bei [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) „Nur Möhren“ wählen und danach die Einnahmezeit der Folsäure wechseln. Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) den Anteil des Frühstücksdrinks am Tagesmittel vergleichen, zwischen 50 und 51 Jahren wechseln und den Reisdrink wählen. Beide Beispiele lassen die eigene Erfassung unverändert.
 
 [Seitenübersicht](https://naehrstoffatlas.engert.me/#sitemap) · [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) · [App-Werte eingeben](https://naehrstoffatlas.engert.me/#naehrwerte) · [38 Analysezeilen](https://naehrstoffatlas.engert.me/#analyse) · [Deutschland im Vergleich](https://naehrstoffatlas.engert.me/#deutschland)
 

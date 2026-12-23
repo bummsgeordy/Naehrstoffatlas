@@ -1,16 +1,22 @@
-# Prüfbuch · 0.9.1 · 23. Dezember 2026
+# Prüfbuch · 0.9.2 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
 - **[Vitamin B12](Vitamin-B12.md)** hat Jan Engert am 23.12.2026 fachlich abgenommen. Diese Entscheidung aktualisiert den offenen Stand aus dem Prüfprotokoll zu 0.8.6.
-- **[Folat und B2](Folat-und-B2.md)** sind zur fachlichen Durchsicht bereit. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
+- Jan Engert hat am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. B2 und die neue Präventionsinformation bleiben separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
+
+## Folsäure und Frühstücksdrink in 0.9.2
+
+- 116 verknüpfte Matrixeinträge, 23 Testgruppen und 341 Quellenschlüssel. T-KINDERWUNSCH prüft beide Startzeitpunkte, die Trennung von FÄ und Folsäure, Sonderfälle, Belege und Verweise. Bei Schwangerschaft und Stillzeit bleiben persönliche Marken für Folat und B2 gesperrt. Mit Modellplan und manueller Übertragung bleibt die CSV vor und nach dem Aufruf gleich.
+- T-BZWEI prüft den Frühstücksbeitrag in drei Modellplänen. Der vegane Abenddrink ist eine eigene Protokollzeile. Der geschätzte Wert aus dem Reisdrink bleibt offen.
+- Lokaler Browser mit synthetischen Daten bei 1.208 und 1.280 CSS-Pixeln, 320 Pixeln und 720 Pixeln mit doppelter Schriftgröße. Die zwei Dosierungen stehen je nach Breite nebeneinander oder untereinander. Kein seitlicher Seitenüberlauf in den geprüften Ansichten. Der Direkteinstieg blieb auch nach Neuladen bei veränderter Breite unterhalb der Navigation. Den Dialog mit Escape geschlossen, erneut geöffnet und per Maus zum Abschnitt gewechselt. Tastatursprung aus FAQ und Folatbeispiel geprüft. Beim Schwangerschaftsprofil in der Analyse keine persönlichen Zielmarken für Folat und B2. Die Browserprüfung umfasst weder physische Mobilgeräte noch eine vollständige Screenreader-Prüfung.
 
 ## Gegenprobe mit Foodie und Atlas 0.9.1
 
 **23.12.2026 · Technische Prüfung mit synthetischen Angaben. Keine medizinische Freigabe.**
 
 - Ausgangspunkt war der veröffentlichte Atlas 0.9.0 (`2ed2d19`). Zunächst Foodie `59b76f4`, nach der erneuten Veröffentlichung `97beca4`. Die jeweils abgerufene öffentliche Formularseite und das Skript stimmten mit dem getesteten Stand überein. Materia `0.8.0-local`, Regelstand r6 und BLS 4.0 blieben unverändert. [Versionen, Prüfsummen, Prüfablauf und Rückweg](Materia-Abgleich.md).
-- Atlas vor und nach den Änderungen über `python3 build.py --test --quellen` geprüft. Aktuell 111 verknüpfte Matrixeinträge, 22 Testgruppen und 338 Quellenschlüssel. Foodie-Tests `daten-test.cjs`, `profil-test.cjs` und im zweiten Stand `src/tageswerte-test.cjs` bestanden. [Optionaler Test](../abgleich-foodie.cjs) mit Node 26.15.1 in zwei isolierten Formularen bestanden. Kein erneuter Import und keine Änderung im Foodie-Ordner.
+- Atlas vor und nach den Änderungen über `python3 build.py --test --quellen` geprüft. In 0.9.1 waren 111 verknüpfte Matrixeinträge, 22 Testgruppen und 338 Quellenschlüssel vorhanden. Foodie-Tests `daten-test.cjs`, `profil-test.cjs` und im zweiten Stand `src/tageswerte-test.cjs` bestanden. [Optionaler Test](../abgleich-foodie.cjs) mit Node 26.15.1 in zwei isolierten Formularen bestanden. Kein erneuter Import und keine Änderung im Foodie-Ordner.
 - Identische Referenzgruppen, 175 cm, 70 kg, PAL 1,4, Alter 40. 2.320 kcal männlich bzw. 1.980 kcal weiblich, auch in zwei getrennten lokalen Browseransichten. Im ersten Durchlauf ebenfalls PAL 1,8 + 0,3 versus 2,1, Training ohne Zuschlag, 64/65 und 95/96 Jahre. In der zweiten Fassung Wechsel auf 65, 96, leer und zurück zu 40 erneut bedient. Für 8 Grundprofile, 24 Sportfälle, 2 PAL-Gleichwerte und die Altersfolge wurden die Formularmodule zusätzlich automatisiert geprüft. Foodie behält die breiteren Eingabegrenzen und den sichtbaren Hinweis auf die bisherige Rechnung. In `97beca4` wurde auch das Verwerfen des Tageswerts beim Sperren geprüft.
 - Für alle 97 BLS-Codes wurden 138 Komponenten einschließlich Messgrenzen und Herkunft, die sieben Hauptfelder sowie 194 B2- und Folatportionen verglichen. 14 Lebensmittelprüfungen in Alltag, Fachansicht und CSV gegenüber Foodies Berechnung. Die Salzsumme mit einer unbekannten Komponente ist in Foodie offen. Im Atlas erscheint der bekannte Teil als Teilsumme. Bei 0 g entsteht keine zusätzliche Lücke. Die 22 übrigen Lebensmittel haben eigene Quellen. Nicht alle Rezepte wurden durchgespielt.
 - **T-FOLAT und T-BZWEI** prüfen drei [Wochenpläne](Folat-und-B2.md), jeweils Ausgangsmenge, Tausch und unbekannten Beitrag, Folsäure mit und ohne Mahlzeit, Alters- und Gruppenwechsel sowie die Trennung von der persönlichen Eingabe.

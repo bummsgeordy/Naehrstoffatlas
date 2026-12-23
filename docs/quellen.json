@@ -944,6 +944,30 @@
       ]
     },
     {
+      "id": "folStart",
+      "titel": "Gesund ins Leben · Folsäure, Empfehlungen 2026",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-folsaeure/",
+      "zeilen": [
+        "Folsäure · Kinderwunsch und Schwangerschaft"
+      ]
+    },
+    {
+      "id": "folPreg",
+      "titel": "DGE · Empfehlungen vor und während der Schwangerschaft",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/",
+      "zeilen": [
+        "Folsäure · Kinderwunsch und Schwangerschaft"
+      ]
+    },
+    {
+      "id": "folBfr",
+      "titel": "BfR · Folsäure, Tabelle 1",
+      "url": "https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-folsaeure-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=2",
+      "zeilen": [
+        "Folsäure · Kinderwunsch und Schwangerschaft"
+      ]
+    },
+    {
       "id": "b2Faq",
       "titel": "DGE · Riboflavin, Ableitung",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/",
