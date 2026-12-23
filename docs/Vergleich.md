@@ -1,6 +1,6 @@
 # Welche Referenz gilt für wen?
 
-Stand 23. Dezember 2026 · Atlas 0.19.0 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 23. Dezember 2026 · Atlas 0.20.0 · Materia 0.8.0-local · fachliche Freigabe offen
 
 [Vitamin A und E](Vitamin-A-und-E.md) veranschaulichen an derselben Portion, was unterschiedliche Einheiten und Schätzwerte bedeuten.
 

@@ -819,6 +819,18 @@
       "zeilen": []
     },
     {
+      "id": "ddgType1Print",
+      "titel": "DDG · Typ 1, Nachdruck 2026",
+      "url": "https://doi.org/10.1007/s11428-026-01471-w",
+      "zeilen": []
+    },
+    {
+      "id": "ddgType2Print",
+      "titel": "DDG · Typ 2, Nachdruck 2026",
+      "url": "https://doi.org/10.1007/s11428-026-01472-9",
+      "zeilen": []
+    },
+    {
       "id": "dgeMeat",
       "titel": "DGE · Fleisch und Wurst",
       "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/",
@@ -1155,6 +1167,40 @@
       "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/",
       "zeilen": [
         "Portionsbeispiele"
+      ]
+    },
+    {
+      "id": "cuSafety",
+      "titel": "EFSA · Kupfer und langfristige Aufnahme (2023)",
+      "url": "https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level",
+      "zeilen": [
+        "Kupfer",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "cuHealth",
+      "titel": "NIH · Kupfer und Zink",
+      "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
+      "zeilen": [
+        "Kupfer",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "mnSafety",
+      "titel": "EFSA · Sichere Aufnahme von Mangan (2023)",
+      "url": "https://www.efsa.europa.eu/en/plain-language-summary/scientific-opinion-tolerable-upper-intake-level-manganese",
+      "zeilen": [
+        "Mangan"
+      ]
+    },
+    {
+      "id": "mnHealth",
+      "titel": "NIH · Mangan und Lebererkrankungen",
+      "url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/",
+      "zeilen": [
+        "Mangan"
       ]
     },
     {
@@ -2949,24 +2995,6 @@
       "zeilen": [
         "Evidenz und Risiken",
         "Selen"
-      ]
-    },
-    {
-      "id": "wissen_95",
-      "titel": "EFSA 2023 · Kupferretention und ADI",
-      "url": "https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Kupfer"
-      ]
-    },
-    {
-      "id": "wissen_96",
-      "titel": "NIH Office of Dietary Supplements · Kupfer",
-      "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Kupfer"
       ]
     },
     {

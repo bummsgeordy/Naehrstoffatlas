@@ -1,6 +1,6 @@
-# Quellenmatrix für die 27 Lehrfälle
+# Quellenmatrix für die 29 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.19.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A und Vitamin E sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.20.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K und Cholin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -399,3 +399,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | L16 | [Protokolldatei](../protokoll.js) | Version, Herkunft, Produktdaten, Einheiten, Profil, Berechnungsgrenzen, ungültige Dateien. T-DATEI |
 | L17 | [Begriffe und BLS-Einheiten](../begriffe.js) | Definitionen in jeder Ansicht und in Dialogen. T-KUERZEL |
 | L18 | [Quellenprüfung und Umfang](Quellenpruefung-019.md) | Modell, Risikogruppen, klinische Sperren nach Dateiaustausch, Originalgrade. T-PRUEFUNG · T-KLIN |
+
+## Kupfer und Mangan in 0.20.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M15 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 28](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=28) · [EFSA 2023](https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level) | Kupfer, CU von µg auf mg, Schätzbereich und Referenzgruppe. T-SPUREN |
+| M16 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/kupfer-mangan-chrom-molybdaen/) · [EFSA S. 36](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=36) · [EFSA 2023](https://www.efsa.europa.eu/en/plain-language-summary/scientific-opinion-tolerable-upper-intake-level-manganese) | Mangan, MN von µg auf mg, sichere Aufnahme, Null und fehlender Gehalt. T-SPUREN |
+| L19 | [Typ 1](https://doi.org/10.1007/s11428-026-01471-w) · [Typ 2](https://doi.org/10.1007/s11428-026-01472-9) | DDG, Nachdrucke der Ausgaben von 2025 im Frühjahr 2026 getrennt von der Dezember-Aktualisierung. T-SPUREN · T-DDG |

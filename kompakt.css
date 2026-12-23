@@ -50,14 +50,14 @@
 .thumb{height:1.08rem;width:1.08rem;color:#20674e;vertical-align:-.21rem;display:inline-block}
 #bars .rmark.opinion{border-color:#20674e;border-left-width:2px}
 #bars .rmark.opinion .thumb{background:#fff;border-radius:4px;width:1.15rem;height:1.15rem}
-#bars .rmark.group,#bars .rmark.equiv,#bars .rmark.ai{border-left-style:dashed}
+#bars .rmark.group,#bars .rmark.equiv,:is(#bars,.tracePlot) .rmark.ai{border-left-style:dashed}
 #bars .rmark b{font-size:.71rem;gap:.09rem;left:calc(-1px + var(--shift,0px))}
 #bars .rmark[style*="--shift"] b:after{content:'';position:absolute;top:100%;left:50%;height:1px;background:currentColor;width:var(--shift)}
 #bars .rmark.second[style*="--shift"] b:after{top:0}
 #bars .rmark[style*="--shift"] b:after{transform:translateX(-100%)}
 #bars .rmark.second b{margin-top:1px}
-#bars .refArea{position:absolute;height:calc(1.15rem / var(--rows));min-height:3px;top:calc(50% - .575rem + var(--j) * 1.15rem / var(--rows));background:color-mix(in srgb,currentColor 22%,transparent);border-inline:2px solid;box-shadow:0 1px 0 currentColor}
-#bars .refArea b{position:absolute;display:flex;gap:.02rem;left:100%;top:50%;line-height:1;font-size:.65rem;transform:translate(.19rem,-50%);font-style:normal}
+:is(#bars,.tracePlot) .refArea{position:absolute;height:calc(1.15rem / var(--rows));min-height:3px;top:calc(50% - .575rem + var(--j) * 1.15rem / var(--rows));background:color-mix(in srgb,currentColor 22%,transparent);border-inline:2px solid;box-shadow:0 1px 0 currentColor}
+:is(#bars,.tracePlot) .refArea b{position:absolute;display:flex;gap:.02rem;left:100%;top:50%;line-height:1;font-size:.65rem;transform:translate(.19rem,-50%);font-style:normal}
 #bars .chartline:has(.refArea:nth-of-type(3)){height:1.65rem}
 #bars .chartline:has(.refArea:nth-of-type(3)) .refArea{height:.55rem;top:calc(50% - (var(--rows) * .32rem) + var(--j) * .64rem)}
 #bars .chartline:has(.refArea:nth-of-type(3)) .bar{height:.6rem;top:50%;transform:translateY(-50%)}

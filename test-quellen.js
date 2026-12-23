@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,27)
+   assert.equal(lessonLinks().length,29)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1665,6 +1665,37 @@
    assert.ok(sum().gaps[51].size)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
+ check('T-SPUREN',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const [i,route,field] of [[55,'kupfer','CU'],[56,'mangan','MN']]){
+    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const age of [19,40,65,95])for(const sex of [0,1]){
+     const [d,e]=tagged(i,0,{...defaults(),sex,age})
+     assert.deepEqual(d.x,i===55?[1,1.5]:[2,5])
+     assert.equal(e.x,i===55?(sex?1.6:1.3):3)
+     assert.ok(findings[d.k]&&findings[e.k])
+    }
+    for(const options of [{stage:1},{stage:2},{absorb:true},{kidney:true},{sarc:true}])assert.deepEqual(tagged(i,0,{...defaults(),...options}),[])
+    for(const [j,pair] of tracePairs.entries())for(const g of [25,50,100])for(const sex of [0,1]){
+     const html=vitaminReading(i,j,g,sex)
+     for(const [code] of pair.slice(1)){
+      const raw=catalog.component(code,field)
+      assert.equal(raw.unit,'µg')
+      assert.ok(html.includes(estimate(raw.value*g/100000,i)))
+     }
+     for(const source of ['D','E'])assert.equal(html.split('data-marks="atlas_'+i+'_'+source+'"').length,3)
+     assert.doesNotMatch(html,/undefined|NaN|Infinity/)
+    }
+   }
+   tracePairs.push(['Test',['Q190000','Mandelöl'],['Q310000','Walnussöl']])
+   try{
+    assert.match(traceReading(56,3,25,0),/Mandelöl.*Gehalt unbekannt.*Walnussöl.*0.mg/s)
+   }finally{tracePairs.pop()}
+   assert.match(pages.kupfer(),/Zink.*0,07 mg/s)
+   assert.match(pages.mangan(),/8 mg.*Obergrenze.*Lebererkrankungen/s)
+   assert.match(ddgPage(),/Nachdrucke.*01472-9.*01471-w/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
  check('T-DATEI',()=>{
    const roundTrip=()=>{
     const snapshot=fileSnapshot(),report=csvRows(),raw=JSON.stringify(snapshot)
@@ -1683,7 +1714,13 @@
    const raw=roundTrip()
    assert.match(raw,/C650000/)
    assert.doesNotMatch(raw,/per100|questionDraft|simSearch|<script/)
-   for(const change of [x=>x.format='Naehrstoffatlas/2',x=>x.atlas='0.20.0',x=>x.atlas='<b>',x=>x.bls='alt',x=>x.materia='alt',x=>x.references='alt',x=>x.profile.kidney='false',x=>delete x.profile.sarc,x=>x.profile.sex=4,x=>x.entry.days[6][2].code='constructor',x=>x.entry.days[0][0].grams=-5,x=>x.entry.days[6][1].b12.mode='other',x=>x.entry.days[6][0].b12.grams=0,x=>x.entry.day=7,x=>x.entry.days.pop(),x=>x.url='https://invalid.example/']){
+   const legacy=JSON.parse(raw)
+   legacy.atlas='0.19.0'
+   restoreFile(legacy)
+   assert.equal(JSON.stringify(fileSnapshot()),raw)
+   const future=atlasVersion.split('.').map(Number)
+   future[2]++
+   for(const change of [x=>x.format='Naehrstoffatlas/2',x=>x.atlas=future.join('.'),x=>x.atlas='<b>',x=>x.bls='alt',x=>x.materia='alt',x=>x.references='alt',x=>x.profile.kidney='false',x=>delete x.profile.sarc,x=>x.profile.sex=4,x=>x.entry.days[6][2].code='constructor',x=>x.entry.days[0][0].grams=-5,x=>x.entry.days[6][1].b12.mode='other',x=>x.entry.days[6][0].b12.grams=0,x=>x.entry.day=7,x=>x.entry.days.pop(),x=>x.url='https://invalid.example/']){
     const copy=JSON.parse(raw);change(copy)
     assert.throws(()=>restoreFile(copy));assert.equal(JSON.stringify(fileSnapshot()),raw)
    }

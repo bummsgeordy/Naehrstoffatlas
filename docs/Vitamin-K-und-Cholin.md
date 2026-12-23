@@ -1,6 +1,6 @@
 # Vitamin K und Cholin
 
-**23. Dezember 2026 · Atlas 0.19.0 · zur fachlichen Abnahme**
+**23. Dezember 2026 · Atlas 0.19.0 · beide Beispiele fachlich abgenommen am 23. Dezember 2026**
 
 Die beiden Beispiele für gesunde Erwachsene ab 19 Jahren sind unabhängig vom persönlichen Profil. Alle Tagesmengen sind Schätzwerte für eine angemessene Zufuhr. Sie erlauben keine Mangeldiagnose.
 

@@ -9,7 +9,7 @@ for(const x of [defaults(),{...defaults(),training:1},{...defaults(),iron:1,phyt
   if(!z.includes(name(i)))z.push(name(i))
  }
 }
-for(const id of [...Object.keys(vitDSources),'ddgUpdate','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','diaas','who','bls','blsdoc','study']){
+for(const id of [...Object.keys(vitDSources),'ddgUpdate','ddgType1Print','ddgType2Print','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','diaas','who','bls','blsdoc','study']){
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:Object.hasOwn(vitDSources,id)?['Vitamin D · Besondere Risiken']:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
 for(const [id,[titel,url]] of Object.entries(modelSources)){
@@ -27,6 +27,7 @@ for(const [id,[titel,url]] of Object.entries(zincSources)){
 }
 for(const [id,[titel,url]] of Object.entries(proteinSources))register.set(id,{id,titel,url,zeilen:['Protein, Training und US-Empfehlungen']})
 for(const [id,[titel,url]] of Object.entries(renalSources))register.set(id,{id,titel,url,zeilen:id==='renalDgfn'?['Kalium','Phosphor','Wasser']:id==='renalEra'||id==='renalCooking'?['Kalium']:id==='renalNkf'?['Phosphor']:['Portionsbeispiele']})
+for(const [id,[titel,url]] of Object.entries(traceSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('cu')?'Kupfer':'Mangan']})
 for(const [id,[titel,url]] of Object.entries(kcSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('k')?'Vitamin K':'Cholin']})
 for(const [id,[titel,url]] of Object.entries(aeSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('a')?'Vitamin A':'Vitamin E']})
 for(const [id,[titel,url]] of Object.entries(vitaminSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('b')?'Vitamin B'+id[1]:'Vitamin C']})

@@ -212,3 +212,6 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
 #overlay .atlasTerms{padding-top:.7rem}
 #overlay .atlasTerms h2{font-size:1.1rem}
 @media(max-width:35rem){.guideLine{flex-wrap:wrap}.guideLine span{flex:1 1 11rem}.termJump{font-size:.84rem}}
+.mineralOut .tracePlot{margin:1.28rem 0 .4rem}
+.tracePlot .track{height:.64rem;overflow:visible;margin:0}
+.tracePlot .scale{margin-top:.34rem}

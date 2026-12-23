@@ -13,6 +13,8 @@ Object.assign(src,{
  efUL:['EFSA · Vitamin D, Obergrenze 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
  easd:['DNSG/EASD · Ernährung bei Diabetes 2023','https://doi.org/10.1007/s00125-023-05894-8'],
  ddg:['DDG · Ernährung bei Typ-2-Diabetes 2025, S265','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8'],
+ ddgType1Print:['DDG · Typ 1, Nachdruck 2026','https://doi.org/10.1007/s11428-026-01471-w'],
+ ddgType2Print:['DDG · Typ 2, Nachdruck 2026','https://doi.org/10.1007/s11428-026-01472-9'],
  ddgUpdate:['DDG · Änderungshinweis 2026','https://doi.org/10.1055/a-2874-4254'],
  dgeMeat:['DGE · Fleisch und Wurst','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/'],
  dgeAlcohol:['DGE · Position zu Alkohol','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/'],

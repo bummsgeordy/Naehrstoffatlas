@@ -84,6 +84,8 @@ function ddgPage(){
   <h1>Ernährung bei Typ-2-Diabetes</h1>
   <p>Die DDG empfiehlt, Essen, Bewegung und Medikamente gemeinsam zu planen. Hier findest du die ${ddgCount} Empfehlungskästen der <strong>Ausgabe 2025</strong> in eigenen Worten.</p>
   <details class="fold info" id="ddgUpdate"><summary>Neu im Dezember 2026 · GLP-1 und GIP/GLP-1</summary><p>Für eine Therapie mit GLP-1- oder dualen GIP/GLP-1-Rezeptoragonisten nennt die DDG als neue Themen die Beobachtung der Ernährung, eine ausreichende Versorgung mit Eiweiß und Mikronährstoffen sowie den Muskelerhalt.</p><small>Grundlage ist der öffentliche Hinweis vom 2. Dezember. ${cite('ddgUpdate')} Der Abgleich mit dem Volltext 2026 steht aus.</small></details>
+  <p class="small"><b>Welche Fassung ist gemeint?</b> Die im Frühjahr 2026 erschienenen Artikel in „Die Diabetologie“ sind Nachdrucke der Empfehlungen von 2025. Die 35 Kästen hier beziehen sich auf Typ 2. Für Typ 1 gibt es eigene Empfehlungen.</p>
+  ${kpRefs('ddgType2Print','ddgType1Print')}
   <h2 class="top">Themen der DDG 2025</h2>
   <label for="ddgSearch">Thema suchen</label>
   <input type="search" id="ddgSearch" aria-controls="ddgTopics" placeholder="z. B. Metformin, Eiweiß, Hafertage" autocomplete="off" spellcheck="false">

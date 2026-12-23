@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**23. Dezember 2026 · [Atlas 0.19.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A und Vitamin E sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**23. Dezember 2026 · [Atlas 0.20.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K und Cholin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,9 +9,9 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
-| Wie gut ist das begründet? | [27 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
+| Wie gut ist das begründet? | [29 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [Lokale Protokolldatei](Protokoll.md) für Tag, Woche oder manuelle Werte. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, Import aus Fremdformaten prüfen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
-| Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Häufigkeiten pro Woche, Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
+| Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
 Die drei Zahlen 38, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen sich weder addieren noch als einheitliche Abdeckungsquote lesen.
 
@@ -25,10 +25,10 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 |---|---:|---|
 | Im Kern umgesetzt | **18** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
 | Teilweise | **5** | Es gibt eine konkrete Teilfunktion oder ein Lehrbeispiel. Mindestens ein wichtiger Schritt fehlt. |
-| Offen | **5** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
-| Geändert | **1** | Eine spätere Entscheidung hat die ursprüngliche Vorgabe ersetzt. |
+| Offen | **4** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
+| Geändert | **2** | Spätere Entscheidungen haben die Vorgaben ersetzt. |
 
-**Einordnung des Abstands.** 18 der 29 Situationen lassen sich im Kern durchspielen. 10 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
+**Einordnung des Abstands.** 18 der 29 Situationen lassen sich im Kern durchspielen. 9 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
 
 | Nr. | Prüfsituation | Stand | Beleg oder verbleibender Schritt |
 |---:|---|---|---|
@@ -43,7 +43,7 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 9 | Datenschutz bei Eingabe, Import und Export | Im Kern umgesetzt | Lokale Vorschau und Bestätigung in beide Richtungen. Keine Übertragung an einen Server und keine automatische Profilspeicherung. Unverschlüsselte Datei mit Gesundheitshinweis. T-DATEI |
 | 10 | Früherer Gestationsdiabetes | Im Kern umgesetzt | Die Vorgeschichte ändert die Referenzen nicht. Keine Laborfelder. T-PLAN |
 | 11 | Ernährungsform und zwei Lebensmittel | Teilweise | Modellwoche und eigene Erfassung sind getrennt. Einen ergänzten Schätztag mit nachvollziehbarem Modellanteil gibt es noch nicht. |
-| 12 | Portion an fünf statt drei Wochentagen | Offen | Neue Portionen gelten für alle sieben Tage. Zwei zusätzliche Wochenportionen müssen noch gezielt wählbar werden. |
+| 12 | Portion an fünf statt drei Wochentagen | Geändert | Die Wochenplanung gehört nach Entscheidung vom 23.12.2026 zu Foodie. Der Atlas kann eine erfasste Woche auswerten, sichern und wieder öffnen. |
 | 13 | Bedarfsdeckung und Muskelaufbau | Offen | Die Trainingsspanne ist umgesetzt. Hauptziel und Vergleichsziel lassen sich noch nicht umschalten. |
 | 14 | Ähnlicher Nutzen bei fehlendem Preis | Offen | Preis und Aufwand als optionale Sortierkriterien einbauen. Unbekannte Preise bleiben offen. |
 | 15 | Fehler an einer Quelle melden | Teilweise | Fußbereich und FAQ ermöglichen E-Mail-Entwürfe ohne angefügtes Profil. Direkter Bezug zu Quelle und Fassung mit Vorschau fehlt. |
@@ -64,17 +64,17 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## Roadmap ab 0.19.0
+## Roadmap ab 0.20.0
 
-**Nächste Abnahme** · [Vitamin K und Cholin](Vitamin-K-und-Cholin.md). Ist beim Vitamin-K-Vergleich klar, warum die Werte für Gesamtmenge und K1 nicht addiert werden? Ist beim Cholin nachvollziehbar, weshalb eine bekannte Portion aus einer anderen Datenquelle keine vollständige Tagesbilanz ergibt?
+**Nächste Abnahme** · [Kupfer und Mangan](Kupfer-und-Mangan.md). Sind Schätzbereich, Einzelwert und Sicherheitsbewertung unterscheidbar? Ist bei Kupfer klar, weshalb der europäische Wert für Männer rechts vom Bereich steht?
 
-**Was der Ausbau bringt** · 27 Lehrbeispiele helfen beim Lesen der 38 Analysezeilen. Die 45 Wissensthemen enthalten jeweils fünf redaktionelle Fragen. Davon sind 108 bewertet, 82 offen und 35 entfallen. Die offenen Fragen zuerst nach möglichem Schaden und Relevanz für Entscheidungen im Alltag ordnen. Eine unbeantwortbare Frage darf offen bleiben. [Details der Einordnung](https://naehrstoffatlas.engert.me/#evidenz).
+**Was der Ausbau bringt** · 29 Lehrbeispiele helfen beim Lesen der 38 Analysezeilen. Die 45 Wissensthemen enthalten jeweils fünf redaktionelle Fragen. Davon sind 108 bewertet, 82 offen und 35 entfallen. Die offenen Fragen zuerst nach möglichem Schaden und Relevanz für Entscheidungen im Alltag ordnen. Eine unbeantwortbare Frage darf offen bleiben. [Details der Einordnung](https://naehrstoffatlas.engert.me/#evidenz).
 
-**Nächster technischer Schritt** · Portionen gezielt einzelnen Wochentagen zuordnen. Damit lässt sich eine gespeicherte Woche realistisch verändern und erneut auswerten. Vor der Übernahme aus Foodie muss klar sein, an welchem Tag und wie oft eine Portion zählt.
+**Aufgabenteilung** · Die Wochenplanung gehört zu Foodie. Im Atlas bleiben die Erfassung des tatsächlichen Verzehrs und der Vergleich mit Referenzwerten. Vor einem optionalen Dateiaustausch die Kennzeichnung von Datenlücken und klinischen Zielkonflikten in beiden Ansichten prüfen.
 
 ### Was hat sich bei den 29 Fällen geändert?
 
-Die Fälle 8 und 9 sind mit dem [lokalen Protokoll](Protokoll.md) im Kern umgesetzt. Der bisherige iPhone-Test ist bestätigt. Das Speichern und Wiederöffnen aus der installierten App bleibt auf dem Gerät separat zu prüfen. Fall 28 bleibt trotz der verbesserten Kennzeichnung offen für die Einzelfreigabe.
+[Vitamin K und Cholin](Vitamin-K-und-Cholin.md) sind fachlich abgenommen. Fall 12 wurde Foodie zugeordnet. Die Fälle 8 und 9 bleiben im Kern umgesetzt. Das neue Dateiformat wurde mit einem synthetischen Protokoll aus 0.19.0 geprüft. Der allgemeine iPhone-Test ist bestätigt, der Dateiablauf auf dem Gerät bleibt offen.
 
 Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10.0 ist dokumentiert. Die Freigabe zur Veröffentlichung ist vom fachlichen Nachweis der Einzelregeln getrennt. Das [Prüfbuch](Pruefstand.md) hält diese Grenzen fest.
 
@@ -84,16 +84,16 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizin und Quellen** | [Geprüfte Sonderfälle und Belege](Quellenpruefung-019.md). Die Tests zu Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure und Riboflavin sind abgeschlossen. Die 43 unklaren Salzbeiträge bleiben als Datenlücken sichtbar. | Fachliche Freigabe der Ergänzungen dokumentieren. Sobald der Volltext der Deutschen Diabetes Gesellschaft 2026 vorliegt, die 35 Kästen mit 2025 abgleichen und Änderungen einschließlich Inkretintherapie belegen und testen. |
 | **P0 · Neuer Dateiablauf auf dem iPhone** | In der [installierten App](PWA.md) eine Testwoche lokal sichern, App schließen, offline starten und Datei wieder öffnen. | Profil, Tage, leere Werte, Warnung bei einem Proteinkonflikt und Mengen bleiben erhalten. Abbruch verändert nichts. Bei einem Update die Dateikompatibilität prüfen. |
-| **P1 · Vitamin K und Cholin** | Die zwei [Lehrbeispiele](Vitamin-K-und-Cholin.md) fachlich abnehmen. | Abgrenzung von K1, Hinweis zu Gerinnungshemmern und Datenlücke bei Cholin sind eindeutig. |
-| **P1 · Wochenplanung** | Modellanteile sichtbar trennen und Häufigkeiten pro Wochentag wählen. Fälle 11, 12 und 22. | Eine Änderung von drei auf fünf Tage ergibt genau zwei zusätzliche Portionen. Zurücknehmen stellt den früheren Stand vollständig her. |
+| **P1 · Kupfer und Mangan** | [Lebensmittelvergleich](Kupfer-und-Mangan.md) fachlich abnehmen. | Die Aussagen zu hoch dosiertem Zink und zur sicheren Aufnahme von Mangan sind verständlich. |
+| **P1 · Datenlücken und Zielkonflikte** | Angaben für unvollständige Tagesprotokolle sowie konkurrierende Empfehlungen prüfen. Fälle 11, 25 und 27. | Ein fehlender Gehalt ist von null unterscheidbar. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
 | **P2 · Von Foodie zum Atlas** | Nach dem lokalen Wiederöffnen eine gemeinsam lesbare Lebensmittelliste erproben. Fälle 8, 9 und 14. | Eine freiwillig ausgewählte Datei enthält BLS-Version, Codes, essbare Mengen und Herkunft. Vor dem Übernehmen sind unbekannte Zutaten sichtbar. Kein Profil und keine stille Übertragung. |
-| **P2 · Nächste Lehrbeispiele** | Kupfer und Mangan mit Materia prüfen. | Lebensmittel, Einheiten, unterschiedliche Referenztypen und Grenzen für Erwachsene belegen und mit mindestens einem fehlenden Wert testen. |
-| **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Unterschiedliche Schwellen, unsichere Zufuhr und echte Konflikte getrennt erklären. Fälle 13, 25 und 27. | Ein Zielwechsel verändert die Zufuhr nicht. Bei 30 und zwei Mindestwerten von 25 und 35 werden die Aussagen getrennt. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
+| **P2 · Nächste Lehrbeispiele** | Chlorid und Molybdän mit Materia prüfen. | Datenabdeckung prüfen. Chlorid neben Kochsalz und Natrium erklären, bei Molybdän die Bezugsgrößen und Datenlücken zeigen. |
+| **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Fall 13. | Ein Zielwechsel lässt die Zufuhr unverändert und erklärt die neue Referenz. |
 | **P3 · Zeit, Quellen und Auswahl** | Eigener Verlauf, Lebensphasen und historische Leitlinien getrennt anzeigen. Meldung direkt an einer Quelle mit sichtbarer Vorschau. Reihenfolge nach Nutzen, Kosten oder Aufwand. Fälle 7, 14 und 15. | Bei identischem Essen bleibt die Ursache einer Änderung erkennbar. Öffentliche Quellendaten lassen sich ohne Profil teilen. Fehlender Preis gilt als unbekannt. |
 
 ### Wie sich der Fortschritt prüfen lässt
 
-1. **Verständlichkeit** · Drei Personen testen die neuen Beispiele ohne Anleitung. Können sie die beiden Vitamin-K-Angaben unterscheiden und die fehlende Tagesmenge bei Cholin erklären?
+1. **Verständlichkeit** · Drei Personen testen die neuen Beispiele ohne Anleitung. Können sie erklären, warum ein Marker außerhalb des Schätzbereichs liegen kann und warum 8 mg Mangan kein Tagesziel sind?
 2. **Alltag** · Drei selbst erfasste Tage nach einem App-Update wieder öffnen. Eingaben, fehlende Werte und Zufuhr mit dem Ausgangszustand vergleichen. Änderungen der Referenzwerte separat erklären.
 3. **Zuständigkeiten** · Eine Portion aus einem Foodie-Rezept im Atlas prüfen. Gleiche Lebensmittelmengen ergeben dieselben Nährstoffbeiträge. Preise, Umweltaspekte und Rezepte bleiben in Foodie, die gemeinsame Mengenrechnung in Materia und die Referenzbewertung im Atlas.
 

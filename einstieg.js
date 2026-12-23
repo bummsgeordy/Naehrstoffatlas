@@ -58,6 +58,8 @@ const guidance={
  'vitamin-c':'Vergleiche den Vitamin-C-Gehalt von Obst und Gemüse mit dem Tageswert.',
  'vitamin-b6':'Vergleiche Portionen mit dem Tagesbedarf und erfahre, wann Präparate die Zufuhr stark erhöhen.',
  'vitamin-b5':'Vergleiche den Beitrag verschiedener Lebensmittel zum Schätzwert für Vitamin B5.',
+ kupfer:'Vergleiche den Kupfergehalt zweier Portionen und wechsle die Referenzgruppe.',
+ mangan:'Vergleiche den Mangangehalt zweier Portionen und unterscheide Schätzwert und sichere Aufnahme.',
  'vitamin-k':'Vergleiche Vitamin K insgesamt mit dem enthaltenen Vitamin K1.',
  cholin:'Schätze Cholin mit Beispielportionen ein, auch wenn es in der Lebensmitteltabelle fehlt.',
  'vitamin-a':'Vergleiche, wie die gleiche Portion in zwei Einheiten für Vitamin A zählt.',

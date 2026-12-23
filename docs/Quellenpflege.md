@@ -1,8 +1,8 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 405 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 409 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
 
-Bei [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) die getrennten Lebensmittelfelder, Altersgrenzen, amerikanischen Portionen und Datenlücken prüfen. Aktueller [Abgleich der Sonderfälle](Quellenpruefung-019.md). Bei [Vitamin A und E](Vitamin-A-und-E.md) die Einheiten, Form der Vitamine und Anwendungsgrenzen der EFSA-Stellungnahmen getrennt prüfen. Bei [Pantothensäure und Biotin](Vitamin-B5-und-Biotin.md) die Schätzwerte sowie Hinweise der ATA und des BfR auf Messstörungen überprüfen. Bei [Vitamin B6 und Niacin](Vitamin-B6-und-Niacin.md) Gesamtzufuhr und formbezogene Grenzen auseinanderhalten. Bei [Vitamin C und B1](Vitamin-C-und-B1.md) die Fußnote für Rauchende sowie die EFSA-Dichte und Bezugsenergie prüfen. Für [Sport](Protein-und-Sport.md) zwischen Dauer, Energie und Protein unterscheiden.
+Bei [Kupfer und Mangan](Kupfer-und-Mangan.md) die Schätzbereiche, die Geschlechtsgruppen für Kupfer und die Sicherheitsangaben getrennt prüfen. Bei [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) die getrennten Lebensmittelfelder, Altersgrenzen, amerikanischen Portionen und Datenlücken prüfen. Aktueller [Abgleich der Sonderfälle](Quellenpruefung-019.md). Bei [Vitamin A und E](Vitamin-A-und-E.md) die Einheiten, Form der Vitamine und Anwendungsgrenzen der EFSA-Stellungnahmen getrennt prüfen. Bei [Pantothensäure und Biotin](Vitamin-B5-und-Biotin.md) die Schätzwerte sowie Hinweise der ATA und des BfR auf Messstörungen überprüfen. Bei [Vitamin B6 und Niacin](Vitamin-B6-und-Niacin.md) Gesamtzufuhr und formbezogene Grenzen auseinanderhalten. Bei [Vitamin C und B1](Vitamin-C-und-B1.md) die Fußnote für Rauchende sowie die EFSA-Dichte und Bezugsenergie prüfen. Für [Sport](Protein-und-Sport.md) zwischen Dauer, Energie und Protein unterscheiden.
 
 ## Mineralstoffe und Quellenbezeichnungen
 
@@ -35,11 +35,13 @@ Bei Änderungen der [deutschen Handlungsempfehlungen](https://www.gesund-ins-leb
 
 ## Nächster Abgleich für Typ-2-Diabetes
 
-Die [DDG-Ausgabe 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 erschienen. Der öffentliche Änderungshinweis benennt die Ernährung unter GLP-1- bzw. GIP/GLP-1-Rezeptoragonisten. Für eine Umstellung des Überblicks und der Ballaststoffregel den Volltext mit den 35 Kästen von 2025 vergleichen. Besonders auf Population, Evidenz, Zahlen und abweichende Kommentare achten. Keine Übernahme allein anhand von Metadaten. Für die ADA gilt Kapitel 5 der Ausgabe 2027. Die Fundstellen 5.19 und 5.23 wurden am 23.12.2026 beim Verlag geprüft.
+Die beiden Frühjahrspublikationen der Deutschen Diabetes Gesellschaft (DDG) sind Nachdrucke. Der Hinweis auf Seite 603 zu [Typ 1](https://doi.org/10.1007/s11428-026-01471-w) verweist auf [Rubin et al. 2025](https://doi.org/10.1055/a-2592-8166), der auf Seite 617 zu [Typ 2](https://doi.org/10.1007/s11428-026-01472-9) auf [Skurk et al. 2025](https://doi.org/10.1055/a-2592-8207). Die 35 Kästen zum Typ 2 und der Geltungsbereich der Ballaststoffregel bleiben unverändert.
+
+Die [DDG-Ausgabe Dezember 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 erschienen. Der öffentliche Änderungshinweis benennt die Ernährung unter GLP-1- bzw. GIP/GLP-1-Rezeptoragonisten. Für eine Umstellung des Überblicks und der Ballaststoffregel den Volltext mit den 35 Kästen von 2025 vergleichen. Besonders auf Population, Evidenz, Zahlen und abweichende Kommentare achten. Keine Übernahme allein anhand von Metadaten. Für die ADA gilt Kapitel 5 der Ausgabe 2027. Die Fundstellen 5.19 und 5.23 wurden am 23.12.2026 beim Verlag geprüft.
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die 27 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die 29 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

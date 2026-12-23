@@ -1,4 +1,4 @@
-# Prüfbuch · 0.19.0 · 23. Dezember 2026
+# Prüfbuch · 0.20.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -12,6 +12,16 @@
 - Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
 
 - [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
+
+- [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) aus 0.19.0 sind am 23.12.2026 fachlich abgenommen.
+
+## Prüfung von 0.20.0
+
+- [Kupfer und Mangan](Kupfer-und-Mangan.md) liegen zur fachlichen Abnahme vor. Die DDG-Nachdrucke vom Frühjahr wurden anhand der jeweiligen Erstveröffentlichung eingeordnet. Weiter offen ist der Dezember-Volltext.
+- `python3 build.py --test --quellen` mit 179 Regel-IDs und 51 Testgruppen. 409 Quellenschlüssel. Lokaler Abgleich mit Foodie 787121b für 97 gemeinsame Lebensmittel und 138 Komponenten. 206 interne Ziele und Sprünge geprüft.
+- Browser bei 320, 390 und 1.240 Pixeln, zusätzlich 740 Pixel bei 200 Prozent Schrift. Tastaturwechsel der Referenzgruppe, Brotvergleich mit 100 g, Abkürzungen und Escape. Keine horizontale Überbreite bei den geprüften Ansichten.
+- Protokoll aus 0.19.0 mit 84 synthetischen Einträgen unter 0.20.0 erneut eingelesen. Alle Eingaben einschließlich der Profilangaben blieben identisch. Test der Dateifunktion auf einem echten iPhone weiterhin offen.
+- SHA-256 der Offline-Datei `35227103efaf9faf16bc8dab7f2648fd935dc65e02cd3ad19bbb71ea7aba957a`. Quellenexport `d04a5672433456b0cff3ed8ccff0214dbb7dd56632d4da1dee42fc74b7fdf650`.
 
 ## Prüfung von 0.19.0
 
