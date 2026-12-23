@@ -25,5 +25,17 @@ for(const row of Object.values(materiaIndex.rows))for(const [a,r] of Object.entr
  }
  if(!entry.zeilen.includes(row.label))entry.zeilen.push(row.label)
 }
+// Die Literaturliste der Wissensseiten schließt Quellennachweise der FAQ ein.
+for(const [key,{label:titel,url}] of Object.entries(knowledgeSources)){
+ const id='wissen_'+key
+ let entry=[...register.values()].find(x=>x.url===url)
+ if(!entry){
+  entry={id,titel,url,zeilen:[]}
+  register.set(id,entry)
+ }
+ const areas=Object.values(knowledgeTopics).filter(t=>t.refs.includes(+key)||t.answers.some(a=>a.refs.includes(+key))).map(t=>t.title)
+ const label=+key>=209&&+key<=217?'Aminosäuren':+key>=218?'FAQ · Nährstoffversorgung':'Evidenz und Risiken'
+ for(const z of [label,...areas])if(!entry.zeilen.includes(z))entry.zeilen.push(z)
+}
 process.stdout.write(JSON.stringify({zweck:'Öffentliche Startliste für die Quellenbeobachtung. Keine fachliche Freigabe.',quellen:[...register.values()]},null,2))
 

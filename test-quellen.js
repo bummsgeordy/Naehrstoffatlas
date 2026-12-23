@@ -452,7 +452,7 @@
     for(const o of data.rs)assert.match(evidence(o,36),/Unsere Einordnung/)
    }
    assert.match(ironReading(),/40 mg.*Obergrenze/s)
-   assert.match(ironReading(),/Ferritin.*16 mg.*keine feste Dauer/s)
+   assert.match(ironReading(),/Speiseplan allein belegt keinen Eisenmangel.*16 mg.*keine feste Dauer/s)
  })
  check('T-REF',()=>{
    assert.equal(Object.keys(readingNotes).length,40)
@@ -491,6 +491,150 @@
     p={...defaults(),...change}
     assert.doesNotMatch(nutrient(4,day,day)+pages.protein(),/Meine Einordnung|Mindestmaß|1,2 g\/kg/)
    }
+ })
+ check('T-WISSEN',()=>{
+   const before=JSON.stringify(csvRows())
+   const topics=Object.entries(knowledgeTopics)
+   const answers=topics.flatMap(([,t])=>t.answers)
+   assert.equal(topics.length,45)
+   assert.equal(answers.length,225)
+   assert.equal(answers.filter(x=>x.marked).length,10)
+   assert.deepEqual(knowledgeQuestions.map((_,i)=>knowledgeCount(i)),[[9,22,14],[33,0,12],[29,15,1],[15,26,4],[22,19,4]])
+   const used=new Set([5,10,11,14,105,106,145,209,210,211,212,213,216,217,218,219,220])
+   const checkRefs=t=>{
+    assert.ok(t.refs.length>0)
+    for(const n of t.refs){
+     used.add(n)
+     const item=knowledgeSources[n]
+     assert.ok(item?.label&&new URL(item.url).protocol==='https:',String(n))
+     assert.doesNotMatch(item.url+item.label,/[<>"]/)
+    }
+   }
+   for(const a of [...answers,...aminoAnswers]){
+    assert.ok(['Hoch','Moderat','Gering','Sehr gering','Offen','Entfällt'].includes(a.grade))
+    assert.ok(a.text.trim().length>20)
+    checkRefs(a)
+   }
+   for(const [id,t] of topics){
+    checkRefs(t)
+    assert.equal(t.answers.length,5)
+    assert.ok(t.limit&&t.bfr&&t.risk&&knowledgeGroups[t.group])
+    assert.ok(knowledgeRoute(id))
+    const page=knowledgePage(id)
+    assert.doesNotMatch(page,/undefined|NaN|Infinity/)
+    assert.doesNotMatch(page,/Laborwert|Ferritin|25\(OH\)D|Serum-B12|Blutmessung/i)
+    for(const a of t.answers)assert.ok(page.includes(a.text))
+    for(const r of t.refs)assert.ok(page.includes(knowledgeSources[r].url))
+   }
+   for(const id of Object.keys(materiaIndex.rows)){
+    assert.ok(knowledgeRoute(knowledgeId(id)))
+    assert.ok(comparisonRead(id,0,false).includes('#wissen-'+knowledgeId(id)))
+   }
+   const day=sum()
+   for(const i of mainIds)assert.ok(nutrient(i,day,day).includes('#wissen-'+(i===3?'energy':materiaRows[i])))
+   assert.equal(knowledgeRoute('__proto__'),false)
+   assert.equal(knowledgeRoute('constructor'),false)
+   assert.equal(knowledgePage('<unsafe>'),knowledgePage())
+   assert.equal(knowledgeStudies.length,10)
+   assert.equal(knowledgePrecautions.length,5)
+   for(const r of [...knowledgeStudies,...knowledgePrecautions]){
+    checkRefs(r)
+    for(const id of r.ids)assert.ok(knowledgeTopics[id]&&knowledgePage(id).includes(r.title))
+   }
+   assert.deepEqual([...used].sort((a,b)=>a-b),Object.keys(knowledgeSources).map(Number))
+   assert.equal(knowledgeAminos.length,9)
+   assert.equal(aminoAnswers.length,5)
+   assert.deepEqual(knowledgeAminos.map(x=>x[1]),aa.map(x=>x[1]))
+   assert.deepEqual(knowledgeAminos.map(x=>x[3]),[14,19,42,38,19,33,20,5,24])
+   assert.match(knowledgePage('aminosaeuren'),/Leucin.*2,94 g/s)
+   assert.deepEqual(supplementSum('b6',[true,true,true]),{total:13.5,counted:13.5,ul:12})
+   assert.match(supplementResult('b6',[false,true,true]),/genau an der Obergrenze/)
+   assert.match(supplementResult('b6',[true,false,true]),/unter der Obergrenze/)
+   assert.deepEqual(supplementSum('magnesium',[true,true]),{total:520,counted:200,ul:250})
+   assert.deepEqual(supplementSum('magnesium',[true,false]),{total:320,counted:0,ul:250})
+   assert.match(knowledgePage('vitd'),/100 µg.*4.000 I.E.*20 µg.*800 I.E./s)
+   assert.match(knowledgePage('iron'),/40 mg insgesamt als sicher bewertet, kein UL/)
+   assert.match(knowledgePage('fluoride'),/3,5 mg.*3,3 mg/)
+   assert.match(faq(),/Laborwert.*Eisen, Vitamin B12 und Vitamin D.*Ärztin oder deinem Arzt/s)
+   assert.doesNotMatch(ironReading()+modelB12()+vitDPage()+JSON.stringify(findings)+ddgPage()+JSON.stringify(knowledgeTopics),/Ferritin|25\(OH\)D|Methylmalon|Holotranscobalamin|Blutmessung|Laborwert|Calciumausscheidung im Urin/i)
+   assert.equal(JSON.stringify(csvRows()),before)
+   const article=knowledgePage('b6')
+   p={...defaults(),stage:1,age:31,diabetes:true,kidney:true}
+   assert.equal(knowledgePage('b6'),article)
+   assert.doesNotMatch(JSON.stringify(csvRows()),/B-Komplex|Produktvorschlag|13,5 mg Vitamin B6/)
+ })
+ // Ergänzende Stichproben zu den Nummern in docs/Projektplan.md
+ check('T-PLAN',()=>{
+   // 3. Die Ernährungsform darf die Phytatstufe nicht vorwegnehmen.
+   p.sex=1
+   const meal=sum()
+   meal.t[39]=12
+   for(const form of [0,1,2]){
+    diet=form
+    assert.deepEqual(refs(39,2000),[])
+    assert.match(nutrient(39,meal,meal),/11, 14 oder 16/)
+    for(const level of [1,2,3]){
+     p.phytate=level
+     assert.equal(refs(39,2000)[0].x,[0,11,14,16][level])
+    }
+    p.phytate=0
+   }
+   diet=1
+   // 8 und 10. Werte bleiben bei Ansichtswechsel und bloßer Vorgeschichte gleich.
+   p=defaults()
+   const standard=csvRows()
+   expert=true
+   assert.deepEqual(csvRows(),standard)
+   p.previous=true
+   assert.deepEqual(csvRows(),standard)
+   p=defaults();expert=false
+   // 16, 18, 22 und 29. Erfassung, Zufuhr und Simulation auseinanderhalten.
+   const original=JSON.stringify(entries())
+   const groupedBefore=grouped
+   for(const mode of [true,false,true]){
+    grouped=mode
+    table()
+    assert.equal(JSON.stringify(entries()),original)
+    assert.deepEqual(csvRows(),standard)
+   }
+   grouped=groupedBefore
+   const first=scenarios().find(t=>t.from===38136&&t.to===38969)
+   assert.ok(first&&first.g===250)
+   sim=first
+   const firstResult=csvRows(),values=sum(altered(),1)
+   for(const i of [3,4,10])assert.notEqual(values.t[i],sum().t[i])
+   stack.push(sim)
+   sim={from:0,to:41008,g:100,n:4}
+   assert.notDeepEqual(csvRows(),firstResult)
+   sim=stack.pop()
+   assert.deepEqual(csvRows(),firstResult)
+   hiddenSources.add('E')
+   assert.deepEqual(sum(altered(),1).t,values.t)
+   hiddenSources.clear()
+   assert.equal(JSON.stringify(entries()),original)
+   sim=null
+   assert.deepEqual(csvRows(),standard)
+   // 4 und 23. Ein Treffer außerhalb der Vorauswahl. Fehlendes B12 bleibt offen.
+   example=false
+   const drink=foodId('C650000')
+   assert.ok(!catalog.fast.includes(drink))
+   assert.ok(catalog.search('C650000').includes(drink))
+   assert.deepEqual(entries(),[])
+   current()[0]=[[drink,100,0]]
+   assert.equal(sum().t[3],59)
+   assert.equal(rowFor(8)[1],'offen')
+   // 19. Der Gesamtwert bleibt trotz offener Teilfraktion erhalten.
+   current()[0]=[[foodId('E510000'),100,0]]
+   const noodles=sum()
+   close(noodles.t[7],10.2)
+   assert.equal(noodles.gaps[7].size,0)
+   assert.equal(noodles.gaps[34].size,1)
+   assert.match(subDetails(7,noodles),/Wasserunlöslich.*offen.*Vollkornnudeln/s)
+   // 21. Die Zuordnung darf sich zwischen Nährstoffen unterscheiden.
+   p={...defaults(),diabetes:true}
+   assert.equal(scope(10),'Allgemeiner Vergleich')
+   assert.equal(refs(10,2000)[0].x,1000)
+   assert.equal(refs(4,2000).length,0)
  })
  console.log('Lehrfälle und Datenweg geprüft · '+[...tested].join(', '))
 }

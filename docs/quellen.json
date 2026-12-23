@@ -23,7 +23,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/protein/",
       "zeilen": [
         "Protein",
-        "Protein je kg Körpergewicht"
+        "Protein je kg Körpergewicht",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -40,7 +41,9 @@
       "titel": "DGE/ÖGE · Kohlenhydrate",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/",
       "zeilen": [
-        "Kohlenhydrate"
+        "Kohlenhydrate",
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt"
       ]
     },
     {
@@ -48,7 +51,10 @@
       "titel": "Kohlenhydrate · EFSA",
       "url": "https://doi.org/10.2903/j.efsa.2010.1462",
       "zeilen": [
-        "Kohlenhydrate"
+        "Kohlenhydrate",
+        "Evidenz und Risiken",
+        "Ballaststoffe",
+        "Lösliche und unlösliche Fasern"
       ]
     },
     {
@@ -57,7 +63,11 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/",
       "zeilen": [
         "Fett",
-        "Fett insgesamt"
+        "Fett insgesamt",
+        "Evidenz und Risiken",
+        "Gesamtfett",
+        "Linolsäure · LA",
+        "α-Linolensäure · ALA"
       ]
     },
     {
@@ -65,7 +75,14 @@
       "titel": "Fette · EFSA",
       "url": "https://doi.org/10.2903/j.efsa.2010.1461",
       "zeilen": [
-        "Fett"
+        "Fett",
+        "Evidenz und Risiken",
+        "Gesamtfett",
+        "Gesättigte Fettsäuren",
+        "Transfettsäuren",
+        "Linolsäure · LA",
+        "α-Linolensäure · ALA",
+        "EPA und DHA"
       ]
     },
     {
@@ -73,7 +90,8 @@
       "titel": "Ballaststoffe · DGE",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/",
       "zeilen": [
-        "Ballaststoffe"
+        "Ballaststoffe",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -97,7 +115,8 @@
       "titel": "EFSA · Vitamin B12",
       "url": "https://doi.org/10.2903/j.efsa.2015.4150",
       "zeilen": [
-        "Vitamin B12"
+        "Vitamin B12",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -113,7 +132,9 @@
       "titel": "Folat · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/folat/",
       "zeilen": [
-        "Folat"
+        "Folat",
+        "Evidenz und Risiken",
+        "Folat · B9"
       ]
     },
     {
@@ -140,7 +161,8 @@
       "titel": "Vitamin D · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/",
       "zeilen": [
-        "Vitamin D"
+        "Vitamin D",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -156,7 +178,8 @@
       "titel": "EFSA · Vitamin D, UL 2023",
       "url": "https://doi.org/10.2903/j.efsa.2023.8145",
       "zeilen": [
-        "Vitamin D"
+        "Vitamin D",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -164,7 +187,8 @@
       "titel": "Vitamin C · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-c/",
       "zeilen": [
-        "Vitamin C"
+        "Vitamin C",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -181,7 +205,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/riboflavin/",
       "zeilen": [
         "Vitamin B2",
-        "Vitamin B2 · Riboflavin"
+        "Vitamin B2 · Riboflavin",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -198,7 +223,8 @@
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/speisesalz",
       "zeilen": [
         "Kochsalz",
-        "Natrium · Prävention und Grenzen"
+        "Natrium · Prävention und Grenzen",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -208,7 +234,9 @@
       "zeilen": [
         "Kochsalz",
         "Natrium · Zufuhr",
-        "Natrium · Prävention und Grenzen"
+        "Natrium · Prävention und Grenzen",
+        "Evidenz und Risiken",
+        "Natrium"
       ]
     },
     {
@@ -224,7 +252,8 @@
       "titel": "Calcium · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/calcium/",
       "zeilen": [
-        "Calcium"
+        "Calcium",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -249,7 +278,8 @@
       "titel": "Kalium · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/kalium/",
       "zeilen": [
-        "Kalium"
+        "Kalium",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -265,7 +295,8 @@
       "titel": "Magnesium · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/magnesium/",
       "zeilen": [
-        "Magnesium"
+        "Magnesium",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -282,7 +313,9 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/natrium/",
       "zeilen": [
         "Natrium",
-        "Natrium · Zufuhr"
+        "Natrium · Zufuhr",
+        "Evidenz und Risiken",
+        "Kochsalz"
       ]
     },
     {
@@ -298,7 +331,9 @@
       "titel": "Jod · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/jod/",
       "zeilen": [
-        "Jod"
+        "Jod",
+        "Evidenz und Risiken",
+        "Kochsalz"
       ]
     },
     {
@@ -314,7 +349,8 @@
       "titel": "Eisen · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
       "zeilen": [
-        "Eisen"
+        "Eisen",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -338,7 +374,8 @@
       "titel": "Zink · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/zink/",
       "zeilen": [
-        "Zink"
+        "Zink",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -396,7 +433,9 @@
       "titel": "Endocrine Society 2024 · Empfehlungen 1–14",
       "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
       "zeilen": [
-        "Vitamin D · Besondere Risiken"
+        "Vitamin D · Besondere Risiken",
+        "Evidenz und Risiken",
+        "Vitamin D"
       ]
     },
     {
@@ -428,7 +467,8 @@
       "titel": "NIH ODS · Risikogruppen und Wechselwirkungen",
       "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
       "zeilen": [
-        "Vitamin D · Besondere Risiken"
+        "Vitamin D · Besondere Risiken",
+        "FAQ · Nährstoffversorgung"
       ]
     },
     {
@@ -539,7 +579,9 @@
       "id": "who",
       "titel": "Aminosäuren · WHO/FAO/UNU, Tabelle 23",
       "url": "https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164",
-      "zeilen": []
+      "zeilen": [
+        "Aminosäuren"
+      ]
     },
     {
       "id": "bls",
@@ -557,14 +599,19 @@
       "id": "study",
       "titel": "Krafttraining · Morton et al.",
       "url": "https://doi.org/10.1136/bjsports-2017-097608",
-      "zeilen": []
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
     },
     {
       "id": "dgeB12FAQ",
       "titel": "DGE · Vitamin B12 und vegane Ernährung",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/",
       "zeilen": [
-        "Vergleich und Hintergrund"
+        "Vergleich und Hintergrund",
+        "Evidenz und Risiken",
+        "Vitamin B12"
       ]
     },
     {
@@ -588,7 +635,9 @@
       "titel": "DGE, DAG und DDG · Freie Zucker",
       "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/",
       "zeilen": [
-        "Vergleich und Hintergrund"
+        "Vergleich und Hintergrund",
+        "Evidenz und Risiken",
+        "Freie Zucker"
       ]
     },
     {
@@ -612,7 +661,9 @@
       "titel": "DGE · Fluoridgesamtzufuhr",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/fluorid",
       "zeilen": [
-        "Vergleich und Hintergrund"
+        "Vergleich und Hintergrund",
+        "Evidenz und Risiken",
+        "Fluorid"
       ]
     },
     {
@@ -636,7 +687,9 @@
       "titel": "EFSA · Sichere Eisenaufnahme (2024)",
       "url": "https://doi.org/10.2903/j.efsa.2024.8819",
       "zeilen": [
-        "Vergleich und Hintergrund"
+        "Vergleich und Hintergrund",
+        "Evidenz und Risiken",
+        "Eisen"
       ]
     },
     {
@@ -644,7 +697,10 @@
       "titel": "DGE · Stickstoffbilanz und Bedarf",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/",
       "zeilen": [
-        "Vergleich und Hintergrund"
+        "Vergleich und Hintergrund",
+        "Evidenz und Risiken",
+        "Protein",
+        "Proteinanteil"
       ]
     },
     {
@@ -718,7 +774,9 @@
         "Gesättigte Fettsäuren",
         "Linolsäure (LA)",
         "α-Linolensäure (ALA)",
-        "Wasser aus Speisen und Getränken"
+        "Wasser aus Speisen und Getränken",
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt"
       ]
     },
     {
@@ -789,7 +847,9 @@
         "Gesättigte Fettsäuren",
         "Linolsäure (LA)",
         "α-Linolensäure (ALA)",
-        "EPA und DHA"
+        "EPA und DHA",
+        "Evidenz und Risiken",
+        "Gesamtfett"
       ]
     },
     {
@@ -800,7 +860,8 @@
         "Gesättigte Fettsäuren",
         "Linolsäure (LA)",
         "α-Linolensäure (ALA)",
-        "EPA und DHA"
+        "EPA und DHA",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -818,7 +879,9 @@
       "titel": "DGE/ÖGE · Wasser aus Speisen und Getränken",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/wasser/",
       "zeilen": [
-        "Wasser aus Speisen und Getränken"
+        "Wasser aus Speisen und Getränken",
+        "Evidenz und Risiken",
+        "Wasser"
       ]
     },
     {
@@ -826,7 +889,9 @@
       "titel": "NNR 2023 · Wasser aus Speisen und Getränken",
       "url": "https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",
       "zeilen": [
-        "Wasser aus Speisen und Getränken"
+        "Wasser aus Speisen und Getränken",
+        "Evidenz und Risiken",
+        "Wasser"
       ]
     },
     {
@@ -842,7 +907,8 @@
       "titel": "DGE/ÖGE · Vitamin A",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/",
       "zeilen": [
-        "Vitamin A"
+        "Vitamin A",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -863,7 +929,8 @@
         "Folat",
         "Vitamin B12",
         "Vitamin C",
-        "Cholin"
+        "Cholin",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -931,7 +998,8 @@
       "titel": "DGE/ÖGE · Vitamin E",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/",
       "zeilen": [
-        "Vitamin E"
+        "Vitamin E",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -947,7 +1015,8 @@
       "titel": "DGE/ÖGE · Vitamin K",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/",
       "zeilen": [
-        "Vitamin K"
+        "Vitamin K",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -963,7 +1032,8 @@
       "titel": "DGE/ÖGE · Vitamin B1 · Thiamin",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/thiamin/",
       "zeilen": [
-        "Vitamin B1 · Thiamin"
+        "Vitamin B1 · Thiamin",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -987,7 +1057,8 @@
       "titel": "DGE/ÖGE · Vitamin B3 · Niacin",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/niacin/",
       "zeilen": [
-        "Vitamin B3 · Niacin"
+        "Vitamin B3 · Niacin",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1003,7 +1074,8 @@
       "titel": "DGE/ÖGE · Vitamin B5 · Pantothensäure",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/pantothensaeure/",
       "zeilen": [
-        "Vitamin B5 · Pantothensäure"
+        "Vitamin B5 · Pantothensäure",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1019,7 +1091,8 @@
       "titel": "DGE/ÖGE · Vitamin B6",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/",
       "zeilen": [
-        "Vitamin B6"
+        "Vitamin B6",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1035,7 +1108,9 @@
       "titel": "DGE/ÖGE · Biotin",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/biotin/",
       "zeilen": [
-        "Biotin"
+        "Biotin",
+        "Evidenz und Risiken",
+        "Biotin · B7"
       ]
     },
     {
@@ -1116,7 +1191,9 @@
       "titel": "DGE/ÖGE · Chlorid",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/chlorid/",
       "zeilen": [
-        "Chlorid"
+        "Chlorid",
+        "Evidenz und Risiken",
+        "Kochsalz"
       ]
     },
     {
@@ -1124,7 +1201,8 @@
       "titel": "EFSA · Chlorid",
       "url": "https://doi.org/10.2903/j.efsa.2019.5779",
       "zeilen": [
-        "Chlorid"
+        "Chlorid",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1156,7 +1234,8 @@
       "titel": "DGE/ÖGE · Phosphor",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/phosphor/",
       "zeilen": [
-        "Phosphor"
+        "Phosphor",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1196,7 +1275,8 @@
       "titel": "DGE/ÖGE · Selen",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/selen/",
       "zeilen": [
-        "Selen"
+        "Selen",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1215,7 +1295,9 @@
         "Kupfer",
         "Mangan",
         "Molybdän",
-        "Chrom"
+        "Chrom",
+        "Evidenz und Risiken",
+        "Chrom(III)"
       ]
     },
     {
@@ -1239,7 +1321,8 @@
       "titel": "Australien/Neuseeland · Molybdän",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/molybdenum",
       "zeilen": [
-        "Molybdän"
+        "Molybdän",
+        "Evidenz und Risiken"
       ]
     },
     {
@@ -1247,7 +1330,9 @@
       "titel": "EFSA · Chrom",
       "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2014.3845",
       "zeilen": [
-        "Chrom"
+        "Chrom",
+        "Evidenz und Risiken",
+        "Chrom(III)"
       ]
     },
     {
@@ -1256,6 +1341,1597 @@
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/chromium",
       "zeilen": [
         "Chrom"
+      ]
+    },
+    {
+      "id": "wissen_2",
+      "titel": "EFSA · Dietary Reference Values for nutrients, Summary report 2017, Protein S. 19",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein",
+        "Proteinanteil",
+        "Kohlenhydrate gesamt",
+        "Stärke",
+        "Gesamtfett",
+        "Transfettsäuren",
+        "EPA und DHA",
+        "Wasser",
+        "Calcium"
+      ]
+    },
+    {
+      "id": "wissen_3",
+      "titel": "EFSA · Protein",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2012.2557",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
+    },
+    {
+      "id": "wissen_5",
+      "titel": "EFSA/SCF · Overview on Tolerable Upper Intake Levels, Version 11, August 2025, Tabellen 1–3",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium",
+        "Kochsalz",
+        "Chlorid",
+        "Kalium",
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin",
+        "Vitamin B3 · Niacin",
+        "Vitamin B5 · Pantothensäure",
+        "Vitamin B6",
+        "Biotin · B7",
+        "Folat · B9",
+        "Vitamin B12",
+        "Vitamin C",
+        "Calcium",
+        "Magnesium",
+        "Phosphor",
+        "Eisen",
+        "Jod",
+        "Zink",
+        "Selen",
+        "Kupfer",
+        "Mangan",
+        "Molybdän",
+        "Chrom(III)",
+        "Fluorid"
+      ]
+    },
+    {
+      "id": "wissen_6",
+      "titel": "WHO · Natrium",
+      "url": "https://www.who.int/publications/i/item/9789241504836",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium",
+        "Kochsalz"
+      ]
+    },
+    {
+      "id": "wissen_7",
+      "titel": "EFSA 2019 · Gruppen-ADI für Phosphate",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5674",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "wissen_8",
+      "titel": "FDA · Sicherheitshinweis zu Biotin",
+      "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Biotin · B7"
+      ]
+    },
+    {
+      "id": "wissen_9",
+      "titel": "NIH Office of Dietary Supplements · Kalium",
+      "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_10",
+      "titel": "BfR · Übersichtsseite zu Höchstmengen, 9. März 2026",
+      "url": "https://www.bfr.bund.de/veroeffentlichung/tabelle-hoechstmengenempfehlungen-des-bfr/",
+      "zeilen": [
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "wissen_11",
+      "titel": "BfR · Höchstmengenempfehlungen für Vitamine und Mineralstoffe, Gesamttabelle",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf",
+      "zeilen": [
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "wissen_12",
+      "titel": "EFSA 2023 · UL Vitamin B6 und Neuropathie",
+      "url": "https://doi.org/10.2903/j.efsa.2023.8006",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "wissen_13",
+      "titel": "BfR · Höchstmengen für Vitamin B6, Stellungnahme 008/2024",
+      "url": "https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-vitamin-b6-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "wissen_14",
+      "titel": "NIH · Magnesium",
+      "url": "https://ods.od.nih.gov/factsheets/magnesium-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "wissen_15",
+      "titel": "Nordic Nutrition Recommendations 2023 · Energy",
+      "url": "https://pub.norden.org/nord2023-003/energy.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Energie"
+      ]
+    },
+    {
+      "id": "wissen_16",
+      "titel": "DGE/ÖGE · Referenzwerte für Energie",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/energie/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Energie"
+      ]
+    },
+    {
+      "id": "wissen_17",
+      "titel": "Devries et al., J Nutr 2018 · Protein und Nierenfunktion bei Gesunden, Metaanalyse",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236074/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
+    },
+    {
+      "id": "wissen_19",
+      "titel": "WHO · Carbohydrate intake for adults and children, 2023",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK594788/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt",
+        "Stärke",
+        "Ballaststoffe",
+        "Lösliche und unlösliche Fasern"
+      ]
+    },
+    {
+      "id": "wissen_20",
+      "titel": "Nordic Nutrition Recommendations 2023 · Carbohydrate",
+      "url": "https://pub.norden.org/nord2023-003/carbohydrate.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt",
+        "Stärke",
+        "Freie Zucker"
+      ]
+    },
+    {
+      "id": "wissen_21",
+      "titel": "WHO · Zucker",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK285525/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Freie Zucker"
+      ]
+    },
+    {
+      "id": "wissen_22",
+      "titel": "EFSA · Zucker",
+      "url": "https://doi.org/10.2903/j.efsa.2022.7074",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Freie Zucker"
+      ]
+    },
+    {
+      "id": "wissen_24",
+      "titel": "Nordic Nutrition Recommendations 2023 · Dietary fibre",
+      "url": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Ballaststoffe",
+        "Lösliche und unlösliche Fasern"
+      ]
+    },
+    {
+      "id": "wissen_26",
+      "titel": "EMA · Plantago ovata, Samenschalen, Warn- und Anwendungshinweise",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-plantago-ovata-forssk-seminis-tegumentum_en.pdf",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Lösliche und unlösliche Fasern"
+      ]
+    },
+    {
+      "id": "wissen_27",
+      "titel": "WHO · Fett",
+      "url": "https://www.who.int/publications-detail-redirect/9789240073654",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Gesamtfett"
+      ]
+    },
+    {
+      "id": "wissen_28",
+      "titel": "Nordic Nutrition Recommendations 2023 · Fat and fatty acids",
+      "url": "https://pub.norden.org/nord2023-003/fat-and-fatty-acids.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Gesamtfett",
+        "Gesättigte Fettsäuren",
+        "Linolsäure · LA",
+        "α-Linolensäure · ALA",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_29",
+      "titel": "WHO · Fettsäuren",
+      "url": "https://www.who.int/publications/i/item/9789240073630",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Gesättigte Fettsäuren",
+        "Transfettsäuren"
+      ]
+    },
+    {
+      "id": "wissen_30",
+      "titel": "Cochrane · Fett",
+      "url": "https://www.cochrane.org/evidence/CD011737_effect-cutting-down-saturated-fat-we-eat-our-risk-heart-disease",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Gesättigte Fettsäuren",
+        "Linolsäure · LA"
+      ]
+    },
+    {
+      "id": "wissen_32",
+      "titel": "DGE · Transfettsäuren",
+      "url": "https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Transfettsäuren"
+      ]
+    },
+    {
+      "id": "wissen_33",
+      "titel": "BfR · Omega-3-Fettsäuren, FAQ 2026, insbesondere S. 6",
+      "url": "https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_deutsch/fragen-und-antworten-omega-3-fettsaeuren-wichtig-aber-in-ma%C3%9Fen.pdf",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "α-Linolensäure · ALA",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_34",
+      "titel": "EFSA 2026 · Zusatz von DHA, Abschnitt Abstract und Schlussfolgerungen",
+      "url": "https://doi.org/10.2903/j.efsa.2026.9858",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_35",
+      "titel": "Gencer et al., Circulation 2021 · Marine Omega-3-Präparate und Vorhofflimmern, Metaanalyse",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.121.055654",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_37",
+      "titel": "Sacks et al., NEJM 2001 · DASH-Sodium und Blutdruck",
+      "url": "https://www.nejm.org/doi/abs/10.1056/NEJM200101043440101",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium",
+        "Kochsalz"
+      ]
+    },
+    {
+      "id": "wissen_38",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 7",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=7",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium",
+        "Biotin · B7",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_42",
+      "titel": "WHO · Salzersatz",
+      "url": "https://www.who.int/publications/i/item/9789240105591",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chlorid",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_43",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 8",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=8",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chlorid",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_44",
+      "titel": "EFSA 2024 · UL vorgebildetes Vitamin A und β-Carotin",
+      "url": "https://doi.org/10.2903/j.efsa.2024.8814",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "wissen_45",
+      "titel": "NIH Office of Dietary Supplements · Vitamin A",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "wissen_46",
+      "titel": "ATBC Study Group, NEJM 1994 · β-Carotin und Lungenkrebs",
+      "url": "https://www.nejm.org/doi/10.1056/NEJM199404143301501",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "wissen_47",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 1",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=1",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "wissen_49",
+      "titel": "Burt et al., JAMA 2019 · Vitamin D und volumetrische Knochendichte",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2748796",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_50",
+      "titel": "Sanders et al., JAMA 2010 · Vitamin-D-Jahresbolus, Stürze und Frakturen",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/185854",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_51",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 2",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=2",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_52",
+      "titel": "NIH Office of Dietary Supplements · Vitamin D",
+      "url": "https://ods.od.nih.gov/factsheets/Vitamind-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_53",
+      "titel": "EFSA 2024 · UL Vitamin E",
+      "url": "https://doi.org/10.2903/j.efsa.2024.8953",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "wissen_54",
+      "titel": "NIH Office of Dietary Supplements · Vitamin E",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "wissen_55",
+      "titel": "Klein et al., JAMA 2011 · SELECT, Vitamin E und Prostatakrebs",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21990298/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "wissen_56",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 3",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=3",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "wissen_57",
+      "titel": "NIH · Vitamin K",
+      "url": "https://ods.od.nih.gov/factsheets/vitaminK-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "wissen_58",
+      "titel": "NIH Office of Dietary Supplements · Thiamin",
+      "url": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "wissen_59",
+      "titel": "NIH Office of Dietary Supplements · Riboflavin",
+      "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "wissen_60",
+      "titel": "SCF · Nicotinsäure und Nicotinamid, obere Zufuhr",
+      "url": "https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out80j_en.pdf#page=14",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "wissen_61",
+      "titel": "NIH Office of Dietary Supplements · Niacin",
+      "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "wissen_62",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 4",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=4",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin",
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "wissen_63",
+      "titel": "NIH Office of Dietary Supplements · Pantothensäure",
+      "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "wissen_64",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 5",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=5",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B5 · Pantothensäure",
+        "Folat · B9",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_65",
+      "titel": "TGA Australien · Sicherheitsmitteilung zu B6 und peripherer Neuropathie, Meldefälle 2022",
+      "url": "https://www.tga.gov.au/news/safety-updates/peripheral-neuropathy-supplementary-vitamin-b6-pyridoxine",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "wissen_66",
+      "titel": "Zhang et al., Medicine 2020 · Biotin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32118725/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Biotin · B7"
+      ]
+    },
+    {
+      "id": "wissen_67",
+      "titel": "Li et al., JAMA 2017 · Biotin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5818818/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Biotin · B7"
+      ]
+    },
+    {
+      "id": "wissen_68",
+      "titel": "EFSA 2023 · UL Folat, erfasste Verbindungen",
+      "url": "https://doi.org/10.2903/j.efsa.2023.8353",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Folat · B9"
+      ]
+    },
+    {
+      "id": "wissen_69",
+      "titel": "NIH Office of Dietary Supplements · Folat",
+      "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Folat · B9"
+      ]
+    },
+    {
+      "id": "wissen_70",
+      "titel": "Oliai Araghi et al., Cancer Epidemiol Biomarkers Prev 2019 · B-PROOF, Krebsinzidenz",
+      "url": "https://aacrjournals.org/cebp/article/28/2/275/71897/Folic-Acid-and-Vitamin-B12-Supplementation-and-the",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Folat · B9",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_71",
+      "titel": "Vollset et al., Lancet 2013 · Folsäure und Krebs, Metaanalyse randomisierter Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23352552/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Folat · B9"
+      ]
+    },
+    {
+      "id": "wissen_72",
+      "titel": "DGE · Position zur veganen Ernährung, 2024",
+      "url": "https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_74",
+      "titel": "NIH Office of Dietary Supplements · Vitamin B12",
+      "url": "https://ods.od.nih.gov/factsheets/vitaminb12-consumer/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_76",
+      "titel": "NIH · Vitamin C",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_77",
+      "titel": "Ferraro et al., AJKD 2016 · Vitamin C und inzidente Nierensteine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4769668/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_78",
+      "titel": "NIH · Cholin",
+      "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "wissen_79",
+      "titel": "Wallace et al., AJCN 2011 · WHI, Calcium mit Vitamin D und Harnsteine",
+      "url": "https://doi.org/10.3945/ajcn.110.003350",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Calcium"
+      ]
+    },
+    {
+      "id": "wissen_80",
+      "titel": "DailyMed · Levothyroxine sodium tablets, Arzneimittelinteraktionen und Resorption",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ce47caf-6ece-429c-b5d7-c47ba6952800",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Calcium",
+        "Eisen"
+      ]
+    },
+    {
+      "id": "wissen_81",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 9",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=9",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Calcium",
+        "Magnesium",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "wissen_82",
+      "titel": "BfR · Magnesium, Aufteilung der Tagesmenge",
+      "url": "https://www.bfr.bund.de/presseinformation/bfr-bewertet-tageshoechstmenge-fuer-magnesium-in-nahrungsergaenzungsmitteln/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "wissen_83",
+      "titel": "EFSA · ADI",
+      "url": "https://www.efsa.europa.eu/en/press/news/190612",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "wissen_85",
+      "titel": "NIH Office of Dietary Supplements · Eisen",
+      "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Eisen"
+      ]
+    },
+    {
+      "id": "wissen_86",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 10",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=10",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Eisen",
+        "Jod",
+        "Fluorid"
+      ]
+    },
+    {
+      "id": "wissen_87",
+      "titel": "BfR · Gesundheitliche Bewertung von Jod in Deutschland",
+      "url": "https://www.bfr.bund.de/lebensmittelsicherheit/bewertung-der-stofflichen-risiken-von-lebensmitteln/bewertung-von-lebensmittelinhaltsstoffen/bewertung-von-vitaminen-und-mineralstoffen-in-lebensmitteln/gesundheitliche-bewertung-von-jod/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Jod"
+      ]
+    },
+    {
+      "id": "wissen_88",
+      "titel": "NIH Office of Dietary Supplements · Jod",
+      "url": "https://ods.od.nih.gov/factsheets/iodine-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Jod"
+      ]
+    },
+    {
+      "id": "wissen_89",
+      "titel": "BfR · Höchstmengen für Jod, Aktualisierung 2025",
+      "url": "https://www.bfr.bund.de/veroeffentlichung/aktualisierung-2025-hoechstmengenvorschlaege-fuer-jod-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Jod"
+      ]
+    },
+    {
+      "id": "wissen_90",
+      "titel": "NIH · Zink",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Zink",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "wissen_91",
+      "titel": "BfR · Höchstmengenvorschläge für Zink",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-zink-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Zink"
+      ]
+    },
+    {
+      "id": "wissen_92",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 11",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=11",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Zink",
+        "Selen",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "wissen_93",
+      "titel": "EFSA 2023 · UL Selen und Alopezie",
+      "url": "https://doi.org/10.2903/j.efsa.2023.7704",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Selen"
+      ]
+    },
+    {
+      "id": "wissen_94",
+      "titel": "NIH Office of Dietary Supplements · Selen",
+      "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Selen"
+      ]
+    },
+    {
+      "id": "wissen_95",
+      "titel": "EFSA 2023 · Kupferretention und ADI",
+      "url": "https://www.efsa.europa.eu/en/news/total-copper-intakes-below-new-safe-level",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "wissen_96",
+      "titel": "NIH Office of Dietary Supplements · Kupfer",
+      "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "wissen_97",
+      "titel": "EFSA 2023 · Mangan, sichere Aufnahme",
+      "url": "https://doi.org/10.2903/j.efsa.2023.8413",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Mangan"
+      ]
+    },
+    {
+      "id": "wissen_98",
+      "titel": "BfR · Höchstmengen je Tagesportion, S. 12",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=12",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Mangan",
+        "Molybdän",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_99",
+      "titel": "SCF · Molybdän",
+      "url": "https://ec.europa.eu/food/fs/sc/scf/out80h_en.pdf#page=11",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "wissen_101",
+      "titel": "NIH · Chrom",
+      "url": "https://ods.od.nih.gov/factsheets/Chromium-Consumer/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_103",
+      "titel": "EFSA 2025 · Fluorid, aktualisierte Risikobewertung",
+      "url": "https://doi.org/10.2903/j.efsa.2025.9478",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Fluorid"
+      ]
+    },
+    {
+      "id": "wissen_105",
+      "titel": "DGE/ÖGE · Einführung in die Referenzwerte, 2025",
+      "url": "https://www.dge-medienservice.de/media/productattach/1/2/120030_2025_ordner_referenzwerte_leseprobe_einf_hrung_250724.pdf#page=1",
+      "zeilen": [
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "wissen_106",
+      "titel": "EFSA 2010 · Grundsätze für Referenzwerte",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2010.1458",
+      "zeilen": [
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "wissen_107",
+      "titel": "WHO · Healthy diet",
+      "url": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Energie"
+      ]
+    },
+    {
+      "id": "wissen_108",
+      "titel": "Nordic Nutrition Recommendations 2023 · Protein",
+      "url": "https://pub.norden.org/nord2023-003/protein-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein",
+        "Proteinanteil"
+      ]
+    },
+    {
+      "id": "wissen_109",
+      "titel": "Rand et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12499330/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
+    },
+    {
+      "id": "wissen_111",
+      "titel": "USA · Scientific Report, Protein, S. 37–38",
+      "url": "https://cdn.realfood.gov/Scientific%20Report_1.8.26.pdf#page=59",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
+    },
+    {
+      "id": "wissen_112",
+      "titel": "Nunes et al., 2022 · Proteinzufuhr, Muskelmasse und Kraft, Metaanalyse",
+      "url": "https://doi.org/10.1002/jcsm.12922",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
+    },
+    {
+      "id": "wissen_113",
+      "titel": "Dietary Guidelines for Americans 2025–2030",
+      "url": "https://www.realfood.gov/documents/DGA.pdf#page=4",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Protein"
+      ]
+    },
+    {
+      "id": "wissen_115",
+      "titel": "Reynolds et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt",
+        "Stärke",
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "wissen_117",
+      "titel": "EFSA · Hafer",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1885",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Lösliche und unlösliche Fasern"
+      ]
+    },
+    {
+      "id": "wissen_121",
+      "titel": "VITAL · Omega-3",
+      "url": "https://doi.org/10.1056/NEJMoa1811403",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_122",
+      "titel": "EFSA · Omega-3",
+      "url": "https://www.efsa.europa.eu/en/press/news/120727",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_123",
+      "titel": "EFSA · Omega-3",
+      "url": "https://doi.org/10.2903/j.efsa.2012.2815",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "EPA und DHA"
+      ]
+    },
+    {
+      "id": "wissen_125",
+      "titel": "JAMA Network Open · Trinkmenge und Gesundheit, systematischer Review",
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2827021",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Wasser"
+      ]
+    },
+    {
+      "id": "wissen_127",
+      "titel": "Nordic Nutrition Recommendations 2023 · Sodium",
+      "url": "https://pub.norden.org/nord2023-003/sodium.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium"
+      ]
+    },
+    {
+      "id": "wissen_129",
+      "titel": "NASEM 2019 · Natrium und Kalium",
+      "url": "https://nap.nationalacademies.org/resource/25353/030519DRISodiumPotassium.pdf#page=2",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium"
+      ]
+    },
+    {
+      "id": "wissen_131",
+      "titel": "Nordic Nutrition Recommendations 2023 · Potassium",
+      "url": "https://pub.norden.org/nord2023-003/potassium.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_132",
+      "titel": "DGE · Kalium, FAQ",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/kalium/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_134",
+      "titel": "EFSA · Referenzwerte für Kalium",
+      "url": "https://doi.org/10.2903/j.efsa.2016.4592",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_135",
+      "titel": "WHO · Kalium",
+      "url": "https://www.who.int/publications-detail-redirect/9789241504829",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_136",
+      "titel": "Aburto et al.",
+      "url": "https://www.bmj.com/content/346/bmj.f1378.long",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_137",
+      "titel": "Nordic Nutrition Recommendations 2023 · Vitamin a",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-a-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "wissen_139",
+      "titel": "USPSTF 2022 · Supplemente zur Prävention von Krebs und Herz-Kreislauf-Erkrankungen",
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/vitamin-supplementation-to-prevent-cvd-and-cancer-preventive-medication",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin A",
+        "Vitamin E",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B2 · Riboflavin",
+        "Vitamin B3 · Niacin",
+        "Vitamin B5 · Pantothensäure",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "wissen_140",
+      "titel": "Nordic Nutrition Recommendations 2023 · Vitamin D",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-d-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_142",
+      "titel": "EFSA · Vitamin D",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2016.4547",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_143",
+      "titel": "BMJ 2026 · Calcium und Vitamin D zur Frakturprävention, systematischer Review",
+      "url": "https://www.bmj.com/content/393/bmj-2025-088050",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D",
+        "Calcium"
+      ]
+    },
+    {
+      "id": "wissen_144",
+      "titel": "VITAL · Frakturen",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2202106",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "wissen_146",
+      "titel": "Nordic Nutrition Recommendations 2023 · Vitamin e",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-e-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "wissen_147",
+      "titel": "DGE · Vitamin E, FAQ",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-e/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "wissen_149",
+      "titel": "Nordic Nutrition Recommendations 2023 · Vitamin k",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-k-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "wissen_151",
+      "titel": "EFSA · Referenzwerte für Thiamin",
+      "url": "https://doi.org/10.2903/j.efsa.2016.4653",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "wissen_152",
+      "titel": "Nordic Nutrition Recommendations 2023 · Thiamin vitamin b1",
+      "url": "https://pub.norden.org/nord2023-003/thiamin-vitamin-b1-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "wissen_154",
+      "titel": "EFSA · Referenzwerte für Riboflavin",
+      "url": "https://doi.org/10.2903/j.efsa.2017.4919",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "wissen_155",
+      "titel": "Nordic Nutrition Recommendations 2023 · Riboflavin vitamin b2",
+      "url": "https://pub.norden.org/nord2023-003/riboflavin-vitamin-b2-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "wissen_157",
+      "titel": "IOM · Niacin",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK114304/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "wissen_158",
+      "titel": "EFSA · Referenzwerte für Niacin",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3759",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "wissen_160",
+      "titel": "Nordic Nutrition Recommendations 2023 · Niacin vitamin b3",
+      "url": "https://pub.norden.org/nord2023-003/niacin-vitamin-b3-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "wissen_161",
+      "titel": "Nordic Nutrition Recommendations 2023 · Pantothenic acid vitamin b5",
+      "url": "https://pub.norden.org/nord2023-003/pantothenic-acid-vitamin-b5-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "wissen_163",
+      "titel": "Nordic Nutrition Recommendations 2023 · Vitamin b6",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-b6.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "wissen_165",
+      "titel": "Cochrane · B-Vitamine",
+      "url": "https://www.cochrane.org/evidence/CD006612_homocysteine-lowering-interventions-b-complex-vitamin-therapy-preventing-cardiovascular-events",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6",
+        "Folat · B9",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_166",
+      "titel": "Nordic Nutrition Recommendations 2023 · Biotin vitamin b7",
+      "url": "https://pub.norden.org/nord2023-003/biotin-vitamin-b7-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Biotin · B7"
+      ]
+    },
+    {
+      "id": "wissen_168",
+      "titel": "NIH · Biotin",
+      "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Biotin · B7"
+      ]
+    },
+    {
+      "id": "wissen_169",
+      "titel": "Nordic Nutrition Recommendations 2023 · Folate vitamin b9",
+      "url": "https://pub.norden.org/nord2023-003/folate-vitamin-b9-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Folat · B9"
+      ]
+    },
+    {
+      "id": "wissen_170",
+      "titel": "EFSA · Referenzwerte für Folat",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3893",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Folat · B9"
+      ]
+    },
+    {
+      "id": "wissen_173",
+      "titel": "Nordic Nutrition Recommendations 2023 · Vitamin b12",
+      "url": "https://pub.norden.org/nord2023-003/vitamin-b12.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_174",
+      "titel": "Markun et al.",
+      "url": "https://www.mdpi.com/2072-6643/13/3/923",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_175",
+      "titel": "Sheffield-Studie · Vitamin C",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3ECC9D3AFDC4A83DC4FBF48B48721E40/S0029665153000553a.pdf/the-sheffield-experiment-on-the-vitamin-c-requirement-of-human-adults.pdf#page=2",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_177",
+      "titel": "EFSA · Referenzwerte für Vitamin C",
+      "url": "https://doi.org/10.2903/j.efsa.2013.3418",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_178",
+      "titel": "Cochrane · Vitamin C",
+      "url": "https://www.cochrane.org/evidence/CD000980_vitamin-c-preventing-and-treating-common-cold",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_179",
+      "titel": "Levine et al.",
+      "url": "https://doi.org/10.1073/pnas.93.8.3704",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin C"
+      ]
+    },
+    {
+      "id": "wissen_180",
+      "titel": "Fischer et al.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2435503/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "wissen_181",
+      "titel": "EFSA · Referenzwerte für Cholin",
+      "url": "https://doi.org/10.2903/j.efsa.2016.4484",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "wissen_182",
+      "titel": "Nordic Nutrition Recommendations 2023 · Choline",
+      "url": "https://pub.norden.org/nord2023-003/choline.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "wissen_183",
+      "titel": "Nordic Nutrition Recommendations 2023 · Calcium",
+      "url": "https://pub.norden.org/nord2023-003/calcium.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Calcium"
+      ]
+    },
+    {
+      "id": "wissen_185",
+      "titel": "Nordic Nutrition Recommendations 2023 · Magnesium",
+      "url": "https://pub.norden.org/nord2023-003/magnesium.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "wissen_187",
+      "titel": "Metaanalyse · Magnesium und Muskelparameter",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29637897/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "wissen_188",
+      "titel": "Systematischer Review · Mineralstoffpräparate und sportliche Leistung",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6471179/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "wissen_189",
+      "titel": "Nordic Nutrition Recommendations 2023 · Phosphorus",
+      "url": "https://pub.norden.org/nord2023-003/phosphorus.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "wissen_191",
+      "titel": "DGE · Phosphor, FAQ",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/phosphor/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Phosphor"
+      ]
+    },
+    {
+      "id": "wissen_192",
+      "titel": "Nordic Nutrition Recommendations 2023 · Iron",
+      "url": "https://pub.norden.org/nord2023-003/iron.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Eisen"
+      ]
+    },
+    {
+      "id": "wissen_193",
+      "titel": "DGE · Eisen, FAQ",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/eisen",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Eisen"
+      ]
+    },
+    {
+      "id": "wissen_195",
+      "titel": "Houston et al.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5892776/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Eisen"
+      ]
+    },
+    {
+      "id": "wissen_196",
+      "titel": "Nordic Nutrition Recommendations 2023 · Iodine",
+      "url": "https://pub.norden.org/nord2023-003/iodine-.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Jod"
+      ]
+    },
+    {
+      "id": "wissen_197",
+      "titel": "Nordic Nutrition Recommendations 2023 · Zinc",
+      "url": "https://pub.norden.org/nord2023-003/zinc.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Zink"
+      ]
+    },
+    {
+      "id": "wissen_199",
+      "titel": "Cochrane · Zink",
+      "url": "https://www.cochrane.org/de/evidence/CD014914_zinc-prevention-and-treatment-common-cold",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Zink"
+      ]
+    },
+    {
+      "id": "wissen_200",
+      "titel": "Nordic Nutrition Recommendations 2023 · Selenium",
+      "url": "https://pub.norden.org/nord2023-003/selenium.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Selen"
+      ]
+    },
+    {
+      "id": "wissen_202",
+      "titel": "Cochrane · Selen",
+      "url": "https://www.cochrane.org/evidence/CD005195_selenium-preventing-cancer",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Selen"
+      ]
+    },
+    {
+      "id": "wissen_203",
+      "titel": "Nordic Nutrition Recommendations 2023 · Copper",
+      "url": "https://pub.norden.org/nord2023-003/copper.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kupfer"
+      ]
+    },
+    {
+      "id": "wissen_205",
+      "titel": "Nordic Nutrition Recommendations 2023 · Manganese",
+      "url": "https://pub.norden.org/nord2023-003/manganese.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Mangan"
+      ]
+    },
+    {
+      "id": "wissen_206",
+      "titel": "Nordic Nutrition Recommendations 2023 · Molybdenum",
+      "url": "https://pub.norden.org/nord2023-003/molybdenum.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Molybdän"
+      ]
+    },
+    {
+      "id": "wissen_207",
+      "titel": "Nordic Nutrition Recommendations 2023 · Chromium",
+      "url": "https://pub.norden.org/nord2023-003/chromium.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_208",
+      "titel": "Nordic Nutrition Recommendations 2023 · Fluoride",
+      "url": "https://pub.norden.org/nord2023-003/fluoride.html",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Fluorid"
+      ]
+    },
+    {
+      "id": "wissen_210",
+      "titel": "WHO · Bericht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18330140/",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_211",
+      "titel": "Institute of Medicine · Dietary Reference Intakes, Kapitel 10, Protein und Aminosäuren",
+      "url": "https://doi.org/10.17226/10490",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_212",
+      "titel": "Institute of Medicine · Essential Guide, Anhang E",
+      "url": "https://doi.org/10.17226/11537",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_213",
+      "titel": "IOM · S. 463–464 (PDF)",
+      "url": "https://ernaehrungsdenkwerkstatt.de/fileadmin/user_upload/EDWText/TextElemente/Ernaehrungswissenschaft/Naehrstoffe/Dietary_Reference_Data_NAS_2006_Book.pdf#page=478",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_214",
+      "titel": "Review · Leucin",
+      "url": "https://doi.org/10.1186/s41110-025-00311-z",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_215",
+      "titel": "RCT · Leucin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32079916/",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_216",
+      "titel": "BfR · Isolierte verzweigtkettige Aminosäuren, S. 1 und 4",
+      "url": "https://www.bfr.bund.de/cm/343/nahrungsergaenzungsmittel-isolierte-verzweigtkettige-aminosaeuren-koennen-bei-hoher-aufnahme-die-gesundheit-beeintraechtigen.pdf",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_217",
+      "titel": "MedlinePlus · L-Tryptophan, Arzneimittelinteraktionen",
+      "url": "https://medlineplus.gov/druginfo/natural/326.html",
+      "zeilen": [
+        "Aminosäuren"
+      ]
+    },
+    {
+      "id": "wissen_218",
+      "titel": "WHO · Eisenversorgung",
+      "url": "https://www.who.int/publications/i/item/9789240000124",
+      "zeilen": [
+        "FAQ · Nährstoffversorgung"
+      ]
+    },
+    {
+      "id": "wissen_219",
+      "titel": "NICE · Vitamin B12",
+      "url": "https://www.nice.org.uk/guidance/ng239/chapter/Recommendations",
+      "zeilen": [
+        "FAQ · Nährstoffversorgung"
       ]
     }
   ]

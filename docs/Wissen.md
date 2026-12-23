@@ -1,0 +1,48 @@
+# Wie ist die Evidenz im Atlas zu lesen?
+
+[Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
+
+**23. Dezember 2026 · Testversion 0.8.5 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
+
+## Fünf verschiedene Fragen
+
+| Frage pro Thema | Mit Evidenzstufe | Menge offen | Frage entfällt |
+|---|---:|---:|---:|
+| Mangel vermeiden | 9 | 22 | 14 |
+| Bedarf decken | 33 | 0 | 12 |
+| Krankheiten vorbeugen | 29 | 15 | 1 |
+| Funktion verbessern | 15 | 26 | 4 |
+| Übermaß und Risiken | 22 | 19 | 4 |
+| **Summe** | **108** | **82** | **35** |
+
+Eine Einstufung von sehr gering bis hoch bezieht sich jeweils auf die konkrete Aussage. Zum Beispiel ergab eine [Übersicht randomisierter Studien](https://www.bmj.com/content/393/bmj-2025-088050) für Vitamin D allein kaum einen Unterschied bei Frakturen. Dieser Befund zur Vorbeugung ist mit hoher Sicherheit vereinbar. Er beantwortet keine Therapiefrage.
+
+- Die 225 Zuordnungen sind eine gezielte Literaturauswahl. „Offen“ bezeichnet fehlende belastbare Mengenangaben. „Entfällt“ bedeutet, dass die Mengenfrage für diesen Zweck nicht passt.
+- Die zehn Sternchen folgen den in der Vorlage bezeichneten Originalbewertungen. Sie sind keine Bestätigung, dass sich jede dort verwendete Bewertungsmethode direkt in eine gemeinsame Skala überführen lässt. Keine eigenständige GRADE-Auswertung.
+- Der gemeinsame Abschnitt zu neun Aminosäurepositionen hat fünf weitere Einordnungen außerhalb dieser Zählung. [WHO/FAO/UNU, Tabelle 23](https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164) und [IOM, Kapitel 10](https://doi.org/10.17226/10490) liefern mittlere Bedarfe. Die weitere IOM-Spalte enthält die empfohlene Zufuhr. Isolierte Stoffe haben einen anderen Geltungsbereich, etwa in der [BfR-Bewertung verzweigtkettiger Aminosäuren](https://www.bfr.bund.de/cm/343/nahrungsergaenzungsmittel-isolierte-verzweigtkettige-aminosaeuren-koennen-bei-hoher-aufnahme-die-gesundheit-beeintraechtigen.pdf).
+
+## Was zählt bei Sicherheitswerten?
+
+| Konstellation | Einordnung und Beleg |
+|---|---|
+| Gesamte Zufuhr | Vitamin B6 aus allen Quellen. Die [EFSA-Übersicht, Tabelle 3](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf) nennt für Erwachsene 12 mg pro Tag. Im [Lehrfall](https://naehrstoffatlas.engert.me/#wissen-b6) ergeben 8 und 4 mg aus zwei Präparaten bereits 12 mg, mit fiktiven 1,5 mg im Essen 13,5 mg. |
+| Bestimmte Formen und Quellen | Bei [Magnesium](https://naehrstoffatlas.engert.me/#wissen-magnesium) zählen im Beispiel 200 mg aus dem Präparat zur Grenze von 250 mg. Mit 320 mg natürlichem Magnesium aus Lebensmitteln ergibt sich eine Gesamtmenge von 520 mg. Maßgeblich sind [EFSA, Tabelle 1 und Fußnoten](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf). Auch bei Folat, Vitamin A und Niacin ist die Form entscheidend. |
+| Sichere Aufnahme und ADI | [Eisen](https://doi.org/10.2903/j.efsa.2024.8819), Mangan und [Fluorid](https://doi.org/10.2903/j.efsa.2025.9478) haben in der europäischen Bewertung für Erwachsene eine als sicher bewertete Menge. Oberhalb davon bleibt das Ausmaß des Risikos unsicher. Bei [Phosphaten](https://doi.org/10.2903/j.efsa.2019.5674) ist die Bezugsgröße Phosphor je kg Körpergewicht. |
+| Tagesportion eines Produkts | Die [BfR-Vorschläge](https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf) sind vorsorgliche Produktwerte. Das Zeichen † folgt den dort als in Überarbeitung gekennzeichneten Angaben. Sie sind weder gesetzliche Höchstmengen noch Einnahmeziele. |
+| Dosis und Zeit | Die [Studie zur hohen Jahresgabe von Vitamin D₃](https://jamanetwork.com/journals/jama/fullarticle/185854) lässt sich nicht durch Teilen der Dosis durch 365 auf kleine tägliche Gaben übertragen. Für die Beispiele mit D₂ oder D₃ werden µg und I.E. gemeinsam angezeigt. |
+
+Das Tabellenwerk der EFSA ist eine Zusammenfassung mit Versionsstand August 2025. Bei neueren Einzelbewertungen ist deren Geltungsbereich gesondert zu prüfen, etwa beim [zusätzlichen DHA aus DHA-dominierten Präparaten](https://doi.org/10.2903/j.efsa.2026.9858). Die BfR-Tabelle kombiniert Vorschläge aus mehreren Jahren.
+
+## Zehn Befunde und fünf Vorsichtshinweise
+
+Der [Überblick](https://naehrstoffatlas.engert.me/#wissen-praeparate) trennt Versuchsaufbau, Ergebnis und Übertragbarkeit. Kontrollierte Studien zu β-Carotin, Vitamin E, Vitamin D und der Kombination mit Calcium stehen neben einer Auswertung zu Omega-3-Präparaten und der Nachbeobachtung einer Kombination von Folsäure und Vitamin B12. Der [Vitamin-C-Befund](https://pmc.ncbi.nlm.nih.gov/articles/PMC4769668/) stammt aus Beobachtungsstudien. Die [B6-Meldungen der TGA](https://www.tga.gov.au/news/safety-updates/peripheral-neuropathy-supplementary-vitamin-b6-pyridoxine) erlauben keine Aussage zur Häufigkeit. Bei Biotin bleibt nur der praktische Hinweis, die Einnahme in der Praxis anzugeben.
+
+Die fünf Hinweise betreffen Levothyroxin, Vitamin-K-Antagonisten, kaliumhaltigen Salzersatz, Biotin und das Zusammenspiel von Folsäure und B12. Für Präparate werden keine persönlichen Dosen, Pausenzeiten oder Untersuchungen vorgeschlagen.
+
+Die Frage nach dem Nutzen von Bluttests steht ausschließlich in den FAQ. Grundlage sind unter anderem die Grenzen der [Magnesiumbeurteilung](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/), die [WHO zu Eisen](https://www.who.int/publications/i/item/9789240000124), [NICE zu B12](https://www.nice.org.uk/guidance/ng239/chapter/Recommendations) und [NIH zu Vitamin D](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/). Es gibt keine Laborfelder und keine Befundauswertung.
+
+## Datenweg und offene Prüfung
+
+[Wissensdaten](../wissensdaten.js) verwenden die Stoffschlüssel von Materia. Beide Natriumfragen führen zum selben Wissensartikel. Sechs eigenständige Ergänzungen behandeln Energie, Stärke, freie Zucker, Faserarten, Transfette und Fluorid. Die [Darstellung](../wissen.js) ist von der Berechnung getrennt. Nur die beiden festen Beispiele summieren ausgewählte Mengen. Das [Register](quellen.json) wird im Build nach URL mit den bisherigen Quellen zusammengeführt. Mehrere Fundstellen können sich auf dieselbe Veröffentlichung beziehen.
+
+Der Test T-WISSEN kontrolliert alle Quellenschlüssel, Zuordnungen, Mengen der Rechenbeispiele und die Abgrenzung zur persönlichen Auswertung. Er prüft keine externen Seiten auf Erreichbarkeit oder inhaltliche Richtigkeit. Gezielt abgeglichen wurden insbesondere die europäischen Sicherheitswerte, die BfR-Tabelle, die zehn Sicherheitsbefunde, die Aminosäuretabellen und die FAQ. Nicht alle 217 Literaturverweise der Vorlage wurden einzeln im Volltext überprüft. Die nächste Prüfung muss Aussage, Quelle, Population, Endpunkt, Unsicherheit und Interessenkonflikte jeweils gemeinsam bewerten. Änderungen der Referenzregeln erfordern zusätzlich eine versionierte Prüfung in Materia.

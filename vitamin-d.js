@@ -72,9 +72,9 @@ function vitDPage(){
  `<p>Wer selten ins Freie kommt oder die Haut fast vollständig bedeckt, bildet unter Umständen wenig Vitamin D. Im Alter sinkt die Bildungsfähigkeit der Haut zusätzlich.</p><p>Die DGE empfiehlt Erwachsenen ein Präparat bei nachgewiesener Unterversorgung, wenn Ernährung und Eigenbildung zur Verbesserung nicht ausreichen. Das Protokoll allein kann diese Voraussetzungen nicht prüfen.</p>`,'dgeVitFAQ')}
  ${section('Pflegeheim, eingeschränkte Mobilität und Alter ab 75 Jahren',
  `<p><strong>Pflegeheim.</strong> Für Bewohnerinnen und Bewohner von Pflegeeinrichtungen rät das BfR, eine generelle Ergänzung von bis zu ${unit20} täglich zu erwägen. Geringe Mobilität und wenig Aufenthalt im Freien erhöhen das Risiko.</p>
- <p><strong>Ab 75 Jahren.</strong> Die Endocrine Society spricht sich bedingt für eine vorbeugende Ergänzung aus, weil sie die Sterblichkeit möglicherweise senkt. Bevorzugt werden kleine tägliche Gaben gegenüber seltenen hohen Dosen. Ohne weiteren Anlass wird keine routinemäßige Blutmessung empfohlen. Für gesunde Erwachsene unter 75 rät sie von einer routinemäßigen Ergänzung über die US-Referenzmengen hinaus ab.</p>`,'bfrVitD','endoVitD')}
+ <p><strong>Ab 75 Jahren.</strong> Die Endocrine Society spricht sich bedingt für eine vorbeugende Ergänzung aus, weil sie die Sterblichkeit möglicherweise senkt. Bevorzugt werden kleine tägliche Gaben gegenüber seltenen hohen Dosen. Für gesunde Erwachsene unter 75 rät sie von einer routinemäßigen Ergänzung über die US-Referenzmengen hinaus ab.</p>`,'bfrVitD','endoVitD')}
  ${section('Dunklere Haut oder Adipositas',
- `<p>Bei stärkerer Pigmentierung kann die Haut unter gleicher UV-B-Bestrahlung weniger Vitamin D bilden. Bei Adipositas finden sich häufiger niedrigere 25(OH)D-Werte im Blut.</p><p>Die Endocrine Society rät bei sonst gesunden Erwachsenen davon ab, allein deswegen routinemäßig 25(OH)D zu messen. Aus Hautfarbe oder Körpergewicht berechnet der Atlas keine Zusatzdosis.</p>`,'odsVitD','endoVitD')}
+ `<p>Bei stärkerer Pigmentierung kann die Haut unter gleicher UV-B-Bestrahlung weniger Vitamin D bilden. Auch bei Adipositas kann sich die Versorgung unterscheiden. Aus Hautfarbe oder Körpergewicht berechnet der Atlas keine Zusatzdosis.</p>`,'odsVitD','endoVitD')}
  <h2 class="top">Erkrankungen und Medikamente</h2>
  ${section('Prädiabetes mit hohem Risiko für Typ-2-Diabetes',
  `<p>Die Endocrine Society schlägt Vitamin D zusätzlich zu Lebensstiländerungen vor, um den Übergang zum Typ-2-Diabetes möglicherweise zu verzögern. Das ist eine bedingte Empfehlung bei moderater Evidenz. Untersucht wurden vor allem Menschen mit gestörter Glukosetoleranz oder mehreren erfüllten Prädiabeteskriterien.</p>
@@ -85,10 +85,10 @@ function vitDPage(){
  ${section('Gestörte Fettaufnahme oder Magenbypass',
  `<p>Vitamin D ist fettlöslich. Bei Fettmalabsorption, etwa bei aktiver Zöliakie oder Morbus Crohn, und nach einem Magenbypass kann der Körper weniger aufnehmen. Die Versorgung und eine passende Ergänzung gehören in die ärztliche Betreuung und die Nachsorge nach der Operation.</p>`,'odsVitD')}
  ${section('Chronische Nierenkrankheit',
- `<p>Bei chronischer Nierenkrankheit der Stadien G3a bis G5 einschließlich Dialyse kann nach KDIGO eine Messung von 25(OH)D sinnvoll sein. Bei einem Mangel orientiert sich der Ausgleich an den Strategien für die Allgemeinbevölkerung. Für die weitere Planung zählen auch Calcium, Phosphat und Parathormon im Verlauf.</p>
+ `<p>Bei chronischer Nierenkrankheit der Stadien G3a bis G5 einschließlich Dialyse gehört die Planung von Vitamin D in die ärztliche Betreuung.</p>
  <p>Calcitriol und aktive Analoga haben eigene Indikationen. Bei Erwachsenen in G3a bis G5 ohne Dialyse rät KDIGO vom Routineeinsatz ab. In G4 und G5 kommen sie bei schwerem, fortschreitendem sekundärem Hyperparathyreoidismus in Betracht. Die Umrechnung für D₂/D₃ gilt hier nicht.</p>`,'kdVitD')}
  ${section('Orlistat, Glukokortikoide und Thiazide',
- `<p>Orlistat kann die Aufnahme verringern. Systemische Glukokortikoide können den Vitamin-D-Stoffwechsel beeinträchtigen. Unter Thiaziden kann zusätzliches Vitamin D den Calciumspiegel zu stark erhöhen, besonders bei eingeschränkter Nierenfunktion. Präparate und Medikamente gemeinsam ärztlich oder in der Apotheke prüfen lassen.</p>`,'odsVitD')}
+ `<p>Orlistat kann die Aufnahme verringern. Systemische Glukokortikoide können den Vitamin-D-Stoffwechsel beeinträchtigen. Bei Thiaziden und eingeschränkter Nierenfunktion ist mit zusätzlichen Vitamin-D-Präparaten besondere Vorsicht geboten. Präparate und Medikamente gemeinsam ärztlich oder in der Apotheke prüfen lassen.</p>`,'odsVitD')}
  <h2 class="top">Schwangerschaft und Kindheit</h2>
  <p class="small">Zur Einordnung außerhalb des Erwachsenenrechners. Für diese Lebensphasen erstellt der Atlas keine persönliche Auswertung mit Zielwerten.</p>
  ${section('Schwangerschaft und Stillzeit',
@@ -99,7 +99,7 @@ function vitDPage(){
  <p><strong>Nach dem zweiten Geburtstag.</strong> Die deutschen kinderärztlichen Fachgesellschaften empfehlen gesunden Kindern ohne Risikofaktoren keine pauschale Ergänzung. Die Endocrine Society spricht sich für 1- bis 18-Jährige bedingt für eine vorbeugende Zufuhr aus, die auch angereicherte Lebensmittel einschließen kann.</p>`,'vd','kindVitD','jugendVitD','endoVitD')}
  <h2 class="top">Was vor einer Einnahme zählt</h2>
  <p>Alle Präparate berücksichtigen, auch Multivitamine und Kombinationsprodukte. Eine vorbeugende Empfehlung und die Behandlung eines festgestellten Mangels beantworten verschiedene Fragen. Bei Erkrankungen oder hohen Dosierungen gehört die Planung in ärztliche Hand.</p>
- <p class="small">Die Endocrine Society zählt bei der Vorbeugung auch angereicherte Lebensmittel und Vitamin-Kombinationspräparate zur zusätzlichen Zufuhr. Eine bedingte Empfehlung lässt Raum für die individuelle Abwägung von Nutzen und Risiken. Empfehlungen gegen Routineuntersuchungen gelten für Menschen ohne anderen Anlass zur Diagnostik.</p>
+ <p class="small">Die Endocrine Society zählt bei der Vorbeugung auch angereicherte Lebensmittel und Vitamin-Kombinationspräparate zur zusätzlichen Zufuhr. Eine bedingte Empfehlung lässt Raum für die individuelle Abwägung von Nutzen und Risiken.</p>
  <p class="small">I.E. steht für Internationale Einheiten. Bei Vitamin D₂ und D₃ entspricht 1 µg genau ${fmt(Materia.vitaminDIU(1))} I.E. ${cite('vd')}</p>
  <p class="small">Quellenabgleich am 23. Dezember 2026 · Auswahl häufiger Situationen · Fachliche Freigabe offen</p>
  <div class="links">${jump('beispiel-vitamin-d','Zum Vitamin-D-Beispiel','btn')}${jump('quellen','Alle Quellen und Rechenwege','btn')}</div></article>`

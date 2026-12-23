@@ -36,6 +36,7 @@ function nutrient(i,s,base){
  ${i===28&&(miss||sim&&prevMiss)?'<p class="small">Der BLS berechnet Salz aus Natrium. Wenn für Natrium keine Menge vorliegt, bleibt auch der Salzbeitrag offen.</p>':''}
  ${i===4?`<div class="links top">${special()?'':jump('protein','Protein verstehen '+icon('go'),'btn')}${cite('foodPro')}</div>`:i===10&&!special()?`<div class="top">${jump('calcium','Calcium verstehen · eigenes Rechenbeispiel '+icon('go'),'btn')}</div>`:''}
  ${materiaRows[i]&&!unavailable()&&all.some(o=>o.a==='D')?`<p>${jump('vergleich-'+materiaRows[i],name(i)+' im internationalen Vergleich · Beispiel mit 40 Jahren '+icon('go'))}</p>`:''}
+ <p>${knowledgeLink(i===3?'energy':materiaRows[i],'Evidenz und Risiken · '+name(i)+' '+icon('go'))}</p>
  ${subDetails(i,s)}<div class="top">${fold('Welche Lebensmittel tragen dazu bei?',contributions(i,s.items),'parts'+i)}</div>
  ${clash()&&i===4?'<button class="btn" data-clinical="1">Warum bleibt das Ziel offen?</button>':''}${selection.now.filter(o=>o.t!=='ul').map(o=>`<div class="rulecard"><button class="none" data-evidence="${i}" data-ref="${o.k}">${badge(o.a)} · ${kind[o.t]}</button><p class="small">${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'} ${cite(o.k)}</p>${selection.reasons[o.k]?'<small>Warum diese Marke? '+selection.reasons[o.k]+'</small>':''}</div>`).join('')}${!rs.length&&!unavailable()?cite(p.diabetes&&[4,5,6].includes(i)?'easd':key(i)):''}</div></details>`
 }

@@ -1,8 +1,15 @@
 # Projektstand am 23. Dezember 2026
 
-**Öffentliche Testversion 0.8.4 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Öffentliche Testversion 0.8.5 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Quellenmatrix mit 79 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 84 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Testversion 0.8.5
+
+- Die [Testseite](https://naehrstoffatlas.engert.me/) verwendet die eigene Domain. Die [FAQ](https://naehrstoffatlas.engert.me/#fragen) grenzen die geschätzte Zufuhr von der ärztlichen Beurteilung ab. Es gibt keine Laborwerteingabe und keine Befundauswertung.
+- [Wissen](https://naehrstoffatlas.engert.me/#wissen) verbindet 45 Themen mit je fünf Fragen und Quellen. 108 Aussagen haben eine Evidenzstufe, bei 82 bleibt die Mengenfrage offen, für 35 passt die Fragestellung nicht. [Einordnung der Aussagekraft](Wissen.md).
+- [Zehn Befunde und fünf Vorsichtshinweise](https://naehrstoffatlas.engert.me/#wissen-praeparate), neun [Aminosäurepositionen](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) und zwei interaktive Beispiele zu [B6](https://naehrstoffatlas.engert.me/#wissen-b6) und [Magnesium](https://naehrstoffatlas.engert.me/#wissen-magnesium) ergänzen die Lehrfälle. Die Rechenregeln der persönlichen Analyse bleiben unverändert.
+- [29 ursprüngliche Prüfsituationen](Projektplan.md) · 15 im Kern umgesetzt, acht teilweise, fünf offen, eine durch die spätere Entscheidung zur Anzeige von DGE/ÖGE und EFSA geändert. Als Nächstes eine eigene Produktangabe am Beispiel der B12-Anreicherung vom Etikett bis zum Wochenmittel durchspielen.
 
 ## Testversion 0.8.4
 

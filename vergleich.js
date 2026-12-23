@@ -101,7 +101,7 @@ function modelB12(){
  const showB12=(title,s)=>`<div class="spread small"><span>${title}</span><b>${amountText(s,8)}</b></div>${bar(s.t[8],max,0,false,s.gaps[8].size?'missing':'intake')}`
  const rows=examples.map(({label,one,avg})=>`<div class="b12Menu"><strong>${label}</strong>${showB12('Beispieltag',one)}${showB12('Wochenmittel pro Tag',avg)}</div>`).join('')
  return `<section class="little"><h3>Woher kommen die Unterschiede?</h3>
- <p>Die EFSA betrachtete mehrere Marker der Versorgung, darunter Holotranscobalamin und Methylmalonsäure. Das IOM stützte seine RDA vor allem auf Blutbild und Serum-B12. ${cite('efB12')} · ${cite('iomB12')}</p>
+ <p>Die EFSA gibt eine angemessene Zufuhr an. Das IOM schätzt zunächst den mittleren Bedarf und leitet daraus die empfohlene Tageszufuhr ab. Die beiden Werte beantworten damit unterschiedliche Fragen. ${cite('efB12')} · ${cite('iomB12')}</p>
  <h3>Was ändert ein einzelner Tag?</h3><p>Drei feste Beispielpläne ohne Präparate. Die Balken zeigen die errechnete Zufuhr auf derselben Skala. Im ersten Plan liefert der Lachs am Beispieltag besonders viel B12.</p>
  ${rows}
  <p>Im veganen Beispiel liefert der angereicherte Sojadrink das berechenbare Vitamin B12. Der Gehalt im Tofu liegt unter der Nachweisgrenze. Deshalb ist die gestreifte Menge eine Teilsumme. ${cite('bls')}</p>
@@ -136,7 +136,7 @@ function comparisonRead(id,sex,show){
  <div class="bench">${items.slice(0,2).map(cell).join('')}</div>
  <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">Weitere Referenzwerke (4)</button>
  <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
- <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}${id==='b12'?modelB12():''}
+ <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
  ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
  ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
 }

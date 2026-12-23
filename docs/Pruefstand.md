@@ -1,4 +1,12 @@
-# Prüfbuch · 0.8.4 · 23. Dezember 2026
+# Prüfbuch · 0.8.5 · 23. Dezember 2026
+
+## Wissen, FAQ und Abgleich mit dem ursprünglichen Ziel
+
+- `python3 build.py --test --quellen` prüft [84 Matrixeinträge](Quellenmatrix.md) mit zwölf Testgruppen. Das Register enthält 311 Schlüssel. Materia 0.8.0-local bleibt unverändert. Alle acht Profilpaare, 7.140 Lebensmittel und 43 unklare Salzeinträge im BLS-Abgleich sind berücksichtigt.
+- T-WISSEN kontrolliert die [45 Themen](Wissen.md) und 225 Fragen mit Verweisen, alle 18 Analysezeilen, 40 Vergleichseinstiege, neun Aminosäurepositionen und feste Rechenbeispiele. T-PLAN ergänzt Stichproben zu den [29 Abnahmefällen](Projektplan.md). Eine grüne Testgruppe bedeutet keine fachliche Freigabe.
+- Lokale Browserprüfung mit synthetischen Daten bei 1.280 und 360 Pixel Breite sowie 200 Prozent Schriftgröße bei 740 Pixel Breite. FAQ per Eingabetaste, Wechsel zwischen Übersicht, Vitamin B6 und Magnesium, Grenze mit und ohne Lebensmittel bzw. Präparat, Tabelle, Vitamin-D-Jahresgabe, Vergleich, Quellen und B-PROOF geprüft. Der Lehrdialog ließ sich bei 360 Pixeln mit Escape schließen. Bei den geprüften Ansichten kein horizontaler Seitenüberlauf.
+- Ausstehend sind ein vollständiger Geräte- und Screenreadertest, die Netzwerk- und Speicherprüfung für den gesamten künftigen Importablauf und die fachliche Einzelprüfung der Aussagen. Die öffentliche Testversion ist weiterhin nur für Beispiele gedacht.
+- Lokale Offline-Datei · SHA-256 `78da621a0c44e60a73a05db3e60999acfbedac2df565c36cce260b8f92c15820`.
 
 ## Eisen und internationaler Vergleich in 0.8.4
 

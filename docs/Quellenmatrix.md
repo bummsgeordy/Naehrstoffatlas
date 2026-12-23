@@ -1,6 +1,6 @@
 # Quellenmatrix für die fünf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.4 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.5 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -135,7 +135,7 @@ Die [Leseansicht](../vitamin-d.js) ist unabhängig von Profil und Simulation. T-
 | D09 | [Endocrine Society, 10](https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease) · [ADA 2027, Kapitel 3, Vitamin D](https://diabetesjournals.org/care/article/50/Supplement_1/S53/173022/3-Prevention-or-Delay-of-Diabetes-and-Associated) | Hochrisiko-Prädiabetes mit gestörter Glukosetoleranz oder mehreren Kriterien in den Studien | Bedingtes Votum für zusätzliche Gabe neben Lebensstilmaßnahmen, moderate Evidenz. ADA betont Unsicherheit bei breiter Anwendung. Keine Übertragung auf bestehenden Typ-2-Diabetes · T-D |
 | D10 | [DVO 2023, Kapitel 6](https://leitlinien.dv-osteologie.org/kapitel/6-generelle-osteoporose-und-frakturprophylaxe/) | Frakturprophylaxe nach der Menopause oder Männer ab 50. [Geltungsbereich der Kurzfassung](https://leitlinien.dv-osteologie.org/wp-content/uploads/2024/04/Kurzfassung-Leitlinie-DVO-2023-V2.2.pdf#page=1) bei schwerer Niereninsuffizienz beachten | Mindestens 20 µg (800 I.E.) über die Nahrung oder vor 70 auch Eigenbildung, Grad A. Bei unzureichender Versorgung Ergänzung, Grad B. Kein pauschales Rezept · T-D |
 | D11 | [NIH ODS, Fat malabsorption und Gastric bypass](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) | Fettmalabsorption und Magenbypass | Mögliche Einschränkung der Aufnahme, individuelle Nachsorge. Fachübersicht ohne eigene Zahlenregel · T-D |
-| D12 | [KDIGO CKD-MBD 2017, 3.1.3, 4.1.1 und 4.2.2](https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2017-CKD-MBD-Guideline.pdf#page=16) | G3a–G5D für 25(OH)D, G3a–G5 ohne Dialyse für aktive Analoga | Messung erwägen und Mangel nach Strategien der Allgemeinbevölkerung korrigieren (2C). Kein Routineeinsatz von Calcitriol oder Analoga (2C). Ausnahme bei schwerem progredientem sekundärem Hyperparathyreoidismus in G4–G5 ohne Grad · T-D |
+| D12 | [KDIGO CKD-MBD 2017, 3.1.3, 4.1.1 und 4.2.2](https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2017-CKD-MBD-Guideline.pdf#page=16) | G3a–G5D für die ärztliche Planung, G3a–G5 ohne Dialyse für aktive Analoga | Kein Routineeinsatz von Calcitriol oder Analoga (2C). Ausnahme bei schwerem progredientem sekundärem Hyperparathyreoidismus in G4–G5 ohne Grad · T-D |
 | D13 | [NIH ODS, Interactions with Medications](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) | Orlistat, systemische Glukokortikoide, Thiazide | Aufnahme, Stoffwechsel bzw. Hyperkalzämierisiko beachten. Hintergrundtext ohne Medikationsabfrage · T-D |
 | D14 | [Gesund ins Leben, Supplement Vitamin D](https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-vitamin-d/) · [DGE/ÖGE, Schwangerschaft und Stillzeit](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) · [Endocrine Society, 8 und 9](https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease) | Geringe Eigenbildung in der Schwangerschaft, davon getrennt Stillzeit | Deutsche Handlungsempfehlung für Schwangere bei geringer Eigenbildung 20 µg (800 I.E.) als tägliche Ergänzung. International bedingtes Votum in der Schwangerschaft allgemein bei geringer Evidenz. 20 µg (800 I.E.) als Schätzwert ohne Eigenbildung auch in der Stillzeit · T-D |
 | D15 | [DGKJ, Elterninformation S. 3](https://www.dgkj.de/fileadmin/user_upload/images/Elternseite/Elterninformationen/DGKJ_GesundeZ%C3%A4hne_22.pdf#page=3) · [DGE/ÖGE, b](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) · [DGKJ und DGKED 2018](https://www.dgkj.de/fileadmin/user_upload/Stellungnahmen/1804_EKSN_VitaminDnach2temLj.pdf) · [Endocrine Society, 1](https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease) | Reif geborene Säuglinge, Kinder und Jugendliche außerhalb des Rechners | DGKJ zur Rachitisprophylaxe 10–12,5 µg (400–500 I.E.) ab erster Lebenswoche bis zum zweiten Frühsommer. Nach dem zweiten Geburtstag in Deutschland keine generelle Gabe ohne Risiken. International bedingtes Votum für 1–18 Jahre, geringe Evidenz · T-D |
@@ -183,6 +183,18 @@ Das [BfR zu Eisenpräparaten](https://www.bfr.bund.de/veroeffentlichung/fragen-u
 | R03 | [US-Ernährungsleitlinie 2025–2030](https://www.realfood.gov/documents/DGA.pdf#page=3) | Persönliche Einordnung separat von DGE/ÖGE, EFSA und US-RDA. Keine eigene Zielmarke | T-REF |
 | R04 | [DGE](https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/), [EFSA](https://doi.org/10.2903/j.efsa.2015.4150), [IOM](https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable) | Vitamin B12 bei Gesunden, 4 bzw. 2,4 µg pro Tag. BLS-Beispielmenüs ohne Präparate mit Tageswert und Wochenmittel. Tofu H861000 unter Nachweisgrenze | T-REF |
 | R05 | [EFSA](https://www.efsa.europa.eu/en/news/fluoride-safety-updated-intake-levels-all-ages) und [DGE](https://www.dge.de/gesunde-ernaehrung/faq/fluorid) | Fluorid, Gesamtzufuhr. Getrennte Bewertung außerhalb der Grafik | T-REF |
+
+## Wissen und Sicherheit
+
+Stand 23.12.2026 · [Prüfumfang und Grenzen](Wissen.md) · ausschließlich redaktionell, keine neue Zahlenregel im persönlichen Profil.
+
+| ID | Grundlage | Anwendung und Test |
+|---|---|---|
+| W01 | [Evidenzdaten](../wissensdaten.js) und [Darstellung](../wissen.js) | 45 Themen, fünf getrennte Fragen, 225 Zuordnungen, Quellen, zehn Studienbefunde und fünf Vorsichtshinweise. Verlinkung aus 40 Vergleichsthemen und 18 Analysezeilen · T-WISSEN |
+| W02 | [EFSA, Tabellen 1–3](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf) und [BfR, Tagesportion](https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf) | Erwachsene. B6 aus allen Quellen in mg pro Tag, Magnesium in mg pro Tag aus erfassten Verbindungen und Quellen. Zwei feste Lehrfälle ohne Rückwirkung auf Analyse oder Export · T-WISSEN |
+| W03 | WHO/FAO/UNU TRS 935, Tab. 23 und [IOM Kap. 10](https://doi.org/10.17226/10490) | Neun Positionen in mg/kg pro Tag, Mittelwerte und empfohlene Zufuhr getrennt. Nur WHO-Werte in der bestehenden Analyse · T-WISSEN |
+| W04 | [WHO](https://www.who.int/publications/i/item/9789240000124), [NICE](https://www.nice.org.uk/guidance/ng239/chapter/Recommendations) und [NIH](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) | Eine FAQ zur Abgrenzung. Keine Laborwertverarbeitung oder Testempfehlung · T-WISSEN |
+| W05 | [Abgleich zum ursprünglichen Ziel](Projektplan.md) | Ergänzende Stichproben mit festen BLS-Einträgen, Profil- und Ansichtswechsel, Quellenfilter sowie Änderungen an einer Kopie des Tages · T-PLAN |
 
 ## Suchprotokoll
 

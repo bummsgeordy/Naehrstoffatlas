@@ -21,7 +21,7 @@ const ddgGroups=[
   [8,262,'Transfette','Industriell entstandene Transfette meiden. Natürlich vorkommende bewertet die DDG als wahrscheinlich unproblematisch.'],
   [9,262,'Gesättigte Fettsäuren','Bei Milchfett und anderen natürlichen Quellen kommt es auf maßvolle Portionen an. Stark verarbeitete Produkte mit zugesetzten gesättigten Fetten meiden.'],
   [10,263,'Ungesättigte Fettsäuren','Unabhängig von der Fettmenge auf einen hohen Anteil aus Lebensmitteln achten. Dafür empfiehlt die DDG keine Kapseln.'],
-  [26,268,'Fisch','Fettreicher Fisch kann Blutfette und Entzündungsmarker günstig beeinflussen, möglicherweise auch das Herz-Kreislauf-Risiko. Auf nachhaltige Herkunft achten. Für Fischölpräparate reicht die Evidenz nicht.'],
+  [26,268,'Fisch','Fettreicher Fisch kann den Fettstoffwechsel günstig beeinflussen und möglicherweise das Herz-Kreislauf-Risiko senken. Auf nachhaltige Herkunft achten. Für Fischölpräparate reicht die Evidenz nicht.'],
   [27,268,'Fleisch','Bei eiweißbetonter Kost können auch tierische Lebensmittel einen Teil der Kohlenhydrate ersetzen. Das kann die Glukosewerte verbessern. Aus Umweltgründen die Fleischmenge an der DGE orientieren.']
  ]],
  ['Eiweiß, Nierenfunktion und höheres Alter',[

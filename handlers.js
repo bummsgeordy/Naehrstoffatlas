@@ -51,6 +51,17 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const k=e.target.id
+ if(k==='knowledgeSelect'){
+  const id=e.target.value
+  location.hash=knowledgeRoute(id)?'wissen-'+id:'wissen'
+  return
+ }
+ if(e.target.dataset.supplement){
+  const id=e.target.dataset.supplement
+  const selected=[...e.target.closest('fieldset').querySelectorAll('input')].map(el=>el.checked)
+  $('supplementResult').innerHTML=supplementResult(id,selected)
+  return
+ }
  if(k==='showIom')refreshLesson(36,+$('exampleInput').value)
  if(k==='compareNutrient'||k==='compareSex'){
   updateComparison(false)

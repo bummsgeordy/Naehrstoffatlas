@@ -2,13 +2,15 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Testversion 0.8.4 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Testversion 0.8.5 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
-[Projektstand und offene Entscheidungen](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
+[Projektplan mit 29 Abnahmefällen](docs/Projektplan.md) · [Projektstand und offene Entscheidungen](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
 
-[Testseite auf GitHub Pages](https://bummsgeordy.github.io/Naehrstoffatlas/) · [Lehrbeispiel Protein](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-protein) · [Lehrbeispiel Ballaststoffe](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-ballaststoffe) · [Lehrbeispiel Kochsalz](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-salz) · [Lehrbeispiel Vitamin D](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-vitamin-d) · [Vitamin D bei besonderen Risiken](https://bummsgeordy.github.io/Naehrstoffatlas/#vitamin-d) · [Lehrbeispiel Eisen](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-eisen) · [DDG bei Typ-2-Diabetes](https://bummsgeordy.github.io/Naehrstoffatlas/#ddg)
+[Testseite auf GitHub Pages](https://naehrstoffatlas.engert.me/) · [Lehrbeispiel Protein](https://naehrstoffatlas.engert.me/#beispiel-protein) · [Lehrbeispiel Ballaststoffe](https://naehrstoffatlas.engert.me/#beispiel-ballaststoffe) · [Lehrbeispiel Kochsalz](https://naehrstoffatlas.engert.me/#beispiel-salz) · [Lehrbeispiel Vitamin D](https://naehrstoffatlas.engert.me/#beispiel-vitamin-d) · [Vitamin D bei besonderen Risiken](https://naehrstoffatlas.engert.me/#vitamin-d) · [Lehrbeispiel Eisen](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [DDG bei Typ-2-Diabetes](https://naehrstoffatlas.engert.me/#ddg)
 
 [Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich) · [Vitamin B12 in drei Beispielplänen](https://naehrstoffatlas.engert.me/#vergleich-b12) · [Datenbasis und nächste Prüfungen](docs/Vergleich.md)
+
+[Evidenz zu 45 Themen](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Methodik und Grenzen](docs/Wissen.md)
 
 ## Lokal starten
 
@@ -47,6 +49,7 @@ Die Kombination Nierenkrankheit und Sarkopenie führt zu einer vorsichtigen Warn
 3. Wähle in der Erfassung Typ-2-Diabetes und gehe wieder zur Analyse. Vergleiche bei den Ballaststoffen die Tagesmenge der EASD, die energieabhängige Mindestmenge der ADA und den Beratungswert der DDG. Öffne den DDG-Überblick und suche zum Beispiel nach „Metformin“. Die Zusammenfassungen verwenden das Original 2025. Für 2026 steht nur der geprüfte Änderungshinweis im Atlas.
 4. Über einen Lebensmittelnamen öffnest du die 34 Vorschläge und die Suche. Teste „Papaya“ und öffne „Daten“. Die 138 Komponenten gehören zur Lebensmitteldatenbank. Die Analyse zeigt eine Auswahl. Stückgewichte sind veränderbare Beispiele.
 5. Die Rechnerkomponente lässt sich separat unter materia/beispiel.html ausprobieren. Sie verwendet dieselben Dateien wie der Atlas. Die Seite ist ein Einbaubeispiel für gesunde Erwachsene, kein Bestandteil des öffentlichen Foodie.
+6. Öffne in der Analyse die Magnesiumzeile und folge „Evidenz und Risiken“. Im Beispiel zählen 200 mg von insgesamt 520 mg zur Obergrenze. Wechsle zu Vitamin B6 und schalte die Lebensmittel aus. Die beiden Präparate zusammen erreichen dort bereits die Obergrenze.
 
 ## Entwicklung
 
