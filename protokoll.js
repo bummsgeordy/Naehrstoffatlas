@@ -1,0 +1,145 @@
+// Nur der ausgewählte Zeitraum wird exportiert. Keine DOM-Fragmente, Ergebniswerte oder internen Lebensmittel-IDs.
+const fileFormat='Naehrstoffatlas/1', maxFileBytes=2*1024*1024
+const fileTools=()=>`<div class="fileTools"><button class="none" data-file="save">${icon('download')} Protokoll speichern</button><button class="none" data-file="open">${icon('book')} Protokoll öffnen</button></div>`
+const fileCheck=(ok,message='Die Datei enthält unzulässige oder fehlende Angaben.')=>{if(!ok)throw Error(message)}
+function fileKeys(value,keys){
+ fileCheck(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k)))
+}
+function fileRow([id,grams,meal,portion,added]){
+ const label=b12Products.get(id)
+ return {code:food[b12Base(id)][1],grams,meal,portion:portion??null,added:!!added,
+  b12:!label?null:label.mode==='unknown'?{mode:'unknown'}:{mode:label.mode,micrograms:label.micrograms,grams:label.grams}}
+}
+function fileSnapshot(){
+ return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,
+  profile:{...p},profileChanged,expert,grouped,
+  entry:manual?{mode:'values',period:manualPeriod,iu:manualIU,values:{...manualDraft}}:
+   {mode:'food',sample:example?diet:null,edited:edited.has(customKey()),day,days:dayList().map(list=>list.map(fileRow))}}
+}
+function checkFileRow(row){
+ fileKeys(row,['code','grams','meal','portion','added','b12'])
+ const {code,grams,meal,portion,added,b12}=row
+ fileCheck(typeof code==='string'&&Object.hasOwn(catalog.codes,code),'Ein Lebensmittelcode fehlt im aktuellen Bundeslebensmittelschlüssel.')
+ const id=catalog.codes[code]
+ fileCheck(grams===null||Number.isFinite(grams)&&grams>=0&&grams<=(isSalt(id)?100:5000),'Bitte prüfe die Grammangaben im Protokoll.')
+ fileCheck(Number.isInteger(meal)&&meal>=0&&meal<mealNames.length&&typeof added==='boolean')
+ fileCheck(portion===null||Number.isFinite(portion)&&portion>=.1&&portion<=5000&&Object.hasOwn(sizeHint,id))
+ if(b12!==null){
+  fileCheck(hasDrinkLabel(id))
+  fileKeys(b12,b12?.mode==='unknown'?['mode']:['mode','micrograms','grams'])
+  if(b12.mode!=='unknown'){
+   fileCheck(['ml','g','portion'].includes(b12.mode)&&Number.isFinite(b12.grams)&&Number.isFinite(b12.micrograms))
+   const label=b12Entry(b12.mode,b12.micrograms,b12.grams)
+   fileCheck(label&&label.grams===b12.grams&&label.micrograms===b12.micrograms)
+  }
+ }
+}
+function checkFile(x){
+ fileKeys(x,['format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry'])
+ fileCheck(x.format===fileFormat&&typeof x.atlas==='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(x.atlas),'Diese Dateiversion kann der Atlas nicht öffnen.')
+ const parts=x.atlas.split('.').map(Number),currentVersion=atlasVersion.split('.').map(Number)
+ const differing=parts.findIndex((v,j)=>v!==currentVersion[j])
+ fileCheck(differing===-1||parts[differing]<currentVersion[differing],'Das Protokoll stammt aus einer neueren Atlas-Version. Aktualisiere zuerst die App.')
+ fileCheck(x.bls===BLS.version&&x.materia===Materia.version&&x.references===materiaIndex.version,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
+ fileCheck([x.profileChanged,x.grouped,x.expert].every(b=>typeof b==='boolean'))
+ const a=x.profile,base=defaults(),entry=x.entry
+ fileKeys(a,Object.keys(base))
+ for(const key of Object.keys(base))if(typeof base[key]==='boolean')fileCheck(typeof a[key]==='boolean')
+ for(const [key,max] of Object.entries({iron:4,phytate:3,sex:1,activity:3,training:1,stage:2}))fileCheck(Number.isInteger(a[key])&&a[key]>=0&&a[key]<=max)
+ fileCheck(Materia.valid(a),'Bitte prüfe Alter, Körpergröße und Gewicht. Für das Protokoll brauche ich vollständige Angaben im gültigen Bereich.')
+ fileCheck((!a.splitSport||highTraining(a))&&(separateEnergy(a)?a.netWeek===null||Number.isSafeInteger(a.netWeek)&&a.netWeek>0:a.netWeek===null),'Bitte prüfe die Trainingsangaben.')
+ if(entry?.mode==='values'){
+  fileKeys(entry,['mode','period','iu','values'])
+  fileCheck([0,1].includes(entry.period)&&typeof entry.iu==='boolean'&&entry.values&&typeof entry.values==='object'&&!Array.isArray(entry.values))
+  for(const [k,v] of Object.entries(entry.values)){
+   fileCheck(mainIds.some(i=>String(i)===k)&&typeof v==='string'&&v.length<=40&&!Number.isNaN(parseAmount(v,+k,entry.iu)),'Bitte prüfe die manuellen Nährstoffangaben.')
+  }
+ }else{
+  fileKeys(entry,['mode','sample','edited','day','days'])
+  fileCheck(entry.mode==='food'&&[null,0,1,2].includes(entry.sample)&&typeof entry.edited==='boolean')
+  fileCheck(Array.isArray(entry.days)&&[1,7].includes(entry.days.length)&&Number.isInteger(entry.day)&&entry.day>=0&&entry.day<entry.days.length)
+  for(const rows of entry.days){
+   fileCheck(Array.isArray(rows)&&rows.length<=1000,'Höchstens 1.000 Lebensmittel pro Tag sind möglich.')
+   rows.forEach(checkFileRow)
+  }
+ }
+ return x
+}
+function parseFile(raw){
+ fileCheck(typeof raw==='string'&&raw.length<=maxFileBytes,'Das Protokoll ist zu groß.')
+ let result
+ try{result=JSON.parse(raw)}catch{throw Error('Das ist keine lesbare Atlas-Protokolldatei.')}
+ return checkFile(result)
+}
+function restoreFile(x){
+ // Erst nach vollständiger Prüfung des gesamten Protokolls den alten Stand ersetzen.
+ checkFile(x)
+ const e=x.entry
+ b12Clear()
+ p={...x.profile};profileChanged=x.profileChanged;grouped=x.grouped;expert=x.expert
+ manual=e.mode==='values';manualDraft=manual?{...e.values}:{};manualIU=manual&&e.iu;manualPeriod=manual?e.period:0
+ example=!manual&&e.sample!==null;diet=example?e.sample:1;day=manual?0:e.day;week=!manual&&e.days.length===7
+ menus={};edited=new Set()
+ if(!manual){
+  menus[customKey()]=days.map((_,n)=>e.days[n]?.map(r=>{
+   const row=[catalog.codes[r.code],r.grams,r.meal,r.portion,r.added]
+   if(r.b12)b12Set(row,b12Entry(r.b12.mode,r.b12.micrograms,r.b12.grams))
+   return row
+  })??(example?menu(n,diet):[]))
+  if(e.edited)edited.add(customKey())
+ }
+ assigning=false;stack=[];sim=null;panelOpen=false;openRows=[];expanded.clear();moreRows.clear();allSources=false;hiddenSources.clear()
+}
+function filePreview(x){
+ const e=x.entry,a=x.profile
+ const what=e.mode==='values'?`${e.period?'Tagesmittel':'Ein Tag'} · ${Object.values(e.values).filter(v=>v.trim()).length} manuelle Nährwerte`:
+  `${e.days.length===7?'Eine Woche':'Ein Tag'} · ${e.days.flat().length} Einträge · ${e.sample===null?'Eigene Tabelle':diets[e.sample]}`
+ return `<p><b>${what}</b></p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]} · ${x.expert?'Fachansicht':'Alltag'}</p>
+ <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Referenzen ${x.references}</p>
+ ${x.atlas!==atlasVersion?'<p class="hint">Andere Atlas-Version. Die Analyse wird mit der aktuellen App neu berechnet.</p>':''}`
+}
+const filePrivacy='<p class="hint note"><b>Enthält dein Profil einschließlich Gesundheitsangaben.</b> Die Datei ist unverschlüsselt. Wähle einen privaten Speicherort und achte darauf, ob dein Gerät ihn mit einer Cloud synchronisiert.</p>'
+function requestFileSave(){
+ try{
+  const x=checkFile(fileSnapshot()),raw=JSON.stringify(x)
+  fileCheck(new Blob([raw]).size<=maxFileBytes,'Das Protokoll ist zu groß.')
+  showDialog(`<h2>Protokoll speichern</h2>${filePreview(x)}${filePrivacy}
+   <p>Ich speichere die Eingaben für den ausgewählten Zeitraum. Andere Entwürfe, deine Rückmeldung und vorläufige Änderungen in der Analyse bleiben außen vor.</p>
+   <p class="small">Zum Weiterbearbeiten öffnest du die Datei später hier im Atlas. Auf dem iPhone kannst du sie über „Teilen“ in „Dateien“ sichern.</p>
+   <button class="btn main top" id="fileDownload">Protokolldatei herunterladen</button>`)
+  $('fileDownload').onclick=()=>{
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+   a.download='Naehrstoffatlas-Protokoll.json'
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   $('overlay').close()
+  }
+ }catch(err){showDialog(`<h2>Speichern nicht möglich</h2><p>${safe(err.message)}</p>`)}
+}
+function requestFileOpen(){
+ showDialog(`<h2>Protokoll öffnen</h2><p>Wähle deine Atlas-Protokolldatei (.json). Sie wird nur hier im Tab gelesen. Die Ergebnistabelle (.csv) lässt sich nicht als Protokoll laden.</p>
+ <label class="label top">Protokolldatei auswählen<input class="atlasFile" id="filePicker" type="file" accept=".json,application/json"></label>
+ <div role="status" id="fileStatus"></div>`)
+ const picker=$('filePicker'),output=$('fileStatus')
+ let request=0
+ picker.onchange=async()=>{
+  const token=++request,file=picker.files[0]
+  output.replaceChildren()
+  if(!file)return
+  try{
+   fileCheck(file.size<=maxFileBytes,'Die Datei ist größer als zwei Megabyte.')
+   const raw=await file.text()
+   if(!picker.isConnected||!$('overlay').open||request!==token)return
+   const x=parseFile(raw)
+   output.innerHTML=filePreview(x)+`<p class="hint note">Die Übernahme ersetzt dein Profil und alle bisherigen Ernährungseingaben in diesem Tab, auch andere Entwürfe. Sichere sie bei Bedarf vorher.</p>
+   <div class="flex top"><button class="btn main" id="fileApply">Protokoll übernehmen</button><button class="none" data-act="close">Abbrechen</button></div>`
+   $('fileApply').onclick=()=>{
+    restoreFile(x);$('overlay').close();$('dialogContent').replaceChildren()
+    history.replaceState(null,'',manual?'#naehrwerte':'#erfassen');active='';render()
+    $('fileResult').textContent='Protokoll geöffnet. Prüfe deine Angaben vor der Analyse.'
+   }
+  }catch(err){
+   if(request===token)output.textContent=(err instanceof Error&&!('code' in err)?err.message:'Die Datei konnte nicht gelesen werden.')+' Deine bisherigen Eingaben bleiben erhalten.'
+  }
+ }
+}

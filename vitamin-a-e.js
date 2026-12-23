@@ -45,7 +45,7 @@ function aeLesson(i){
  return `<article class="read article mineralLesson"><div class="faqTrail">${jump('quellen','Quellen')} › Lehrbeispiele › Vitamin ${a?'A':'E'}</div>
  <h1>${a?'Vitamin A · Warum zählt die Möhre doppelt?':'Vitamin E · Warum zwei Schätzwerte?'}</h1>
  <p>${shortFacts[i]}</p>
- <p>${a?'Wechsle von der Möhre zum Ei. Bei der Möhre ist der Zahlenwert in RE doppelt so groß wie in RAE, beim Ei fast gleich. Beide Balken zeigen dieselbe Portion. <b>Addiere sie nicht.</b>':'Probiere 25 g Sonnenblumenkerne. Die Menge an Vitamin E liegt zwischen den beiden Schätzwerten. Wie kommt das?'}</p>
+ <p>${a?'Wechsle von der Möhre zum Ei. In Retinoläquivalenten (RE) ist der Wert der Möhre doppelt so groß wie in Retinolaktivitätsäquivalenten (RAE). Beim Ei ist er fast gleich. Beide Balken zeigen dieselbe Portion. <b>Addiere sie nicht.</b>':'Probiere 25 g Sonnenblumenkerne. Die Menge an Vitamin E liegt zwischen den beiden Schätzwerten. Wie kommt das?'}</p>
  <section class="chart mineralLab" data-vitamin="${i}"><h2>Was trägt deine Portion bei?</h2>
  ${pick('Lebensmittel','vitFood',vitaminFoods[i].map(x=>x[1]),0,true)}
  ${choices('Essbare Portion','vitPortion',aePortions[i].map(n=>[n,n+' g']),g)}

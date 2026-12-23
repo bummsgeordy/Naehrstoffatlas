@@ -1,12 +1,13 @@
 // Alternative Tagesangaben und Lebensmittelliste bleiben zwei getrennte Entwürfe im Tab.
 let manual=false,manualPeriod=0,manualIU=false,manualDraft={}
 const manualTitle=i=>({29:'Folatäquivalente',43:'Vitamin E · α-Tocopherol',44:'Vitamin K gesamt',45:'Vitamin K1 · Phyllochinon',59:'Wasser aus Speisen und Getränken'})[i]||name(i)
-function parsedManual(i){
- const raw=String(manualDraft[i]??'').trim()
+const parsedManual=i=>parseAmount(manualDraft[i],i,manualIU)
+function parseAmount(text,i,iu){
+ const raw=String(text??'').trim()
  if(!raw)return null
  if(!/^(?:\d{1,15}(?:[,.]\d{1,12})?|[,.]\d{1,12})$/.test(raw))return NaN
  const value=Number(raw.replace(',','.'))
- return i===31&&manualIU?value/Materia.vitaminDIU(1):value
+ return i===31&&iu?value/Materia.vitaminDIU(1):value
 }
 function chooseVitaminUnit(iu){
  const n=parsedManual(31)
@@ -32,7 +33,7 @@ function manualPanel(){
  return `<h2>Nährwerte aus einer App</h2>
  <p class="small">Übertrage nur, was du kennst. Leere Felder bleiben offen. Eine eingegebene 0 zählt als Wert. Deine Lebensmittelliste bleibt separat erhalten.</p>
  ${pick('Angaben für','manualPeriod',['Einen Tag','Tagesmittel mehrerer Tage'],manualPeriod)}
- <p class="small">Bitte die angezeigte Einheit beachten und Zahlen ohne Tausendertrennzeichen eintragen. Folat als Äquivalente eintragen. RE und RAE, K und K1 sowie Salz und Natrium werden nicht addiert.</p>
+ <p class="small">Bitte die angezeigte Einheit beachten und Zahlen ohne Tausendertrennzeichen eintragen. Folat als Äquivalente eintragen. Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) beschreiben dieselbe Vitamin-A-Zufuhr. Ich addiere sie ebenso wenig wie Vitamin K und K1 oder Salz und Natrium.</p>
  ${pick('Einheit für Vitamin D (D₂/D₃)','vitaminUnit',['µg','I.E.'],+manualIU)}<p class="small">Beim Wechsel wird die eingetragene Menge umgerechnet.</p>
  <div class="spread manualBrief"><span id="manualCount" role="status">${manualSummary()}</span>${jump('analyse','Zur Analyse','btn main')}</div>
  ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend><div class="manualGrid">${ids.map(i=>`<label><span>${manualTitle(i)}</span><span class="manualVal"><input type="text" inputmode="decimal" maxlength="28" autocomplete="off" data-manual="${i}" aria-invalid="${Number.isNaN(parsedManual(i))}" value="${safe(String(manualDraft[i]??'')).replaceAll('"','&quot;')}" placeholder="–"><small>${i===31&&manualIU?'I.E.':unit(i)}</small></span></label>`).join('')}</div></fieldset>`).join('')}`

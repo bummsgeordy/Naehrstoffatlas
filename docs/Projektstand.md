@@ -1,8 +1,14 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.18.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure und Biotin sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 25 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.19.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A und Vitamin E sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 27 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 171 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 176 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.19.0
+
+- [Vitamin A und E](Vitamin-A-und-E.md) sind abgenommen. [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) liegen zur Prüfung vor. Abkürzungen und Einheiten werden auf derselben Seite erklärt.
+- [Protokolldateien](Protokoll.md) lassen sich nach Vorschau lokal speichern und wieder öffnen. Die Neuberechnung berücksichtigt individuelle Ausschlüsse. 176 Regel-IDs, 50 Testgruppen und 405 Quellenschlüssel.
+- [Medizinischer Abgleich](Quellenpruefung-019.md) mit klarer Trennung von Quellenprüfung und fachlicher Freigabe. Der allgemeine iPhone-Test ist bestätigt. Offen sind der Volltext der Diabetes-Praxisempfehlung 2026 und der gerätespezifische Test des neuen Imports.
 
 ## Version 0.18.0
 
@@ -139,14 +145,14 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 ## Fachliche Entscheidungen
 
-1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
+1. **Salz** · 43 nicht quantifizierbare Beiträge bleiben als Lücken sichtbar. Bei der nächsten Datenausgabe erneut prüfen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Protein und Ergänzungen** · Das [Gewichtsmodell](Protein-bei-Adipositas.md) nachvollziehen. [Jod in Schwangerschaft und Stillzeit](Jod.md), [die IOM-Perspektive bei B2 und Folsäure bei Kinderwunsch](Folat-und-B2.md) getrennt prüfen.
+3. **Protein und Ergänzungen** · Das [Gewichtsmodell](Protein-bei-Adipositas.md) ist als Annahme dokumentiert. Die Quellen der folgenden Ergänzungen wurden [abgeglichen](Quellenpruefung-019.md). [Jod in Schwangerschaft und Stillzeit](Jod.md), [die IOM-Perspektive bei B2 und Folsäure bei Kinderwunsch](Folat-und-B2.md) getrennt prüfen.
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marker aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den 25 Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den 27 Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

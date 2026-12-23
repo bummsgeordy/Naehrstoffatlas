@@ -15,7 +15,7 @@ function appPage(){
  <p>Öffne den Atlas über das neue Symbol bei bestehender Internetverbindung. Rufe hier „App &amp; Offlinebetrieb“ auf und warte auf „Offline bereit“. Ein Browser und die installierte App können getrennte Speicher verwenden.</p>
  <p>Das Gerät kann die Dateien bei Platzmangel löschen. Öffne den Atlas dann erneut mit Internetverbindung. Für externe Quellen und Foodie brauchst du weiterhin Netz.</p>
  <h2 class="gap">Was bleibt gespeichert?</h2>
- <p>Für den Offlinebetrieb speichert die App öffentliche Dateien einschließlich der Lebensmitteltabelle. Eine lokale Einstellung merkt sich, ob der Installationshinweis schon erschienen ist. Profil und Mahlzeiten bleiben im Arbeitsspeicher. Wenn du neu lädst oder das Gerät die App beendet, gehen die Eingaben verloren. Sichere bei Bedarf vorher die Auswertung als CSV.</p>
+ <p>Für den Offlinebetrieb speichert die App öffentliche Dateien einschließlich der Lebensmitteltabelle. Eine lokale Einstellung merkt sich, ob der Installationshinweis schon erschienen ist. Profil und Mahlzeiten bleiben im Arbeitsspeicher. Wenn du neu lädst oder das Gerät die App beendet, gehen die Eingaben verloren. Unter „Ernährung erfassen“ kannst du dein Protokoll vorher als Datei sichern und später wieder öffnen. Die unverschlüsselte Datei enthält auch Gesundheitsangaben. Speichere sie an einem privaten Ort.</p>
  <div class="detailLinks">${jump('info','Über den Atlas und Datenschutz')}${jump('erfassen','Ernährung erfassen')}</div></article>`
 }
 
@@ -30,7 +30,7 @@ function firstInstallHint(){
  return `<h2 id="hintTitle">Nährstoffatlas als App?</h2>
  <p>Öffne den Atlas direkt über ein eigenes Symbol und nutze die Analyse auch ohne Netz.</p>
  <strong>${platform}</strong><ol>${steps.map(step=>`<li>${step}</li>`).join('')}</ol>
- <p class="small">Öffne die App einmal online. Unter „App &amp; Offlinebetrieb“ im Fußbereich kannst du später die Anleitung und den Speicherstatus aufrufen. Deine Eingaben bleiben nur im geöffneten Tab.</p>
+ <p class="small">Öffne die App einmal online. Unter „App &amp; Offlinebetrieb“ im Fußbereich kannst du später die Anleitung und den Speicherstatus aufrufen. Deine Eingaben bleiben im Tab, bis du sie selbst als Datei sicherst.</p>
  <div class="flex"><button id="nativeInstall" class="btn main" hidden>App installieren</button><button id="dismissInstall" class="btn" autofocus>Im Browser fortfahren</button></div>
  <a href="#app" class="small">Anleitung und Offline-Status</a>`
 }

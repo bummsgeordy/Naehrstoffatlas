@@ -27,6 +27,7 @@ for(const [id,[titel,url]] of Object.entries(zincSources)){
 }
 for(const [id,[titel,url]] of Object.entries(proteinSources))register.set(id,{id,titel,url,zeilen:['Protein, Training und US-Empfehlungen']})
 for(const [id,[titel,url]] of Object.entries(renalSources))register.set(id,{id,titel,url,zeilen:id==='renalDgfn'?['Kalium','Phosphor','Wasser']:id==='renalEra'||id==='renalCooking'?['Kalium']:id==='renalNkf'?['Phosphor']:['Portionsbeispiele']})
+for(const [id,[titel,url]] of Object.entries(kcSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('k')?'Vitamin K':'Cholin']})
 for(const [id,[titel,url]] of Object.entries(aeSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('a')?'Vitamin A':'Vitamin E']})
 for(const [id,[titel,url]] of Object.entries(vitaminSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('b')?'Vitamin B'+id[1]:'Vitamin C']})
 for(const [id,[titel,url]] of Object.entries(fluidSources))register.set(id,{id,titel,url,zeilen:id.startsWith('sodium')?['Natrium']:['Wasser']})

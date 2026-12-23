@@ -21,6 +21,7 @@ export/
 # Arbeitsnotizen und private Exporte
 /work/
 *.csv
+Naehrstoffatlas-Protokoll*.json
 *.xlsx
 *.zip
 *.log

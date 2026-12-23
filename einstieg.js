@@ -58,6 +58,8 @@ const guidance={
  'vitamin-c':'Vergleiche den Vitamin-C-Gehalt von Obst und Gemüse mit dem Tageswert.',
  'vitamin-b6':'Vergleiche Portionen mit dem Tagesbedarf und erfahre, wann Präparate die Zufuhr stark erhöhen.',
  'vitamin-b5':'Vergleiche den Beitrag verschiedener Lebensmittel zum Schätzwert für Vitamin B5.',
+ 'vitamin-k':'Vergleiche Vitamin K insgesamt mit dem enthaltenen Vitamin K1.',
+ cholin:'Schätze Cholin mit Beispielportionen ein, auch wenn es in der Lebensmitteltabelle fehlt.',
  'vitamin-a':'Vergleiche, wie die gleiche Portion in zwei Einheiten für Vitamin A zählt.',
  'vitamin-e':'Sieh dir an, warum es für Vitamin E unterschiedliche Schätzwerte gibt.',
  'vitamin-b7':'Vergleiche Biotin im Essen und erfahre, wann Präparate Schilddrüsentests stören können.',

@@ -1,4 +1,4 @@
-# Prüfbuch · 0.18.0 · 23. Dezember 2026
+# Prüfbuch · 0.19.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -12,6 +12,13 @@
 - Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
 
 - [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
+
+## Prüfung von 0.19.0
+
+- Vitamin A und E sind abgenommen. Die bisherige App wurde auf einem iPhone erfolgreich verwendet. [K und Cholin](Vitamin-K-und-Cholin.md) bleiben zur Abnahme. [Prüfumfang Medizin](Quellenpruefung-019.md).
+- `python3 build.py --test --quellen` mit 176 Regel-IDs und 50 Testgruppen. 405 Quellenschlüssel. Erneuter lokaler Abgleich mit Foodie 4b1c2b6 für 97 gemeinsame Lebensmittel. Zusätzliche Tests im simulierten Dokument mit 204 Sprungzielen, Vorschau, Import, Zurücksetzen, manueller Eingabe und Kontrolle der Netz- und Webspeicheraufrufe.
+- Browser bei 390 Pixeln mit synthetischem Wochenprotokoll, 84 Einträgen, Kontrollmenge 121 g und Konflikt bei Protein. Dateiauswahl, Übernahme, Download, Abkürzungsdialog und Schließen mit Escape geprüft. Bei 320 Pixeln Wechsel von Spinat zu Ei, Altersgrenze und zwei Cholinportionen. Bei 740 Pixeln und doppelter Schrift keine horizontale Überbreite bei Erfassung, K und Cholin. Desktop bei 1.240 Pixeln. Kein physischer iPhone-Test des neuen Dateidialogs.
+- SHA-256 der Offline-Datei `4fc45699669e7d086ff1713452d4dadd02529ecc49ba5a233da298f9e72cc8b1`. Quellenexport `ab3c3a686d7dc60c4f7474b8680aed55a759f377bc8a8068e7b58676ea93553b`.
 
 ## Prüfung von 0.18.0
 

@@ -23,6 +23,14 @@ const findings={
  efSalt:['EFSA · Natrium, 2019','Die EFSA berücksichtigt Natriumbilanz und Herz-Kreislauf-Risiko.','Für eine genaue Bedarfsableitung reichten die Daten nicht aus.','Sichere und angemessene Zufuhr. Kein eigener Empfehlungsgrad.','Die 5 g sind ein Rechenäquivalent. Die WHO formuliert eine eigenständige Begrenzung.'],
  fe:['DGE/ÖGE · Eisen, Tabelle und Fußnoten d und e','Die Ableitung berücksichtigt typische Eisenverluste, zum Beispiel über die Menstruation, und Annahmen zur Aufnahme aus der Nahrung.','Die Referenztabelle nennt keinen separaten Evidenzgrad. Individuelle Verluste und Bioverfügbarkeit können erheblich variieren.','Empfohlene Zufuhr je Referenzgruppe. Die Tabelle weist keinen gesonderten Empfehlungsgrad aus.','Gleiche Mengen im Essen bedeuten nicht die gleiche aufgenommene Menge. Ein Protokoll lässt keine Aussage über die Eisenspeicher zu.']
 }
+// Keine Übertragung von Empfehlungsgraden zwischen verschiedenen Systemen.
+function evidenceGrade(o){
+ if(o.t==='adjusted')return 'Atlas-Modell · kein eigener Leitliniengrad für diese Kombination.'
+ const original={senior:'ESPEN · Empfehlung 2, Grad B mit starkem Konsens.',ada:'ADA · Evidenzgrad B im eigenen Bewertungssystem.',easd:'DNSG/EASD · moderate Evidenz. Kein separater Empfehlungsgrad ausgewiesen.',ddg:'DDG 2025 · kein eigener Empfehlungsgrad für diese Beratungsmenge.'}
+ if(Object.hasOwn(original,o.k))return original[o.k]
+ if(o.k?.startsWith('atlas_')||['protein','efsa','fol','efFol','iod','efIod','b2','efB2','b2Iom','fiber','efFiber','b12','efB12','fe','salt','vd'].includes(o.k))return 'Die Referenztabelle weist für diese Menge keinen eigenen Empfehlungsgrad aus.'
+ return 'Der Originalgrad wurde für diese Angabe im Atlas noch nicht bewertet.'
+}
 function evidence(o,i){
  if(o.t==='adjusted')return ''
  let f=findings[o.k]
@@ -41,7 +49,7 @@ function proteinWarning(){
 function clinical(){
  return `${proteinWarning()}
  <h3 class="top">Was sagen die Leitlinien?</h3>
- <section class="rulecard"><strong>Nierenfunktion berücksichtigen</strong><p>KDIGO 2024 beschreibt für Erwachsene mit chronischer Nierenkrankheit in den Stadien G3–G5 eine Orientierung von 0,8 g/kg am Tag. Empfehlung 3.3.1.1 trägt den Grad 2C. Praxispunkt 3.3.1.5 nennt für ältere Menschen mit Gebrechlichkeit oder Sarkopenie ausdrücklich die Möglichkeit höherer Protein- und Energieziele.</p>${cite('ckd')}</section>
+ <section class="rulecard"><strong>Nierenfunktion berücksichtigen</strong><p>KDIGO 2024 beschreibt für Erwachsene mit chronischer Nierenkrankheit in den Stadien G3–G5 ohne Dialyse eine Orientierung von 0,8 g/kg am Tag. Empfehlung 3.3.1.1 trägt den Grad 2C. Praxispunkt 3.3.1.5 nennt für ältere Menschen mit Gebrechlichkeit oder Sarkopenie ausdrücklich die Möglichkeit höherer Protein- und Energieziele.</p>${cite('ckd')}</section>
  <section class="rulecard"><strong>Muskelfunktion erhalten</strong><p>ESPEN 2022 nennt für ältere Menschen allgemein mindestens 1 g/kg am Tag und fordert die individuelle Anpassung an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit. Empfehlung R2 hat Grad B und starken Konsens.</p>${cite('senior')}</section>
  <div class="info"><strong>Was bleibt zu klären?</strong><p>Die Leitlinien lassen Spielraum. Stadium, Dialyse, Ernährungszustand und Behandlungsziel sind entscheidend. Die Zahlen oben beschreiben die jeweiligen Gruppen. Daraus berechne ich keinen persönlichen Mittelwert.</p></div>`
 }
@@ -80,7 +88,7 @@ function sourceDock(){
  return `<div class="floating" aria-label="Quellen und Datenqualität"><button data-method="all" aria-label="Quellen und Leseschlüssel">Quellen</button>${activeSources.map(a=>`<button data-method="${a}" class="${hiddenSources.has(a)?'dim':''}" aria-label="${agencies[a][0]} · Einordnung">${badge(a)}</button>`).join('')}${clash()?'<button data-clinical="1">KDIGO · ESPEN</button>':''}</div>`
 }
 function sourceBlock(i,o,reason,shown){
- return `<section class="rulecard"><h3>${badge(o.a,o.agency)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(o.t!=='context'?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}</section>`
+ return `<section class="rulecard"><h3>${badge(o.a,o.agency)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(o.t!=='context'?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p><p class="small"><b>Originalgrad</b> · ${evidenceGrade(o)}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}</section>`
 }
 function openEvidence(i,selected){
  const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])

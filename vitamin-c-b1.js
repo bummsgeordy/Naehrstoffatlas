@@ -50,6 +50,7 @@ function vitaminExample(i,foodIndex,grams,sex,age,activity,smoking){
  return {code,label,value,target,efsa:smoker?null:e.x,kcal:trainingModel(person).kcal,smoker}
 }
 function vitaminReading(i,...opts){
+ if(i===44||i===51)return kcReading(i,...opts)
  if(i===41||i===43)return aeReading(i,...opts)
  const {code,label,value,target,efsa,kcal,smoker}=vitaminExample(i,...opts)
  const energyBased=i===46||i===47

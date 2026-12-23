@@ -192,3 +192,23 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
 }
 .aePair{display:flex;justify-content:space-between;align-items:baseline;gap:.12rem .75rem;flex-wrap:wrap;margin-top:.6rem;font-variant-numeric:tabular-nums}
 .aePair span{font-size:.92em}
+
+.fileTools{display:flex;align-items:center;gap:.12rem 1rem;flex-wrap:wrap;font-size:.94rem}
+.fileTools button{display:inline-flex;align-items:center;gap:.32rem;min-height:2.4rem}
+.fileTools svg{width:1.04rem;height:1.04rem}
+.atlasFile{display:block;width:100%;margin:.35rem 0 .8rem;font-size:.95rem;min-width:0}
+.atlasFile::file-selector-button{border:1px solid var(--green);border-radius:.5rem;background:var(--fog);color:var(--dark);padding:.55rem;font:inherit}
+#fileResult:not(:empty){border-left:3px solid var(--green);padding:.38rem .6rem;background:var(--fog)}
+
+.termJump{color:var(--dark);margin-left:auto;font-size:.95em;text-decoration:underline;text-underline-offset:.2em;line-height:1.55}
+.guideLine span{min-width:0}
+.atlasTerms{font-size:.875rem;overflow-wrap:anywhere;line-height:1.4;padding-block:.85rem;color:var(--muted)}
+.atlasTerms h2{color:var(--ink);font-size:1.08rem}
+.atlasTerms dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.3rem 1.4rem;margin:.5rem 0 0}
+.atlasTerms dl>div{border-top:1px solid var(--line);padding:.3rem 0}
+.atlasTerms dt,.atlasTerms dd{display:inline;margin:0}
+.atlasTerms dt{font-weight:650;color:var(--dark);margin-right:.45rem}
+.atlasTerms a{white-space:nowrap}
+#overlay .atlasTerms{padding-top:.7rem}
+#overlay .atlasTerms h2{font-size:1.1rem}
+@media(max-width:35rem){.guideLine{flex-wrap:wrap}.guideLine span{flex:1 1 11rem}.termJump{font-size:.84rem}}

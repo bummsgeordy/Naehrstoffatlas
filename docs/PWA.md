@@ -1,6 +1,6 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.15.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.19.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 
@@ -10,11 +10,13 @@ Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versions
 
 ## Auf dem iPhone
 
+Der allgemeine Funktionstest der bisherigen App wurde am 23.12.2026 auf einem echten iPhone bestätigt. Für den neuen Dateidialog, einen Offline-Kaltstart und einen Versionswechsel mit geöffnetem Protokoll liegt kein gesondertes Geräteprotokoll vor.
+
 1. Im Safari-Teilenmenü „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, sofern angeboten.
 2. Das neue Symbol mit Netzverbindung öffnen. Auf „App & Offlinebetrieb“ gehen und „Offline bereit“ abwarten. Die Prüfung kontrolliert die Dateien im aktuell genutzten Speicher.
 3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Unter Kalium die Portion ändern. Unter Materia die eingebettete Illustration prüfen. Das Vitamin-B1-Beispiel ausprobieren. Den Flugmodus anschließend wieder beenden.
 
-Die App hält Eingaben im Arbeitsspeicher. Eine CSV muss vor einem Neustart bewusst exportiert werden. Externe Quellen, Foodie und Aktualisierungen erfordern Netz. Ein installiertes Symbol allein garantiert keine offline verfügbaren Dateien. Die App fragt im eigenständigen Modus beständigen Speicher an. Die Entscheidung liegt beim Browser, siehe [WebKit zum Speicherverhalten](https://webkit.org/blog/14403/updates-to-storage-policy/).
+Die App hält Eingaben im Arbeitsspeicher. Sichere vor dem Neustart das [bearbeitbare Protokoll](Protokoll.md) oder die Ergebnistabelle. Die Protokolldatei enthält unverschlüsselte Gesundheitsangaben. Externe Quellen, Foodie und Aktualisierungen erfordern Netz. Ein installiertes Symbol allein garantiert keine offline verfügbaren Dateien. Die App fragt im eigenständigen Modus beständigen Speicher an. Die Entscheidung liegt beim Browser, siehe [WebKit zum Speicherverhalten](https://webkit.org/blog/14403/updates-to-storage-policy/).
 
 Bei der [Frage an die Redaktion](https://naehrstoffatlas.engert.me/#frage-stellen) kann der Text auch offline geschrieben und kopiert werden. Die Zustellung setzt ein Mailprogramm und eine Verbindung voraus. Ein Aktualisieren der App verwirft den Entwurf im Atlas.
 

@@ -2,9 +2,11 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.18.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md), [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md), [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md) sowie [Pantothensäure und Biotin](docs/Vitamin-B5-und-Biotin.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.19.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md), [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md), [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md) und [Pantothensäure und Biotin](docs/Vitamin-B5-und-Biotin.md) sowie [Vitamin A und E](docs/Vitamin-A-und-E.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
-**Zur fachlichen Abnahme in 0.18.0** · [Vitamin A und E](docs/Vitamin-A-und-E.md) · [Möhre und Ei](https://naehrstoffatlas.engert.me/#vitamin-a) · [Mandeln und Sonnenblumenkerne](https://naehrstoffatlas.engert.me/#vitamin-e)
+**Zur fachlichen Abnahme in 0.19.0** · [Vitamin K und Cholin](docs/Vitamin-K-und-Cholin.md) · [Spinat und Ei](https://naehrstoffatlas.engert.me/#vitamin-k) · [Cholin pro Portion](https://naehrstoffatlas.engert.me/#cholin)
+
+[Protokoll lokal speichern und wieder öffnen](docs/Protokoll.md) · [Prüfung der medizinischen Sonderfälle](docs/Quellenpruefung-019.md) · [Roadmap](docs/Projektplan.md)
 
 [80 Lebensmittel nach Kalium](https://naehrstoffatlas.engert.me/#kalium-liste) oder [nach Phosphor](https://naehrstoffatlas.engert.me/#phosphor-liste) vergleichen. Tippe auf den Namen, um die Portion zu ändern. [Materia](https://naehrstoffatlas.engert.me/#materia) erklärt die gemeinsame Datenbasis mit Foodie. [Alltag und Bedarf](docs/Protein-und-Sport.md) erklärt, wie Sport in Energie und Protein eingeht.
 
@@ -58,7 +60,7 @@ Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenma
 
 Quellmodule, Tests, Dokumentation und die konvertierten BLS-Daten liegen im Repository. `index.html` entsteht aus `vorlage.html` und wird lokal erzeugt. [docs/quellen.json](docs/quellen.json) wird aus den hinterlegten Schlüsseln neu geschrieben. Die Quellenmatrix beschreibt auch spätere Ausgaben, die in der App noch nicht aktiviert sind.
 
-Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte bleiben außerhalb der Versionsverwaltung. Keine Gesundheitsdaten in Tests, Issues, Commits oder Anhängen. Bei der Erfassung bleiben Eingaben im Arbeitsspeicher. Eine bewusst gespeicherte CSV ist eine separate lokale Datei.
+Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte bleiben außerhalb der Versionsverwaltung. Keine Gesundheitsdaten in Tests, Issues, Commits oder Anhängen. Bei der Erfassung bleiben Eingaben im Arbeitsspeicher. Über den bewussten Download entstehen eine Ergebnistabelle oder eine weiterbearbeitbare, unverschlüsselte Protokolldatei mit Gesundheitsangaben.
 
 ## Bedienung und Datenstand
 

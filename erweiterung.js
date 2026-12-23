@@ -32,8 +32,8 @@ const sections=[
 ]
 const mainIds=sections.flatMap(([,ids])=>ids)
 const fieldHint={
- 41:'Retinolaktivitätsäquivalente (RAE) gewichten die Vorstufen anders als RE. Beide Zeilen beschreiben dasselbe Vitamin. Bitte nicht addieren.',
- 42:'Retinoläquivalente (RE) sind die Bezugsgröße der EFSA. Eine Umrechnung aus RAE allein ist ohne die Zusammensetzung nicht möglich.',
+ 41:'Retinolaktivitätsäquivalente (RAE) gewichten die Vorstufen anders als Retinoläquivalente (RE). Beide Zeilen beschreiben dasselbe Vitamin. Bitte nicht addieren.',
+ 42:'Retinoläquivalente (RE) sind die Bezugsgröße der EFSA. Eine Umrechnung aus Retinolaktivitätsäquivalenten (RAE) allein ist ohne die Zusammensetzung nicht möglich.',
  43:'Verglichen wird α-Tocopherol. Ältere Angaben in Tocopheroläquivalenten sind nicht direkt vergleichbar.',
  44:'Gesamtgehalt an Vitamin K. Die nächste Zeile zeigt die Teilmenge K1 separat.',
  45:'Die EFSA leitet ihre Empfehlung für Phyllochinon (Vitamin K1) ab. K1 ist im Gesamtwert bereits enthalten.',

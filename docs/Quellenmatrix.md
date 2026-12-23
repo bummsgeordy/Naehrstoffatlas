@@ -1,6 +1,6 @@
-# Quellenmatrix für die 25 Lehrfälle
+# Quellenmatrix für die 27 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.18.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure und Biotin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.19.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A und Vitamin E sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -389,3 +389,13 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 |---|---|---|
 | V07 | [DGE Vitamin A](https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/) · [EFSA](https://doi.org/10.2903/j.efsa.2015.4028) · [Obergrenze](https://doi.org/10.2903/j.efsa.2024.8814) | VITAA und VITA getrennt. RETOL separat, keine Summierung oder Bewertung der Gesamtäquivalente gegen die Retinolgrenze. T-AE |
 | V08 | [DGE Vitamin E](https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/) · [EFSA](https://doi.org/10.2903/j.efsa.2015.4149) · [Obergrenze](https://doi.org/10.2903/j.efsa.2024.8953) | VITE, natürliches α-Tocopherol. Schätzwerte und Einschränkungen bei Blutungsrisiko. T-AE |
+
+## Vitamin K, Cholin und lokales Protokoll in 0.19.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| V09 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/) · [EFSA 2017](https://doi.org/10.2903/j.efsa.2017.4780) · [NIH](https://ods.od.nih.gov/factsheets/VitaminK-Consumer/) | VITK und VITK1 getrennt, Alterswechsel 51 und Hinweis auf Vitamin-K-Antagonisten. T-KCH |
+| V10 | [EFSA 2016](https://doi.org/10.2903/j.efsa.2016.4484) · [NIH Tabelle 2](https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/) | Für Erwachsene 400 mg pro Tag. Portionen nur im Lehrbeispiel, keine Ergänzung der BLS-Daten. T-KCH |
+| L16 | [Protokolldatei](../protokoll.js) | Version, Herkunft, Produktdaten, Einheiten, Profil, Berechnungsgrenzen, ungültige Dateien. T-DATEI |
+| L17 | [Begriffe und BLS-Einheiten](../begriffe.js) | Definitionen in jeder Ansicht und in Dialogen. T-KUERZEL |
+| L18 | [Quellenprüfung und Umfang](Quellenpruefung-019.md) | Modell, Risikogruppen, klinische Sperren nach Dateiaustausch, Originalgrade. T-PRUEFUNG · T-KLIN |

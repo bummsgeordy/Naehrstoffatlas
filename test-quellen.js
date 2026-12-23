@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,25)
+   assert.equal(lessonLinks().length,27)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1639,6 +1639,95 @@
    assert.match(pages.info(),/Jan Engert.*Hobbyprojekt.*Codex.*keine medizinische Beratung.*#frage-stellen.*id="privacy"/s)
    assert.equal(pages.info().split('Jan Engert').length,2)
    assert.deepEqual(lessonSections.get('datenschutz'),['info','privacy'])
+ })
+ check('T-KCH',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const [i,route] of [[44,'vitamin-k'],[45,'vitamin-k'],[51,'cholin']]){
+    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const age of [19,50,51,65,95])for(const sex of [0,1]){
+     const [ref]=tagged(i,0,{...defaults(),age,sex})
+     assert.equal(ref.x,i===51?400:i===45?70:age<51?sex?70:60:sex?80:65)
+     assert.ok(findings[ref.k])
+    }
+    for(const options of [{stage:1},{stage:2},{absorb:true},{kidney:true},{sarc:true}])assert.deepEqual(tagged(i,0,{...defaults(),...options}),[])
+   }
+   for(const [j,[code]] of vitaminFoods[44].entries())for(const g of [10,25,50,100]){
+    const html=vitaminReading(44,j,g,1,51)
+    for(const i of [44,45]){
+     const raw=catalog.component(code,i===44?'VITK':'VITK1')
+     assert.equal(raw.unit,'µg')
+     assert.ok(html.includes(estimate(raw.value*g/100,i)))
+    }
+   }
+   assert.match(pages['vitamin-k'](),/Phenprocoumon.*Warfarin.*gleichmäßig/s)
+   for(const [j,mg] of [147,107,45,43].entries())for(const n of [1,2,3])assert.ok(vitaminReading(51,j,n,0,40).includes('≈ '+mg*n+' mg Cholin'))
+   assert.equal(ensureFood(foodId('E111132'))[51],null)
+   assert.ok(sum().gaps[51].size)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-DATEI',()=>{
+   const roundTrip=()=>{
+    const snapshot=fileSnapshot(),report=csvRows(),raw=JSON.stringify(snapshot)
+    p=defaults();menus={};edited.clear();b12Clear();manual=false;manualDraft={}
+    restoreFile(parseFile(raw))
+    assert.deepEqual(fileSnapshot(),snapshot)
+    assert.deepEqual(csvRows(),report)
+    return raw
+   }
+   for(diet of [0,1,2])for(week of [false,true])for(expert of [false,true])roundTrip()
+   example=false;week=true;day=6;profileChanged=true;edited.add(3)
+   p={...defaults(),training:1,splitSport:true,netWeek:2100,kg:100,age:65,phytate:2,iron:2}
+   current()[0].push([38147,0,2,135,true],[37914,null,0])
+   current()[6].push([foodId('C650000'),245,1],[foodId('C650000'),70,3],[foodId('C650000'),130,1])
+   for(const [n,entry] of [b12Entry('ml','0,38',105),b12Entry('unknown'),b12Entry('g',0)].entries())assert.ok(b12Set(current()[6][n],entry))
+   const raw=roundTrip()
+   assert.match(raw,/C650000/)
+   assert.doesNotMatch(raw,/per100|questionDraft|simSearch|<script/)
+   for(const change of [x=>x.format='Naehrstoffatlas/2',x=>x.atlas='0.20.0',x=>x.atlas='<b>',x=>x.bls='alt',x=>x.materia='alt',x=>x.references='alt',x=>x.profile.kidney='false',x=>delete x.profile.sarc,x=>x.profile.sex=4,x=>x.entry.days[6][2].code='constructor',x=>x.entry.days[0][0].grams=-5,x=>x.entry.days[6][1].b12.mode='other',x=>x.entry.days[6][0].b12.grams=0,x=>x.entry.day=7,x=>x.entry.days.pop(),x=>x.url='https://invalid.example/']){
+    const copy=JSON.parse(raw);change(copy)
+    assert.throws(()=>restoreFile(copy));assert.equal(JSON.stringify(fileSnapshot()),raw)
+   }
+   assert.throws(()=>parseFile('{'));assert.throws(()=>parseFile('x'.repeat(maxFileBytes+1)))
+   manual=true;manualIU=true;manualPeriod=1;manualDraft={3:'2070',8:'0',31:'800',41:'',51:'333,5'}
+   const result=roundTrip()
+   assert.doesNotMatch(result,/C650000/);assert.equal(sum().t[31],20);assert.equal(sum().t[51],333.5)
+   assert.ok(sum().provided.has(8)&&!sum().provided.has(41))
+   for(const bad of [{31:'<img>'},{999:'2'},{51:0},{8:'-4'}]){
+    const copy=JSON.parse(result);copy.entry.values=bad
+    assert.throws(()=>restoreFile(copy))
+   }
+   manual=false;week=false;day=0;example=false;menus={};b12Clear();roundTrip()
+ })
+ check('T-KUERZEL',()=>{
+   for(const word of ['DGE','ÖGE','IOM','EFSA','I.E.','RAE','RE','NE','FÄ','K1','µg','E%','Holo-TC','GLP-1','K₂','VITK1','DIAAS','KDIGO','ESPEN','BfR','CSV']){
+    assert.deepEqual(termsIn('('+word+') '+word),[word])
+    assert.ok(wordList([word]).includes(words[word]))
+   }
+   assert.deepEqual(termsIn('PROTEIN RAE RE'),['RAE','RE'])
+   assert.deepEqual(termsIn('DGE/ÖGE'),['DGE','ÖGE'])
+   assert.match(words.RAE,/Retinolaktivitätsäquivalent/);assert.match(words.RE,/Retinoläquivalent/)
+ })
+ check('T-PRUEFUNG',()=>{
+   for(const variant of [{kidney:true,sarc:true},{stage:2},{stage:1},{absorb:true},{diabetes:true},{skipModel:true}]){
+    p={...defaults(),age:72,kg:100,...variant}
+    const raw=JSON.stringify(fileSnapshot())
+    restoreFile(parseFile(raw))
+    assert.deepEqual(refs(4),[])
+    for(expert of [false,true])for(allSources of [false,true]){
+     hiddenSources=new Set(['E','S'])
+     sim={from:0,to:foodId('F110100'),g:150}
+     assert.deepEqual(comparisonExtras(4,refs(4)),[])
+     if(clash()){
+      assert.match(analysis(),/Möglicher Zielkonflikt/)
+      for(const field of [rowFor(4)[2],rowFor(4)[6]])assert.match(field,/KDIGO.*ESPEN/)
+     }
+    }
+   }
+   assert.match(evidenceGrade({t:'adjusted'}),/Modell/)
+   assert.match(evidenceGrade({k:'b2Iom'}),/keinen eigenen Empfehlungsgrad/)
+   assert.match(evidenceGrade({k:'unbekannt'}),/noch nicht bewertet/)
+   assert.match(evidenceGrade({k:'senior'}),/Grad B/)
+   assert.match(evidenceGrade({k:'ada'}),/Evidenzgrad B/)
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())
