@@ -6,10 +6,10 @@ document.addEventListener('click',event=>{
  if(d.ddgRead&&p.diabetes&&!unavailable()&&ddgRows[+d.ddgRead])showDialog(ddgReading(+d.ddgRead))
  if('ddgClear'in d){$('ddgSearch').value='';filterDdg('');$('ddgSearch').focus()}
  if('lesson'in d)explore(+d.lesson)
- if('saltExtra'in d){
+ if('saltExtra'in d||'vitD'in d){
   const input=$('exampleInput')
-  input.value=d.saltExtra
-  refreshLesson(28,+input.value)
+  input.value=d.saltExtra??d.vitD
+  refreshLesson(+input.dataset.id,+input.value)
  }
  if(d.evidence){event.preventDefault();openEvidence(+d.evidence,d.ref)}
  if('reading' in d){expert=d.reading==='1';redraw();document.querySelector('[data-reading="'+d.reading+'"]').focus({preventScroll:true})}

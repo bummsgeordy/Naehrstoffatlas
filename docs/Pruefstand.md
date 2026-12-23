@@ -1,4 +1,12 @@
-# Prüfbuch · 0.8.2 · 23. Dezember 2026
+# Prüfbuch · 0.8.3 · 23. Dezember 2026
+
+## Vitamin D in 0.8.3
+
+- **Quellen** · [72 Einträge](Quellenmatrix.md) mit neun Testgruppen und 54 Schlüsseln im Quellenregister. Der Vergleich nutzt DGE/ÖGE und EFSA. Die zehn Abschnitte zu besonderen Risiken geben Hinweise für Gruppen, ohne die individuelle Zielauswahl zu verändern.
+- **T-D** · Alle 31 Schritte zwischen 0 und 30 µg (0 bis 1.200 I.E.). Die EFSA-Marke liegt bei 15 µg (600 I.E.), die DGE/ÖGE-Marke bei 20 µg (800 I.E.). Ausblenden der EFSA entfernt ausschließlich die optionale Marke. Der UL bleibt abseits des Balkens sichtbar, einschließlich des Hinweises auf D₂/D₃. Die DGE-Fundstelle wechselt bei 65 Jahren.
+- **Datenweg** · µg und I.E. aus der ungerundeten D₂-/D₃-Menge, bekannte Null gegen unbekannten Wert und Teilsumme geprüft. Bei 100 g Hering roh (T102100) und 50 g zusätzlich in der Simulation ergeben sich 16 und 24 µg (640 und 960 I.E.). Beiträge, Differenz, beide CSV-Spalten und gesperrte Referenzen geprüft. Die Lesetexte bleiben beim Profilwechsel gleich.
+- **Browser** · Im lokalen Testbrowser bei 1.280, 375 und 320 CSS-Pixeln mit Beispieldaten geprüft. Schnellwahl, Pfeiltaste, Anfang und Ende, offene EFSA-Fundstelle, Escape, Übergang zur Risikoseite, zehn aufklappbare Texte, Rückweg und Sicherheitsdialog. Auch Stichproben mit 200 % Grundschrift bei 320 Pixeln ohne horizontalen Überlauf von Seite und Dialog. Keine vollständige Prüfung mit Screenreader, auf physischen Mobilgeräten oder in allen Browsern.
+- **Build** · `python3 build.py --test --quellen` einschließlich Materia 0.7.5-local und aller acht Vergleichsprofile. SHA-256 der Offline-Datei `6cb50ba88933b97faf6963b96c6639319d135d4b3f264c658a3617110f9d2504`. Die Prüfung umfasst keine fachliche Freigabe und keinen laufenden Foodie-Client.
 
 ## Kochsalz in 0.8.2
 

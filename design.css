@@ -103,3 +103,26 @@
 #dialogContent .saltbuttons .pill[aria-pressed=true]{color:white;background:#2f795f;border-color:#2f795f}
 #dialogContent .saltbuttons .pill:focus-visible{outline:2px solid #213f59;outline-offset:2px}
 @media(max-width:540px){.saltbuttons>span{flex-basis:100%}}
+
+/* Die Zufuhr und die langfristige Sicherheitsgrenze beantworten verschiedene Fragen. */
+.vitSafety,.row>summary .vitLimit{background:#f9f5eb;color:#4c432f;border:1px solid #e6deca;border-radius:.8rem;text-align:left;overflow-wrap:anywhere}
+.vitSafety{padding:.9rem 1.15rem;font-size:.95rem;line-height:1.55}
+.vitSafety p{margin:.45rem 0 0}
+.row>summary .vitLimit{grid-column:2/-1;width:100%;padding:.55rem .8rem;cursor:pointer;font:inherit;font-size:.9rem;line-height:1.45}
+.vitLimit strong{margin-right:.55rem}
+.vitLimit small{display:block;color:#615741;font-size:.83rem}
+.row>summary .vitLimit:hover,.row>summary .vitLimit:focus-visible{outline:2px solid #2f795f;outline-offset:3px}
+#nut31 .amt,#nut31 .refline,.vitGuide,.demo:has(#vitDControls){overflow-wrap:anywhere;hyphens:auto}
+#nut31 .refline{display:block}
+.vitButtons{gap:.4rem}
+#dialogContent .vitButtons .pill{flex:1 1 4.7rem;padding:.38rem .25rem;line-height:1.28;text-align:center}
+.vitButtons .pill span{display:block;font-size:.92em;font-weight:450;margin-top:.12rem}
+.vitGuide .info{margin-top:1rem}
+.vitAxis{display:flex;flex-wrap:wrap;justify-content:space-between;margin:-.7rem 0 .45rem;gap:.2rem .65rem;font-variant-numeric:tabular-nums}
+#vitDControls+#exampleChart .refdemo b,#dialogContent .vitButtons .pill{white-space:normal}
+.vitGuide .info{padding:1rem 1.2rem;border-left:3px solid var(--green)}
+.vitGuide .info p{margin:.35rem 0 0}
+.vitGuide .fold summary{font-weight:600;line-height:1.45}
+.vitGuide .fold[open] summary{color:var(--green)}
+.vitGuide .fold p{line-height:1.6;margin:.5rem 0 .9rem}
+.vitGuide .links{flex-wrap:wrap}

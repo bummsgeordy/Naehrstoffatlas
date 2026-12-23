@@ -29,7 +29,7 @@ function detailsFood(k){
  const uncertain=catalog.component(id,'NACL').status==='unquantified-sodium'
  const block=BLS.headers.map((h,j)=>{
   let [source,ref]=BLS.provenance[pairs[j]]
-  return `<div class="foundItem"><span>${safe(h)}${uncertain&&h.startsWith('NACL ')?'<small>Rohwert · Salzbeitrag in der Auswertung offen</small>':''}<small>${safe(String(source||'Herkunft offen'))}${ref&&ref!=='-'?' · '+safe(String(ref)):''}</small></span><b>${Number.isFinite(vals[j])?fmt(vals[j],7):safe(String(vals[j]??'–'))}</b></div>`
+  return `<div class="foundItem"><span>${safe(h)}${uncertain&&h.startsWith('NACL ')?'<small>Rohwert · Salzbeitrag in der Auswertung offen</small>':''}<small>${safe(String(source||'Herkunft offen'))}${ref&&ref!=='-'?' · '+safe(String(ref)):''}</small></span><b>${Number.isFinite(vals[j])?fmt(vals[j],7)+(/^(VITD|ERGCAL|CHOCAL) /.test(h)?`<small>${fmt(Materia.vitaminDIU(vals[j]),7)} I.E./100 g</small>`:''):safe(String(vals[j]??'–'))}</b></div>`
  }).join('')
  $('lookup').parentElement.hidden=true
  $('found').innerHTML=`<button class="none little" data-act="results">← Trefferliste</button><h3 class="top">${safe(n)}</h3><p>${id} · 138 Komponenten</p><p class="small">„–“ steht für fehlende Angaben, TR für Spuren, LOD und LOQ für Nachweis- und Bestimmungsgrenzen.</p>${uncertain?`<p class="hint note">${missingReason(id,'NACL')}. Die Tabelle zeigt den BLS-Rohwert. Er geht nicht in die Salzsumme ein.</p>`:''}<button class="btn main little" data-use="${k}">Übernehmen</button>${block}`

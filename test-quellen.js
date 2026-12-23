@@ -360,12 +360,73 @@
      assert.equal(locator(31,refs(31)[0]),expected)
      openEvidence(31,'vd')
      for(const text of [rowFor(31)[2],analysis(),modal])assert.ok(text.includes(expected))
-     assert.deepEqual(rulesFor(31),[['vd','est',20],['efUL','ul',100]])
+     assert.deepEqual(rulesFor(31),[['vd','est',20],['efVitD','ai',15],['efUL','ul',100]])
      assert.match(rowFor(31)[2],/fehlende endogene Synthese.*UL 100/)
    }
    p.age=40
+   for(let x=0;x<=30;x++){
+     const data=lessonData(31,x), chart=lessonChart(31,data)
+     assert.equal(data.val,x)
+     assert.equal(data.mx,30)
+     assert.equal(chart.match(/class="rmark /g).length,2)
+     assert.match(chart,/left:50%.*left:66\.66/)
+     assert.match(chart,/15 µg · 600 I\.E\..*minimaler.*20 µg · 800 I\.E\..*fehlender/)
+     assert.doesNotMatch(chart,/efUL|Obergrenze|rmark ul|4\.000|reach/)
+     assert.match(data.note,x<15?/weniger/:x===15?/angemessenen/:x<20?/zwischen/:x===20?/Schätzwert/:/über beiden/)
+   }
+   const marks=lessonData(31,5).rs
+   assert.deepEqual([...vitDButtons(marks).matchAll(/data-vit-d="(\d+)"/g)].map(m=>+m[1]),[5,15,20])
+   assert.match(vitDReading(marks),/100 µg Vitamin-D-Äquivalente .*D₂ oder D₃ 4\.000 I\.E\./)
+   assert.match(vitDReading(marks),/1 µg = 40 I\.E\./)
+   assert.match(vitDReading(marks),/#page=19/)
+   const row=()=>nutrient(31,sim?sum(altered(),1):sum(),sum())
+   assert.equal(row().match(/class="rmark /g).length,2)
+   assert.match(row(),/vitLimit.*efUL.*4\.000 I\.E\./)
+   assert.match(rowFor(31)[2],/Angemessene Zufuhr.*minimaler Eigenbildung/)
+   assert.match(rowFor(31)[2],/UL 100 µg VDE · 4\.000 I\.E\. \(nur D₂\/D₃\)/)
+   assert.match(rowFor(31)[1],/µg · .*I\.E\./)
    hiddenSources.add('E')
-   assert.ok(compareSet(31,sum(),sum()).now.some(o=>o.t==='ul'))
+   assert.deepEqual(compareSet(31,sum(),sum()).now.map(o=>o.k),['vd','efUL'])
+   assert.equal(row().match(/class="rmark /g).length,1)
+   assert.match(row(),/vitLimit.*efUL/)
+   openEvidence(31,'efVitD')
+   assert.match(modal,/Angemessene Zufuhr · im Detailvergleich/)
+   assert.match(modal,/Tolerierbare Obergrenze · gesonderter Sicherheitshinweis/)
+   assert.ok(rowFor(31)[2].includes('600 I.E.'))
+   hiddenSources.clear()
+   assert.equal(show(0,31),'0 µg · 0 I.E.')
+   assert.equal(show(.1575,31),'0,16 µg · 6,3 I.E.')
+   assert.equal(show(.0001,31),'< 0,01 µg · < 0,01 I.E.')
+   assert.equal(vitDUnits(null),'offen')
+   const herring=foodId('T102100'),unknown=foodId('T501100')
+   example=false
+   current()[0]=[[unknown,100,0]]
+   assert.equal(rowFor(31)[1],'offen')
+   current()[0].push([herring,100,0])
+   assert.equal(rowFor(31)[1],'16 µg · 640 I.E.')
+   assert.equal(rowFor(31)[3],'Teilsumme')
+   current()[0]=[[herring,100,0]]
+   assert.match(contributions(31),/16 µg · 640 I\.E\./)
+   sim={from:0,to:herring,g:50,n:31}
+   assert.equal(rowFor(31)[4],'24 µg · 960 I.E.')
+   assert.match(rowFor(31)[6],/15 µg · 600 I\.E\./)
+   assert.equal(difference(sum(altered(),1),sum(),31),'+8 µg · +320 I.E.')
+   assert.equal(difference(sum(),sum(altered(),1),31),'−8 µg · −320 I.E.')
+   assert.equal(row().match(/class="rmark /g).length,4)
+   assert.doesNotMatch(row(),/rmark ul|bar reach/)
+   for(const flag of ['kidney','sarc','stage','absorb']){
+    p={...defaults(),[flag]:1}
+    assert.deepEqual(refs(31),[])
+    assert.doesNotMatch(row(),/vitLimit|efVitD|efUL|rmark /)
+    for(const j of [2,6])assert.equal(rowFor(31)[j],'Klinische Einordnung offen')
+   }
+   const guide=vitDPage()
+   for(const value of ['Pflegeheim','75 Jahren','Prädiabetes','Adipositas','Magenbypass','Osteoporose','Nierenkrankheit','Thiazide','Schwangerschaft','Rachitisprophylaxe','400–500 I.E.','20 µg (800 I.E.)'])assert.ok(guide.includes(value),value)
+   for(const [,url] of Object.values(vitDSources))assert.ok(guide.includes(url))
+   assert.ok([row(),vitDReading(marks),sources(),ddgReading(31)].every(h=>h.includes('href="#vitamin-d"')))
+   p={...defaults(),diabetes:true,age:75}
+   assert.equal(vitDPage(),guide)
+   assert.deepEqual(rulesFor(31),[['vd','est',20],['efVitD','ai',15],['efUL','ul',100]])
  })
  check('T-FE', () => {
    for(const age of [19,24,25,40,50,51,64,65,95]) for(const sex of [0,1]) {

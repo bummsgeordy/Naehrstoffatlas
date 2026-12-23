@@ -61,7 +61,14 @@ for(const profile of [base,type2]){
   assert.equal(lesson(28,2000,{...profile,...change}).length,0)
  }
 }
-assert.equal(rules(31,2000,base)[1].t,'ul')
+for(const [ug,iu] of [[0,0],[.125,5],[1,40],[5,200],[15,600],[20,800],[100,4000]])assert.equal(M.vitaminDIU(ug),iu)
+for(const v of [null,undefined,'1',NaN,Infinity,-1,Number.MAX_VALUE])assert.equal(M.vitaminDIU(v),null)
+for(const profile of [base,{...base,age:75},{...base,diabetes:true}]){
+ for(const fn of [rules,lesson]){
+  assert.deepEqual(Array.from(fn(31,2000,profile),o=>[o.k,o.t,o.x]),[['vd','est',20],['efVitD','ai',15],['efUL','ul',100]])
+  for(const flag of ['kidney','sarc','stage','absorb'])assert.equal(fn(31,2000,{...profile,[flag]:1}).length,0)
+ }
+}
 assert.equal(rules(4,2000,{...base,kidney:true,sarc:true}).length,0)
 for(const age of [40,64,65,85]){
  const example={...base,age,kg:66}

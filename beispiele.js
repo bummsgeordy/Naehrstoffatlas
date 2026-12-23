@@ -4,7 +4,7 @@ const lessons={
  4:['Was ändert sich mit 65?','Gesundes Beispielprofil · 70 kg, 175 cm · 60 g Protein täglich','Alter',40,85,1,64,'Jahre'],
  7:['Warum bewegt sich nur eine Marke?','Typ-2-Diabetes · 32 g Ballaststoffe täglich','Energie aus der Nahrung',1200,3200,50,2000,'kcal'],
  28:['Wann ist die Salzmenge zu hoch?',`Erwachsene · ${fmt(saltBase)} g Salzäquivalent aus Lebensmitteln pro Tag`,'Zusätzliches Salzäquivalent',0,4,.05,1,'g'],
- 31:['Was bedeuten die zwei Linien?','Gesunde Erwachsene · nur Lebensmittel, keine Präparate','Vitamin D aus Lebensmitteln',0,30,1,5,'µg'],
+ 31:['Was sagt die Menge im Essen aus?','Gesunde Erwachsene · Unter UV-B-Licht kann die Haut selbst Vitamin D bilden. Der Regler erfasst nur Lebensmittel.','Aus Lebensmitteln pro Tag',0,30,1,5,'µg'],
  36:['Wann verändert sich der Vergleich?','Weibliche Referenzgruppe · 40 Jahre · 13 mg Eisen täglich','Bezugsgruppe',1,4,1,1,'']
 }
 const ironLabels=['','Menstruation','Postmenopause','Vor der Menopause ohne Menstruation','Nach einer Geburt, nicht stillend']
@@ -41,7 +41,7 @@ function explore(i){
  const lead=`<div class="overline">Beispiele · unabhängig von deiner Erfassung</div><div class="sourcebuttons">${buttons}</div>`
  if(i===0){showDialog(lead+`<h2>Zwei Ziele im Blick</h2><p>Beispiel · 78 Jahre, chronische Nierenkrankheit und Sarkopenie</p>`+clinical());return}
  const [q,detail,label,min,max,step,v,u]=lessons[i]
- showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`<select id="exampleInput" data-id="${i}">${ironLabels.slice(1).map((l,k)=>`<option value="${k+1}">${l}</option>`).join('')}</select>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}${i===28?'<div id="saltControls"></div>':''}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
+ showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`<select id="exampleInput" data-id="${i}">${ironLabels.slice(1).map((l,k)=>`<option value="${k+1}">${l}</option>`).join('')}</select>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}${i===28?'<div id="saltControls"></div>':i===31?'<div id="vitDControls"></div>':''}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
  refreshLesson(i,v)
 }
 function lessonData(i,x){
@@ -50,7 +50,7 @@ function lessonData(i,x){
  if(i===36)person.iron=x
  if(i===7)person.diabetes=true
  const val=({4:60,7:32,28:+(saltBase+x).toFixed(2),31:x,36:13})[i]
- const mx=({4:90,7:50,28:10,31:110,36:20})[i]
+ const mx=({4:90,7:50,28:10,31:lessons[31][4],36:20})[i]
  const rs=tagged(i,i===7?x:2000,person,materiaLessonRules)
  let note
  if(i===4){
@@ -66,10 +66,9 @@ function lessonData(i,x){
   note=`${difference} Die ADA bezieht sich auf die Energie aus dem Essen. Die EASD nennt eine feste Tagesmenge.</p><p><strong>Was bedeuten die ${fmt(ddg.x)} g?</strong> Die DDG nennt sie als Orientierung für die Beratung. Für die genaue Menge ist die Evidenz gering. ${ddg.densityAmount===ddg.x?'Bei dieser Energiezufuhr passen Tagesangabe und Dichte genau zusammen.':'Tagesangabe und Dichte passen nur bei 2.000 kcal genau zusammen.'}</p><p class="small">Für DDG und EASD zeigt die Grafik jeweils die Tagesangabe. Die Dichte steht zum Vergleich darunter.`
  }else if(i===28){
   note=saltExplanation(val,rs)
- }else note=({
- 31:'Die DGE setzt fehlende Eigenbildung voraus. Die EFSA bewertet die langfristige Gesamtzufuhr einschließlich Präparaten. Die Fläche dazwischen ist kein Idealbereich. Aus diesem Beispiel lässt sich kein Vitamin-D-Status ablesen.',
- 36:`Die Zufuhr bleibt gleich. Für die ausgewählte Gruppe zeigt die DGE ${rs[0].x} mg. Wie viel Eisen der Körper tatsächlich aufnimmt, ist damit nicht bestimmt.`
- })[i]
+ }else if(i===31){
+  note=vitDExplanation(x,rs)
+ }else note=`Die Zufuhr bleibt gleich. Für die ausgewählte Gruppe zeigt die DGE ${rs[0].x} mg. Wie viel Eisen der Körper tatsächlich aufnimmt, ist damit nicht bestimmt.`
  return {val,mx,rs,note}
 }
 // Gleiche Beträge teilen sich eine Position. Die Typen bleiben in der Liste getrennt.
@@ -92,13 +91,21 @@ function lessonLabel(o,i){
  if(i===28)return {salt:'Orientierungswert',whosalt:'Erwachsene',ada:'Bei Typ-2-Diabetes'}[o.k]
  return o.k==='senior'?'Geriatrische Empfehlung':o.t==='min'?'Mindestmenge':kind[o.t]
 }
-function lessonChart(i,{val,mx,rs,note}){
+function lessonChart(i,data){
+ if(i===31)return vitDChart(data)
+ const {val,mx,rs,note}=data
  const rows=rs.map(o=>`<div class="refdemo"><span>${lessonBadge(o)} · ${lessonLabel(o,i)}</span><b>${fmtRef(o,i)}</b>${smallBasis(i,o)}</div>`).join('')
  return `<div class="spread small"><span>${i===28?'Salzäquivalent insgesamt':'Beispielzufuhr'}</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${referenceMarks(rs,mx)}</div>${rows}<p class="top">${note}</p>`
 }
 function refreshLesson(i,x){
  const data=lessonData(i,x),{rs}=data
- $('exampleOutput').textContent=i===36?'':fmt(x,2)+' '+lessons[i][7]
+ $('exampleOutput').textContent=i===36?'':i===31?vitDUnits(x):fmt(x,2)+' '+lessons[i][7]
+ if(i===31){
+  const controls=$('vitDControls')
+  if(!controls.childElementCount)controls.innerHTML=vitDButtons(rs)
+  for(const button of controls.querySelectorAll('[data-vit-d]'))button.setAttribute('aria-pressed',String(+button.dataset.vitD===x))
+  $('exampleInput').setAttribute('aria-valuetext',vitDUnits(x)+' pro Tag')
+ }
  if(i===28){
   const controls=$('saltControls')
   if(!controls.childElementCount)controls.innerHTML=saltButtons(rs)
@@ -106,7 +113,9 @@ function refreshLesson(i,x){
   $('exampleInput').setAttribute('aria-valuetext',`${fmt(x,2)} g zusätzlich, insgesamt ${fmt(data.val,2)} g pro Tag`)
  }
  $('exampleChart').innerHTML=lessonChart(i,data)
+ // Die Vitamin-D-Quellen bleiben beim Regeln konstant. Geöffnete Texte behalten ihren Fokus.
+ if(i===31&&$('exampleRead').childElementCount)return
  const remember=new Set(Array.from($('exampleRead').querySelectorAll('details[open]'),d=>d.dataset.ref))
- $('exampleRead').innerHTML=`${i===28?saltReading(rs):''}<h3 class="top">Wie gut ist das belegt?</h3>${rs.map(o=>`<details class="fold" data-ref="${o.k}" ${remember.has(o.k)?'open':''}><summary>${lessonBadge(o)} · ${fmtRef(o,i)}</summary>${smallBasis(i,o)}${sourceLink(i,o)}${evidence(o,i)}</details>`).join('')}${i===4?`<p>${cite('foodPro')}</p>`:i===7?`<h3 class="top">Was kommt auf den Teller?</h3><p>Die DDG empfiehlt täglich verschiedene natürliche Quellen. Zum Beispiel liefern Haferflocken, Linsen, Gemüse und Obst unterschiedliche Ballaststoffe.</p>${ddgLink()}`:''}`
+ $('exampleRead').innerHTML=`${i===28?saltReading(rs):i===31?vitDReading(rs):''}<h3 class="top">Wie gut ist das belegt?</h3>${rs.map(o=>`<details class="fold" data-ref="${o.k}" ${remember.has(o.k)?'open':''}><summary>${lessonBadge(o)} · ${fmtRef(o,i)}</summary>${smallBasis(i,o)}${sourceLink(i,o)}${evidence(o,i)}</details>`).join('')}${i===4?`<p>${cite('foodPro')}</p>`:i===7?`<h3 class="top">Was kommt auf den Teller?</h3><p>Die DDG empfiehlt täglich verschiedene natürliche Quellen. Zum Beispiel liefern Haferflocken, Linsen, Gemüse und Obst unterschiedliche Ballaststoffe.</p>${ddgLink()}`:''}`
 }
 

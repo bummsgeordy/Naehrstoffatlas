@@ -46,7 +46,11 @@ function materiaRules(i,cal,p){
  case 28:put('D','max',6,'salt','Orientierungswert der DGE einschließlich zugesetztem Salz. Kein toxikologischer Grenzwert.');put('W','lt',5,'whosalt','Präventionsziel der WHO für Erwachsene.');break
  case 29:put('D','point',300,'fol','Folatäquivalente berücksichtigen die unterschiedliche Verfügbarkeit von Nahrungsfolat und synthetischer Folsäure.');break
  case 30:put('D','est',4000);break
- case 31:put('D','est',20,'vd','Gilt nur bei fehlender körpereigener Bildung. Die erfasste Nahrung allein erlaubt keine Beurteilung des Vitamin-D-Status.');put('E','ul',100,'efUL','Langfristige Gesamtzufuhr für Erwachsene aus Lebensmitteln und Präparaten. Bei der Ableitung standen unter anderem erhöhte Calciumausscheidungen im Urin im Fokus. Der Entwurf erfasst keine Präparate.');break
+ case 31:
+  put('D','est',20,'vd','Der Schätzwert setzt fehlende Eigenbildung voraus. Aus der Nahrung allein lässt sich der Vitamin-D-Status nicht bestimmen.')
+  put('E','ai',15,'efVitD','Die EFSA nimmt eine minimale Bildung in der Haut an. Bei stärkerer Eigenbildung kann die benötigte Zufuhr geringer sein.')
+  put('E','ul',100,'efUL','Die Obergrenze betrifft die langfristige orale Gesamtzufuhr einschließlich angereicherter Lebensmittel und Präparate. Die Angabe in I.E. gilt nur für D₂ und D₃.')
+  break
  case 36:if(p.sex===1||p.age>=65||[1,2,3,4].includes(p.iron)&&!(p.age<25&&p.iron===2))put('D','point',p.sex===1?11:p.age>=65?14:[null,16,14,11,16][p.iron],'fe','Die Tabelle unterscheidet menstruelle Verluste, Postmenopause und die Zeit nach einer Geburt. Keine Aussage zu Eisenspeichern.');break
  case 37:put('D','point',150,'iod','Aktualisierte Empfehlung von 2025 für Erwachsene. Salzmenge allein sagt nichts über die Verwendung von Jodsalz.');break
  case 38:put('D','point',[95,110][p.sex],'vitc','Vergleich für Nichtrauchende. Für Rauchende gelten höhere Empfehlungen.');break

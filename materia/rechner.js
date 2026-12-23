@@ -1,6 +1,6 @@
 
 const Materia=(()=>{
- const version='0.7.4-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
+ const version='0.7.5-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
  const activityKeys=['seated','mixed','standing','heavy']
  function normalized(x,origin='atlas'){
   const group=origin==='atlas'?['female','male']:['male','female']
@@ -33,6 +33,12 @@ const Materia=(()=>{
   if(restricted)return 'Für dieses Profil bleibt der Energievergleich offen.'
   return `<div class="materia-output"><div>Geschätzter Verbrauch<b>${v.kcal.toLocaleString('de-DE')} kcal/Tag</b></div><div>BMI<b>${v.bmi.toLocaleString('de-DE',{maximumFractionDigits:1})} kg/m²</b></div></div><div class="materia-note">Sport ist bereits berücksichtigt. Der tatsächliche Verbrauch kann abweichen.</div>`
  }
- return Object.freeze({version,normalized,calculate,valid,calc,form,result,protein,contribution})
+ // Nur für D₂/D₃. Die Einheit µg VDE kann zusätzlich andere Verbindungen umfassen.
+ function vitaminDIU(ug){
+  if(!Number.isFinite(ug)||ug<0)return null
+  const iu=ug*40
+  return Number.isFinite(iu)?iu:null
+ }
+ return Object.freeze({version,vitaminDIU,normalized,calculate,valid,calc,form,result,protein,contribution})
 })()
 

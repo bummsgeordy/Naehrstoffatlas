@@ -1,4 +1,4 @@
-# Materia · Entwicklungsstand 0.7.4-local
+# Materia · Entwicklungsstand 0.7.5-local
 
 Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,12 @@
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Umstieg auf 0.7.5-local
+
+`Materia.vitaminDIU(ug)` wandelt nichtnegative, endliche Mengen von D₂ oder D₃ in µg ohne Rundung in I.E. um. Unbekannte oder ungültige Werte liefern `null`. Grundlage sind [DGE/ÖGE, Fußnote a](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) und VITD im BLS 4.0, S. 19. Die Umrechnung gilt weder für die Masse von Calcidiol-Monohydrat noch für aktive Analoga.
+
+Bei Vitamin D liefern `materiaRules` und `materiaLessonRules` für geeignete Erwachsene jetzt drei Einträge. Nach Schlüssel oder Typ auswählen, da sich die Position des UL geändert hat. `vd` ist der Schätzwert bei fehlender Eigenbildung, `efVitD` die [angemessene Zufuhr bei minimaler Eigenbildung](https://doi.org/10.2903/j.efsa.2016.4547). `efUL` steht separat für die [langfristige orale Gesamtzufuhr in µg Vitamin-D-Äquivalenten](https://doi.org/10.2903/j.efsa.2023.8145). Nur eine rein aus D₂/D₃ bestehende Menge lässt sich hier direkt in I.E. angeben. Klinische Sperren, BLS-Daten, Energie-API und acht Vergleichsprofile bleiben erhalten. Die Erläuterungen zu Risikogruppen ändern keine persönlichen Regeln. Die Foodie-Anwendung bleibt unverändert.
 
 ## Umstieg auf 0.7.4-local
 

@@ -13,7 +13,8 @@ const findings={
  salt:['DGE · FAQ Speisesalz','Die Bewertung berücksichtigt unter anderem den Einfluss der Natriumzufuhr auf den Blutdruck und das Herz-Kreislauf-Risiko.','Für die konkrete Orientierungsmenge nennt die FAQ keinen eigenen Evidenzgrad.','Orientierung zur Begrenzung. Es handelt sich weder um einen Bedarf noch um eine toxikologische Grenze.','Salz aus Brot, Käse und verarbeiteten Lebensmitteln zählt mit. Fehlende Angaben zum Nachsalzen können die Bilanz verschieben.'],
  whosalt:['WHO · Sodium reduction, Erwachsene','Grundlage sind Bewertungen zur Natriumreduktion und zum Blutdruck sowie zu Herz-Kreislauf-Erkrankungen.','Die Evidenz hängt vom Endpunkt ab. Das Faktenblatt enthält keinen gemeinsamen Grad für alle Endpunkte.','Die WHO empfiehlt Erwachsenen weniger als 2 g Natrium pro Tag, entsprechend weniger als 5 g Salz.','Das WHO-Ziel ist strenger als die deutsche Orientierung. Zwei Obermarken ergeben keinen empfohlenen Korridor.'],
  vd:['DGE/ÖGE · Vitamin D, Tabelle und Fußnoten','Die Ableitung verknüpft Vitamin-D-Zufuhr und Versorgung bei angenommener fehlender körpereigener Synthese.','Schätzwert ohne zusätzlichen Evidenzgrad in der Tabelle. Die tatsächliche Eigenbildung ist im Protokoll unbekannt.','Der Schätzwert gilt nur bei fehlender Eigenbildung. Er ist keine Empfehlung für die Dosierung eines Präparats.','Aus der erfassten Nahrung allein lässt sich kein Vitamin-D-Mangel ableiten. Die App schätzt keine Hautsynthese.'],
- efUL:['EFSA · Neubewertung Vitamin D, 2023','Die Sicherheitsbewertung berücksichtigt kontrollierte Studien, insbesondere zu anhaltend erhöhter Calciumausscheidung im Urin.','Die Ableitung berücksichtigt Unsicherheit. Ein UL hat keinen therapeutischen Empfehlungsgrad.','Obergrenze für die langfristige orale Gesamtzufuhr bei Erwachsenen. Lebensmittel und Supplemente zählen zusammen.','Der Atlas erfasst hier nur Lebensmittel. Auch unterhalb dieser Linie bleibt die Gesamtzufuhr offen, falls Präparate hinzukommen.'],
+ efVitD:['EFSA · Angemessene Zufuhr, 2016','Die EFSA untersuchte in einer Metaregression, wie die Zufuhr in Studien mit dem 25(OH)D-Spiegel im Blut zusammenhing. Sie nahm eine minimale Eigenbildung an.','Die Daten reichten für die Ableitung eines Durchschnittsbedarfs und einer daraus berechneten empfohlenen Zufuhr (PRI) nicht aus.','Angemessene Zufuhr (AI) für eine Bevölkerungsgruppe ohne klinischen Empfehlungsgrad.','Dieser Wert und der Schätzwert der DGE/ÖGE beruhen auf unterschiedlichen Ableitungen. Der Abstand beschreibt keinen Zielbereich.'],
+ efUL:['EFSA · Neubewertung Vitamin D, 2023','Die Sicherheitsbewertung berücksichtigt kontrollierte Studien, insbesondere zu anhaltend erhöhter Calciumausscheidung im Urin.','Die Ableitung berücksichtigt Unsicherheit. Ein UL hat keinen therapeutischen Empfehlungsgrad.','Obergrenze für die langfristige orale Gesamtzufuhr bei Erwachsenen. Lebensmittel und Supplemente zählen zusammen.','Der Atlas erfasst hier nur Lebensmittel. Die Gesamtzufuhr bleibt offen, wenn Präparate hinzukommen. Für Calcidiol-Monohydrat gilt ein eigener Umrechnungsfaktor.'],
  fe:['DGE/ÖGE · Eisen, Tabelle und Fußnoten d und e','Die Ableitung berücksichtigt typische Eisenverluste, zum Beispiel über die Menstruation, und Annahmen zur Aufnahme aus der Nahrung.','Die Referenztabelle nennt keinen separaten Evidenzgrad. Individuelle Verluste und Bioverfügbarkeit können erheblich variieren.','Empfohlene Zufuhr je Referenzgruppe. Die Tabelle weist keinen gesonderten Empfehlungsgrad aus.','Gleiche Mengen im Essen bedeuten nicht die gleiche aufgenommene Menge. Ein Protokoll lässt keine Aussage über die Eisenspeicher zu.']
 }
 function evidence(o,i){
@@ -40,6 +41,7 @@ function clinical(){
 function isRelevant(i,o,main,states){
  if(!main||o===main)return 'Hauptquelle für diese Fragestellung.'
  if(o.t==='ul')return 'Sicherheitsgrenze für die langfristige Zufuhr. Sie bleibt unabhängig vom gewählten Vergleich sichtbar.'
+ if(o.k==='efVitD')return 'Bei Vitamin D lassen sich zwei Annahmen zur körpereigenen Bildung vergleichen.'
  if(i===7&&o.k==='ddg')return 'Die DDG gibt eine Orientierung für die Beratung. Diese Marke bewertet die Zufuhr nicht als ausreichend oder unzureichend.'
  if(i===7&&o.a==='A')return 'Die ADA bezieht die Empfehlung auf die Energie der Mahlzeiten. Bei einer Änderung verschiebt sich die Marke.'
  if(i===4&&main.t==='est')return 'Die DGE wechselt ab 65 Jahren zum Schätzwert. Die EFSA verwendet weiterhin ihren Referenzwert für Erwachsene.'
@@ -52,9 +54,9 @@ function compareSet(i,s,b){
  const pickFor=u=>refs(i,u.t[3])
  const now=pickFor(s),was=pickFor(b)
  let reasons={}
- const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.a]=isRelevant(i,o,rs[0],[s,b])||reasons[o.a]||''})
+ const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.k]=isRelevant(i,o,rs[0],[s,b])||reasons[o.k]||''})
  test(was);test(now)
- const keep=(o,j)=>!j||o.t==='ul'||(!hiddenSources.has(o.a)&&(allSources||reasons[o.a]))
+ const keep=(o,j)=>!j||o.t==='ul'||(!hiddenSources.has(o.a)&&(allSources||reasons[o.k]))
  return {now:now.filter(keep),was:was.filter(keep),reasons}
 }
 const currentTotals=()=>sim?sum(altered(),1):sum()
@@ -67,13 +69,13 @@ function sourceDock(){
  return `<div class="floating" aria-label="Quellen und Datenqualität"><button data-method="all" aria-label="Quellen und Leseschlüssel">Quellen</button>${activeSources.map(a=>`<button data-method="${a}" class="${hiddenSources.has(a)?'dim':''}" aria-label="${agencies[a][0]} · Einordnung">${badge(a)}</button>`).join('')}${clash()?'<button data-clinical="1">KDIGO · ESPEN</button>':''}</div>`
 }
 function sourceBlock(i,o,reason,shown){
- return `<section class="rulecard"><h3>${badge(o.a)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${shown?'im Diagramm':'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${o.k==='ddg'?ddgLink():''}</section>`
+ return `<section class="rulecard"><h3>${badge(o.a)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?'im Diagramm':'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${o.k==='ddg'?ddgLink():''}</section>`
 }
 function openEvidence(i,selected){
  const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])
  const notice=why(i)||scope(i)
- showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}
- ${clash()&&i===4?clinical():rs.length?rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.a],selection.now.some(r=>r.a===o.a))).join(''):`<p>Es ist kein passender Zahlenwert ausgewählt.</p>${i===36?evidence({k:'fe'},i):p.diabetes&&i===4?cite('easd'):''}`}`)
+ showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}${i===31?vitDLink():''}
+ ${clash()&&i===4?clinical():rs.length?rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.k],selection.now.some(r=>r.k===o.k))).join(''):`<p>Es ist kein passender Zahlenwert ausgewählt.</p>${i===36?evidence({k:'fe'},i):p.diabetes&&i===4?cite('easd'):''}`}`)
 }
 function explain(a){
  const all=currentRefs(),keys=[...new Set(all.map(o=>o.a))]
@@ -81,7 +83,7 @@ function explain(a){
  const text=group?`<h3>${group[3]}</h3><p>${group[4]}</p><p>${cite(group[5])}</p>${group[5]==='ddg'?ddgLink():''}
  ${all.some(o=>o.a===a&&refs(o.i)[0]?.a!==a&&o.t!=='ul')?`<label class="check"><input type="checkbox" id="visibleSource" value="${a}" ${hiddenSources.has(a)?'':'checked'}>Diese Quelle im automatischen Vergleich zulassen</label><p class="small">Hauptquellen und Sicherheitsgrenzen bleiben immer sichtbar.</p>`:''}
  ${all.filter(o=>o.a===a).map(o=>`<button class="jumpRule" data-evidence="${o.i}" data-ref="${o.k}"><span>${name(o.i)}<small>${kind[o.t]}</small>${smallBasis(o.i,o)}</span><b>${fmtRef(o,o.i)} ›</b></button>`).join('')}`:
- `<h3>Wie lese ich die Marken?</h3><p>Die Form zeigt die Quelle. Die Zahl nennt die Richtung und die Art der Empfehlung. Der Balken entspricht der erfassten Zufuhr.</p><div class="rulecard"><b>│ Einzelwert · ┆ Schätzung</b><p>Beide sind Orientierungspunkte. Die gestrichelte Linie kann auch eine Modellschätzung wie den Energieverbrauch zeigen. Die gepunktete Linie steht für einen Beratungswert ohne Bewertung der Zielerreichung.</p></div><div class="rulecard"><b>≥ Mindestens · ≤ Bis zu · &lt; Unter</b><p>Ein Querstrich zeigt in die empfohlene Richtung. Ein farbiges Band steht für einen ausdrücklich angegebenen Bereich.</p></div><div class="rulecard"><b>UL · Tolerierbare Obergrenze</b><p>Eine doppelte Linie kennzeichnet die langfristige Sicherheitsgrenze. Der Abstand zur Empfehlung ist kein Idealbereich.</p></div><h3>Wie sicher ist das Ergebnis?</h3><p>Die Sicherheit einer Aussage hängt von der Datenlage und der untersuchten Gruppe ab. Der Abstand zwischen zwei Marken ist kein Konfidenzintervall.</p><p>Schraffur zeigt eine unvollständige Lebensmittelsumme. Sorten, Portionsgrößen und Zubereitung beeinflussen auch vollständige Werte.</p>${cite('method')}`
+ `<h3>Wie lese ich die Marken?</h3><p>Die Form zeigt die Quelle. Die Zahl nennt die Richtung und die Art der Empfehlung. Der Balken entspricht der erfassten Zufuhr.</p><div class="rulecard"><b>│ Einzelwert · ┆ Schätzung</b><p>Beide sind Orientierungspunkte. Die gestrichelte Linie kann auch eine Modellschätzung wie den Energieverbrauch zeigen. Die gepunktete Linie steht für einen Beratungswert ohne Bewertung der Zielerreichung.</p></div><div class="rulecard"><b>≥ Mindestens · ≤ Bis zu · &lt; Unter</b><p>Ein Querstrich zeigt in die empfohlene Richtung. Ein farbiges Band steht für einen ausdrücklich angegebenen Bereich.</p></div><div class="rulecard"><b>UL · Tolerierbare Obergrenze</b><p>Bei Vitamin D steht die langfristige Sicherheitsgrenze separat. Sie berücksichtigt auch Präparate. Der Abstand zur Empfehlung ist kein Idealbereich.</p></div><h3>Wie sicher ist das Ergebnis?</h3><p>Die Sicherheit einer Aussage hängt von der Datenlage und der untersuchten Gruppe ab. Der Abstand zwischen zwei Marken ist kein Konfidenzintervall.</p><p>Schraffur zeigt eine unvollständige Lebensmittelsumme. Sorten, Portionsgrößen und Zubereitung beeinflussen auch vollständige Werte.</p>${cite('method')}`
  showDialog(`<h2>Quellen & Datenqualität</h2><p class="small">${sim?'Simulation · ':''}${allSources?'Alle passenden Quellen':'Hauptquelle und relevante Unterschiede'}</p><div class="sourcebuttons"><button class="pill" data-method="all">Leseschlüssel</button>${keys.map(x=>`<button class="pill ${x===a?'chosen':''}" data-method="${x}">${badge(x)}</button>`).join('')}</div>${text}`)
 }
 

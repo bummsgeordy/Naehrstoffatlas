@@ -9,6 +9,7 @@ Object.assign(src,{
  method:['Was sagt ein Referenzwert aus? · DGE','https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/'],
  whosalt:['WHO · Sodium reduction','https://www.who.int/news-room/fact-sheets/detail/sodium-reduction'],
  usb12:['NIH ODS · Vitamin B12, Tabelle 1','https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/'],
+ efVitD:['EFSA · Vitamin D, angemessene Zufuhr 2016','https://doi.org/10.2903/j.efsa.2016.4547'],
  efUL:['EFSA · Vitamin D, UL 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
  easd:['DNSG/EASD · Ernährung bei Diabetes 2023','https://doi.org/10.1007/s00125-023-05894-8'],
  ddg:['DDG · Ernährung bei Typ-2-Diabetes 2025, S265','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8'],
@@ -55,7 +56,7 @@ function why(i){
  if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
  return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'
 }
-const fmtRef=(o,i)=>o.t==='band'?o.x.join('–')+' %':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+const fmtRef=(o,i)=>i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' %':({min:'≥ ',max:'≤ ',lt:'< ',ul:'UL ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
 const ref=i=>refs(i)[0]?.x??null
 const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>agencies[o.a][0]+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'

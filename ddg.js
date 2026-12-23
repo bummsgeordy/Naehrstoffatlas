@@ -60,6 +60,7 @@ function ddgTopic([id,page,title,body]){
  // Das Titelblatt der DDG-PDF liegt vor S259.
  const source=link(ddgPdf+'#page='+(page-257),'DDG 2025 · S'+page)
  const context=id===27?`<p class="small">Die DGE nennt für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost höchstens 300 g Fleisch und Wurst pro Woche. ${cite('dgeMeat')}</p>`:
+  id===34?`<p>${vitDLink()}</p>`:
   id===33?`<p class="small">Die DGE sieht keine sichere Alkoholmenge und rät zum Verzicht. ${cite('dgeAlcohol')}</p>`:''
  return `<section class="ddg-topic" data-topic="${id}"><h3>${title}</h3><p>${body}</p>${context}<small>${source}</small></section>`
 }

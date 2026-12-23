@@ -24,6 +24,9 @@ function originText(i,o){
  case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?`Natrium unter ${fmt(o.sodiumMg,0)} mg · Salzfaktor ${fmt(o.saltFactor)} · bei klinischer Eignung`:'bei klinischer Eignung'
  case 'ddg':return `Dichte ${o.per1000} g je 1.000 kcal${o.densityAmount==null?' · Umrechnung offen':` · bei ${kcal} rechnerisch ${fmt(o.densityAmount,2)} g`} · kein zweites Ziel`
  case 'easd':return 'Tagesangabe · Dichte in der Quelle 4 g je 1.000 kJ'
+ case 'vd':return 'bei fehlender Eigenbildung'
+ case 'efVitD':return 'bei minimaler Eigenbildung'
+ case 'efUL':return 'Vitamin-D-Äquivalente · langfristige orale Gesamtzufuhr einschließlich Präparaten'
  case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr'
  case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
  default:return ''
@@ -51,6 +54,7 @@ function locator(i,o){
  b2:table('Riboflavin'),ca:table('Calcium'),mg:table('Magnesium'),pot:table('Kalium'),fol:table('Folat')+' · Folatäquivalente',
  sodium:table('Natrium'),iod:table('Jod'),vitc:table('Vitamin C')+' · Nichtrauchende',
  vd:`Tabelle „Vitamin D“ · ${age<65?'Jugendliche und Erwachsene (15 bis unter 65 Jahre)':'Erwachsene (ab 65 Jahre)'} · fehlende endogene Synthese · Fußnote c`,
+ efVitD:'EFSA Journal 2016, 4547 · Abschnitte 5.3.2 und 6.1 · Erwachsene',
  efUL:'EFSA Journal 2023, 8145 · Abstract · UL für Erwachsene, Gesamtzufuhr',
  fe:table('Eisen')+' · '+originText(i,o)+' · Zuordnung und Fußnoten beachten',
  zinc:table('Zink')+' · '+originText(i,o)
