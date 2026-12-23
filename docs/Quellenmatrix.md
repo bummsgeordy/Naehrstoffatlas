@@ -1,6 +1,6 @@
-# Quellenmatrix für die dreizehn Lehrfälle
+# Quellenmatrix für die fünfzehn Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.12.0 · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.13.0 · Vitamin B12, Calcium und Magnesium sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -200,7 +200,7 @@ Stand 23.12.2026 · [Prüfumfang und Grenzen](Wissen.md) · ausschließlich reda
 
 ## Vitamin B12 · Lehrfall, Produktangaben und FAQ
 
-Das [B12-Modul](Vitamin-B12.md) wurde am 23.12.2026 durch Jan Engert fachlich abgenommen. Die eigenständige Labor-FAQ, insbesondere die Eisenhinweise, ist davon ausgenommen. Die persönlichen Mengenregeln bleiben unverändert.
+Das [B12-Modul](Vitamin-B12.md) wurde am 23.12.2026 fachlich abgenommen. Die eigenständige Labor-FAQ, insbesondere die Eisenhinweise, ist davon ausgenommen. Die persönlichen Mengenregeln bleiben unverändert.
 
 | ID | Grundlage | Anwendung und Test |
 |---|---|---|
@@ -247,7 +247,7 @@ Erstabgleich am 23.12.2026. Gesunde Erwachsene in der jeweiligen Bezugsgruppe. D
 
 ## Lehrbeispiele, Einordnung hoher Mengen und Vorschau in 0.9.1
 
-Prüfung am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Das Folatbeispiel einschließlich Umrechnung und Abgrenzung der Obergrenze (L01–L03) hat Jan Engert am 23.12.2026 abgenommen. Die B2-Grundlagen (L04 und L05) hat er im Stand 0.9.2 abgenommen. Die zusätzliche IOM-Perspektive (L11) bleibt zur Durchsicht. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
+Prüfung am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Das Folatbeispiel einschließlich Umrechnung und Abgrenzung der Obergrenze (L01–L03) habe ich am 23.12.2026 abgenommen. Die B2-Grundlagen (L04 und L05) hat er im Stand 0.9.2 abgenommen. Die zusätzliche IOM-Perspektive (L11) bleibt zur Durchsicht. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
 
 | ID | Fundstelle | Zuordnung und Prüfung |
 |---|---|---|
@@ -341,3 +341,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | L14 | P18 · [US-Leitlinie](https://cdn.realfood.gov/DGA_508.pdf#page=3) · [RDA](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html) | 1,2–1,6 und 0,8 g/kg täglich mit unterschiedlichem Zweck. Alle sechs Referenzwerke sichtbar, gleiche Analysewerte in beiden Ansichten. T-ANSICHT |
 | W07 | [Aminosäuren](../aminosaeuren.js) · [Wissensbereich](Wissen.md) | Neun Mengenvergleiche und fünf Bewertungen mit eigenem Geltungsbereich. T-FAQ |
 | L15 | [Installationshilfe](../pwa/hilfe.js) · [Offlinebetrieb](PWA.md) | Einmaliger Hinweis, gerätespezifische Anleitung, blockierter Speicher. T-INSTALL |
+
+## Kalium, Phosphor und Datenbasis in 0.13.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M05 | [DGE/ÖGE Kalium](https://www.dge.de/wissenschaft/referenzwerte/kalium/) · [EFSA S. 39](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=39) · [NASEM 2019](https://www.nationalacademies.org/read/25353/chapter/2) | Modellwoche, Apfel und Banane, Kaliumpräparate, Salzersatz, Nierenfunktion. T-TAUSCH |
+| M06 | [DGE/ÖGE Phosphor](https://www.dge.de/wissenschaft/referenzwerte/phosphor/) · [EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/4185) · [IOM 1997](https://www.nationalacademies.org/read/5776/chapter/7) · [Sicherheit](https://doi.org/10.2903/j.efsa.2019.5674) | Gouda und Schmelzkäsezubereitung. ADI separat. Keine individuelle Obergrenze. T-TAUSCH |
+| M07 | [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) · [NAM 2015](https://nam.edu/wp-content/uploads/2016/06/NAM-Annual-Report-2015.pdf#page=7) · [Datenbasis](../markenprofil.js) | Quellen und Seitenziele, IOM und NASEM, klinischer Hinweis und Rückmeldung. T-HERKUNFT |

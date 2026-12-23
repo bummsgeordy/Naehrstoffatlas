@@ -74,7 +74,7 @@ function ddgReading(i){
  return `<div class="ddg"><div class="overline">DDG · Praxisempfehlung 2025</div><h2>${name(i)} bei Typ-2-Diabetes</h2>
   <p>Allgemeine Hinweise aus der Fachpublikation. Dein Profil und dein Tagesplan gehen hier nicht ein. Persönliche Ziele bitte mit dem Behandlungsteam festlegen.</p>
   ${entries.map(ddgTopic).join('')}
-  <p class="small">Für Dezember 2026 liegt ein Änderungshinweis vor. Den Volltext dieser Ausgabe konnten wir noch nicht prüfen.</p>${ddgLink()}</div>`
+  <p class="small">Für Dezember 2026 liegt ein Änderungshinweis vor. Den Volltext dieser Ausgabe konnte ich noch nicht prüfen.</p>${ddgLink()}</div>`
 }
 function ddgPage(){
  const groups=ddgGroups.map(([title,items])=>

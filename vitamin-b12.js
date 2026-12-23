@@ -60,7 +60,7 @@ function b12Demo(){
  ${pick('Modellwoche','bPlan',diets,2)}${pick('Frühstücksdrink','bDrink',b12Drinks.map(t=>t[1]),0)}
  <label class="wide"><span class="spread">Menge pro Morgen <output id="bGlass" for="bGrams">250 g</output></span>
  <input type="range" min="0" max="400" step="25" value="250" id="bGrams" aria-valuetext="250 Gramm"></label>
- <label class="check wide"><input type="checkbox" id="bIom">IOM als dritte Perspektive anzeigen</label>
+ <label class="check wide"><input type="checkbox" id="bIom">IOM als dritte Perspektive anzeigen</label><a class="iomNote" href="#iom">Institute of Medicine (IOM) · USA und Kanada →</a>
  </div>
  <div class="small">Gesunde Erwachsene · 40 Jahre · ohne Präparate · unabhängig von deiner Erfassung</div>
  <section id="bGraphic" aria-live="polite">${b12Graphic(2,0,250,false)}</section>

@@ -19,14 +19,14 @@ function aminoChart(){
  <h3 id="proteinBausteine">Wie unterscheiden sich die Referenzwerte für Aminosäuren?</h3>
  <p>Die neun Zeilen zeigen sieben einzelne Aminosäuren und zwei Paare. Wähle eine Zeile für den Vergleich bei 70 kg und die Einordnung der Studienlage.</p>
  <div class="aaUnit">Milligramm je Kilogramm Körpergewicht und Tag</div>
- <div class="aaGrid aaHeadings"><span>Erwachsene</span><b>WHO</b><b>IOM<br>EAR</b><b>IOM<br>RDA</b></div>
+ <p class="small">${iomGuide()}</p><div class="aaGrid aaHeadings"><span>Erwachsene</span><b>WHO</b><b>IOM<br>EAR</b><b>IOM<br>RDA</b></div>
  ${knowledgeAminos.map(([name,...nums],i)=>`<button type="button" class="aaGrid" data-amino="${i}" aria-pressed="${i===2}" aria-controls="aminoRead" aria-label="${name} · WHO ${nums[0]}, IOM EAR ${nums[1]}, IOM RDA ${nums[2]} mg je kg und Tag">
  <span>${name}</span>${nums.map(x=>`<b>${x}<i style="width:${pct(100*x/45)}"></i></b>`).join('')}</button>`).join('')}
  <p class="small">Skala 0–45 mg/kg täglich. WHO/FAO/UNU und EAR bezeichnen den mittleren Bedarf. RDA ist die empfohlene Zufuhr des IOM.</p>
  <div class="info" id="aminoRead" aria-live="polite">${aminoChoice(2)}</div><button class="none" data-aa-back>↑ Zurück zur Auswahl</button>
  ${knowledgeReading([209,210,211,212,213],'Quellen der Referenzwerte')}
  <h3>Wie gut sind die Aussagen belegt?</h3>
- <p>Wir haben fünf Fragen zur Gruppe geprüft. Für die neun Zeilen liegen keine neun getrennten Evidenzbewertungen vor.</p>
+ <p>Ich habe fünf Fragen zur Gruppe geprüft. Für die neun Zeilen liegen keine neun getrennten Evidenzbewertungen vor.</p>
  <div class="aaFilters" role="group" aria-label="Evidenz der fünf Fragen">${['',...grades].map(grade=>`<button data-aa-grade="${grade}" aria-pressed="${!grade}" aria-controls="aaEvidence">${grade||'Alle'} (${aminoFilter(grade).length})</button>`).join('')}</div>
  <div id="aaEvidence" aria-live="polite">${aminoEvidence()}</div>${knowledgeGuide()}
  </section>`

@@ -17,9 +17,9 @@ function ironReading(){
  <details class="fold" data-ref="ironSafe"><summary>Wie ordnet die EFSA 40 mg pro Tag ein?</summary><p>Für Erwachsene bewertet die EFSA 40 mg Eisen täglich aus allen Quellen als sichere Zufuhr. Für eine tolerierbare Obergrenze reichten die Daten nicht. Der Wert ist kein Ziel. Oberhalb davon lässt sich das Risiko aus dieser Zahl allein nicht bestimmen. ${cite('efFeSafe')}</p></details></section>`
 }
 function ironExplanation(x,iom){
- if(x===3)return 'Ohne Menstruation vor der Menopause nennt die DGE/ÖGE in Fußnote d 11 mg. Die 13 mg liegen darüber. Für genau diese Situation weisen EFSA und IOM in den verwendeten Ableitungen keinen eigenen Wert aus. Wir lassen beide Marker offen.'
+ if(x===3)return 'Ohne Menstruation vor der Menopause nennt die DGE/ÖGE in Fußnote d 11 mg. Die 13 mg liegen darüber. Für genau diese Situation weisen EFSA und IOM in den verwendeten Ableitungen keinen eigenen Wert aus. Beide Marker bleiben offen.'
  if(x===2)return 'Nach der Menopause liegen 13 mg zwischen den Empfehlungen. Die DGE/ÖGE nennt 14 mg, die EFSA 11 mg.'+(iom?' Das IOM nennt für die Postmenopause ausdrücklich 8 mg. Die reine Zuordnung nach dem Alter von 40 Jahren würde hier in die Irre führen.':'')
- return 'Bei Menstruation liegen 13 mg unter dem gemeinsamen Marker von DGE/ÖGE und EFSA bei 16 mg.'+(iom?' Das IOM nennt 18 mg. Dafür nehmen wir in diesem Beispiel an, dass keine oralen Kontrazeptiva verwendet werden.':'')+' Wie verändert sich das Bild, wenn die Blutung ausbleibt?'
+ return 'Bei Menstruation liegen 13 mg unter dem gemeinsamen Marker von DGE/ÖGE und EFSA bei 16 mg.'+(iom?' Das IOM nennt 18 mg. Dafür nehme ich in diesem Beispiel an, dass keine oralen Kontrazeptiva verwendet werden.':'')+' Wie verändert sich das Bild, wenn die Blutung ausbleibt?'
 }
 function lessonBadge(o){
  return badge(o.a,o.k==='salt'?'DGE':undefined)
@@ -54,7 +54,7 @@ function explore(i){
  const lead=`<div class="overline">Beispiele · unabhängig von deiner Erfassung</div><div class="sourcebuttons">${buttons}</div>`
  if(i===0){showDialog(lead+`<h2>Zwei Ziele im Blick</h2><p>Beispiel · 78 Jahre, chronische Nierenkrankheit und Sarkopenie</p>`+clinical());return}
  const [q,detail,label,min,max,step,v,u]=lessons[i]
- showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`${choices('Eisengruppe','ironExample',[1,3,2].map(k=>[k,ironLabels[k]]),1)}<label class="check ironToggle"><input type="checkbox" id="showIom">IOM als dritte Perspektive anzeigen</label>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}${i===28?'<div id="saltControls"></div>':i===31?'<div id="vitDControls"></div>':''}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
+ showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`${choices('Eisengruppe','ironExample',[1,3,2].map(k=>[k,ironLabels[k]]),1)}<label class="check ironToggle"><input type="checkbox" id="showIom">IOM als dritte Perspektive anzeigen</label><a class="iomNote" href="#iom">Institute of Medicine (IOM) · USA und Kanada →</a>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}${i===28?'<div id="saltControls"></div>':i===31?'<div id="vitDControls"></div>':''}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
  refreshLesson(i,v)
 }
 function lessonData(i,x,iom=false){

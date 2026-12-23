@@ -1,8 +1,15 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.12.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Elf [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.13.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium und Magnesium sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Fünfzehn [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 153 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 156 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.13.0
+
+- Fachlich abgenommen sind [Calcium und Magnesium](Calcium-und-Magnesium.md) einschließlich der Aussage zur Frakturprävention. Den Abschnitt zur individuellen Planung erkennst du am orangefarbenen Kasten.
+- [Kalium und Phosphor](Kalium-und-Phosphor.md) ergänzen die Lehrbeispiele. Zur Prüfung stehen die Hinweise zu Salzersatz, Phosphatzusätzen und Einschränkungen bei Nierenkrankheit.
+- Die Startseite führt zu Lebensmitteln und Rezepten in Foodie. Unter Quellen erläutere ich die gemeinsame Datenbasis [Materia](https://naehrstoffatlas.engert.me/#materia) und das [Institute of Medicine](https://naehrstoffatlas.engert.me/#iom).
+- Ein gemeinsames Formular führt zu einem selbst versendeten E-Mail-Entwurf für Fehler, Fragen und Ideen. 156 Regel-IDs, 38 Testgruppen, 378 öffentliche Quellenschlüssel.
 
 ## Version 0.12.0 zur Prüfung
 
@@ -28,13 +35,13 @@
 
 ## Version 0.9.4
 
-- Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die [Ergänzung für Schwangerschaft und Stillzeit](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) unterscheidet die Gesamtzufuhr und den darin enthaltenen Beitrag des Präparats. Bei Schilddrüsenerkrankungen verweist sie auf ärztliche Rücksprache.
+- Ich habe den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die [Ergänzung für Schwangerschaft und Stillzeit](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) unterscheidet die Gesamtzufuhr und den darin enthaltenen Beitrag des Präparats. Bei Schilddrüsenerkrankungen verweist sie auf ärztliche Rücksprache.
 - Im zehnten Beispiel [Zink und Phytat](https://naehrstoffatlas.engert.me/#beispiel-zink) ändert die angenommene Phytatzufuhr die Referenzen. Die Zinkmenge der ausgewählten Woche bleibt gleich. Ohne Annahme entfällt der Zielmarker. [Rechenweg und Prüffragen](Zink.md).
 - [Quellenmatrix M11](Quellenmatrix.md) mit J06–J10 und Z01–Z05. Die neuen Informationen ändern weder die persönlichen Zielregeln noch Materia oder Foodie.
 
 ## Version 0.9.3
 
-- Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) des Stands 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive nutzt dieselben alters- und geschlechtsbezogenen Werte aus Materia wie die Analyse. Übereinstimmende Referenzen teilen eine Linie.
+- Ich habe die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) des Stands 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive nutzt dieselben alters- und geschlechtsbezogenen Werte aus Materia wie die Analyse. Übereinstimmende Referenzen teilen eine Linie.
 - [Jod und Jodsalz](https://naehrstoffatlas.engert.me/#beispiel-jod) als neuntes Beispiel. Der Salztausch bleibt berechenbar, auch wenn Angaben zu anderen Zutaten fehlen. Der Frühstücksdrink lässt sich für beide Seiten wechseln. [Rechenweg, Grenzen und Prüffragen](Jod.md).
 - [Mobile Analyse](https://naehrstoffatlas.engert.me/#analyse) mit dichter gesetzten Referenzwerten, durchgehender Balkenbreite und korrigierter EFSA-Energiemarker. Der Papierkorb in der Vorschau entfernt ein Lebensmittel erst beim Übernehmen aus der Erfassung. In der Erfassung selbst wirkt er sofort.
 - [Quellenmatrix M10](Quellenmatrix.md) mit L11 und J01–J05. Keine Änderung der persönlichen Zielregeln, von Materia oder Foodie.
@@ -108,5 +115,5 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marker aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den dreizehn Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den fünfzehn Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

@@ -26,8 +26,9 @@ for(const [id,[titel,url]] of Object.entries(zincSources)){
  register.set(id,{id,titel,url,zeilen:['Zink · Lehrbeispiel']})
 }
 for(const [id,[titel,url]] of Object.entries(proteinSources))register.set(id,{id,titel,url,zeilen:['Protein, Training und US-Empfehlungen']})
+for(const [id,[titel,url]] of Object.entries(kpSources))register.set(id,{id,titel,url,zeilen:id==='iomHistory'?['Referenzwerte USA und Kanada']:id.startsWith('kpK')?['Kalium']:['Phosphor']})
 for(const [id,[titel,url]] of Object.entries(mineralSources))register.set(id,{id,titel,url,zeilen:id==='mineralLimits'?['Calcium','Magnesium']:id.startsWith('ca')?['Calcium']:['Magnesium']})
-for(const [id,[titel,url]] of Object.entries(seleniumSources))register.set(id,{id,titel,url,zeilen:id==='iomElements'?['Zink','Selen','Calcium','Magnesium']:id==='znNIH'?['Zink']:['Selen']})
+for(const [id,[titel,url]] of Object.entries(seleniumSources))register.set(id,{id,titel,url,zeilen:id==='iomElements'?['Zink','Selen','Calcium','Magnesium','Kalium','Phosphor']:id==='znNIH'?['Zink']:['Selen']})
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
  if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})
 }

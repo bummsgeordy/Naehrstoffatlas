@@ -1,0 +1,22 @@
+.foodieSpot{display:grid;align-items:center;gap:1rem}
+.foodieSpot{grid-template-columns:auto minmax(0,1fr)}
+.foodieSpot{background:#edf6f1;border:1px solid #b8d7c7;border-left:5px solid #287758;border-radius:14px;padding:1rem 1.3rem;margin-bottom:1.55rem}
+.foodieSpot h2{color:#1d574a;font-size:1.38rem;margin:0}
+.foodieSpot p{margin:.23rem 0 .45rem}
+.foodieSpot .detailLinks,.clinicalNote>:last-child{margin:0}
+.sources p a{display:inline}
+.foodieSpot .detailLinks{border:0;padding:0}
+#iomProfile,#materiaProfile,.clinicalNote{scroll-margin-top:5.5rem}
+.iomNote{display:inline-block;font-size:.86rem;margin:.2rem 0 .4rem}
+.clinicalNote{border:1px solid #e6a054;border-left:5px solid #ce600b;border-radius:10px;background:#fff2df;color:#472e1b;padding:1rem 1.15rem;margin:1.15rem 0}
+.article .clinicalNote h2{color:#85380b;margin:0 0 .5rem;font-size:1.22rem}
+.clinicalNote a{color:#744011}
+.kpFacts{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;padding:.65rem 0;font-size:.92rem}
+.kpFacts b{display:block}
+@media(max-width:720px){
+ .foodieSpot{padding:.75rem;align-items:start;gap:.55rem}
+ .foodieSpot img{width:40px;height:40px}
+ .foodieSpot h2{font-size:1.18rem}
+ .foodieSpot .detailLinks{margin-left:-3rem}
+ .clinicalNote{padding:.8rem}
+}

@@ -1,12 +1,20 @@
-# Prüfbuch · 0.12.0 · 23. Dezember 2026
+# Prüfbuch · 0.13.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
-- **[Vitamin B12](Vitamin-B12.md)** hat Jan Engert am 23.12.2026 fachlich abgenommen. Diese Entscheidung aktualisiert den offenen Stand aus dem Prüfprotokoll zu 0.8.6.
-- Jan Engert hat am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. Die neue Präventionsinformation bleibt separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
-- Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive bleibt gesondert zu prüfen.
-- Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüsenerkrankungen bleibt zur Durchsicht.
+- **[Vitamin B12](Vitamin-B12.md)** habe ich am 23.12.2026 fachlich abgenommen. Diese Entscheidung aktualisiert den offenen Stand aus dem Prüfprotokoll zu 0.8.6.
+- Ich habe am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. Die neue Präventionsinformation bleibt separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
+- Ich habe die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive bleibt gesondert zu prüfen.
+- Ich habe den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüsenerkrankungen bleibt zur Durchsicht.
 - Die [Zink-Grundlagen](Zink.md) aus 0.9.4 sind abgenommen. Die Ergänzungen aus 0.10.0 zu IOM bei Zink, [Selen](Selen.md), [Protein und Sport](Protein-und-Sport.md) und den USA sind für die Veröffentlichung übernommen. Das ist keine fachliche Gesamtfreigabe.
+- Am 23.12.2026 habe ich [Calcium und Magnesium](Calcium-und-Magnesium.md) einschließlich der Aussage zur Frakturprävention abgenommen. Die individuelle Planung bei Calcium ist farblich hervorgehoben.
+
+## Prüfung von 0.13.0
+
+- Fachlich offen bleiben [Kalium und Phosphor](Kalium-und-Phosphor.md). Die Veröffentlichung der Lehrbeispiele erfolgt als Prüfstand.
+- 156 Regel-IDs und 38 Testgruppen. T-TAUSCH prüft die Ausgangswoche, Portionsänderungen, unbekannte Mengen, beide Referenzgruppen und die Sperren bei Nierenkrankheit. T-HERKUNFT prüft die Quellenbezeichnungen, die Ziele der Links, den klinischen Kasten und den Zugang zu Rückmeldungen. Das Register enthält 378 Quellenschlüssel.
+- Der Abgleich mit Foodie umfasst acht Grundprofile, 24 Sportfälle, 97 Lebensmittel mit je 138 Komponenten und die Exporte. Die Anwendungsdaten von Foodie und Materia bleiben unverändert.
+- Ergänzend geprüft mit synthetischen Eingaben im Browser bei 320, 390 und 1.100 CSS-Pixeln sowie 200 Prozent Schrift bei 740 Pixeln. Tastaturwechsel, Teilsumme bei unbekanntem Gehalt, Rückmeldung und PWA-Aktualisierung. Kein Test auf einem physischen iPhone. Die DOM-Tests schlossen den Rückweg zur FAQ und 264 Bedienfolgen zu Folat, B2, Jod, Zink und Selen ein. Keine E-Mail wurde versendet.
 
 ## Prüfung von 0.12.0
 

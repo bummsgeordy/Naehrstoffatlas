@@ -71,7 +71,7 @@
      for(const x of [min,max,v,v+step]){
        const data=lessonData(i,x)
        assert.doesNotMatch(lessonChart(i,data),/NaN|undefined/)
-       for(const o of data.rs)assert.ok(src[o.k]&&locator(i,o)&&evidence(o,i).includes('Unsere Einordnung'))
+       for(const o of data.rs)assert.ok(src[o.k]&&locator(i,o)&&evidence(o,i).includes('Meine Einordnung'))
      }
    }
    for(const age of [40,64,65,85]){
@@ -454,7 +454,7 @@
     assert.equal(data.val,13)
     assert.deepEqual(data.rs.map(o=>o.x),expected)
     assert.equal((lessonChart(36,data).match(/class="rmark /g)||[]).length,new Set(expected).size)
-    for(const o of data.rs)assert.match(evidence(o,36),/Unsere Einordnung/)
+    for(const o of data.rs)assert.match(evidence(o,36),/Meine Einordnung/)
    }
    assert.match(ironReading(),/40 mg.*Obergrenze/s)
    assert.match(ironReading(),/Speiseplan allein belegt keinen Eisenmangel.*16 mg.*keine feste Dauer/s)
@@ -485,7 +485,7 @@
     assert.doesNotMatch(row,/undefined|NaN|Infinity/)
    }
    expert=true
-   assert.match(nutrient(4,day,day),/Meine Einordnung.*Jan Engert.*Mindestmaß.*1,2 g/s)
+   assert.match(nutrient(4,day,day),/Meine Einordnung.*Mindestmaß.*1,2 g/s)
    assert.match(nutrient(5,day,day),/> 50 E%.*45–60 E%/s)
    assert.match(nutrient(39,day,day),/600 mg Phytat/)
    assert.deepEqual(rulesFor(8),[['b12','est',4],['efB12','ai',4],['usb12','rda',2.4]])
@@ -660,7 +660,7 @@
     assert.deepEqual(list.map(t=>t.t),['est','ai','rda'])
     assert.match(locator(8,list[0]),/Schätzwert für Erwachsene/)
     assert.doesNotMatch(locator(8,list[0]),/weiblich|männlich/)
-    for(const o of list)assert.match(evidence(o,8),/Datengrundlage.*Sicherheit der Evidenz.*Stärke der Empfehlung.*Unsere Einordnung/)
+    for(const o of list)assert.match(evidence(o,8),/Datengrundlage.*Sicherheit der Evidenz.*Stärke der Empfehlung.*Meine Einordnung/)
    }
    for(const [d,mean] of [[0,4.360571428571428],[1,1.217],[2,.76]]){
     const fixed=b12Week(d,0,250)
@@ -977,7 +977,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,13)
+   assert.equal(lessonLinks().length,15)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1236,7 +1236,7 @@
    assert.equal(url.searchParams.get('body'),q.replace('\n','\r\n'))
    assert.ok(!mail.long&&questionMail(q.repeat(50)).long)
    assert.equal(questionMail('  '),null)
-   assert.match(faq(),/Deine Frage fehlt\?.*readerQuestion.*E-Mail vorbereiten/s)
+   assert.match(faq(),/Hast du einen Fehler gefunden oder fehlt eine Frage\?.*readerQuestion.*E-Mail vorbereiten/s)
    const map=topicMap()
    for(const [path,ids] of [['analyse',mainIds],['vergleich',Object.keys(materiaIndex.rows)],['wissen',Object.keys(knowledgeTopics)]]){
     for(const id of ids)assert.equal(map.split('href="#'+path+'-'+id+'"').length,2)
@@ -1352,6 +1352,60 @@
     assert.deepEqual([...saved],[['naehrstoffatlas-install-hint','1']])
    }
    assert.equal(firstInstallVisit({get localStorage(){throw Error('blockiert')}}),false)
+ })
+ check('T-TAUSCH',()=>{
+   const before=JSON.stringify(entries())
+   for(const [i,route,grams,first,second] of [[30,'kalium',160,177.6,534.4],[53,'phosphor',45,250.965,360]]){
+    const base=sum(days.flatMap((_,j)=>menu(j,1)),days.length)
+    const result=kpValues(i,1,grams)
+    close(result.first,first)
+    close(result.second,second)
+    close(result.original,base.t[i])
+    close(result.total-result.original,second-first)
+    assert.equal(result.partial,false)
+    assert.equal(kpValues(i,2,grams).second,null)
+    close(kpValues(i,1,grams*2).second,2*second)
+    assert.equal(tagged(i,0,{...defaults(),kidney:true}).length,0)
+    for(const sex of [0,1]){
+     const refs=tagged(i,0,{...defaults(),age:40,sex})
+     assert.deepEqual(refs.map(o=>[o.x,o.t]),[[i===30?4000:550,'est'],[i===30?3500:550,'ai']])
+     for(const o of refs)assert.ok(findings[o.k]&&src[o.k])
+     assert.equal(materiaCell(atlasRows[i],'N',sex).value,i===30?(sex?3400:2600):700)
+     for(const value of [0,1,2]){
+      const read=kpReading(i,sex,value,grams)
+      assert.doesNotMatch(read,/undefined|NaN|Infinity/)
+      assert.equal(read.includes('Teilsumme'),value===2)
+      assert.equal(read.includes('mehr pro Tag'),value===1)
+     }
+    }
+    const page=pages[route]()
+    assert.match(page,/clinicalNote/)
+    assert.ok(page.includes(src[i===30?'kpKKidney':'kpPKidney'][1]))
+    assert.ok(sitemap().includes('#'+route)&&comparisonRead(atlasRows[i],0,true).includes('#'+route))
+    assert.ok(knowledgeDetail(atlasRows[i]).includes('#'+route))
+   }
+   assert.match(pages.kalium(),/500 mg Kalium.*einzelne Produkt.*ACE-Hemmer.*Salzersatz/s)
+   assert.match(pages.phosphor(),/40 mg Phosphor.*allen Quellen.*2\.800 mg.*Nierenfunktion gilt diese ADI nicht/s)
+   assert.ok(!fullLimits[30]&&!fullLimits[53])
+   assert.equal(JSON.stringify(entries()),before)
+ })
+ check('T-HERKUNFT',()=>{
+   for(const route of ['materia','iom']){
+    assert.ok(sitemap().includes('#'+route))
+    assert.equal(lessonSections.get(route)[0],'quellen')
+    assert.ok(sources().includes('id="'+lessonSections.get(route)[1]+'"'))
+   }
+   assert.match(iomProfile(),/Institute of Medicine.*2015.*National Academy of Medicine.*NASEM/s)
+   assert.match(materiaProfile(),/Foodie.*534.*7\.140.*CC BY 4\.0/s)
+   assert.match(foodieIntro(),/src="data:image\/svg\+xml;base64,/)
+   assert.match(start(),/alltag-kochbuch\.html.*gesundheit-naehrstoffquellen\.html/s)
+   assert.match(pages.calcium(),/<aside class="clinicalNote".*individuelle Planung.*Überfunktion.*Unterfunktion.*<\/aside>/s)
+   assert.match(questionBox(),/Fehler gefunden.*Ich lese alle Rückmeldungen/s)
+   assert.ok(pages.info().includes('#frage-stellen')&&faq().includes('#frage-stellen'))
+   assert.ok(!pages.info().includes('jan@'))
+   assert.doesNotMatch(questionBox()+start()+pages.protein()+pages.info()+sources(),/Jan Engert|%%materia|%%foodie/)
+   assert.match(comparisonRead('potassium',0,true),/NASEM · DRI USA/)
+   assert.match(comparisonRead('phosphorus',0,true),/IOM · DRI USA/)
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())

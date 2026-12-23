@@ -78,7 +78,7 @@ function knowledgeDetail(id){
  const compare=Object.hasOwn(materiaIndex.rows,id)?jump('vergleich-'+id,'Quellen · Internationaler Vergleich'):''
  return `<h1>${t.title}</h1>
  <p class="small">${knowledgeScope}</p>
- ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):''}
+ ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):''}
  ${id==='iodine'?iodineCaution()+jump(...iodinePregnancyRoute):''}
  ${id==='folate'?`<p>Für die Vorbeugung von Neuralrohrdefekten gibt es eine eigene Empfehlung. ${jump(...folPregnancyRoute)}</p>`:''}
  <section class="kSafety"><h2>Worauf bei höheren Mengen achten?</h2>

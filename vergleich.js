@@ -4,7 +4,7 @@ function authorApplies(){
 }
 const proteinOpinion='Für mich sind die aus Stickstoffbilanzen abgeleiteten 0,8 g/kg täglich eher ein Mindestmaß. Ein Optimum ist damit nicht belegt. Gesunden, normalgewichtigen Erwachsenen von 19 bis 64 Jahren empfehle ich als Orientierung 1,2 g/kg täglich, den unteren Rand der US-Ernährungsleitlinie.'
 function proteinVoice(example=false){
- return `<aside class="voice"><strong>Meine Einordnung · Jan Engert</strong>
+ return `<aside class="voice"><strong>Meine Einordnung</strong>
  <p>${proteinOpinion}</p>
  ${example?'<p>Bei 70 kg wären das 84 g pro Tag.</p>':''}
  <details class="fold" open><summary>Wie unterscheiden sich die Aussagen?</summary>
@@ -45,7 +45,7 @@ const readingNotes={
  calcium:'Bei 19- bis 24-Jährigen nennt die EFSA noch 1.000 mg. Ab 25 Jahren liegt ihr PRI bei 950 mg. Andere Referenzwerke erhöhen ihre Werte im höheren Alter.',
  magnesium:'Bei Magnesium stimmen DGE/ÖGE und EFSA überein. Nordamerika sowie Australien und Neuseeland unterscheiden zusätzlich nach dem Alter.',
  phosphorus:'Die Tabellen beziehen sich auf die Menge des Elements Phosphor. Die Masse einer Phosphatverbindung wäre eine andere Größe.',
- iron:'Im weiblichen Beispiel gehen wir von Menstruation mit üblichen Verlusten aus. ANSES nennt bei hohen Verlusten 16 mg. Das Lehrbeispiel zeigt, was sich nach der Menopause ändert.',
+ iron:'Im weiblichen Beispiel gehe ich von Menstruation mit üblichen Verlusten aus. ANSES nennt bei hohen Verlusten 16 mg. Das Lehrbeispiel zeigt, was sich nach der Menopause ändert.',
  iodine:'Alle sechs Tabellen nennen hier denselben Wert. Wie viel ein Lebensmittel beiträgt, hängt unter anderem von der Verwendung von Jodsalz ab.',
  zinc:'Phytat bindet Zink und kann seine Aufnahme verringern. Die Modelle für eine mittlere Phytatzufuhr unterscheiden sich. Die mg-Angabe beim Zinkwert beschreibt die jeweilige Modellannahme.',
  selenium:'Die Werke verwenden verschiedene Kriterien für die Versorgung. Für die Erfassung steht im verwendeten BLS keine geeignete Selenkomponente zur Verfügung.',
@@ -65,6 +65,7 @@ function cellNote(r){
 function cellSource(r){
  return r.src?link(materiaIndex.urls[r.src],r.at):'Im Vergleich offen'
 }
+const northOrigin=id=>['iron','b2','calcium','magnesium','phosphorus','zinc','selenium','b12'].includes(id)?'IOM · ':id==='potassium'?'NASEM · ':''
 const systemName=a=>materiaIndex.systems[a]
 const preventionTopics={
  fiber:'Die WHO nennt für Erwachsene mindestens 25 g natürlich vorkommende Ballaststoffe aus Lebensmitteln pro Tag.',
@@ -99,7 +100,7 @@ function comparisonPage(first='protein'){
  <div class="benchActions">${pick('Referenzgruppe','compareSex',sexes,compareGender)}<button type="button" class="btn" data-catalog="1">Anderen Nährstoff wählen ↓</button></div>
  <div id="compareRead" data-item="${first}" aria-live="polite">${comparisonRead(first,compareGender,true)}</div>
  <section class="directory" id="compareIndex"><h2>Alle Nährstoffe im Vergleich</h2><div class="topicGroup">${referenceMenu(first)}</div></section>
- ${fold('Warum fehlt Fluorid in der Grafik?',`<p>Die DGE nennt für die gesamte Zufuhr 3,0 mg täglich für Frauen und 3,5 mg für Männer. Die EFSA bewertet seit 2025 für Erwachsene 3,3 mg täglich aus allen Quellen als sicher. Dabei zählt auch verschluckte Zahnpasta. Der DGE-Richtwert zur Kariesprävention für Männer liegt darüber.</p><p>Die EFSA-Zahl ist keine scharfe Schadensgrenze. Ein Ernährungsprotokoll deckt zudem nur einen Teil der Quellen ab. Deshalb zeigen wir keinen Balken zum Auffüllen. ${cite('dgeFluoride')} · ${cite('efFluoride')}</p>`)}
+ ${fold('Warum fehlt Fluorid in der Grafik?',`<p>Die DGE nennt für die gesamte Zufuhr 3,0 mg täglich für Frauen und 3,5 mg für Männer. Die EFSA bewertet seit 2025 für Erwachsene 3,3 mg täglich aus allen Quellen als sicher. Dabei zählt auch verschluckte Zahnpasta. Der DGE-Richtwert zur Kariesprävention für Männer liegt darüber.</p><p>Die EFSA-Zahl ist keine scharfe Schadensgrenze. Ein Ernährungsprotokoll deckt zudem nur einen Teil der Quellen ab. Deshalb zeige ich keinen Balken zum Auffüllen. ${cite('dgeFluoride')} · ${cite('efFluoride')}</p>`)}
  ${fold('Was bedeuten die Abkürzungen?',`<p>PRI, RDA, RI der NNR, RNP, ANC und RDI sind Bezeichnungen für empfohlene Zufuhrmengen. AI, AS und Schätzwert bezeichnen eine für angemessen gehaltene Zufuhr bei begrenzter Datenlage.</p><p>RI-Bereich, IR und AMDR bezeichnen Spannen von Energieanteilen. E% bedeutet Prozent der Nahrungsenergie. Die Grenze eines Bereichs sagt etwas anderes aus als ein Mindestwert oder eine Obergrenze.</p><p>„Offen“ bezeichnet eine Lücke in diesem Vergleich. Sie ist keine Empfehlung, null zuzuführen.</p>`)}
  <p class="small">Stand 23. Dezember 2026 · Die Grafik vergleicht veröffentlichte Zahlen. Eine längere Linie bedeutet keine bessere Versorgung.</p>
  ${jump('analyse','Zur Analyse','btn')}</div>`
@@ -118,7 +119,7 @@ function comparisonRead(id,sex,show=true){
  // Keine gemeinsame Skala für unterschiedliche Messgrößen, Definitionen und Richtungen.
  const comparable=!['vita','vite','epa','la','ala','salt','sodiumPrevent','zinc'].includes(id)&&visible.every(r=>Number.isFinite(r.value)&&r.unit===row.unit&&!r.op&&(!r.form||id==='vitd'))
  const max=comparable?Math.max(...items.map(r=>r.unit===row.unit?r.value||0:0)):0
- const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${['iron','b2','calcium','magnesium'].includes(id)&&r.a==='N'?'IOM · ':''}${id==='protein'&&r.a==='N'?'USA/Kanada · RDA für Bedarfsdeckung':systemName(r.a)}</strong><b>${cellText(r)}</b></div>
+ const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${r.a==='N'?northOrigin(id):''}${id==='protein'&&r.a==='N'?'USA/Kanada · RDA für Bedarfsdeckung':systemName(r.a)}</strong><b>${cellText(r)}</b></div>
  ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>${axis(max,row.unit)}`:''}
  <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r)}</div></div>`
  const lesson=({protein:4,iron:36,vitd:31,salt:28,fiber:7})[id]
@@ -127,8 +128,8 @@ function comparisonRead(id,sex,show=true){
  <div class="bench">${items.slice(0,2).map(cell).join('')}</div>
  <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">${show?'Auf DGE/ÖGE und EFSA reduzieren':'Alle sechs Referenzwerke zeigen'}</button>
  <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
- <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
- ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='calcium'?mineralLink(10):id==='magnesium'?mineralLink(11):''}
+ <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p class="small">${iomGuide()}</p><p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
+ ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='calcium'?mineralLink(10):id==='magnesium'?mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):''}
  ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
  ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
 }

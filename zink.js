@@ -45,7 +45,7 @@ function zincDemo(){
  ${pick('Referenzgruppe','znSex',sexes,1)}
  ${pick('Angenommene Phytatzufuhr','znPhy',phytateOptions,2)}
  </div>
- <label class="check weekIom"><input type="checkbox" id="znIom" autocomplete="off" aria-controls="znOutput">IOM als dritte Perspektive anzeigen</label>
+ <label class="check weekIom"><input type="checkbox" id="znIom" autocomplete="off" aria-controls="znOutput">IOM als dritte Perspektive anzeigen</label><a class="iomNote" href="#iom">Institute of Medicine (IOM) · USA und Kanada →</a>
  <div id="znOutput" role="status">${zincReading(1,1,2)}</div>
  <p class="small">Beispiel für gesunde Erwachsene mit 40 Jahren außerhalb von Schwangerschaft und Stillzeit. Die Auswahl verändert deine Erfassung nicht. Aus dem Abstand zum Marker lässt sich kein Mangel ableiten.</p>
  <h2 class="gap">Wie schätze ich die Phytatzufuhr ein?</h2>

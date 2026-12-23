@@ -42,13 +42,13 @@ function nutrient(i,s,base){
  ${i===28&&(miss||sim&&prevMiss)?'<p class="small">Der BLS berechnet Salz aus Natrium. Wenn für Natrium keine Menge vorliegt, bleibt auch der Salzbeitrag offen.</p>':''}
  <div class="detailLinks">
  ${i===4&&modelEligible(p)?jump(...weightRoute):''}
- ${i===4?jump('protein','Protein im Nährstoffatlas · Grundlagen'):[10,11].includes(i)?mineralLink(i):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
+ ${i===4?jump('protein','Protein im Nährstoffatlas · Grundlagen'):[10,11].includes(i)?mineralLink(i):[30,53].includes(i)?kpLink(i):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
  ${i===29?jump(...folPregnancyRoute):i===37?iodineLink()+jump(...iodinePregnancyRoute):i===39?zincLink():i===54?seleniumLink():''}
  ${expert&&[4,5,6,40].includes(i)?jump(...usRoute):''}
  ${priority.includes(i)?`<button class="none" data-lesson="${i}">Beispiel ausprobieren</button>`:''}
  ${expert&&atlasRows[i]&&!unavailable()&&all.length?jump('vergleich-'+atlasRows[i],'Internationaler Vergleich · 40 Jahre'):''}
  ${expert?knowledgeLink(i===3?'energy':atlasRows[i],'Nutzen und Risiken'):''}
- ${expert&&(priority.includes(i)||[9,10,11,29,37,39,54].includes(i))&&(rs.length||clash()&&i===4||i===36&&!unavailable())?'<button class="none" data-evidence="'+i+'">Evidenz &amp; Quellen</button>':''}
+ ${expert&&(priority.includes(i)||[9,10,11,29,30,37,39,53,54].includes(i))&&(rs.length||clash()&&i===4||i===36&&!unavailable())?'<button class="none" data-evidence="'+i+'">Evidenz &amp; Quellen</button>':''}
  </div>
  ${i===10||i===11?`<p class="small">${i===10?calciumWarning:magnesiumWarning}</p>`:''}
  ${limitContext(i)}${i===8?b12AnalysisLink(s,base):''}

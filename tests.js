@@ -55,7 +55,7 @@ ok(row[2].includes('KDIGO')&&row[6].includes('ESPEN')&&row[3].includes('Ärztlic
 p=defaults();sim=null
 for(let i of priority){
  const test=refs(i,2000)
- for(let o of test)ok(evidence(o,i).includes('Unsere Einordnung'),'Vierteilige Evidenz')
+ for(let o of test)ok(evidence(o,i).includes('Meine Einordnung'),'Vierteilige Evidenz')
 }
 console.log('Atlas 0.9 · Quellen, Konflikt, CSV und Vergleichsspuren geprüft.')
 
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.12.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.13.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

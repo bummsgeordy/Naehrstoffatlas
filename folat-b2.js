@@ -7,7 +7,7 @@ const lessonSources={
  folStart:['Gesund ins Leben · Folsäure, Empfehlungen 2026','https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-folsaeure/'],
  folPreg:['DGE · Empfehlungen vor und während der Schwangerschaft','https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/'],
  folBfr:['BfR · Folsäure, Tabelle 1','https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-folsaeure-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=2'],
- b2Iom:['IOM · Riboflavin, Referenztabelle S. 6','https://www.nationalacademies.org/cdn/materials/9fb9fae3-aa7a-4523-b898-888fe844b2dc#page=6'],
+ b2Iom:['Institute of Medicine (IOM) · Riboflavin, Referenztabelle S. 6','https://www.nationalacademies.org/cdn/materials/9fb9fae3-aa7a-4523-b898-888fe844b2dc#page=6'],
  b2Faq:['DGE · Riboflavin, Ableitung','https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/'],
  b2Pri:['EFSA · Riboflavin, 2017','https://www.efsa.europa.eu/en/efsajournal/pub/4919']
 }
@@ -111,7 +111,7 @@ function weeklyLesson(i){
  <div class="weekChoices">${pick('Ausgangsplan','microPlan',diets,1)}
  ${pick(fol?'150 g Gemüse pro Tag':'250 g Frühstücksdrink pro Tag','microSwap',planSwap(i),1)}
  ${fol?'':pick('Referenzgruppe','microSex',sexes,0)+choices('Alter in Jahren','microAge',[[40,'40'],[50,'50'],[51,'51'],[65,'65']],40)}</div>
- ${fol?'':'<label class="check weekIom"><input type="checkbox" id="microIom" autocomplete="off" aria-controls="weekOutput">IOM als dritte Perspektive anzeigen</label>'}
+ ${fol?'':'<label class="check weekIom"><input type="checkbox" id="microIom" autocomplete="off" aria-controls="weekOutput">IOM als dritte Perspektive anzeigen</label><a class="iomNote" href="#iom">Institute of Medicine (IOM) · USA und Kanada →</a>'}
  <div id="weekOutput" role="status">${weeklyRead(i,1,1,40,0)}</div>
  <h2 class="gap">Warum unterscheiden sich die Empfehlungen?</h2>
  ${fol?`<p>DGE/ÖGE empfehlen 300 µg FÄ pro Tag. Die EFSA leitet aus einem mittleren Bedarf von 250 µg einen Referenzwert von 330 µg für nahezu alle gesunden Erwachsenen ab. Die beiden Empfehlungen gelten jeweils für sich. Mit „Nur Möhren“ kannst du sehen, wie dieselbe Woche zwischen beiden Werten liegt.</p>

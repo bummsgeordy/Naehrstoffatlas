@@ -38,11 +38,11 @@ function modelExplanation(person){
  const demo=weight?`<div class="info"><b>Dein Rechenweg · ${fmt(person.cm,2)} cm · ${fmt(person.kg,2)} kg</b>
  <p>Robinson-Gewicht ≈ ${fmt(weight.base,1)} kg. Dazu kommen 40 % von ≈ ${fmt(person.kg-weight.base,1)} kg Mehrgewicht. Das ergibt <strong>≈ ${fmt(weight.adjusted,1)} kg</strong> als Bezugsgewicht.</p>
  ${adjustedRules(person,weight).map(o=>`<p><b>${o.agency}</b><br>${o.factorText} × ${fmt(weight.adjusted,1)} kg ≈ ${fmt(o.x,0)} g pro Tag</p>`).join('')}
- <small>Wir runden erst für die Anzeige.${person.cm<152.4?' Unter 152,4 cm wird die Formel nach unten fortgeschrieben. Die Schätzung ist hier besonders unsicher.':''}</small></div>`:''
+ <small>Ich runde erst für die Anzeige.${person.cm<152.4?' Unter 152,4 cm wird die Formel nach unten fortgeschrieben. Die Schätzung ist hier besonders unsicher.':''}</small></div>`:''
  return `${demo}
  <p>Ab BMI 30 berücksichtigt der Atlas einen Teil des Mehrgewichts. Der BMI allein zeigt den Körperfettanteil nicht. Besprich die passende Proteinmenge mit deiner Ärztin oder deinem Arzt. ${cite('bmiWho')}</p>
  <h3>Wie entsteht das korrigierte Gewicht?</h3>
- <p>Für die weibliche Referenzgruppe beginnt die Rechnung bei 49 kg, für die männliche bei 52 kg. Pro 2,54 cm über 152,4 cm kommen 1,7 bzw. 1,9 kg hinzu. Bei geringerer Größe ziehen wir den entsprechenden Anteil ab.</p>
+ <p>Für die weibliche Referenzgruppe beginnt die Rechnung bei 49 kg, für die männliche bei 52 kg. Pro 2,54 cm über 152,4 cm kommen 1,7 bzw. 1,9 kg hinzu. Bei geringerer Größe ziehe ich den entsprechenden Anteil ab.</p>
  <p><b>Korrigiertes Gewicht = Robinson-Gewicht + 0,4 × (aktuelles Gewicht − Robinson-Gewicht)</b></p>
  <p>Der Atlas übernimmt die Rechnung von Omni. Das Robinson-Gewicht stammt aus der Arzneimitteldosierung. Es ist kein Zielgewicht. Die verlinkte Arbeit von Krenitsky diskutiert den Kalorienbedarf im Krankenhaus. Sie belegt keine Proteinempfehlung.</p>
  <p class="small">${cite('omniWeight')} · ${cite('robinson')} · ${cite('aspenWeight')}</p>

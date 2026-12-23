@@ -81,7 +81,7 @@ function evidenceList({j,s}){
 }
 function knowledgeIndex(selected=null){
  return `<h2><a href="#${evidenceHash(-1,-1)}">Wie viele Fragen lassen sich beantworten?</a></h2>
- <p>Für jedes der ${Object.keys(knowledgeTopics).length} Themen betrachten wir fünf Fragen. Wähle eine Frage, einen Balkenabschnitt oder eine Zahl, um die zugehörigen Themen und Gründe zu sehen.</p>
+ <p>Für jedes der ${Object.keys(knowledgeTopics).length} Themen betrachte ich fünf Fragen. Wähle eine Frage, einen Balkenabschnitt oder eine Zahl, um die zugehörigen Themen und Gründe zu sehen.</p>
  <div class="evSummary">${[-1,...knowledgeQuestions.keys()].map(j=>evidenceSummary(j,selected)).join('')}</div>
  <p class="small"><b>Bewertet</b> umfasst alle vier Evidenzstufen, auch sehr unsichere Ergebnisse. Ein gut belegter fehlender Nutzen zählt ebenfalls. <b>Offen</b> bedeutet, dass die Daten für die Frage nicht ausreichen. <b>Entfällt</b> bedeutet, dass die Frage so nicht zum Thema passt.</p>
  ${knowledgeGuide()}<p class="small">${knowledgeScope}</p>${selected?evidenceList(selected):''}`

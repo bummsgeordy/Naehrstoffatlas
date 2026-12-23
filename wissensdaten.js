@@ -447,7 +447,7 @@ const aminoAnswers=[
  },
  {
   "grade": "Gering",
-  "text": "Die Schätzungen beruhen unter anderem auf Bilanzstudien. Das IOM überträgt Annahmen zur Streuung des Proteinbedarfs auf die einzelnen Aminosäuren.",
+  "text": "Die Schätzungen beruhen unter anderem auf Bilanzstudien. Das Institute of Medicine (IOM) überträgt Annahmen zur Streuung des Proteinbedarfs auf die einzelnen Aminosäuren.",
   "refs": [
    209,
    210,
@@ -475,7 +475,7 @@ const aminoAnswers=[
  },
  {
   "grade": "Offen",
-  "text": "Das IOM hat keine allgemeinen Obergrenzen für diese neun Positionen festgelegt. Die Sicherheit konzentrierter Einzelstoffe lässt sich aus dem Gesamtproteinwert nicht ableiten.",
+  "text": "Das Institute of Medicine (IOM) hat keine allgemeinen Obergrenzen für diese neun Positionen festgelegt. Die Sicherheit konzentrierter Einzelstoffe lässt sich aus dem Gesamtproteinwert nicht ableiten.",
   "refs": [
    211,
    212
@@ -840,7 +840,7 @@ const knowledgeSources={
  "154":{"label":"EFSA · Referenzwerte für Riboflavin","url":"https://doi.org/10.2903/j.efsa.2017.4919"},
  "155":{"label":"Nordic Nutrition Recommendations 2023 · Riboflavin vitamin b2","url":"https://pub.norden.org/nord2023-003/riboflavin-vitamin-b2-.html"},
  "156":{"label":"DGE/ÖGE · Referenzwerte für Riboflavin","url":"https://www.dge.de/wissenschaft/referenzwerte/riboflavin/"},
- "157":{"label":"IOM · Niacin","url":"https://www.ncbi.nlm.nih.gov/sites/books/NBK114304/"},
+ "157":{"label":"Institute of Medicine (IOM) · Niacin","url":"https://www.ncbi.nlm.nih.gov/sites/books/NBK114304/"},
  "158":{"label":"EFSA · Referenzwerte für Niacin","url":"https://doi.org/10.2903/j.efsa.2014.3759"},
  "159":{"label":"DGE/ÖGE · Referenzwerte für Niacin","url":"https://www.dge.de/wissenschaft/referenzwerte/niacin/"},
  "160":{"label":"Nordic Nutrition Recommendations 2023 · Niacin vitamin b3","url":"https://pub.norden.org/nord2023-003/niacin-vitamin-b3-.html"},
@@ -896,7 +896,7 @@ const knowledgeSources={
  "210":{"label":"WHO · Bericht","url":"https://pubmed.ncbi.nlm.nih.gov/18330140/"},
  "211":{"label":"Institute of Medicine · Dietary Reference Intakes, Kapitel 10, Protein und Aminosäuren","url":"https://doi.org/10.17226/10490"},
  "212":{"label":"Institute of Medicine · Essential Guide, Anhang E","url":"https://doi.org/10.17226/11537"},
- "213":{"label":"IOM · S. 463–464 (PDF)","url":"https://ernaehrungsdenkwerkstatt.de/fileadmin/user_upload/EDWText/TextElemente/Ernaehrungswissenschaft/Naehrstoffe/Dietary_Reference_Data_NAS_2006_Book.pdf#page=478"},
+ "213":{"label":"Institute of Medicine (IOM) · S. 463–464 (PDF)","url":"https://ernaehrungsdenkwerkstatt.de/fileadmin/user_upload/EDWText/TextElemente/Ernaehrungswissenschaft/Naehrstoffe/Dietary_Reference_Data_NAS_2006_Book.pdf#page=478"},
  "214":{"label":"Review · Leucin","url":"https://doi.org/10.1186/s41110-025-00311-z"},
  "215":{"label":"RCT · Leucin","url":"https://pubmed.ncbi.nlm.nih.gov/32079916/"},
  "216":{"label":"BfR · Isolierte verzweigtkettige Aminosäuren, S. 1 und 4","url":"https://www.bfr.bund.de/cm/343/nahrungsergaenzungsmittel-isolierte-verzweigtkettige-aminosaeuren-koennen-bei-hoher-aufnahme-die-gesundheit-beeintraechtigen.pdf"},

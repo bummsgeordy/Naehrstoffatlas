@@ -1,9 +1,11 @@
 from pathlib import Path
+import base64
 import hashlib
 import json
 import re
 import subprocess
 import sys
+from xml.etree import ElementTree
 
 root = Path(__file__).parent
 
@@ -38,6 +40,11 @@ def verify_matrix():
 
 template = read("vorlage.html")
 html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
+# Das Foodie-Signet bleibt in der Offline-Datei verfügbar. Kein Abruf bei Foodie.
+logo = (root / "marken" / "foodie.svg").read_bytes()
+if ElementTree.fromstring(logo).tag != "{http://www.w3.org/2000/svg}svg":
+    sys.exit("Ungültiges Foodie-SVG")
+html = html.replace("%%foodie.svg%%", "data:image/svg+xml;base64," + base64.b64encode(logo).decode("ascii"))
 script = html.split("<script>", 1)[1].split("</script>", 1)[0]
 # Der Teil vor den DOM-Ereignissen läuft auch unter Node.js.
 core = script.split("document.addEventListener(", 1)[0]

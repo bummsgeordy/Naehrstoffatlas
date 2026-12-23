@@ -2,13 +2,15 @@
 
 [Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
 
-**23. Dezember 2026 · Atlas 0.12.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
+**23. Dezember 2026 · Atlas 0.13.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
 
 ## Von der Übersicht zur Einzelfrage
 
 [Alle 225 Zuordnungen](https://naehrstoffatlas.engert.me/#evidenz-alle-alle) lassen sich nach Thema suchen. Die Links [bewertet](https://naehrstoffatlas.engert.me/#evidenz-alle-bewertet), [offen](https://naehrstoffatlas.engert.me/#evidenz-alle-offen) und [entfallen](https://naehrstoffatlas.engert.me/#evidenz-alle-entfallen) führen direkt in die Tabelle. Die Auswertung wird aus den einzelnen Antworten erzeugt. Eine Aussage kann bewertbar sein, obwohl sich kein exakter Schwellenwert angeben lässt. Ein Stern verweist auf eine Bewertung der zitierten Quelle. T-EVIDENZ prüft die Vollständigkeit der Zuordnung und die Filter.
 
-Die [Kontaktmöglichkeit](https://naehrstoffatlas.engert.me/#frage-stellen) öffnet einen E-Mail-Entwurf an likelihood@engert.me. Nur der selbst geschriebene Text wird übernommen. Lange Fragen können vollständig kopiert werden. Der Atlas legt keinen Eintrag in einem öffentlichen Ticketsystem an.
+Die [Kontaktmöglichkeit](https://naehrstoffatlas.engert.me/#frage-stellen) öffnet einen E-Mail-Entwurf an likelihood@engert.me. Nur der selbst geschriebene Text wird übernommen. Das Formular nimmt auch Korrekturen und Anregungen auf. Lange Rückmeldungen kannst du vollständig kopieren. Der Atlas legt keinen Eintrag in einem öffentlichen Ticketsystem an.
+
+Die Einträge zu [Kalium](https://naehrstoffatlas.engert.me/#wissen-potassium) und [Phosphor](https://naehrstoffatlas.engert.me/#wissen-phosphorus) verlinken auf die [beiden Lehrbeispiele](Kalium-und-Phosphor.md). Der Rückweg führt zum jeweiligen Thema.
 
 ## Fünf verschiedene Fragen
 

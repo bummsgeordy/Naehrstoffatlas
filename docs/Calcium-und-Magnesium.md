@@ -1,15 +1,15 @@
-# Calcium und Magnesium zur fachlichen Abnahme
+# Calcium und Magnesium · fachlich abgenommen
 
 **Prüfstand 0.12.0 vom 23. Dezember 2026** · [Calcium ausprobieren](https://naehrstoffatlas.engert.me/#calcium) · [Magnesium ausprobieren](https://naehrstoffatlas.engert.me/#magnesium) · [Rechenweg](../mineralien.js) · [Prüfbuch](Pruefstand.md)
 
-Die Freigabe zur Veröffentlichung als Prüfstand liegt vor. Die folgenden fachlichen Entscheidungen sind offen. Die Rechenbeispiele richten sich an gesunde Erwachsene. Aus einer geschätzten Zufuhr folgt weder eine Mangeldiagnose noch eine Dosisempfehlung.
+Am 23. Dezember 2026 sind die drei folgenden Entscheidungen einschließlich der Aussage zur Frakturprävention fachlich abgenommen. In 0.13.0 hebt ein orangefarbener Kasten die individuelle Planung hervor. Die Rechenbeispiele richten sich an gesunde Erwachsene. Aus einer geschätzten Zufuhr folgt weder eine Mangeldiagnose noch eine Dosisempfehlung.
 
 ## Drei Entscheidungen
 
-| Frage für die Abnahme | Vorschlag im Atlas | Begründung und verbleibende Grenze |
+| Fachliche Frage | Abgenommene Fassung | Begründung und verbleibende Grenze |
 |---|---|---|
 | Welche Aussage zu Calcium bei Nieren- und Nebenschilddrüsenerkrankungen ist angemessen? | Individuelle Planung nennen, eine mögliche Begrenzung ausdrücklich erwähnen und die Krankheitsbilder im Lehrfall unterscheiden. | Eine allgemeine Restriktion könnte bei primärer Überfunktion schaden. Bei chronischer Unterfunktion können Calcium und aktives Vitamin D Teil der Behandlung sein. Die App wertet keine Laborbefunde aus und erfasst keine Nebenschilddrüsenerkrankung als Profilmerkmal. |
-| Wie beurteilen wir Magnesium, wenn die chemische Form fehlt? | Die europäische Obergrenze im Beispiel nur auf das bekannte zusätzliche Magnesium anwenden. In der persönlichen Analyse den Geltungsbereich erklären und keinen Restbetrag aus dem gesamten Lebensmittelwert ableiten. | Der BLS trennt natürliche und zugesetzte Anteile nicht sicher. Die Rechnung kann deshalb weitere relevante Mengen übersehen. |
+| Wie beurteile ich Magnesium, wenn die chemische Form fehlt? | Die europäische Obergrenze im Beispiel nur auf das bekannte zusätzliche Magnesium anwenden. In der persönlichen Analyse den Geltungsbereich erklären und keinen Restbetrag aus dem gesamten Lebensmittelwert ableiten. | Der BLS trennt natürliche und zugesetzte Anteile nicht sicher. Die Rechnung kann deshalb weitere relevante Mengen übersehen. |
 | Wie weit dürfen die Aussagen zu Präparaten gehen? | Auf die untersuchten Gruppen begrenzen. Aus dem Befund zur Frakturvorbeugung folgt keine Aussage über die Behandlung einer Osteoporose. Den Befund zu gewöhnlichen nächtlichen Krämpfen älterer Menschen nicht auf Sport, Schwangerschaft oder nachgewiesenen Mangel übertragen. | Die vorhandenen fünf Bewertungen pro Nährstoff bleiben redaktionelle Einschätzungen. Die zusätzlichen Studien illustrieren konkrete Fragen. Eine eigene formale GRADE-Bewertung steht aus. |
 
 ## Referenzen für gesunde Erwachsene

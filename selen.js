@@ -1,6 +1,6 @@
 // Das BLS-Modell enthält keine Selenkomponente. Die Mengen hier sind reine Lesebeispiele.
 const seleniumSources={
- iomElements:['IOM · Referenzwerte der USA und Kanadas, Tabellen 1–3',materiaIndex.urls.N_salt],
+ iomElements:['Health Canada · Referenzwerte für Mineralstoffe, Tabellen 1–3',materiaIndex.urls.N_salt],
  znNIH:['NIH · Zink, Tabelle 1','https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/'],
  seNIH:['NIH · Selen, Tabelle 1','https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/'],
  seFAQ:['DGE · Selen in Lebensmitteln','https://www.dge.de/gesunde-ernaehrung/faq/selen/'],
@@ -39,7 +39,7 @@ function seleniumDemo(){
  ${choices('Ernährung pro Tag','seMeal',[['unknown','BLS · unbekannt'],[60,'App · 60 µg']], 'unknown')}
  ${choices('Präparat pro Tag','seDose',[[0,'Keines'],[50,'50 µg'],[200,'200 µg']],0)}
  </div>
- <label class="check weekIom"><input type="checkbox" id="seIom" autocomplete="off" aria-controls="seOutput">IOM als dritte Perspektive anzeigen</label>
+ <label class="check weekIom"><input type="checkbox" id="seIom" autocomplete="off" aria-controls="seOutput">IOM als dritte Perspektive anzeigen</label><a class="iomNote" href="#iom">Institute of Medicine (IOM) · USA und Kanada →</a>
  <div id="seOutput" role="status">${seleniumReading(0,null,0)}</div>
  <p class="small">Rechenbeispiel für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Die Mengen sind frei gewählt. Sie ändern deine Erfassung nicht und sind keine Einnahmeempfehlung.</p>
  <h2 class="gap">Warum unterscheiden sich die Referenzen?</h2>

@@ -22,7 +22,7 @@ function trainingProfile(){
 }
 function trainingHint(){
  return ['Wähle die Gesamtaktivität einschließlich Sport. Es gibt keinen weiteren Zuschlag.',
- 'Wähle oben nur deinen Alltag. Die Stundenzahl allein verrät den Verbrauch nicht. Aus einer Wochensumme berechnen wir den Tagesdurchschnitt.',
+ 'Wähle oben nur deinen Alltag. Die Stundenzahl allein verrät den Verbrauch nicht. Aus einer Wochensumme berechne ich den Tagesdurchschnitt.',
  'Wähle oben nur deinen Alltag. Für dieses Wochenbeispiel erhöht sich der Aktivitätsfaktor (PAL) einmalig um 0,3.',
  'Wähle oben deinen Alltag. Die Rechnung enthält keinen zusätzlichen Sportverbrauch.'][p.training]
 }
@@ -100,7 +100,7 @@ function foodieProteinLinks(){
 function usPage(){
  return `<article class="read article caseProtein">${back()}<h1>${usRoute[1]}</h1>
  <p>Die Dietary Guidelines for Americans beschreiben, wie sich Mahlzeiten zusammenstellen lassen. Die Referenzwerte des Institute of Medicine (IOM) für die USA und Kanada beantworten eine andere Frage. Sie geben an, welche Zufuhr den Bedarf fast aller gesunden Menschen einer Gruppe decken soll.</p>
- <h2 class="gap">Was bedeutet das für den Vergleich?</h2>
+ <p>${iomGuide()}</p><h2 class="gap">Was bedeutet das für den Vergleich?</h2>
  <h3>Protein</h3><p>Für die Essensplanung 1,2–1,6 g/kg Körpergewicht täglich, angepasst an den Energiebedarf. Die RDA des IOM liegt bei 0,8 g/kg. Beides kannst du in der ${jump('analyse-4','Proteinzeile')} über „Weitere Empfehlungen“ vergleichen, wenn das Profil passt. ${cite('dgaProtein')}</p>
  <h3>Gesättigte Fettsäuren</h3><p>Im Allgemeinen höchstens 10 % der täglichen Energie. Das gilt für die gesättigten Fettsäuren und nicht für den gesamten Fettanteil. ${jump('analyse-6','Fettsäuren ansehen')}</p>
  <h3>Zugesetzter Zucker</h3><p>Möglichst vermeiden, höchstens 10 g pro Mahlzeit. Der BLS-Gesamtzucker schließt natürlich vorkommende Zucker ein. Daraus lässt sich keine Menge für zugesetzten Zucker pro Mahlzeit berechnen. ${jump('analyse-5','Kohlenhydrate ansehen')}</p>

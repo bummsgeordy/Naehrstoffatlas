@@ -87,6 +87,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
  if(['minPlan','minSex','minAge','minDrink','minGrams','minDose'].includes(k))updateMinerals()
+ if(['kpSex','kpFood','kpGrams'].includes(k))updateKP()
  updateMicro(k)
  if(['iodPlan','iodGrams','iodDrink'].includes(k))updateIodine()
  if(['znPlan','znSex','znPhy','znIom'].includes(k))updateZinc()

@@ -47,7 +47,7 @@ function mineralReading(i,plan,sex,age,grams,drink,dose){
  const reference=`DGE/ÖGE · ${fmtRef(d,i)} ${ca?'empfohlen':'geschätzt'} · EFSA · ${fmtRef(e,i)} ${ca?'(PRI)':'(AI)'}`
  const checkLimit=counted>high?(ca&&unknown?'Schon die Teilsumme liegt über der Obergrenze.':'Die Beispielmenge liegt um '+(counted-high<1?'weniger als 1':(ca?'rund ':'')+fmt(counted-high,0))+' mg über der Obergrenze.'):ca&&unknown?'Die Gesamtmenge ist unvollständig. Der Abstand zur Obergrenze bleibt offen.':counted===high?'Die Obergrenze ist im Beispiel erreicht.':'Die berücksichtigte Menge liegt unter der Obergrenze.'
  const title=ca?(!grams?'Ohne Getränk':x.key?food[x.key][0]:'Getränk ohne Gehaltsangabe'):'Mit '+grams+' g Mandeln'
- return `<p class="small">${x.personal?'Lebensmittel aus deiner Erfassung':'Modellwoche · '+diets[plan===3?1:plan]} · pro Tag · Für den Vergleich ersetzen wir ${ca?'den ungesüßten BLS-Haferdrink':'die BLS-Mandeln'} in der Ausgangsliste durch die gewählte Menge. Die Erfassung bleibt unverändert.</p>
+ return `<p class="small">${x.personal?'Lebensmittel aus deiner Erfassung':'Modellwoche · '+diets[plan===3?1:plan]} · pro Tag · Für den Vergleich ersetze ich ${ca?'den ungesüßten BLS-Haferdrink':'die BLS-Mandeln'} in der Ausgangsliste durch die gewählte Menge. Die Erfassung bleibt unverändert.</p>
  <p><b>${reference}</b></p>
  <p class="small">Die Linie zeigt den DGE/ÖGE-Wert für das gewählte gesunde Beispielprofil.${ca&&age>=25?' Der EFSA-Wert liegt 50 mg darunter.':' Beide Werte liegen hier gleichauf.'}</p>
  ${row(ca?'Haferdrink · '+grams+' g':'Ohne Mandeln',x.baseline,x.partial)}
@@ -90,7 +90,7 @@ function mineralNotes(i){
  const iom=[0,1].map(s=>fmt(iomMineral(i,s).x,0))
  return `<section class="mineralText"><h2>Wie lese ich die Zahlen?</h2>
  <p>${ca?'DGE und ÖGE empfehlen ab 19 Jahren 1.000 mg Calcium täglich. Die EFSA berücksichtigt bei jungen Erwachsenen den weiteren Knochenaufbau. Ihr Referenzwert liegt bis einschließlich 24 Jahre bei 1.000 mg, danach bei 950 mg.':'Für erwachsene Frauen schätzen DGE/ÖGE und EFSA 300 mg täglich als angemessen ein, für Männer 350 mg. Das sind Orientierungswerte aus Verzehrdaten. Daraus lässt sich keine individuelle Bedarfsschwelle berechnen.'} Ein einzelner Tag unter dem Referenzwert belegt keinen Mangel.</p>
- <p>Mit 40 Jahren beträgt die empfohlene Tageszufuhr in den USA und Kanada (IOM, RDA) ${ca?iom[0]+' mg für beide Gruppen':iom[0]+' mg für Frauen und '+iom[1]+' mg für Männer'}. ${ca?'':'Die RDA beruht auf einer anderen Ableitung als ein Schätzwert.'}</p>
+ <p>Mit 40 Jahren beträgt die empfohlene Tageszufuhr laut ${jump('iom','Institute of Medicine (IOM)')} für die USA und Kanada (RDA) ${ca?iom[0]+' mg für beide Gruppen':iom[0]+' mg für Frauen und '+iom[1]+' mg für Männer'}. ${ca?'':'Die RDA beruht auf einer anderen Ableitung als ein Schätzwert.'}</p>
  ${refs(ca?'ca':'mg',ca?'efCa':'efMg','iomElements')}
  <h2>Welche Mengen zählen zur Obergrenze?</h2>
  ${ca?`<p>Für gesunde Erwachsene gelten 2.500 mg Calcium am Tag aus Essen, Getränken und Präparaten zusammen. Für Nahrungsergänzungsmittel schlägt das BfR höchstens 500 mg Calcium am Tag vor. Bei mehr als 250 mg in der Tagesportion eines Produkts empfiehlt es einen Hinweis, auf weitere calciumhaltige Präparate zu verzichten.</p>
@@ -104,9 +104,9 @@ function mineralNotes(i){
  ${knowledgeReading([143,79],'Studien zu Knochenbrüchen und Harnsteinen')}`:`<h2>Hilft Magnesium gegen Wadenkrämpfe?</h2>
  <p>Ältere Menschen mit gewöhnlichen nächtlichen Krämpfen haben durch eine vorbeugende Einnahme wahrscheinlich kaum einen spürbaren Vorteil. Für Krämpfe bei Sport fehlten in der Cochrane-Übersicht passende randomisierte Studien. Ein Krampf allein belegt keinen Magnesiummangel.</p>
  ${refs('mgCramps')}`}
- <h2>Wann ist eine individuelle Planung wichtig?</h2>
+ <aside class="clinicalNote" aria-labelledby="individualPlan"><h2 id="individualPlan">Wann ist eine individuelle Planung wichtig?</h2>
  ${ca?`<p>Bei chronischer Nierenkrankheit kann eine Begrenzung der Gesamtzufuhr sinnvoll sein. Auch calciumhaltige Medikamente zählen mit. Bei einer primären Überfunktion der Nebenschilddrüsen wird im Allgemeinen die altersübliche Zufuhr empfohlen. Eine pauschal calciumarme Kost wäre hier ungeeignet.</p>
  <p>Bei chronischer Unterfunktion können Calcium und aktives Vitamin D Teil der Behandlung sein. Scheidet der Körper zu viel Calcium über den Urin aus, kann das Behandlungsteam die Dosis anpassen. Bitte ändere die Behandlung nicht anhand des Beispiels.</p>${refs('caKidney','caHyper','caHypo')}`:
- `<p>Eine eingeschränkte Ausscheidung über die Nieren kann zu gefährlich hohen Mengen im Körper führen. Denke auch an magnesiumhaltige Abführmittel und Mittel gegen Sodbrennen. Die hier gezeigten Werte gelten für gesunde Erwachsene.</p>${refs('mgKidney')}`}
+ `<p>Eine eingeschränkte Ausscheidung über die Nieren kann zu gefährlich hohen Mengen im Körper führen. Denke auch an magnesiumhaltige Abführmittel und Mittel gegen Sodbrennen. Die hier gezeigten Werte gelten für gesunde Erwachsene.</p>${refs('mgKidney')}`}</aside>
  </section>`
 }
