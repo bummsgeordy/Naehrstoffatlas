@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,21)
+   assert.equal(lessonLinks().length,23)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1567,6 +1567,44 @@
    assert.match(pages['vitamin-b3'](),/60 mg Tryptophan.*Nicotinsäure und Nicotinamid/s)
    assert.match(pages['vitamin-b6'](),/12 mg täglich.*data-supplement="b6"/s)
    assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-PANTO',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const [i,route,field,target] of [[48,'vitamin-b5','PANTAC',5],[50,'vitamin-b7','BIOT',40]]){
+    const id=atlasRows[i]
+    for(const html of [sources(),sitemap(),knowledgeDetail(id),comparisonRead(id,0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const [j,[code]] of vitaminFoods[i].entries())for(const g of [25,50,100,150]){
+     const raw=catalog.component(code,field)
+     assert.equal(raw.unit,unit(i))
+     assert.ok(Number.isFinite(raw.value))
+     close(vitaminExample(i,j,g,0,40,0).value,raw.value*g/100)
+     assert.doesNotMatch(vitaminReading(i,j,g,0,40,0),/undefined|NaN|Infinity|Nichtrauchende/)
+    }
+    for(const age of [19,40,65,95])for(const sex of [0,1]){
+     const refs=tagged(i,0,{...defaults(),age,sex})
+     assert.deepEqual(refs.map(o=>[o.t,o.x]),[['est',target],['ai',target]])
+     for(const o of refs)assert.ok(findings[o.k])
+    }
+    for(const opts of [{stage:1},{stage:2},{absorb:1},{kidney:1},{sarc:1}])assert.equal(tagged(i,0,{...defaults(),...opts}).length,0)
+   }
+   for(const html of [pages['vitamin-b7'](),knowledgeDetail('biotin')])assert.match(html,/Schilddrüsentest.*3 bis 5 Tagen.*Dosis und dem Test.*nicht selbst ab.*thyroid.org/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-KURZ',()=>{
+   const s=sum()
+   assert.equal(Object.keys(shortFacts).length,mainIds.length)
+   for(const i of mainIds){
+    assert.ok(shortFacts[i]?.length)
+    assert.ok(nutrient(i,s,s).includes(shortFacts[i]))
+   }
+   assert.match(subDetails(7,s),/lösliche Fasern.*Unlösliche Fasern/s)
+   assert.match(shortFacts[28],/^Kochsalz beeinflusst den Blutdruck/)
+   assert.match(profile(),/help-profile.*atlasHeightCm.*help-bmi.*pflanzliches Eisen/s)
+   assert.match(charts(),/Fachansicht.*help-reading.*Alles ausklappen.*Änderung von Nahrungsmitteln und ihr Einfluss.*Legende.*Marker erklären.*Alle Quellen/s)
+   manual=true
+   assert.ok(!charts().includes('id="paneButton"'))
+   p.kidney=true
+   assert.ok(nutrient(50,s,s).includes(shortFacts[50]))
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())

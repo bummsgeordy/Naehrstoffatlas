@@ -65,6 +65,8 @@ function choices(t,k,choices,value,wide=false){
 }
 const choice=k=>$(k).querySelector('input:checked').value
 function refocusChoice(k){$(k)?.querySelector('input:checked')?.focus({preventScroll:true})}
+// Eigene DOM-Kennung für die Körpergröße. Das Materia-Profil nutzt weiterhin cm.
+const profileFields=()=>Materia.form(p).replace('id="cm"','id="atlasHeightCm" name="cm" data-profile-key="cm"').replace('Größe in cm','Körpergröße in cm')
 function prepareProfile(){
  // Beschriftung, Reihenfolge und Werte aus dem gemeinsam gepflegten Eingabeformular beziehen.
  for(const k of ['sex','activity']){
@@ -83,7 +85,7 @@ const phytateLevels=()=>`<p>Wie isst du an einem typischen Tag? Phytat bindet Zi
  'Mischkost mit Vollkorn und Hülsenfrüchten oder pflanzliche Kost mit viel Sauerteigbrot.',
  'Viele Hülsenfrüchte und viel ungekeimtes, unfermentiertes Vollkorn, kaum tierisches Eiweiß.'
  ].map((text,j)=>`<li><b>${phytateOptions[j+1]} · ≈ ${dgePhytateMg[j+1]} mg/Tag</b> · ${text}</li>`).join('')}</ul>
- <p>Das sind Beispielmengen für Phytat pro Tag. Die Übergänge sind fließend. ${cite('zinc')} · ${cite('znFAQ')}</p>`
+ <p>Das sind Beispielmengen für Phytat pro Tag. Die Übergänge sind fließend. Bei hoher Zufuhr kann dein Darm auch weniger pflanzliches Eisen aufnehmen. Durch Einweichen oder Sauerteig kann der Phytatgehalt sinken. Vitamin C zum Essen hilft dir, pflanzliches Eisen aufzunehmen. ${cite('zinc')} · ${cite('znFAQ')}</p>`
 const phytateChoice=()=>pick('Phytatzufuhr','phytate',phytateOptions,p.phytate)+`<div class="small">${phytateLevels()}</div>`
 function targetChoices(){
  if(unavailable()||!valid())return ''

@@ -1158,6 +1158,58 @@
       ]
     },
     {
+      "id": "b5Efsa",
+      "titel": "EFSA · Pantothensäure, Schätzwert",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3581",
+      "zeilen": [
+        "Vitamin B5"
+      ]
+    },
+    {
+      "id": "b5Basics",
+      "titel": "NIH · Pantothensäure und Mangel",
+      "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+      "zeilen": [
+        "Vitamin B5",
+        "Evidenz und Risiken",
+        "Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "b7Efsa",
+      "titel": "EFSA · Biotin, Schätzwert",
+      "url": "https://doi.org/10.2903/j.efsa.2014.3580",
+      "zeilen": [
+        "Vitamin B7"
+      ]
+    },
+    {
+      "id": "b7Thyroid",
+      "titel": "American Thyroid Association · Biotin vor Schilddrüsentests",
+      "url": "https://www.thyroid.org/patient-thyroid-information/ct-for-patients/january-2022/vol-15-issue-1-p-7-8/",
+      "zeilen": [
+        "Vitamin B7"
+      ]
+    },
+    {
+      "id": "b7Bfr",
+      "titel": "BfR · Biotin und Laboruntersuchungen",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/biotin-supplemente-koennen-laboruntersuchungen-verfaelschen",
+      "zeilen": [
+        "Vitamin B7"
+      ]
+    },
+    {
+      "id": "b7Study",
+      "titel": "Zhang et al. · Testverfahren und Dauer der Messstörung",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32118725/",
+      "zeilen": [
+        "Vitamin B7",
+        "Evidenz und Risiken",
+        "Biotin · B7"
+      ]
+    },
+    {
       "id": "b6Efsa",
       "titel": "EFSA · Ableitung der Referenzwerte für Vitamin B6",
       "url": "https://www.efsa.europa.eu/en/press/news/160624",
@@ -2608,15 +2660,6 @@
       ]
     },
     {
-      "id": "wissen_63",
-      "titel": "NIH Office of Dietary Supplements · Pantothensäure",
-      "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin B5 · Pantothensäure"
-      ]
-    },
-    {
       "id": "wissen_64",
       "titel": "BfR · Höchstmengen je Tagesportion, S. 5",
       "url": "https://www.bfr.bund.de/cm/343/hoechstmengenempfehlungen-des-bfr.pdf#page=5",
@@ -2634,15 +2677,6 @@
       "zeilen": [
         "Evidenz und Risiken",
         "Vitamin B6"
-      ]
-    },
-    {
-      "id": "wissen_66",
-      "titel": "Zhang et al., Medicine 2020 · Biotin",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32118725/",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Biotin · B7"
       ]
     },
     {

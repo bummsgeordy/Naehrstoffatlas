@@ -130,3 +130,48 @@
 #page .faqPage .aaChart{border-top:0;margin-top:0;padding-top:0}
 #page .faqPage .askBox{padding:.02rem 0 .7rem;background:transparent}
 #page .faqPage .faqHeading:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* Profil, Kurzhilfen und Aktionen */
+.profileTitle,.viewChoices,.legendActions{display:flex;align-items:center;gap:.45rem}
+.profileTitle{justify-content:space-between}
+#dayProfile .profileTitle h2{margin:0}
+#dayProfile .materia-inputs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+#dayProfile .materia-inputs>label{min-width:0;line-height:1.28}
+#dayProfile .materia-inputs>label>input{min-width:0;font-size:1rem}
+#dayProfile #atlasHeightCm{display:block;visibility:visible}
+#dayProfile{container:profile / inline-size}
+@container profile (max-width:23rem){
+ #dayProfile .materia-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dayProfile .materia-inputs>label:first-child{grid-column:1/-1}
+}
+@container profile (max-width:15rem){
+ #dayProfile .materia-inputs{grid-template-columns:minmax(0,1fr)}
+}
+.quickHelp{display:inline-flex;align-items:center;vertical-align:middle;flex-shrink:0}
+#page .quickHelp .helpTrigger{display:inline-grid;place-items:center;min-height:0;width:1.65rem;height:1.65rem;border-radius:50%;border:1.5px solid #347863;color:#205745;background:#fff;font-weight:700;font-size:1rem;line-height:1;padding:0}
+#page .quickHelp .helpTrigger:is(:hover,[aria-expanded=true]){color:white;background:#236b54}
+#page .helpText:not([hidden]){display:block;position:fixed;z-index:1100;width:min(21rem,calc(100vw - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;background:white;border-radius:.65rem;box-shadow:0 .28rem 1.25rem #173d3829;border:1px solid #8eb6aa;padding:.7rem .85rem;color:#203b38;font-size:.95rem;font-weight:450;line-height:1.4;text-align:left;overflow-wrap:anywhere;white-space:normal}
+#page .overview .headline,#page .overview .headline h1{grid-column:1/-1}
+#bars .sourceTools:is(.everyday,.specialist){display:flex;align-items:center;justify-content:space-between;gap:.35rem .7rem;flex-wrap:wrap}
+#bars #paneButton{width:auto;max-width:100%;margin:0;min-height:2.22rem;padding:.45rem .8rem;line-height:1.22;white-space:normal;text-align:center}
+#bars #allRows{text-align:center;line-height:1.25;flex:1;min-width:8rem}
+#bars .legendActions{margin-left:auto;gap:.3rem .9rem;flex-wrap:wrap}
+#bars .legendActions button{margin:0;min-height:1.8rem;line-height:1.2}
+@container bars (max-width:54rem){
+ #bars .sourceTools:is(.everyday,.specialist){display:grid;grid-template-columns:auto minmax(0,1fr);gap:.22rem .45rem}
+ #bars #paneButton{grid-column:1/-1;width:100%;font-size:.875rem;padding:.36rem .45rem;min-height:2.12rem}
+ #bars #allRows{min-width:0;text-align:right}
+ #bars .viewChoices{gap:.28rem}
+ #bars .legendActions{margin:0 auto 0 0}
+}
+@container bars (max-width:21rem){
+ #bars .sourceTools:is(.everyday,.specialist){display:flex;justify-content:center;gap:.14rem .5rem}
+ #bars #allRows{flex:1 0 100%;text-align:center}
+ #bars .viewChoices{flex-wrap:wrap;justify-content:center}
+}
+#bars #allRows span{display:inline-block;font-size:.92em}
+#bars .modeHint{margin:0;text-align:right;font-size:.84rem}
+#bars .rowbody>.rowFact{margin-top:.18rem}
+@container bars (max-width:39rem){
+ #bars #allRows span{display:block;font-size:.91em}
+}

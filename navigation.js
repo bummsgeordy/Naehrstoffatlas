@@ -1,5 +1,5 @@
 // Öffentliche Navigation. Kein individuelles Profil in URLs, Themen und Links aus den Fachverzeichnissen.
-const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz'],['beispiel-zink','Zink und Phytat'],['beispiel-selen','Selen'],['calcium','Calcium · Getränke'],['magnesium','Magnesium · Essen und Präparate'],['kalium','Kalium · Obst tauschen'],['phosphor','Phosphor · Käse vergleichen'],['natrium','Natrium und Salz'],['wasser','Wasser in Getränken und Speisen'],['vitamin-c','Vitamin C · Obst und Gemüse'],['vitamin-b1','Vitamin B1 · Energiebedarf'],['vitamin-b6','Vitamin B6 · Bedarf und Obergrenze'],['vitamin-b3','Niacin · Vitamin B3']])
+const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz'],['beispiel-zink','Zink und Phytat'],['beispiel-selen','Selen'],['calcium','Calcium · Getränke'],['magnesium','Magnesium · Essen und Präparate'],['kalium','Kalium · Obst tauschen'],['phosphor','Phosphor · Käse vergleichen'],['natrium','Natrium und Salz'],['wasser','Wasser in Getränken und Speisen'],['vitamin-c','Vitamin C · Obst und Gemüse'],['vitamin-b1','Vitamin B1 · Energiebedarf'],['vitamin-b6','Vitamin B6 · Bedarf und Obergrenze'],['vitamin-b3','Niacin · Vitamin B3'],['vitamin-b5','Pantothensäure · Vitamin B5'],['vitamin-b7','Biotin · Vitamin B7']])
 const inlineLinks=items=>items.map(([id,label])=>jump(id,label)).join('')
 const compareGroups=['Makronährstoffe und Wasser','Vitamine und Cholin','Salz und Mineralstoffe','Spurenelemente']
 const referenceMenu=(current='')=>compareGroups.map((label,j)=>`<div><h3>${label}</h3><div class="topicLinks">${Object.entries(materiaIndex.rows).filter(([,r])=>r.section===j).map(([id,r])=>`<a href="#vergleich-${id}" ${id===current?'aria-current="true"':''}>${r.label}</a>`).join('')}</div></div>`).join('')
@@ -36,7 +36,7 @@ function faq(topic='',proteinDetail=''){
  ${questionBox()}
  <div class="shortcuts">${inlineLinks([['fragen','Zu den Fragen'],['wissen','Zum Themenverzeichnis'],['sitemap','Seitenübersicht']])}</div></article>`
 }
-const sourceIndex=()=>`<section class="directory"><h2>Einundzwanzig Beispiele zum Ausprobieren</h2><p>${renalLink()}</p><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
+const sourceIndex=()=>`<section class="directory"><h2>${lessonLinks().length} Beispiele zum Ausprobieren</h2><p>${renalLink()}</p><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
  <h2>Empfehlungen und Leitlinien</h2><div class="topicLinks">${inlineLinks([['vergleich','Internationaler Vergleich'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','Typ-2-Diabetes · DDG'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['deutschland','Verzehr in Deutschland'],['evidenz','Evidenz · Wie viele Fragen lassen sich beantworten?']])}<button type="button" class="none" data-method="all">Marker und Datenqualität</button></div></section>`
 function sitemap(){
  const branch=(title,links)=>`<section class="mapBranch"><h2>${title}</h2><div class="mapLinks">${inlineLinks(links)}</div></section>`
@@ -80,7 +80,7 @@ function updateBulkLabel(){
  const b=$('allRows')
  if(!b)return
  const closed=canExpand()
- b.textContent=closed?'Alles ausklappen':'Alles einklappen'
+ b.innerHTML=bulkCaption(closed)
  b.setAttribute('aria-expanded',String(!closed))
 }
 
@@ -96,7 +96,7 @@ function connectFAQ(topic){
  if(!article)return
  for(const a of article.querySelectorAll('a[href^="#"]')){
   const to=a.hash.slice(1)
-  if(!/^(?:beispiel-|vergleich-|evidenz-|vitamin-(?:d|c|b1|b3|b6)$|usa$|calcium$|magnesium$|kalium(?:-liste)?$|phosphor(?:-liste)?$|natrium$|wasser$|iom$|materia$)/.test(to))continue
+  if(!/^(?:beispiel-|vergleich-|evidenz-|vitamin-(?:d|c|b1|b3|b5|b6|b7)$|usa$|calcium$|magnesium$|kalium(?:-liste)?$|phosphor(?:-liste)?$|natrium$|wasser$|iom$|materia$)/.test(to))continue
   const area=a.closest('#faqTopic,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
   const origin=area?.id==='faqTopic'&&knowledgeTopics[topic]?['wissen-'+topic,knowledgeTopics[topic].title]:faqOrigins[area?.id]
   if(!origin)continue

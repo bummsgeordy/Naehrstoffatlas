@@ -57,6 +57,8 @@ const guidance={
  wasser:'Entdecke, wie Getränke und Essen zur Wasserzufuhr beitragen.',
  'vitamin-c':'Vergleiche den Vitamin-C-Gehalt von Obst und Gemüse mit dem Tageswert.',
  'vitamin-b6':'Vergleiche Portionen mit dem Tagesbedarf und erfahre, wann Präparate die Zufuhr stark erhöhen.',
+ 'vitamin-b5':'Vergleiche den Beitrag verschiedener Lebensmittel zum Schätzwert für Vitamin B5.',
+ 'vitamin-b7':'Vergleiche Biotin im Essen und erfahre, wann Präparate Schilddrüsentests stören können.',
  'vitamin-b3':'Vergleiche Niacin aus verschiedenen Lebensmitteln und teste, wie der Energiebedarf die Empfehlung verändert.',
  'vitamin-b1':'Teste, wie sich dein Energiebedarf auf den B1-Vergleich auswirkt.',
  'beispiel-b12':'Vergleiche Vitamin B12 aus Essen und angereicherten Produkten.',
@@ -78,11 +80,13 @@ function placeGuide(path,hash,target){
  const head=point||page.firstElementChild
  if(!head)return
  const html=pageGuide(path,hash)
+ const faqPage=page.querySelector('.faqPage')
+ if(faqPage)faqPage.insertAdjacentHTML('beforebegin',pageGuide('fragen','fragen'))
  if(point){
-  point.insertAdjacentHTML('beforebegin',html)
-  jumpWithin('viewGuide')
+  if(!faqPage)point.insertAdjacentHTML('beforebegin',html)
+  jumpWithin(faqPage?target:'viewGuide')
   const focus=point.querySelector(':scope > .faqHeading')||point
   focus.setAttribute('tabindex','-1')
   focus.focus({preventScroll:true})
- }else head.insertAdjacentHTML('beforebegin',html)
+ }else if(!faqPage)head.insertAdjacentHTML('beforebegin',html)
 }

@@ -1,0 +1,45 @@
+// Kurztexte beschreiben Funktionen und Beispiele. Kein Rückschluss aus einem einzelnen Tageswert.
+const shortFacts={
+ 3:'Dein Verbrauch schwankt. Wie viel Energie dein Körper aus dem Essen tatsächlich nutzt, kann vom berechneten Wert abweichen. Um dein Gewicht zu halten, müssen sich Aufnahme und Verbrauch langfristig ausgleichen.',
+ 4:'Eiweiß liefert lebenswichtige Bausteine für Muskeln und Organe. Dein Bedarf hängt unter anderem von Alter, Körpergewicht, Training und Gesundheit ab. Entscheidend ist auch, welche unentbehrlichen Aminosäuren du wie gut aufnimmst.',
+ 5:'Stärke und Zucker liefern viel Energie. Der passende Kohlenhydratanteil kann stark variieren. Bevorzuge ballaststoffreiche Quellen wie Vollkorn und Hülsenfrüchte. Spare vor allem bei zuckerhaltigen Getränken.',
+ 6:'Fett liefert Energie und lebenswichtige Fettsäuren. Der Körper nutzt Fette als Bausteine für Zellhüllen und zur Bildung von Botenstoffen und Hormonen. Bevorzuge ungesättigte Fette, etwa aus Rapsöl und Nüssen.',
+ 7:'Ballaststoffe fördern die Verdauung. Deine Darmmikroben gewinnen aus manchen Fasern etwas Energie und beeinflussen, wie gut du sie verträgst. Steigere die Menge langsam. Die DGE nennt für Erwachsene mindestens 30 g am Tag als Richtwert.',
+ 60:'EPA und DHA sind Omega-3-Fettsäuren aus fettem Fisch und Algenöl. Höhere Mengen können bestimmte Blutfette (Triglyceride) senken. Wie gut zusätzliche Kapseln Gesunde vor Herz-Kreislauf-Erkrankungen schützen, ist weniger klar.',
+ 59:'Hier zählt Wasser aus Getränken und Speisen. Bei Gesunden regulieren Durst und Nieren den Wasserhaushalt meist gut. Im Alter kann der Durst nachlassen. Bei Nierenkrankheiten, besonders unter Dialyse, kläre die Trinkmenge mit deinem Behandlungsteam.',
+ 8:'Vitamin B12 hält Nerven und Blutbildung gesund. Ein Mangel kann zu Blutarmut und Kribbeln führen. Bei veganer Ernährung brauchst du eine verlässliche B12-Ergänzung.',
+ 29:'Folat unterstützt Zellteilung und Blutbildung. Bei starkem Mangel kann Blutarmut entstehen. Gute Quellen sind grünes Blattgemüse und Hülsenfrüchte. Bei Kinderwunsch gelten zusätzliche Empfehlungen für Folsäure.',
+ 31:'Vitamin D hilft, Calcium aufzunehmen. Ein ausgeprägter Mangel kann Knochen erweichen und Schmerzen verursachen. Fetter Fisch liefert Vitamin D. Wie viel deine Haut bei Sonnenlicht bildet, lässt sich aus dem Essen nicht ableiten.',
+ 38:'Vitamin C stärkt das Bindegewebe und fördert die Eisenaufnahme aus Pflanzen. Ein schwerer Mangel kann Zahnfleischbluten auslösen. Paprika und Zitrusfrüchte liefern viel Vitamin C.',
+ 9:'Vitamin B2 (Riboflavin) hilft, Energie aus Nahrung zu gewinnen. Bei Mangel können die Mundwinkel einreißen. Milchprodukte, Eier und Pilze liefern B2.',
+ 41:'Vitamin A ist wichtig für die Augen. Bei Mangel siehst du im Dunkeln schlechter. Leber enthält viel Vitamin A, Möhren liefern eine Vorstufe.',
+ 42:'Vitamin A schützt auch Haut und Schleimhäute. Ein schwerer Mangel kann die Augen austrocknen. Eier liefern Vitamin A, Spinat liefert Vorstufen.',
+ 43:'Vitamin E schützt Zellhüllen. Ein ausgeprägter Mangel kann Nerven schädigen, etwa bei gestörter Fettaufnahme. Pflanzenöle und Nüsse liefern viel Vitamin E.',
+ 44:'Vitamin K hilft dem Blut zu gerinnen. Starker Mangel kann Blutungen begünstigen. Grünes Blattgemüse ist besonders reich daran.',
+ 45:'Vitamin K1 ist die pflanzliche Form, etwa in Grünkohl und Spinat. Es unterstützt die Blutgerinnung. Bei einem ausgeprägten Vitamin-K-Mangel steigt die Blutungsneigung.',
+ 46:'Vitamin B1 (Thiamin) hilft, Kohlenhydrate zu verwerten. Ein schwerer Mangel kann Nerven schädigen und Muskeln schwächen. Vollkorn, Hülsenfrüchte und Schweinefleisch liefern B1.',
+ 47:'Niacin hilft deinen Zellen, Energie zu gewinnen. Ein schwerer Mangel kann einen Hautausschlag an sonnenbeschienenen Stellen verursachen. Fisch und Geflügel liefern viel Niacin.',
+ 48:'Pantothensäure hilft, Fette auf- und abzubauen. Bei sehr seltenem, starkem Mangel können die Füße brennen. Pilze, Eier und Fleisch liefern B5.',
+ 49:'Vitamin B6 hilft beim Umbau von Aminosäuren und bei der Blutbildung. Starker Mangel kann zu Blutarmut führen. Fisch, Kichererbsen und Paprika liefern B6.',
+ 50:'Biotin hilft beim Fett- und Kohlenhydratstoffwechsel. Ein Mangel ist selten und kann Hautausschlag und Haarausfall verursachen. Nüsse, Haferflocken und gekochte Eier liefern Biotin.',
+ 51:'Cholin wird für Zellhüllen und den Fetttransport in der Leber gebraucht. Bei starkem Mangel kann sich dort Fett sammeln. Eier und Sojabohnen liefern Cholin.',
+ 28:'Kochsalz beeinflusst den Blutdruck und die Flüssigkeitsverteilung im Körper. Viel Salz kann den Blutdruck erhöhen. Brot, Käse und Wurst tragen oft viel bei. Salz besteht aus Natrium und Chlorid. Nachsalzen zählt nur mit, wenn du es erfasst.',
+ 10:'Calcium stärkt Knochen und Zähne. Eine dauerhaft zu niedrige Zufuhr kann die Knochen schwächen. Milchprodukte, angereicherte Pflanzendrinks und calciumreiches Mineralwasser liefern Calcium.',
+ 30:'Kalium hilft Nerven und Muskeln, Signale weiterzugeben. Starke Verluste, etwa durch Durchfall, können Muskelschwäche oder Herzrhythmusstörungen auslösen. Kartoffeln und Hülsenfrüchte liefern viel Kalium. Bei Nierenkrankheit individuell planen.',
+ 11:'Magnesium unterstützt Muskeln und Nerven. Ein ausgeprägter Mangel kann Krämpfe auslösen. Nüsse, Kerne und Vollkorn sind gute Quellen.',
+ 40:'Natrium reguliert den Wasserhaushalt. Es steckt vor allem im Salz, auch in Brot und Käse. Ein stark erniedrigter Natriumwert kann Verwirrtheit auslösen. Häufig ist eine gestörte Wasserbilanz die Ursache.',
+ 52:'Chlorid hilft, den Flüssigkeitshaushalt zu regeln und Magensäure zu bilden. Kochsalz ist die Hauptquelle. Bei längerem Erbrechen kann viel Chlorid verloren gehen und der Säurehaushalt entgleisen.',
+ 53:'Phosphor ist wichtig für Knochen und Energieübertragung. Ein ausgeprägter Mangel kann Muskeln schwächen. Milchprodukte und Hülsenfrüchte enthalten viel Phosphor, verarbeitete Lebensmittel oft zusätzlich Phosphate.',
+ 36:'Eisen transportiert im Blut Sauerstoff. Ein starker Mangel führt zu Blutarmut und oft zu Müdigkeit. Fleisch und Linsen liefern Eisen. Bei starker Regelblutung geht mehr Eisen verloren.',
+ 37:'Deine Schilddrüse braucht Jod für ihre Hormone. Bei längerem Mangel kann sie sich vergrößern. Seefisch, Milch und Jodsalz tragen zur Versorgung bei.',
+ 39:'Zink unterstützt Immunsystem und Wundheilung. Bei Mangel können Wunden schlechter heilen und Speisen weniger intensiv schmecken. Fleisch, Käse und Vollkorn liefern Zink.',
+ 54:'Selen unterstützt den Schilddrüsenstoffwechsel und schützt Zellen. Ein ausgeprägter Mangel ist selten und kann die Muskeln schwächen. Fisch, Fleisch und Eier liefern Selen.',
+ 55:'Kupfer hilft bei der Eisenverwertung. Ein ausgeprägter Mangel kann Blutarmut verursachen. Nüsse, Kakao und Hülsenfrüchte liefern Kupfer.',
+ 56:'Mangan aktiviert Enzyme im Stoffwechsel. Vollkorn und Nüsse liefern Mangan. Ein Mangel ist so selten, dass typische Beschwerden beim Menschen kaum geklärt sind.',
+ 57:'Molybdän hilft Enzymen, bestimmte Stoffe wie Sulfit abzubauen. Hülsenfrüchte liefern viel davon. Bei üblicher Ernährung ist kein typisches Mangelsyndrom bekannt.',
+ 58:'Chrom kommt unter anderem in Vollkorn und Nüssen vor. Ob der Körper es für den Zuckerstoffwechsel benötigt, ist ungeklärt. Bei Gesunden ist kein typisches Mangelsyndrom belegt.'
+}
+function rowIntro(i){
+ const detail=![59,60].includes(i)&&fieldHint[i]
+ return `<p class="rowFact">${shortFacts[i]}</p>${detail?`<p class="small">${detail}</p>`:''}${i===50?biotinNote(true):''}`
+}

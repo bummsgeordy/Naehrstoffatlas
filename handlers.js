@@ -127,3 +127,50 @@ document.addEventListener('change',e=>{
 
 
 document.addEventListener('toggle',e=>{if(e.target.closest?.('.overview'))updateBulkLabel()},true)
+
+function setupQuickHelp(){
+ let shown=null,pinned=false
+ function close(){
+  if(!shown)return
+  shown.setAttribute('aria-expanded','false')
+  shown.nextElementSibling.hidden=true
+  shown=null
+  pinned=false
+ }
+ function show(b){
+  if(shown===b)return
+  close()
+  shown=b
+  const tip=b.nextElementSibling
+  b.setAttribute('aria-expanded','true')
+  tip.hidden=false
+  const r=b.getBoundingClientRect(),width=document.documentElement.clientWidth,h=window.innerHeight
+  const left=Math.max(8,Math.min(width-tip.offsetWidth-8,r.right-tip.offsetWidth+8))
+  tip.style.left=left+'px'
+  const above=r.top-tip.offsetHeight-5
+  tip.style.top=Math.max(8,r.bottom+tip.offsetHeight+6>h&&above>0?above:Math.min(h-tip.offsetHeight-8,r.bottom+5))+'px'
+ }
+ document.addEventListener('pointerover',e=>{
+  const b=e.target.closest('[data-help]')
+  if(b&&e.pointerType==='mouse'&&!pinned)show(b)
+ })
+ document.addEventListener('pointerout',e=>{
+  if(!shown||pinned||e.pointerType!=='mouse')return
+  const wrap=shown.parentElement
+  if(wrap.contains(e.target)&&!wrap.contains(e.relatedTarget)&&!shown.matches(':focus-visible'))close()
+ })
+ document.addEventListener('focusin',e=>{
+  if(e.target.matches('[data-help]:focus-visible'))show(e.target)
+  else if(e.target!==shown)close()
+ })
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-help]')
+  if(b&&!(b===shown&&pinned)){show(b);pinned=true}
+  else if(!e.target.closest('.helpText'))close()
+ })
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+ window.addEventListener('resize',close)
+ window.addEventListener('scroll',close)
+ window.addEventListener('hashchange',close)
+}
+setupQuickHelp()

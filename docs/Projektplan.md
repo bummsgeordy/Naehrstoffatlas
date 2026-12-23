@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**23. Dezember 2026 · [Atlas 0.16.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C und Vitamin B1 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**23. Dezember 2026 · [Atlas 0.17.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6 und Niacin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -64,9 +64,9 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## Roadmap ab 0.16.0
+## Roadmap ab 0.17.0
 
-**Nächster fachlicher Schritt ist die Abnahme von [Vitamin B6 und Niacin](Vitamin-B6-und-Niacin.md).** Bei B6 bitte die Trennung von Bedarf und langfristiger Gesamtzufuhr prüfen. Bei Niacin bitte auf die Äquivalente, die Bezugsenergie und die unterschiedlichen Formen achten. Vitamin C und B1 sind abgenommen.
+**Nächster fachlicher Schritt ist die Abnahme von [Pantothensäure und Biotin](Vitamin-B5-und-Biotin.md).** Zu prüfen sind die Aussagekraft der Schätzwerte und die zeitliche Orientierung bei Biotin vor Schilddrüsentests. B6 und Niacin sind abgenommen.
 
 **Nächster technischer Schritt ist das lokale Wiederöffnen.** Wer eine Woche erfasst hat, verliert beim Neuladen den bearbeitbaren Stand. Die installierbare App hält die Webdateien offline bereit. Die heutige CSV enthält Ergebnisse. Für den Wiedereinstieg brauchen wir eine bewusst gespeicherte lokale Datei mit den zugrunde liegenden Eingaben und einem überprüfbaren Datenstand.
 
@@ -82,7 +82,7 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizinische Grenzen** | [Bezugsgewicht](Protein-bei-Adipositas.md) mit und ohne Ausschluss prüfen. Ergänzungen zu [Jod](Jod.md), [Folsäure und B2/IOM](Folat-und-B2.md) gesondert beurteilen. Fälle 6, 21, 27 und 28. | Für jede Regel sind Population, Stichtag, Quelle, Grad oder fehlender Originalgrad und verantwortliche Prüfung dokumentiert. Bei Konflikten bleibt die Warnung in beiden Ansichten, beim Quellenwechsel, in der Vorschau und im Export sichtbar. |
 | **P0 · Mobil und Datenschutz** | [App auf einem echten iPhone](PWA.md) über das Symbol starten, offline neu öffnen, wieder online aktualisieren. Den Kontaktweg in Mail mit einem fiktiven Text bis zur Vorschau prüfen. Fall 9. | Offline bleiben Suche und Analyse nutzbar. Es gibt keine Übertragung von Profil oder Mahlzeiten. Im Entwurf erscheinen nur Empfänger, Betreff und eingegebene Frage. Das Update warnt vor Verlust flüchtiger Eingaben. |
-| **P1 · Vitamin B6 und Niacin** | [Tagesbedarf und Obergrenze](Vitamin-B6-und-Niacin.md) prüfen. | Bei B6 zählen alle Quellen. Für Niacin wird Tryptophan einmal berücksichtigt. |
+| **P1 · B5 und Biotin** | [Schätzwerte und Hinweis zu Messstörungen](Vitamin-B5-und-Biotin.md) prüfen. | Die Pause bleibt von Produkt und Messverfahren abhängig. |
 | **P1 · Eigenes Protokoll** | Lokale Datei mit Version, Tagen, Mahlzeiten, Einheiten, BLS-Codes, eigenen Produktwerten und manuellen Lücken. Keine automatische Speicherung. Fälle 8, 9 und 16. | Nach Export, neuem Tab und Wiederöffnen stimmen Werte, Datenlücken und Quellen. Bei ungültiger oder neuerer Datei bleibt der aktuelle Stand erhalten. Erst danach Fddb, MyFitnessPal und YAZIO mit anonymisierten Formatmustern erproben. |
 | **P2 · Wochenplanung** | Modellanteile sichtbar trennen und Häufigkeiten pro Wochentag wählen. Fälle 11, 12 und 22. | Eine Änderung von drei auf fünf Tage ergibt genau zwei zusätzliche Portionen. Zurücknehmen stellt den früheren Stand vollständig her. |
 | **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Unterschiedliche Schwellen, unsichere Zufuhr und echte Konflikte getrennt erklären. Fälle 13, 25 und 27. | Ein Zielwechsel verändert die Zufuhr nicht. Bei 30 und zwei Mindestwerten von 25 und 35 werden die Aussagen getrennt. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
@@ -92,5 +92,5 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 
 - **Materia und Foodie** · Die gemeinsame Basis ist [erneut geprüft](Materia-Abgleich.md). Beim nächsten Versionswechsel FOL und RIBF im Foodie-Auszug prüfen. Die Gewichtsannahme bleibt vorerst im Atlas. Gemeinsame Faktoren werden in Materia gepflegt.
 - **Quellen** · Die 43 offenen Salzbeiträge, den DDG-Volltext 2026 gegenüber 2025 und den Stand der Originalgrade verfolgen. Keine feste Quote für „bewertete“ Fragen anstreben. Unter den 225 Fragen sind auch sachlich unpassende Fragestellungen. Änderungen benötigen einen belegten Grund.
-- **Weitere Beispiele** · Nach Vitamin B6 und Niacin folgen weitere Vitamine, Spurenelemente und Fettsäuren nach [Prüfreihenfolge](Vergleich.md).
+- **Weitere Beispiele** · Nach Pantothensäure und Biotin folgen weitere Vitamine, Spurenelemente und Fettsäuren nach [Prüfreihenfolge](Vergleich.md).
 - **Zielgruppen** · Für gesunde Erwachsene zuerst die Grundlagen vervollständigen. Dann pflanzliche Ernährung, Sport und Gewichtsreduktion vertiefen. Klinische Konstellationen benötigen eigene Regeln. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen bleiben gesonderte Aufgaben.

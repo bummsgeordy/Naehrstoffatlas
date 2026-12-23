@@ -47,7 +47,7 @@ function trainingResult(){
  const protein=weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:
   target?.k==='sport'?`<p><b>Sport · ${fmtRef(target,4)} Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('athlete')}</p>`:
   target?`<p><b>Protein · ${fmtRef(target,4)} pro Tag</b> (DGE/ÖGE)</p>`:'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>'
- return `<div class="materia-output"><div>${energy}<b>≈ ${fmt(v.kcal??v.baseKcal,0)} kcal/Tag</b></div><div>BMI<b>≈ ${fmt(v.bmi,1)} kg/m²</b></div></div>
+ return `<div class="materia-output"><div>${energy}<b>≈ ${fmt(v.kcal??v.baseKcal,0)} kcal/Tag</b></div><div>BMI ${helpButton('bmi')}<b>≈ ${fmt(v.bmi,1)} kg/m²</b></div></div>
  <div class="materia-note">${calculation}. ${v.open?'Gesamtverbrauch offen. Gib positive ganze kcal pro Woche an oder deaktiviere die getrennte Erfassung.':''}${protein}</div>`
 }
 function trainingRules(i,person,rs){

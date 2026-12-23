@@ -1,4 +1,4 @@
-# Prüfbuch · 0.16.0 · 23. Dezember 2026
+# Prüfbuch · 0.17.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -12,6 +12,12 @@
 - Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
 
 - [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
+
+## Prüfung von 0.17.0
+
+- Die [Lehrfälle zu B6 und Niacin](Vitamin-B6-und-Niacin.md) aus 0.16.0 habe ich am 23.12.2026 abgenommen. [B5 und Biotin](Vitamin-B5-und-Biotin.md) bleiben zur Durchsicht.
+- T-PANTO prüft pro Nährstoff 16 Portionen, Referenzen, medizinische Sperren und den Biotinhinweis. T-KURZ prüft die Zeilen und Bedienelemente. Der Formularabgleich prüft zusätzlich die Eingabe der Körpergröße, BMI, leere Werte und Bereichsgrenzen.
+- Das Größenfeld war im Ausgangsstand lokal sichtbar. Der konkrete Ausfall ließ sich nicht reproduzieren. Eindeutige DOM-Kennung und eigener Test für das Feld. Browserprüfung auf Desktop und bei 320 und 390 Pixeln sowie 200 Prozent Schrift bei 740 Pixeln. Kein physisches iPhone getestet.
 
 ## Prüfung von 0.16.0
 

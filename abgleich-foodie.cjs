@@ -54,6 +54,16 @@ try{
  assert.equal(A.Materia.version,manifest.version)
  assert.equal(A.BLS.version,manifest.dataVersion)
  assert.equal(rows.length,97)
+ const height=a.document.getElementById('atlasHeightCm')
+ assert.ok(height&&height.closest('label').textContent.includes('Körpergröße in cm'))
+ for(const cm of [160,150,129,'',221,175]){
+  setA(height.id,cm)
+  assert.equal(A.profile().cm,cm===''?null:cm)
+  if(cm>=130&&cm<=220){
+   near(A.Materia.calc(A.profile()).bmi,700000/(cm*cm))
+   assert.ok(output(a,'calc').includes((700000/(cm*cm)).toLocaleString('de-DE',{maximumFractionDigits:1})+' kg/m²'))
+  }else assert.match(output(a,'calc'),/Größe/)
+ }
  for(const group of ['female','male']){
   const sex=Number(group==='female')
   setA('sex',1-sex);setF('Sex',sex)
