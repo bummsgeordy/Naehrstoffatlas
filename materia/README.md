@@ -1,4 +1,4 @@
-# Materia · lokaler Stand 0.7.1-local
+# Materia · lokaler Stand 0.7.2-local
 
 Unveröffentlichte Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,10 @@ Unveröffentlichte Arbeitsprobe für Nährstoffatlas und die spätere Prüfung i
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Ergänzung in 0.7.2-local
+
+`materiaLessonRules(i, cal, profil)` liefert Referenzen ausschließlich für synthetische Lehrbeispiele. Grundlage sind die unveränderten Schutzregeln von `materiaRules`. Im Proteinbeispiel kommt ab 65 Jahren zusätzlich `senior` hinzu, sofern das Ausgangsprofil für den Vergleich geeignet ist. Die ESPEN-Leitlinie zur geriatrischen Ernährung (2022, S. 959–960, R2) nennt mindestens 1 g/kg pro Tag, individuell anzupassen. Der Atlas zeigt die klinische Perspektive getrennt vom DGE-Schätzwert. Die bisherige Schnittstelle für persönliche Auswertungen und der Energievergleich mit Foodie bleiben unverändert. Kein Eingriff in Foodie.
 
 ## Gemeinsame Lebensmittelbasis ab 0.7.1-local
 

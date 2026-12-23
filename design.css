@@ -31,3 +31,12 @@
 .modelnote{max-width:83ch}
 .sourceTools .switch{margin:.25rem 0}
 @media(max-width:740px){.row .goal button.refline{min-height:44px}.modelnote{padding:.5rem .65rem}}
+.lessontrack .rmark b{display:flex;gap:.12rem;white-space:nowrap}
+.lessontrack .rmark.est.min:after{color:#21664f}
+.refdemo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.05rem .55rem;align-items:baseline;border-top:1px solid #d7e1df;padding:.55rem 0}
+.refdemo b{white-space:nowrap}
+.refdemo .basis{grid-column:1/-1;margin:0 0 0 1.05rem}
+#dialogContent .demo label{flex-wrap:wrap;gap:.25rem .5rem}
+#exampleChart p{line-height:1.55}
+.testnotice{background:#f2f7f5;border-bottom:1px solid #d7e1df;color:#334f4a;padding:.48rem 0;font-size:.88rem;line-height:1.45}
+.testnotice strong{color:#215849;font-weight:650}

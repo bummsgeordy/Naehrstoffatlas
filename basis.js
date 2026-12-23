@@ -1,11 +1,11 @@
 
 // Only public reference material. Profile and intake stay in memory.
-src.efsa=['Protein · EFSA Journal 2012, 2557','https://www.efsa.europa.eu/en/efsajournal/pub/2557']
+src.efsa=['Protein · EFSA Journal 2012, 2557','https://doi.org/10.2903/j.efsa.2012.2557']
 src.eisenInfo=['Eisenpräparate · BfR','https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/']
 let expert=false
-function tagged(i,cal,person){
+function tagged(i,cal,person,rules=materiaRules){
  const {age,kg,activity,sex,iron,phytate}=person
- return materiaRules(i,cal,person).map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
+ return rules(i,cal,person).map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
 }
 function ageLine(a){
  return a<25?'19 bis unter 25 Jahre':a<51?'25 bis unter 51 Jahre':a<65?'51 bis unter 65 Jahre':'65 Jahre und älter'
@@ -18,10 +18,11 @@ function originText(i,o){
   const factor=Materia.protein(1,age)[o.k==='efsa'?'efsa':'dge']
   return `${factor.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2})} g/kg Körpergewicht × ${fmt(kg,3)} kg`
  }
+ case 'senior':return `mindestens ${fmt(o.perKg)} g/kg Körpergewicht × ${fmt(kg,3)} kg`
  case 'energy':return `${fmt(kg,3)} kg · ${age} Jahre · ${sexes[sex].toLowerCase()} · ${['überwiegend sitzend','sitzend mit Gehpausen','stehend oder gehend','körperlich schwere Arbeit'][activity]}`
  case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
  case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?'Natrium unter 2.300 mg · Salzfaktor 2,5':'bei klinischer Eignung'
- case 'easd':return 'Tageswert · zusätzlich 4 g je 1.000 kJ in der Quelle'
+ case 'easd':return 'Tagesangabe · Dichte in der Quelle 4 g je 1.000 kJ'
  case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr'
  case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
  default:return ''
@@ -33,7 +34,8 @@ function locator(i,o){
  const table=title=>`Tabelle „${title}“ · Erwachsene · ${a} · ${sexes[sex].toLowerCase()}`
  return ({
  protein:`${table('Protein')} · Spalte g/kg Körpergewicht pro Tag · Fußnoten a, b${age>=65?', d':''}`,
- efsa:'Scientific Opinion on Dietary Reference Values for protein · Abstract · healthy adults · PRI',
+ efsa:'Scientific Opinion on Dietary Reference Values for protein · Abstract · healthy adults · PRI · alle Altersgruppen',
+ senior:'ESPEN 2022 · Clinical nutrition and hydration in geriatrics · S. 959–960 · Einführung und Empfehlung 2 (R2)',
  energy:'FAQ Energiezufuhr · Fragen 6 und 7 · Ruheenergieverbrauch und körperliche Aktivität',
  carb:'EFSA Journal 2010, 1462 · Abstract · Reference Intake range for carbohydrates',
  fat:'EFSA Journal 2010, 1461 · Abstract · total fat, adults',

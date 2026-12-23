@@ -2,9 +2,11 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Offline-Prototyp 0.7.2 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Testversion 0.8.0 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
 [Projektstand und offene Entscheidungen](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
+
+[Testseite auf GitHub Pages](https://bummsgeordy.github.io/Naehrstoffatlas/) · [Lehrbeispiel Protein](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-protein) · [Lehrbeispiel Ballaststoffe](https://bummsgeordy.github.io/Naehrstoffatlas/#beispiel-ballaststoffe)
 
 ## Lokal starten
 
@@ -50,9 +52,9 @@ Die Module materia/rechner.js und materia/rechner.css enthalten Darstellung, Ein
 
 materia/bls.js enthält die öffentliche Lebensmittelbasis, materia/auswahl.js die 34 Kurzbezeichnungen und materia/lebensmittel.js den Suchindex sowie eine Projektion für die Analyse. Identität über Datenversion und BLS-Code sichern. Lokale Zahlen-IDs können sich bei einer Neuauflage ändern. Trenne produktspezifische Daten und Foodie-Preise von generischen BLS-Angaben. materia/regeln.js enthält den vorläufigen Regelsatz. references.js und evidenz.js enthalten die Beschriftung, Zuordnung und Einordnung der Belege. Vor Freigabe müssen Originalstelle, Geltungsbereich, Aktualität und Evidenz jeder Regel unabhängig geprüft werden.
 
-## Materia 0.7.1-local
+## Materia 0.7.2-local
 
-Das Verzeichnis materia ist die lokale Bibliothek. Das Manifest enthält die genauen Dateiprüfsummen. Teste die Bibliothek mit `node materia/test.cjs`. Der Befehl für den Atlas führt diese Tests ebenfalls aus. Die acht Kompatibilitätsfälle vergleichen zwei Eingabezuordnungen lokal. Eine laufende Foodie-Installation ist nicht Bestandteil dieses Tests.
+Das Verzeichnis materia ist die lokale Bibliothek. Das Manifest enthält die genauen Dateiprüfsummen. Teste die Bibliothek mit `node materia/test.cjs`. Der Befehl für den Atlas führt diese Tests ebenfalls aus. Die acht Kompatibilitätsfälle vergleichen zwei Eingabezuordnungen lokal. Die neue Funktion `materiaLessonRules` ergänzt die geriatrische Empfehlung der ESPEN nur im getrennten Lehrbeispiel. In der persönlichen Auswertung bleibt `materiaRules` maßgeblich. Eine laufende Foodie-Installation ist nicht Bestandteil dieses Tests.
 
 Für Lebensmittel bietet [Materia](materia/README.md) die Abfrage `BLSIndex(BLS, quick).component(code, field)`. Sie trennt den Originalwert, die Menge für die Berechnung und den Messstatus. Wenn Natrium im BLS keine Zahl hat, bleibt der daraus berechnete Salzbeitrag offen. Das betrifft 43 von 7.140 Einträgen. Der Atlas zeigt bei teilweise bekannten Mengen „Teilsumme“ und bei vollständig fehlenden Mengen „offen“. Die originale BLS-Zeile bleibt im Lebensmitteldialog einsehbar.
 
@@ -60,7 +62,13 @@ Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet 
 
 ## Projektgrenzen
 
-Materia ist im Ordner `materia/` enthalten. Ein eigenständiges Paket und eine Integration in Foodie folgen erst nach getrennter Prüfung. Die beiden Anwendungen übertragen keine Eingabedaten untereinander. Dieses Repository richtet keine Website, DNS-Einträge oder zeitgesteuerten Prüfungen ein.
+Materia ist im Ordner `materia/` enthalten. Ein eigenständiges Paket und eine Integration in Foodie folgen erst nach getrennter Prüfung. Die beiden Anwendungen übertragen keine Eingabedaten untereinander. Die Testseite verwendet die GitHub-Pages-Adresse. Es gibt keine eigene Domain und keine zeitgesteuerten Prüfungen.
+
+## Testversion auf GitHub Pages
+
+Die [Veröffentlichung](.github/workflows/pages.yml) wird von Hand unter **Actions → Testversion auf GitHub Pages → Run workflow → main** gestartet. Die Quelle unter **Settings → Pages** ist GitHub Actions. Der Build prüft Materia, die Fachregeln, die Zuordnung zur Quellenmatrix und den Stand des generierten Quellenregisters. Nur die erzeugte `index.html` geht an Pages. Die SHA-256-Prüfsumme steht im Buildprotokoll. Ein Push allein veröffentlicht keine neue Version.
+
+Die Seite ist öffentlich. `noindex` bittet Suchmaschinen, diese Testfassung nicht zu listen. Bitte ausschließlich mit Beispieldaten testen. [GitHub protokolliert beim Seitenaufruf die IP-Adresse](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Alle Eingaben und Berechnungen bleiben im Tab. Die eingebetteten BLS-Daten machen den ersten Abruf rund 10 MB groß. Bei einem Fehler kann ein zuvor geprüfter Stand auf `main` wiederhergestellt und der Vorgang erneut manuell gestartet werden.
 
 ## Daten und Nutzungsbedingungen
 

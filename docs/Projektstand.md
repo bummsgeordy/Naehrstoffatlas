@@ -1,8 +1,14 @@
 # Projektstand am 23. Dezember 2026
 
-**Arbeitsprobe 0.7.2 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Öffentliche Testversion 0.8.0 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
 [Quellenmatrix mit 52 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Testversion 0.8.0
+
+- **Protein** · Das Lehrbeispiel ist redaktionell abgestimmt. Es unterscheidet den DGE/ÖGE-Schätzwert, den altersübergreifenden EFSA-PRI und die individuell anzupassende ESPEN-Empfehlung. Das persönliche Profil erhält keine zusätzliche Zielmarke.
+- **Ballaststoffe** · Nächster Prüfpunkt ist der Vergleich von 32 g bei wechselnder Energiezufuhr. DNSG/EASD nennt 35 g pro Tag und in Klammern 4 g je 1.000 kJ. In der Grafik bleibt der Tageswert fest. Die ADA-Marke beruht auf der aufgenommenen Energie. Die Gegenüberstellung ist ein Vorschlag zur fachlichen Prüfung.
+- **Testbetrieb** · Direkte Einstiege über `#beispiel-protein` und `#beispiel-ballaststoffe` verwenden ausschließlich feste Beispieldaten. Der [Pages-Workflow](../.github/workflows/pages.yml) baut aus `main` und veröffentlicht nur die HTML-Datei. Der Stand ist zur Erprobung vorgesehen. Die fachliche, rechtliche und vollständige barrierefreie Prüfung stehen aus.
 
 ## Technische Korrekturen in 0.7.2
 
@@ -27,5 +33,5 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Die fünf Beispiele einzeln fachlich prüfen. Den Anfang macht Protein mit dem Alterswechsel von 64 auf 65 Jahre. Die EFSA schließt ältere Erwachsene ausdrücklich ein. Die Formulierung „eigene Annahme“ im Evidenztext ist zu klären. Anschließend die übrigen Referenzen für gesunde Erwachsene prüfen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
-- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.7.1-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einer öffentlichen Website bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und eine eigenständige Veröffentlichungsentscheidung offen. Kein laufender Quellencheck.
+- Nach den Ballaststoffen folgen Kochsalz, Vitamin D und Eisen. Anschließend die übrigen Referenzen für gesunde Erwachsene prüfen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.7.2-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

@@ -9,7 +9,7 @@ function materiaRules(i,cal,p){
  const put=(a,t,x,k=key(i),note='')=>list.push({a,t,x,k,note})
  if(p.diabetes){
   if(i===7){
-   put('G','min',35,'easd','DNSG 2023, Abschnitt Kohlenhydrate. Im Diagramm steht die Tagesangabe. Die Quelle nennt zusätzlich 4 g je 1.000 kJ. Diese Dichte ergibt je nach Energiezufuhr eine andere Tagesmenge.')
+   put('G','min',35,'easd','DNSG 2023, Abschnitt Kohlenhydrate. Im Diagramm steht die Tagesangabe. In Klammern stehen 4 g je 1.000 kJ. Diese Dichte ergibt je nach Energiezufuhr eine andere Tagesmenge.')
    if(cal>0)put('A','min',cal*14/1000,'ada',`Die ADA nennt mindestens 14 g je 1.000 kcal. Mit ${fmt(cal,0)} kcal aus dieser Ernährung ergeben sich ${fmt(cal*.014)} g. Vergleich mit der aufgenommenen Energie, nicht mit dem geschätzten Verbrauch.`)
    return list
   }
@@ -39,4 +39,14 @@ function materiaRules(i,cal,p){
  case 40:put('D','est',1500,'sodium','Schätzwert für Natrium. Das Ziel zur Salzbegrenzung beantwortet eine andere Frage.');break
  }
  return list
+}
+
+// Nur für unabhängige Lehrfälle. Keine zusätzliche Marke im persönlichen Profil.
+function materiaLessonRules(i,cal,person){
+ const rs=materiaRules(i,cal,person)
+ if(i===4&&person.age>=65&&rs.some(o=>o.k==='protein')){
+  const perKg=1 // ESPEN 2022, Geriatrie, R2. Menge individuell anpassen.
+  rs.push({a:'S',k:'senior',t:'min',perKg,x:person.kg*perKg})
+ }
+ return rs
 }

@@ -1,6 +1,6 @@
 # Quellenmatrix für die fünf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.7.2 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.0 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -10,7 +10,7 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 - Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M1** gilt für alle Zeilen. Der Versionsschlüssel kombiniert ID, M1 und die jeweils genannte Quellenausgabe. Vorgänger der Matrix gibt es keine. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
-- Der Prototyp verwendet Materia `0.7.1-local`, Regeln `2026-12-23-prototyp` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Der Prototyp verwendet Materia `0.7.2-local`, Regeln `2026-12-23-prototyp-r2` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
@@ -31,6 +31,8 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 Die **56 g** berechnet der Atlas aus Faktor und Gewicht. Für die weibliche Referenzgruppe 25 bis unter 51 nennt die absolute DGE-Spalte **48 g** auf Basis eines Referenzgewichts. Die Differenz ist durch die unterschiedlichen Gewichte erklärbar. Ein Geburtstag ändert die Gruppenzuordnung. Ein individueller Bedarfssprung lässt sich daraus nicht ableiten.
 
+**Lehrbeispiel ab 0.8.0.** Bei 60 g Zufuhr und 70 kg Gewicht wechselt mit 65 die DGE/ÖGE-Marke von 56 auf 70 g. Die EFSA behält 58,1 g für gesunde Erwachsene aller Altersgruppen bei. Im unabhängigen Beispiel erscheint ab 65 zusätzlich die ESPEN-Empfehlung P13. Bei gleichem Betrag trennt die Legende den Schätzwert von der individuell anzupassenden geriatrischen Mindestmenge. Das Beispiel lässt keine Mangeldiagnose zu. Die Aufnahme als dritte Perspektive wurde am 23.12.2026 vereinbart. Es liegt keine allgemeine klinische Freigabe vor.
+
 ### Klinische Abgrenzung
 
 Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt. [DNSG/EASD 2023, Abschnitt Protein, Punkte 1–3](https://doi.org/10.1007/s00125-023-05894-8) stuft die Evidenz jeweils als gering ein. Die Prozentangaben beziehen sich auf die Energiezufuhr. Die Nierenfunktionsgrenzen beziehen sich auf die eGFR in ml/min/1,73 m². Der Atlas erhebt keine Laborwerte.
@@ -43,7 +45,7 @@ Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt
 | P10 | DNSG 3, diabetische Nephropathie, 45 < eGFR < 60 im Text | 10–15 Energie-% | Keine automatische Anwendung · T-KLIN |
 | P11 | [KDIGO 2024](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=42), 3.3.1.1, Erwachsene mit CKD G3–G5 | 0,8 g/kg, Vorschlag 2C, Nierenfunktion berücksichtigen | `ckd` nur als Kontext. Stadium und Dialyse klären · T-KLIN |
 | P12 | KDIGO, Praxispunkt 3.3.1.5, Ältere mit Gebrechlichkeit oder Sarkopenie | Höhere Protein- und Energieziele erwägen, kein gemeinsamer Zahlenwert oder eigener Grad | Individuelle Planung · T-KLIN |
-| P13 | [ESPEN 2022, Geriatrie](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3), R2, ältere Menschen | ≥ 1 g/kg, Grad B, starker Konsens (100 %), individuell an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit anpassen | `senior` im Konfliktdialog · T-KLIN |
+| P13 | [ESPEN 2022, Geriatrie](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3), S. 959–960, R2, ältere Menschen, üblicherweise ab 65 Jahren | ≥ 1 g/kg, Grad B, starker Konsens (100 %), individuell an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit anpassen | `senior` im Konfliktdialog und im separaten Lehrfall ab 65. Keine persönliche Zielmarke · T-KLIN, T-PROT |
 
 **Einordnung.** Die Leitlinien lassen Spielraum. Die Kombination rechtfertigt einen Hinweis auf einen möglichen Konflikt. Ob tatsächlich verschiedene Ziele unvereinbar sind, hängt von der klinischen Situation ab. Beide CSV-Spuren und die Simulation bleiben ohne Zielwert. Der direkte Artikelaufruf prüft dasselbe Profil. Bei einem Konflikt bleiben die Leitlinien und der getrennte Lehrfall erreichbar (B1).
 

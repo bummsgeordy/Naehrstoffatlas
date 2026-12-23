@@ -15,25 +15,55 @@ function explore(i){
  showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`<select id="exampleInput" data-id="${i}">${ironLabels.slice(1).map((l,k)=>`<option value="${k+1}">${l}</option>`).join('')}</select>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
  refreshLesson(i,v)
 }
-function refreshLesson(i,x){
+function lessonData(i,x){
  const person={...defaults(),iron:1}
  if(i===4)person.age=x
  if(i===36)person.iron=x
  if(i===7)person.diabetes=true
  const val=({4:60,7:32,28:4.5+x,31:x,36:13})[i]
  const mx=({4:90,7:50,28:10,31:110,36:20})[i]
- const rs=tagged(i,i===7?x:2000,person)
- const note=({
- 4:x>=65?'Bei 70 kg ergeben sich aus dem DGE-Schätzwert 70 g. Die EFSA bleibt bei 58,1 g. Die zwei Gruppenwerte spannen keinen Zielbereich auf.':'Aus der DGE-Empfehlung ergeben sich bei 70 kg rechnerisch 56 g. Die EFSA liegt bei 58,1 g. Bewege das Alter über die Grenze von 65 Jahren.',
- 7:`Die ADA nennt 14 g je 1.000 kcal. Bei ${fmt(x)} kcal sind das ${fmt(.014*x,2)} g. ${x===2500?'Beide Marken decken sich.':'Die Tagesangabe der EASD bleibt bei 35 g.'} Die EASD nennt ergänzend 4 g je 1.000 kJ.`,
+ const rs=tagged(i,i===7?x:2000,person,materiaLessonRules)
+ let note
+ if(i===4){
+  const [dge,efsa,senior]=rs
+  note=senior?
+   `Die Zufuhr bleibt bei ${fmt(val)} g. Ab 65 Jahren berücksichtigt die DGE/ÖGE zusätzlich den Erhalt der körperlichen Funktion. Die EFSA behält ihren Referenzwert von ${fmt(efsa.x)} g bei.</p><p><strong>Eine Linie, zwei Aussagen.</strong> ${fmt(dge.x)} g sind bei der DGE/ÖGE ein Schätzwert. Die ESPEN empfiehlt älteren Menschen mindestens ${fmt(senior.x)} g bei diesem Gewicht. Erkrankungen, Ernährungszustand, Aktivität und Verträglichkeit beeinflussen die passende Menge.`:
+   `Die beispielhafte Zufuhr von ${fmt(val)} g liegt über beiden Referenzwerten. Stelle das Alter auf 65 Jahre. Dann wechselt bei der DGE/ÖGE die Art des Referenzwerts und die geriatrische Perspektive der ESPEN kommt hinzu.`
+  note+='</p><p>Der tatsächliche Proteinbedarf steigt nicht plötzlich am Geburtstag. Eine Zufuhr unter dem Schätzwert allein belegt keinen Proteinmangel.'
+ }else if(i===7){
+  const [easd,ada]=rs
+  const difference=ada.x===easd.x?'Beide Tagesmengen stimmen bei dieser Energiezufuhr überein. Die 32 g liegen unter der gemeinsamen Marke.':
+    val>=ada.x?'Die 32 g erreichen die ADA-Marke und liegen unter der Tagesangabe der EASD.':'Die 32 g liegen unter beiden Marken.'
+  note=`Die EASD nennt mindestens ${fmt(easd.x)} g pro Tag. Die ADA bezieht ihre Empfehlung auf die Energie aus der Nahrung. Bei ${fmt(x,0)} kcal ergeben 14 g je 1.000 kcal eine Mindestmenge von ${fmt(ada.x,2)} g.</p><p>${difference}</p><p class="small">Die EASD nennt in Klammern auch 4 g je 1.000 kJ. Diese Dichte ergibt je nach Energiezufuhr eine andere Menge. Die Grafik verwendet die Tagesangabe.`
+ }else note=({
  28:val<5?'Die Salzmenge liegt unter beiden Vergleichswerten.':val<=6?'Die WHO empfiehlt weniger als 5 g. Die deutsche Orientierung von bis zu 6 g ist noch eingehalten.':'Die Salzmenge überschreitet beide Orientierungen.',
  31:'Die DGE setzt fehlende Eigenbildung voraus. Die EFSA bewertet die langfristige Gesamtzufuhr einschließlich Präparaten. Die Fläche dazwischen ist kein Idealbereich. Aus diesem Beispiel lässt sich kein Vitamin-D-Status ablesen.',
  36:`Die Zufuhr bleibt gleich. Für die ausgewählte Gruppe zeigt die DGE ${rs[0].x} mg. Wie viel Eisen der Körper tatsächlich aufnimmt, ist damit nicht bestimmt.`
  })[i]
- const same=rs.length===2&&rs[0].x===rs[1].x
+ return {val,mx,rs,note}
+}
+// Gleiche Beträge teilen sich eine Position. Die Typen bleiben in der Liste getrennt.
+function lessonMarks(rs,mx){
+ const groups=new Map()
+ for(const o of rs){
+  if(!groups.has(o.x))groups.set(o.x,[])
+  groups.get(o.x).push(o)
+ }
+ return [...groups].map(([value,items],j)=>{
+  const symbols=items.map(o=>`<span style="color:${agencies[o.a][2]}">${agencies[o.a][1]}</span>`).join('')
+  const types=[...new Set(items.map(o=>o.t))].join(' ')
+  return `<i class="rmark ${types} ${j?'second':''}" style="color:${agencies[items[0].a][2]};left:${pct(100*value/mx)}"><b>${symbols}</b></i>`
+ }).join('')
+}
+function lessonChart(i,{val,mx,rs,note}){
+ const rows=rs.map(o=>`<div class="refdemo"><span>${badge(o.a)} · ${o.k==='senior'?'Geriatrische Empfehlung':o.t==='min'?'Mindestmenge':kind[o.t]}</span><b>${fmtRef(o,i)}</b>${smallBasis(i,o)}</div>`).join('')
+ return `<div class="spread small"><span>Beispielzufuhr</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${lessonMarks(rs,mx)}</div>${rows}<p class="top">${note}</p>`
+}
+function refreshLesson(i,x){
+ const data=lessonData(i,x),{rs}=data
  $('exampleOutput').textContent=i===36?'':fmt(x)+' '+lessons[i][7]
- $('exampleChart').innerHTML=`<div class="spread small"><span>Beispielzufuhr</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${rs.map((o,j)=>`<i class="rmark ${o.t} ${j?'second':''}" style="color:${agencies[o.a][2]};left:${pct(100*o.x/mx)}"><b>${agencies[o.a][1]}</b></i>`).join('')}</div>${rs.map(o=>`<div class="spread refdemo"><span>${badge(o.a)} · ${kind[o.t]}</span><b>${fmtRef(o,i)}${smallBasis(i,o)}</b></div>`).join('')}<p class="top">${note}</p>`
- const remember=Array.from($('exampleRead').querySelectorAll('details')).map(d=>d.open)
- $('exampleRead').innerHTML=`<h3 class="top">Wie gut ist das belegt?</h3>${rs.map((o,j)=>`<details class="fold" ${remember[j]?'open':''}><summary>${badge(o.a)} · ${fmtRef(o,i)}</summary>${smallBasis(i,o)}${sourceLink(i,o)}${evidence(o,i)}</details>`).join('')}${i===4?`<p>${cite('foodPro')}</p>`:''}`
+ $('exampleChart').innerHTML=lessonChart(i,data)
+ const remember=new Set(Array.from($('exampleRead').querySelectorAll('details[open]'),d=>d.dataset.ref))
+ $('exampleRead').innerHTML=`<h3 class="top">Wie gut ist das belegt?</h3>${rs.map(o=>`<details class="fold" data-ref="${o.k}" ${remember.has(o.k)?'open':''}><summary>${badge(o.a)} · ${fmtRef(o,i)}</summary>${smallBasis(i,o)}${sourceLink(i,o)}${evidence(o,i)}</details>`).join('')}${i===4?`<p>${cite('foodPro')}</p>`:''}`
 }
 

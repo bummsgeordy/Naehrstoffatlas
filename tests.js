@@ -57,7 +57,7 @@ for(let i of priority){
  const test=refs(i,2000)
  for(let o of test)ok(evidence(o,i).includes('Unsere Einordnung'),'Vierteilige Evidenz')
 }
-console.log('Atlas 0.7 · Quellen, Konflikt, CSV und Vergleichsspuren geprüft.')
+console.log('Atlas 0.8 · Quellen, Konflikt, CSV und Vergleichsspuren geprüft.')
 
 
 p=defaults();diet=1;sim=null;example=true;expert=false;allSources=false
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.7.2 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.8.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

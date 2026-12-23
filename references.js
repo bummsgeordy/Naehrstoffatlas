@@ -3,7 +3,7 @@ const dgeBase='https://www.dge.de/wissenschaft/referenzwerte/'
 Object.assign(src,{
  fiber:['Ballaststoffe · DGE','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/'],
  efFiber:['EFSA · Dietary fibre, 2010','https://doi.org/10.2903/j.efsa.2010.1462'],
- senior:['ESPEN · Geriatrie 2022, R2','https://espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3'],
+ senior:['ESPEN · Geriatrie 2022, R2','https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3'],
  salt:['Speisesalz · DGE','https://www.dge.de/gesunde-ernaehrung/faq/speisesalz'],
  fe:['Eisen · DGE/ÖGE',dgeBase+'eisen/'],iod:['Jod · DGE/ÖGE',dgeBase+'jod/'],vitc:['Vitamin C · DGE/ÖGE',dgeBase+'vitamin-c/'],zinc:['Zink · DGE/ÖGE',dgeBase+'zink/'],sodium:['Natrium · DGE/ÖGE',dgeBase+'natrium/'],
  method:['Was sagt ein Referenzwert aus? · DGE','https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/'],
@@ -14,6 +14,7 @@ Object.assign(src,{
  ada:['ADA · Standards of Care 2026, 5.20 und 5.24','https://doi.org/10.2337/dc26-S005']
 })
 const agencies={
+ S:['ESPEN','■','#21664f','Europäische Gesellschaft für klinische Ernährung und Stoffwechsel','Geriatrische Leitlinie mit individueller Anpassung.','senior'],
  D:['DGE/ÖGE','●','#234d72','Referenzwerte für Deutschland und Österreich','Für gesunde Bevölkerungsgruppen. Eine empfohlene Zufuhr berücksichtigt die Streuung des Bedarfs. Ein Schätzwert beruht auf einer weniger genauen Bedarfsableitung. Richtwerte geben Orientierung. Für Speisesalz und Energie gelten eigene Veröffentlichungen der DGE.','method'],
  E:['EFSA','◆','#93456f','Europäische Behörde für Lebensmittelsicherheit','Die EFSA beurteilt Nährstoffbedarf und Sicherheit getrennt. Der PRI orientiert sich am Bedarf fast aller Gesunden einer Gruppe. Ein UL bewertet Risiken dauerhaft hoher Zufuhr und ist kein Ziel.','efsa'],
  W:['WHO','▲','#98620f','Weltgesundheitsorganisation','Das bevölkerungsbezogene Ziel für Natrium dient der Blutdruck- und Herz-Kreislauf-Prävention. Unter 2 g Natrium entsprechen weniger als 5 g Salz. Die WHO gibt eine starke Empfehlung für Erwachsene.','whosalt'],

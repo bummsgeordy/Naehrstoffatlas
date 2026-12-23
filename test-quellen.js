@@ -64,6 +64,33 @@
    assert.equal(sum().t[3],s.t[3])
  })
  check('T-PROT', () => {
+   assert.equal(lessonRoutes['beispiel-protein'],4)
+   for(const i of priority){
+     const [, , ,min,max,step,v]=lessons[i]
+     for(const x of [min,max,v,v+step]){
+       const data=lessonData(i,x)
+       assert.doesNotMatch(lessonChart(i,data),/NaN|undefined/)
+       for(const o of data.rs)assert.ok(src[o.k]&&locator(i,o)&&evidence(o,i).includes('Unsere Einordnung'))
+     }
+   }
+   for(const age of [40,64,65,85]){
+     const data=lessonData(4,age),rs=data.rs
+     assert.equal(data.val,60)
+     assert.equal(rs.length,age<65?2:3)
+     assert.equal(rs[0].x,age<65?56:70)
+     close(rs[1].x,58.1)
+     assert.match(evidence(rs[1],4),/ältere Erwachsene ausdrücklich/)
+     assert.doesNotMatch(evidence(rs[1],4),/eigene Annahme/)
+     assert.equal(lessonMarks(rs,data.mx).match(/class="rmark /g).length,2)
+     if(age>=65){
+       const o=rs[2]
+       assert.deepEqual([o.a,o.k,o.t,o.x],['S','senior','min',70])
+       assert.match(sourceLink(4,o),/Empfehlung 2 \(R2\)/)
+       assert.match(smallBasis(4,o),/mindestens 1 g\/kg Körpergewicht × 70 kg/)
+       assert.match(evidence(o,4),/Empfehlungsgrad B.*100 %/)
+       assert.match(lessonChart(4,data),/DGE\/ÖGE · Schätzwert.*ESPEN · Geriatrische Empfehlung.*≥ 70 g/)
+     }
+   }
    for(const sex of [0,1]) for(const age of [19,24,25,40,50,51,64,65,70,95]) {
      p={...defaults(),sex,age}
      const [d,e]=refs(4)
@@ -96,6 +123,10 @@
    p={...defaults(),kidney:true,diabetes:true}
    for(const i of [4,7,28,40]) assert.deepEqual(refs(i),[])
    p={...defaults(),age:78,kidney:true,sarc:true}
+   const savedProfile={...p}
+   assert.equal(lessonData(4,65).rs[2].k,'senior')
+   assert.deepEqual(p,savedProfile)
+   assert.deepEqual(refs(4),[])
    sim={from:0,to:foodId('F110100'),g:150}
    for (expert of [false,true]) for(allSources of [false,true]) {
      assert.equal(compareSet(4,currentTotals(),sum()).now.length,0)
@@ -116,7 +147,13 @@
  check('T-FASER', () => {
    assert.deepEqual(rulesFor(7,2000),[['fiber','min',30],['efFiber','ai',25]])
    p.diabetes=true
-   for (const [kcal,x] of [[1200,16.8],[2000,28],[2500,35],[3000,42]]) {
+   assert.equal(lessonRoutes['beispiel-ballaststoffe'],7)
+   for (const [kcal,x] of [[1200,16.8],[2000,28],[2500,35],[3000,42],[3200,44.8]]) {
+     const lesson=lessonData(7,kcal)
+     assert.equal(lesson.val,32)
+     assert.deepEqual(lesson.rs.map(o=>o.x),[35,x])
+     assert.equal(lessonMarks(lesson.rs,lesson.mx).match(/class="rmark /g).length,kcal===2500?1:2)
+     assert.equal(lesson.note.includes('stimmen bei dieser Energiezufuhr überein'),kcal===2500)
      assert.deepEqual(rulesFor(7,kcal),[['easd','min',35],['ada','min',x]])
    }
    assert.deepEqual(rulesFor(7,0),[['easd','min',35]])

@@ -1,4 +1,11 @@
-# Prüfbuch · 0.7.2 · 23. Dezember 2026
+# Prüfbuch · 0.8.0 · 23. Dezember 2026
+
+## Erste Testversion für GitHub Pages
+
+- **Fachlicher Umfang** · Abgleich der Altersgruppen für Protein anhand der [DGE-Tabelle](https://www.dge.de/wissenschaft/referenzwerte/protein/), der [EFSA-Originalpublikation](https://doi.org/10.2903/j.efsa.2012.2557) und von [ESPEN 2022, R2](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3). Siehe P03–P05 und P13 der [Quellenmatrix](Quellenmatrix.md). Die Freigabe medizinischer Regeln bleibt offen.
+- **Tests** · `materiaLessonRules` bleibt von persönlichen Referenzen getrennt. Geprüft sind auch kombinierte Ausschlüsse, 66 und 70 kg, der Wechsel 64/65, identische Markenpositionen bei unterschiedlichen Referenztypen, die fünf Lehrfälle und die Unabhängigkeit vom eingegebenen Profil. Für Ballaststoffe sind im Lehrbeispiel bei 2.000, 2.500 und 3.000 kcal die ADA-Werte 28, 35 und 42 g. Der europäische Tageswert bleibt bei 35 g.
+- **Lokale Browserprüfung** · Tastatur, Schließen per Escape, direkte Einstiege und Wechsel zwischen Protein und Ballaststoffen. Beim Öffnen der ESPEN-Quelle waren Fundstelle, Grad B und Konsens sichtbar. Im zweiten Beispiel führten zehn Schritte zu je 50 kcal zur gemeinsamen Marke. Geprüft wurden Fenster mit 320, 375 und 1.280 CSS-Pixeln sowie eine Testkopie mit doppelter Grundschrift. Kein Ersatz für Tests auf physischen Geräten oder mit einem Screenreader.
+- **Veröffentlichung** · Die Testfassung ist als solche gekennzeichnet und zur Prüfung mit fiktiven Angaben vorgesehen. Kein Zugriff auf die laufende Anwendung Foodie, keine Datenübergabe und kein DNS-Eingriff.
 
 ## Technische Nachprüfung für Atlas 0.7.2 und Materia 0.7.1-local
 

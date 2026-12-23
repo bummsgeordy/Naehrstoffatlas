@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const assert=require('node:assert/strict')
 const files=['rechner.js','regeln.js','bls.js','auswahl.js','lebensmittel.js']
 const script=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')
-const {Materia:M, rules,db,BLS,BLSIndex}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
+const {Materia:M, rules,lesson,db,BLS,BLSIndex}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,lesson:materiaLessonRules,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
 const manifest=require('./manifest.json')
 assert.equal(M.version,manifest.version)
 assert.equal(BLS.version,manifest.dataVersion)
@@ -34,6 +34,22 @@ assert.equal(rules(7,2000,{...base,diabetes:true})[1].x,28)
 assert.equal(rules(7,2500,{...base,diabetes:true})[1].x,35)
 assert.equal(rules(31,2000,base)[1].t,'ul')
 assert.equal(rules(4,2000,{...base,kidney:true,sarc:true}).length,0)
+for(const age of [40,64,65,85]){
+ const example={...base,age,kg:66}
+ assert.equal(rules(4,2000,example).length,2)
+ const rs=lesson(4,2000,example)
+ assert.equal(rs.length,age<65?2:3)
+ if(age>=65){
+  const senior=rs.find(r=>r.k==='senior')
+  assert.equal(senior.t,'min')
+  assert.equal(senior.x,66)
+  assert.equal(senior.perKg,1)
+  assert.equal(rs[0].t,'est')
+ }
+ for(const flag of ['kidney','sarc','stage','absorb','diabetes'])assert.equal(lesson(4,2000,{...example,[flag]:true}).length,0)
+}
+assert.equal(lesson(4,2000,{...base,age:75,kg:150}).length,0)
+assert.equal(lesson(4,2000,{...base,age:96}).length,0)
 assert.equal(rules(36,2000,base).length,0)
 for(const iron of [1,2,3,4])assert.equal(rules(36,2000,{...base,iron})[0].x,[0,16,14,11,16][iron])
 assert(M.form(base,'z-').includes('id="z-kg"'))
