@@ -1,14 +1,16 @@
 # Quellenmatrix für die elf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.10.0 · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.11.0 · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
 [Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Jod](Jod.md) · [Zink](Zink.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
+[Modell für Protein ab BMI 30](Protein-bei-Adipositas.md) · [Evidenztabelle](https://naehrstoffatlas.engert.me/#evidenz)
+
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M12** ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M13** ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md), der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md), des [Jodvergleichs](Jod.md) und des [Zinkvergleichs](Zink.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marker. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
@@ -27,7 +29,7 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 | P03 | P-D, 51 bis unter 65, a/b | Empfohlene Zufuhr 0,8 g/kg | Auch mit 64 Jahren 56 g · T-PROT |
 | P04 | P-D, ab 65, a/b/d | Schätzwert 1,0 g/kg | Mit 65 Jahren 70 g, anderer Referenztyp · T-PROT |
 | P05 | P-E, gesunde Erwachsene aller Altersgruppen | PRI 0,83 g/kg | `efsa` ergibt 58,1 g bei 70 kg · T-PROT |
-| P06 | Modellgrenze außerhalb des Normalgewichts | DGE a verlangt bei Übergewicht ein Normalgewicht als Basis | Atlas nutzt das aktuelle Gewicht nur bei 18,5 ≤ BMI < 25. Sonst bleibt der Vergleich offen · T-PROT |
+| P06 | Modellgrenze außerhalb des Normalgewichts | DGE a verlangt bei Übergewicht ein Normalgewicht als Basis | Atlas nutzt das aktuelle Gewicht nur bei 18,5 ≤ BMI < 25. Bei BMI unter 18,5 oder 25 bis unter 30 bleibt der Vergleich offen. Ab 30 gesondertes Atlas-Modell P19 und P20 · T-PROT, T-MODELL |
 
 Die **56 g** berechnet der Atlas aus Faktor und Gewicht. Für die weibliche Referenzgruppe 25 bis unter 51 nennt die absolute DGE-Spalte **48 g** auf Basis eines Referenzgewichts. Die Differenz ist durch die unterschiedlichen Gewichte erklärbar. Ein Geburtstag ändert die Gruppenzuordnung. Ein individueller Bedarfssprung lässt sich daraus nicht ableiten.
 
@@ -318,3 +320,12 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | P17 | [EASO/ESPEN 2026](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf) | Gewichtsabnahme mit Adipositasmedikation, mindestens 60 g täglich und 1,0–1,5 g/kg angepasstes Gewicht. Nur Kontext. T-SPORT |
 | P18 | [US-Leitlinie 2025–2030, S. 3–6](https://cdn.realfood.gov/DGA_508.pdf) | Protein 1,2–1,6 g/kg für die Planung. Natrium, gesättigte Fettsäuren und zugesetzter Zucker mit eigener Bezugsgröße. T-SPORT |
 | L12 | [Fragen und Antworten](../wissen.js) · [Navigation](../navigation.js) | Alterswechsel, Marker, integrierte Aminosäuren, manuelle Lebensmittelbeiträge und App-Einstieg. T-BEDIENUNG |
+
+## Atlas-Modell, Evidenz und Orientierung
+
+| ID | Fundstelle | Zuordnung und Prüfung |
+|---|---|---|
+| P19 | [WHO, Erwachsene](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight) · [Omni, Formel und Anwendungsgrenzen](https://www.omnicalculator.com/health/adjusted-weight) · [Robinson 1983](https://pubmed.ncbi.nlm.nih.gov/6869387/) | Atlas-Modell ab BMI 30. Bezugsgewicht nach Robinson plus 40 % des Mehrgewichts. Berechnungsbeispiel, keine klinisch validierte Proteindosis. T-MODELL |
+| P20 | P-D, P-E, P17 · [DGE FAQ 7](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) · [Krenitsky 2005](https://aspenjournals.onlinelibrary.wiley.com/doi/10.1177/0115426505020004468) · [Einordnung](Protein-bei-Adipositas.md) | Bestehende Faktoren auf das korrigierte Gewicht übertragen. Alterswechsel, Ausschlüsse, Export und Vorschau. Krenitsky betrifft die Energie in der Klinik. T-MODELL |
+| W06 | [Evidenztabelle](../evidenz-tabelle.js) · [Wissen](Wissen.md) | Alle 225 Zuordnungen einzeln mit Status, Begründung und Originalbelegen aus W01. T-EVIDENZ |
+| L13 | [Kontakt](../frage.js) · [Themenverzeichnis](../wegweiser.js) · [Analyse](../vorlage.html) | Nur eingegebener Fragetext im E-Mail-Entwurf. Getrennte Ziele für Analyse, Vergleich und Wissen. Position der Legende. T-KONTAKT |

@@ -1146,6 +1146,97 @@
     assert.doesNotMatch(html.replace(/<[^>]+>/g,''),/\bUL\b|\b\w*[Mm]arken?\b/)
    }
  })
+ check('T-MODELL',()=>{
+   // Vergleichswerte unabhängig von Materia. Kein Umschalten durch gerundeten BMI.
+   p={...p,kg:119.99,cm:200}
+   assert.equal(proteinWeight(p),null)
+   assert.deepEqual(refs(4),[])
+   p.kg=120
+   assert.equal(refs(4).length,2)
+   p={...p,kg:86.7,cm:170}
+   assert.ok(proteinWeight(p))
+   p={...p,kg:100,cm:175}
+   const calories=energy()
+   for(const [sex,base] of [[0,64.1259842519685],[1,68.90551181102362]]){
+    p.sex=sex
+    const weight=base+.4*(100-base)
+    close(proteinWeight(p).base,base)
+    close(proteinWeight(p).adjusted,weight)
+    for(const age of [19,40,64,65,95]){
+     p.age=age
+     const [d,e]=refs(4)
+     close(d.x,weight*(age<65?.8:1))
+     close(e.x,weight*.83)
+     assert.equal(d.t,'adjusted');assert.equal(e.t,'adjusted')
+     assert.equal(preference(4),null)
+     assert.deepEqual(comparisonExtras(4,[d,e]),[])
+     assert.match(originText(4,d),/Robinson/)
+     assert.ok(rowFor(4)[2].includes(src.omniWeight[1]))
+     assert.match(rowFor(4)[2],/Modell · DGE\/ÖGE ≈ .*Modell · EFSA ≈ /)
+     assert.doesNotMatch(analysis(),/bleibt sie offen|Meine Einordnung/)
+    }
+   }
+   p={...defaults(),kg:100}
+   assert.equal(energy(),calories)
+   assert.match(trainingResult(),/78,5 kg.*63 g.*65 g/s)
+   assert.match(compare(40),/63 g/);assert.match(compare(65),/78 g/)
+   assert.match(pages.protein(),/Robinson.*Krenitsky/s)
+   assert.match(sources(),/href="#protein-bezugsgewicht"/)
+   const target=refs(4)[0].x
+   p.training=1;p.netWeek=1400
+   close(refs(4)[0].x,target)
+   assert.ok(energy()>calories)
+   sim={from:38147,to:38147,g:80}
+   assert.match(nutrient(4,currentTotals(),sum()),/rmark adjusted/)
+   close(refs(4,currentTotals().t[3])[0].x,target)
+   sim=null;manual=true;manualDraft={4:'120'}
+   assert.doesNotMatch(nutrient(4,sum(),sum()),/class="bar reach|Meine Einordnung/)
+   close(refs(4)[0].x,target)
+   for(const excluded of [{stage:1},{stage:2},{absorb:true},{kidney:true},{sarc:true},{diabetes:true},{kidney:true,sarc:true},{skipModel:true},{age:18},{cm:null}]){
+    p={...defaults(),kg:100,...excluded}
+    assert.deepEqual(refs(4),[])
+    assert.equal(compare(40),'')
+    assert.doesNotMatch(modelExplanation(p)+trainingResult()+refstr(4),/Dein Rechenweg|Modell · (DGE|EFSA)/)
+   }
+ })
+ check('T-EVIDENZ',()=>{
+   assert.deepEqual(knowledgeCount(-1),[108,82,35])
+   assert.equal(new Set(evidenceRows.map(r=>r.id+':'+r.j)).size,225)
+   for(const row of evidenceRows){
+    assert.ok(evidenceReason(row).includes(row.answer.text))
+    assert.ok(!evidenceReason(row).includes('undefined'))
+    assert.ok(row.answer.refs.length&&row.answer.refs.every(n=>knowledgeSources[n]?.url))
+    if(row.state===2)assert.ok(evidenceScope[row.id][row.j])
+   }
+   for(const j of [-1,0,1,2,3,4]){
+    assert.equal(evidenceFor(j).length,j===-1?225:45)
+    for(const s of [-1,0,1,2]){
+     const url=evidenceHash(j,s),list=evidenceList({j,s})
+     assert.deepEqual(evidencePath(url),{j,s})
+     assert.ok(evidenceSummary(j).includes('#'+url))
+     assert.equal((list.match(/<tr data-topic/g)||[]).length,evidenceFor(j,s).length)
+     assert.doesNotMatch(list,/undefined|NaN/)
+    }
+   }
+   assert.equal(evidencePath('evidenz-9-offen'),null)
+   assert.match(evidenceList({j:1,s:1}),/kein Thema/)
+ })
+ check('T-KONTAKT',()=>{
+   const q='Wofür steht µg? & mehr #1\nBcc: Test'
+   const mail=questionMail(q),url=new URL(mail.url)
+   assert.equal(url.protocol,'mailto:');assert.equal(url.pathname,'likelihood@engert.me')
+   assert.deepEqual([...url.searchParams.keys()],['subject','body'])
+   assert.equal(url.searchParams.get('body'),q.replace('\n','\r\n'))
+   assert.ok(!mail.long&&questionMail(q.repeat(50)).long)
+   assert.equal(questionMail('  '),null)
+   assert.match(faq(),/Deine Frage fehlt\?.*readerQuestion.*E-Mail vorbereiten/s)
+   const map=topicMap()
+   for(const [path,ids] of [['analyse',mainIds],['vergleich',Object.keys(materiaIndex.rows)],['wissen',Object.keys(knowledgeTopics)]]){
+    for(const id of ids)assert.equal(map.split('href="#'+path+'-'+id+'"').length,2)
+   }
+   assert.match(map,/Zufuhr – Deine Analyse für Kochsalz.*Vergleich – Internationale Referenzwerte für Kochsalz.*Wissen – Fragen und Antworten für Kochsalz/s)
+   assert.match(charts(),/sourceTools.*sectionLinks.*<b>Legende<\/b>.*Marker erklären.*id="group0".*id="nut3"/s)
+ })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())
    const same=()=>{

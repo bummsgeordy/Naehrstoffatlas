@@ -24,6 +24,7 @@ const findings={
  fe:['DGE/ÖGE · Eisen, Tabelle und Fußnoten d und e','Die Ableitung berücksichtigt typische Eisenverluste, zum Beispiel über die Menstruation, und Annahmen zur Aufnahme aus der Nahrung.','Die Referenztabelle nennt keinen separaten Evidenzgrad. Individuelle Verluste und Bioverfügbarkeit können erheblich variieren.','Empfohlene Zufuhr je Referenzgruppe. Die Tabelle weist keinen gesonderten Empfehlungsgrad aus.','Gleiche Mengen im Essen bedeuten nicht die gleiche aufgenommene Menge. Ein Protokoll lässt keine Aussage über die Eisenspeicher zu.']
 }
 function evidence(o,i){
+ if(o.t==='adjusted')return ''
  let f=findings[o.k]
  if(!f)return `<p class="small">Für diese Aussage ist die vertiefte Einordnung noch offen.</p>${o.basis?"":cite(o.k)}`
  const parts=f.slice(1)
@@ -80,11 +81,11 @@ function sourceBlock(i,o,reason,shown){
 }
 function openEvidence(i,selected){
  const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])
- const notice=why(i)||scope(i)
- const extra=i===31&&selected==='efUL'&&rs.some(o=>o.t==='ul')?'<h3>Abstand zur Obergrenze für D₂/D₃</h3>'+limitDistance(i,rs.find(o=>o.t==='ul').x,s)+vitDLink():i===37?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}${cite('iodEF')}${cite('iodFAQ')}</div>`:i===54?`<div class="detailLinks">${seleniumLink()}${cite('seEF')}${cite('seNIH')}</div>`:i===39?`<div class="detailLinks">${zincLink()}${cite('znFAQ')}</div>`:i===9?'<p>'+cite('b2Pri')+' · '+jump('beispiel-b2','Wochenplan ausprobieren')+'</p>':i===29?`<div class="detailLinks">${cite('folPri')}${jump('beispiel-folat','Folat und Folsäure vergleichen')}${jump(...folPregnancyRoute)}</div>`:i===31?vitDLink():i===36&&!unavailable()?ironReading():i===4&&authorApplies()?proteinVoice():''
+ const notice=i===4&&proteinWeight(p)?'Atlas-Modell · korrigiertes Gewicht für Protein':why(i)||scope(i)
+ const extra=i===4&&proteinWeight(p)?modelExplanation(p):i===31&&selected==='efUL'&&rs.some(o=>o.t==='ul')?'<h3>Abstand zur Obergrenze für D₂/D₃</h3>'+limitDistance(i,rs.find(o=>o.t==='ul').x,s)+vitDLink():i===37?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}${cite('iodEF')}${cite('iodFAQ')}</div>`:i===54?`<div class="detailLinks">${seleniumLink()}${cite('seEF')}${cite('seNIH')}</div>`:i===39?`<div class="detailLinks">${zincLink()}${cite('znFAQ')}</div>`:i===9?'<p>'+cite('b2Pri')+' · '+jump('beispiel-b2','Wochenplan ausprobieren')+'</p>':i===29?`<div class="detailLinks">${cite('folPri')}${jump('beispiel-folat','Folat und Folsäure vergleichen')}${jump(...folPregnancyRoute)}</div>`:i===31?vitDLink():i===36&&!unavailable()?ironReading():i===4&&authorApplies()?proteinVoice():''
  const blocks=rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.k],selection.now.some(r=>r.k===o.k)))
  const content=clash()&&i===4?clinical():blocks.length?blocks.join(''):`<p>Es ist kein passender Zahlenwert ausgewählt.</p>${i===36?evidence({k:'fe'},i):p.diabetes&&i===4?cite('easd'):''}`
- showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}${selected?content+extra:extra+content}`)
+ showDialog(`<span class="overline">Quellen und Einordnung</span><h2>${name(i)}</h2>${notice?`<p>${notice}</p>`:''}${sim?'<p class="small">Angezeigt wird die Simulation.</p>':''}${selected&&rs[0]?.t!=='adjusted'?content+extra:extra+content}`)
 }
 function explain(a){
  const all=currentRefs(),keys=[...new Set(all.map(o=>o.a))]

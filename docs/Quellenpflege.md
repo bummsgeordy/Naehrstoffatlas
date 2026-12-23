@@ -1,6 +1,11 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 355 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 360 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Korrigiertes Gewicht und Evidenztabelle
+
+- [P19 und P20](Protein-bei-Adipositas.md) trennen Herkunft der Faktoren, Gewichtsformel und klinische Anwendbarkeit. Änderungen an DGE/ÖGE, EFSA und den Voraussetzungen mit T-MODELL und T-SPORT gegenprüfen. Die Literatur zur Kalorienberechnung begründet keine Proteinregel.
+- W06 gewinnt die Verteilung aus den Antworten in `wissensdaten.js`. Bei Änderungen der Einordnung Begründung und Originalbeleg prüfen. Danach T-EVIDENZ und [Wissen](Wissen.md) aktualisieren. Ein unveröffentlichter Originalgrad bleibt von der eigenen Einstufung getrennt.
 
 ## Selen und Protein
 

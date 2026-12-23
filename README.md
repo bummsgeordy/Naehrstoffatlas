@@ -2,7 +2,11 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.10.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md) und [Zink-Grundlagen](docs/Zink.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.11.0 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md) und [Zink-Grundlagen](docs/Zink.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+
+**Neu in 0.11.0** · [225 Evidenzfragen mit Begründungen](https://naehrstoffatlas.engert.me/#evidenz) · [Deine Frage fehlt?](https://naehrstoffatlas.engert.me/#frage-stellen) · [Zufuhr, Vergleich oder Wissen](https://naehrstoffatlas.engert.me/#themen) · [Protein ab BMI 30](docs/Protein-bei-Adipositas.md) · [Nächste Schritte](docs/Projektplan.md#roadmap-ab-0110)
+
+In der [mobilen Analyse](https://naehrstoffatlas.engert.me/#analyse) steht die Legende unmittelbar vor der ersten Gruppe. Die gestrichelten Proteinmarker ab BMI 30 zeigen eine Modellrechnung des Atlas. Die altersabhängigen Faktoren stammen aus Materia. Die redaktionelle Übernahme der neuen Inhalte aus 0.10.0 ist im [Prüfbuch](docs/Pruefstand.md) dokumentiert.
 
 [Abgleich mit dem veröffentlichten Foodie](docs/Materia-Abgleich.md) · [Folat und Vitamin B2](docs/Folat-und-B2.md) · [Jod und Jodsalz](docs/Jod.md) · [Zink und Phytat](docs/Zink.md) · [Prüfbuch](docs/Pruefstand.md).
 

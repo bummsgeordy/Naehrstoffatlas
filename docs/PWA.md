@@ -1,6 +1,6 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.10.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.11.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Auf dem iPhone
 
@@ -9,6 +9,8 @@ Atlas 0.10.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert
 3. Im Flugmodus die App schließen und neu starten. Lebensmittelsuche, Analyse und Selen öffnen. Den Flugmodus anschließend wieder beenden.
 
 Die App hält Eingaben im Arbeitsspeicher. Eine CSV muss vor einem Neustart bewusst exportiert werden. Externe Quellen, Foodie und Aktualisierungen erfordern Netz. Ein installiertes Symbol allein garantiert keine offline verfügbaren Dateien. Die App fragt im eigenständigen Modus beständigen Speicher an. Die Entscheidung liegt beim Browser, siehe [WebKit zum Speicherverhalten](https://webkit.org/blog/14403/updates-to-storage-policy/).
+
+Bei der [Frage an die Redaktion](https://naehrstoffatlas.engert.me/#frage-stellen) kann der Text auch offline geschrieben und kopiert werden. Die Zustellung setzt ein Mailprogramm und eine Verbindung voraus. Ein Aktualisieren der App verwirft den Entwurf im Atlas.
 
 ## Paket und Versionswechsel
 

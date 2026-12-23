@@ -1,6 +1,8 @@
 # Protein, Sport und unterschiedliche Bezugsgewichte
 
-23. Dezember 2026 · Atlas 0.10.0 · [Proteinseite](https://naehrstoffatlas.engert.me/#protein) · [Rechner](https://naehrstoffatlas.engert.me/#erfassen) · Fachliche Durchsicht offen
+23. Dezember 2026 · Atlas 0.11.0 · [Proteinseite](https://naehrstoffatlas.engert.me/#protein) · [Rechner](https://naehrstoffatlas.engert.me/#erfassen) · Inhalte aus 0.10.0 übernommen
+
+Das [Atlas-Modell ab BMI 30](Protein-bei-Adipositas.md) benutzt ein korrigiertes Gewicht. Die Sportspanne und der persönliche Marker gelten dort nicht.
 
 ## Alltag und Sport
 
@@ -21,7 +23,7 @@ Beispiel mit 40 Jahren, weiblicher Referenzgruppe, 70 kg, 175 cm und PAL 1,4. Im
 
 - **[Nach bariatrischer Operation](https://naehrstoffatlas.engert.me/#protein-operation)** · Die [Übersicht von 2026](https://link.springer.com/article/10.1186/s12986-026-01115-2) nennt für Schlauchmagen und Roux-en-Y-Bypass mindestens 60 g und 1,2–1,5 g/kg Idealgewicht pro Tag. Die [ERAS-Empfehlungen](https://link.springer.com/article/10.1007/s00268-021-06394-9) nennen auch die breitere Spanne 1,0–1,5 g/kg Idealgewicht oder 60–80 g. Operationsart, Kostaufbau, Verträglichkeit und Ernährungszustand erfordern individuelle Nachsorge.
 - **[Gewichtsabnahme unter Inkretinen](https://naehrstoffatlas.engert.me/#protein-inkretine)** · [EASO/ESPEN 2026](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf) verwenden bei Adipositasmedikation 1,0–1,5 g/kg angepasstes Gewicht täglich, mindestens 60 g. Bezugsgröße ist das Gewicht bei BMI 25 zuzüglich eines Viertels der Differenz zum tatsächlichen Gewicht. Trainingsanpassung und Begleiterkrankungen beachten.
-- Beide Angaben sind klinische Orientierung aus Übersichts- bzw. Konsensmaterial. Die genaue individuelle Menge oder eine Überlegenheit eines einzelnen Zielwerts ist daraus nicht ableitbar. Kein pauschales Therapieziel aus dem Istgewicht, keine Addition mehrerer Bereiche. Die App fragt weder Medikation noch Operation oder Laborwerte ab.
+- Beide Angaben sind klinische Orientierung aus Übersichts- bzw. Konsensmaterial. Die genaue individuelle Menge oder eine Überlegenheit eines einzelnen Zielwerts ist daraus nicht ableitbar. Kein pauschales Therapieziel aus dem Istgewicht, keine Addition mehrerer Bereiche. Der Atlas bietet Ausschlüsse für bariatrische OP und, ab BMI 30, für Adipositasmedikation oder überwiegend muskelbedingtes Mehrgewicht. Einzelne Präparate, Dosierungen und Laborwerte werden dafür nicht erhoben.
 
 ## Nordamerikanische Quellen
 

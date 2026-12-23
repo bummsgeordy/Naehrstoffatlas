@@ -12,6 +12,9 @@ for(const x of [defaults(),{...defaults(),training:1},{...defaults(),iron:1,phyt
 for(const id of [...Object.keys(vitDSources),'ddgUpdate','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','diaas','who','bls','blsdoc','study']){
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:Object.hasOwn(vitDSources,id)?['Vitamin D · Besondere Risiken']:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
+for(const [id,[titel,url]] of Object.entries(modelSources)){
+ register.set(id,{id,titel,url,zeilen:['Protein · korrigiertes Gewicht']})
+}
 for(const [id,[titel,url]] of Object.entries(lessonSources)){
  const bereich=['folStart','folPreg','folBfr'].includes(id)?'Folsäure · Kinderwunsch und Schwangerschaft':id.startsWith('fol')?'Folat · Lehrbeispiel':'Vitamin B2 · Lehrbeispiel'
  register.set(id,{id,titel,url,zeilen:[bereich]})

@@ -1,0 +1,97 @@
+// Jede Zählung und jede Begründung bezieht sich auf dieselbe Antwort im Wissensbereich.
+const answerStates=['bewertet','offen','entfallen']
+const stateTitles=['Bewertet','Offen','Entfällt']
+const stateIndex=a=>a.grade==='Offen'?1:a.grade==='Entfällt'?2:0
+const evidenceRows=Object.entries(knowledgeTopics).flatMap(([id,topic])=>
+ topic.answers.map((answer,j)=>({id,title:topic.title,j,answer,state:stateIndex(answer)})))
+const evidenceFor=(j=-1,s=-1)=>evidenceRows.filter(r=>(j===-1||j===r.j)&&(s===-1||s===r.state))
+const knowledgeCount=j=>answerStates.map((_,s)=>evidenceFor(j,s).length)
+const evidenceHash=(j,s)=>'evidenz-'+(j<0?'alle':j+1)+'-'+(answerStates[s]||'alle')
+function evidencePath(hash){
+ const found=/^evidenz-(alle|[1-5])-(alle|bewertet|offen|entfallen)$/.exec(hash)
+ return found?{j:found[1]==='alle'?-1:Number(found[1])-1,s:answerStates.indexOf(found[2])}:null
+}
+const evidenceMissing=[
+ 'Eine verlässliche Mangelschwelle lässt sich so nicht bestimmen.',
+ 'Die passende Zufuhr ist unklar.',
+ 'Für die Vorbeugung fehlt ein gesichertes Mengenziel.',
+ 'Eine Zusatzmenge für bessere Funktion ist nicht gesichert.',
+ 'Eine allgemeine sichere Obergrenze ist nicht ableitbar.'
+]
+// Bei „Entfällt“ fehlt der sachliche Bezug der Frage. Ein offener Grenzwert allein reicht dafür nicht.
+const evidenceScope={
+ energy:{0:'Entscheidend ist die persönliche Energiebilanz.',4:'Energie wird am Verbrauch gemessen.'},
+ proteinPct:{0:'Ein Prozentanteil ist keine absolute Zufuhr.',1:'Der Anteil dient der Mahlzeitenplanung.',2:'Der Anteil hängt von der Gesamtenergie ab.',3:'Eine Verteilungsregel misst keine Funktion.',4:'Ein Planungsbereich ist keine Sicherheitsgrenze.'},
+ carb:{0:'Die Summe der Kohlenhydrate ist kein Mangelkriterium.',1:'Planungsanteile und Glukosebedarf sind verschiedene Größen.'},
+ starch:{0:'Stärke hat kein eigenes Mangelsyndrom.',1:'Für diese Untergruppe gilt kein eigener Tagesbedarf.'},
+ sugar:{0:'Freie Zucker sind nicht essenziell.',1:'Für freie Zucker gilt ein Begrenzungsziel.'},
+ fiber:{0:'Die Wirkung betrifft die Darmfunktion.',1:'Die Richtwerte beziehen sich auf Funktion und Vorbeugung.'},
+ fiberTypes:{0:'Es gibt kein eigenes Mangelsyndrom je Faserart.',1:'Die Richtwerte beziehen sich auf die Gesamtheit der Fasern.'},
+ fat:{1:'Der Gesamtanteil ist eine Planungsgröße.',4:'Die Empfehlung zur Gewichtsentwicklung beantwortet eine Präventionsfrage.'},
+ sat:{0:'Gesättigte Fettsäuren sind nicht essenziell.',1:'Hier geht es um Begrenzung, nicht um Bedarfsdeckung.'},
+ trans:{0:'Eine Zufuhr ist nicht erforderlich.',1:'Ziel ist eine möglichst geringe Aufnahme.'},
+ epa:{0:'Für EPA und DHA zusammen gibt es kein eigenes Mangelkriterium.'},
+ water:{0:'Die Bilanz aus Zufuhr und Verlusten entscheidet.'},
+ salt:{0:'Der Bedarf betrifft die einzelnen Elektrolyte.',1:'Der Bedarf wird für Natrium und Chlorid beschrieben.',3:'Der mögliche Nutzen des Jodzusatzes gehört zur Jodfrage.',4:'Das Risiko wird bereits unter Natrium betrachtet.'},
+ b3:{3:'Medikamentendosen gehören nicht zur Ernährungsplanung.'},
+ chromium:{0:'Die Notwendigkeit der Zufuhr selbst ist ungeklärt.',1:'Ein eigenständiger Bedarf ist umstritten.'},
+ fluoride:{0:'Die betrachtete Erkrankung ist kein spezifischer Mangel.',1:'Der Richtwert betrifft die Vorbeugung.',3:'Die Wirkung wird bereits bei der Kariesvorbeugung eingeordnet.'}
+}
+// Die Einstufung gilt der Aussage in der jeweiligen Quelle, auch ohne exakten Schwellenwert.
+const evidenceBasis=[
+ 'Daten zu Mangelerscheinungen liegen vor.',
+ 'Die Quellen nennen eine Orientierung für die Versorgung.',
+ 'Die Quellen untersuchen das Erkrankungsrisiko.',
+ 'Es gibt Befunde zur Wirkung.',
+ 'Die Quellen bewerten mögliche Schäden.'
+]
+function evidenceReason({id,j,answer,state},shared=false){
+ if(shared)return answer.text
+ const context=state===2?evidenceScope[id][j]:state===1?evidenceMissing[j]:evidenceBasis[j]
+ return (context?`<b>${context}</b> `:'')+answer.text
+}
+function evidenceSummary(j,selected){
+ const counts=knowledgeCount(j),n=counts.reduce((a,b)=>a+b,0)
+ const title=knowledgeQuestions[j]||'Alle Fragen'
+ const active=s=>selected?.j===j&&selected.s===s?' aria-current="true"':''
+ const label=s=>title+' · '+counts[s]+' '+answerStates[s]
+ return `<div class="evLine ${j<0?'evAll':''}">
+ <a class="evTitle" href="#${evidenceHash(j,-1)}"${active(-1)}>${title}<span>${n} →</span></a>
+ <div class="evBar">${counts.map((count,s)=>count?`<a class="ev${s}" href="#${evidenceHash(j,s)}" tabindex="-1" aria-label="Balken · ${label(s)}" title="${label(s)}" style="width:${count*100/n}%"></a>`:'').join('')}</div>
+ <div class="evKeys">${counts.map((count,s)=>`<a class="evKey ev${s}" href="#${evidenceHash(j,s)}" aria-label="${label(s)}"${active(s)}><strong>${count}</strong> ${answerStates[s]}</a>`).join('')}</div></div>`
+}
+function evidenceList({j,s}){
+ const rows=evidenceFor(j,s),title=knowledgeQuestions[j]||'Alle Fragen'
+ const shared=j>=0&&s>=0&&s<2&&rows.length>0
+ const intro=shared?(s===0?evidenceBasis[j]:evidenceMissing[j]):''
+ const options=[-1,0,1,2].map(n=>`<a href="#${evidenceHash(j,n)}" ${n===s?'aria-current="true"':''}>${stateTitles[n]||'Alle'} (${evidenceFor(j,n).length})</a>`).join('')
+ return `<section class="evResult" id="evidenceResult">
+ <a href="#evidenz" class="small">↑ Zur Übersicht der fünf Fragen</a>
+ <h3>${title}</h3>
+ <div class="evFilter" role="group" aria-label="Einordnung auswählen">${options}</div>
+ ${intro?`<p><b>${intro}</b></p>`:''}
+ ${rows.some(r=>r.state===0)?'<p class="small">Die Stufe zeigt, wie sicher die jeweilige Aussage ist. Auch ein fehlender Nutzen kann gut belegt sein. ★ kennzeichnet eine Bewertung aus der Originalquelle.</p>':''}
+ ${rows.length?`<label class="evSearch">Thema suchen<input id="evidenceSearch" type="search" placeholder="z. B. Vitamin D" autocomplete="off"></label>`:''}
+ <p class="small" role="status" id="evidenceFound">${rows.length?rows.length+' Einträge':'Für diese Frage ist kein Thema so eingeordnet.'}</p>
+ ${rows.length?`<table class="evTable" aria-label="${title} · ${stateTitles[s]||'Alle Einordnungen'}"><thead><tr><th scope="col">Thema und Frage</th><th scope="col">Einordnung</th><th scope="col">Warum?</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr data-topic="${r.id}"><th scope="row">${knowledgeLink(r.id,r.title)}<small>${knowledgeQuestions[r.j]}</small></th>
+ <td><span class="evState ev${r.state}">${stateTitles[r.state]}</span>${r.state?'':`<small>${r.answer.grade}${r.answer.marked?' ★':''}</small>`}</td>
+ <td>${evidenceReason(r,shared)}${knowledgeReading(r.answer.refs,'Belege')}</td></tr>`).join('')}
+ </tbody></table>`:''}<p>${jump('evidenz','↑ Zur Übersicht der fünf Fragen')}</p></section>`
+}
+function knowledgeIndex(selected=null){
+ return `<h2><a href="#${evidenceHash(-1,-1)}">Wie viele Fragen lassen sich beantworten?</a></h2>
+ <p>Für jedes der ${Object.keys(knowledgeTopics).length} Themen betrachten wir fünf Fragen. Wähle eine Frage, einen Balkenabschnitt oder eine Zahl, um die zugehörigen Themen und Gründe zu sehen.</p>
+ <div class="evSummary">${[-1,...knowledgeQuestions.keys()].map(j=>evidenceSummary(j,selected)).join('')}</div>
+ <p class="small"><b>Bewertet</b> umfasst alle vier Evidenzstufen, auch sehr unsichere Ergebnisse. Ein gut belegter fehlender Nutzen zählt ebenfalls. <b>Offen</b> bedeutet, dass die Daten für die Frage nicht ausreichen. <b>Entfällt</b> bedeutet, dass die Frage so nicht zum Thema passt.</p>
+ ${knowledgeGuide()}<p class="small">${knowledgeScope}</p>${selected?evidenceList(selected):''}`
+}
+function filterEvidence(value){
+ const query=value.trim().toLocaleLowerCase('de')
+ let count=0
+ for(const tr of document.querySelectorAll('.evTable tbody tr')){
+  tr.hidden=!knowledgeTopics[tr.dataset.topic].title.toLocaleLowerCase('de').includes(query)
+  if(!tr.hidden)count++
+ }
+ $('evidenceFound').textContent=count===0?'Kein passendes Thema.':count===1?'1 Eintrag':count+' Einträge'
+}

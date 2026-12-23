@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**23. Dezember 2026 · [Atlas 0.10.0](https://naehrstoffatlas.engert.me/) · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**23. Dezember 2026 · [Atlas 0.11.0](https://naehrstoffatlas.engert.me/) · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -15,9 +15,9 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 
 Die drei Zahlen 38, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen sich weder addieren noch als einheitliche Abdeckungsquote lesen.
 
-**P0 · Parallel in Foodie abgeschlossen** · [Beide Formulare und 97 gemeinsame Lebensmittel](Materia-Abgleich.md) wurden mit derselben Materia-Fassung geprüft. Foodie 97beca4 verwendet die Tageswerte intern weiter. Ein neuer Import ist für diesen Stand unnötig. Die fachliche Freigabe bleibt eigenständig.
+**Materia-Abgleich** · [Beide Formulare und 97 gemeinsame Lebensmittel](Materia-Abgleich.md) wurden mit derselben Materia-Fassung geprüft. Foodie 7b85604 verwendet die Tageswerte intern weiter. Ein neuer Import ist für diesen Stand unnötig. Die fachliche Freigabe bleibt eigenständig.
 
-Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtbar. Die [Sitemap](https://naehrstoffatlas.engert.me/#sitemap) verknüpft die Verzeichnisse. Die 20 neuen Zeilen verwenden die vorhandenen BLS-Felder, soweit verfügbar. Die Einzelprüfung der zugrunde liegenden Empfehlungen und ihrer Übertragbarkeit bleibt eine eigene Aufgabe. Die manuelle Übertragung von Tageswerten ersetzt keinen Dateiimport.
+Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtbar. Die [Sitemap](https://naehrstoffatlas.engert.me/#themen) zeigt pro Thema getrennte Ziele für Zufuhr, Vergleich und Wissen. Die 20 neuen Zeilen verwenden die vorhandenen BLS-Felder, soweit verfügbar. Die Einzelprüfung der zugrunde liegenden Empfehlungen und ihrer Übertragbarkeit bleibt eine eigene Aufgabe. Die manuelle Übertragung von Tageswerten ersetzt keinen Dateiimport.
 
 ## 29 ursprüngliche Abnahmefälle
 
@@ -46,7 +46,7 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 12 | Portion an fünf statt drei Wochentagen | Offen | Neue Portionen gelten für alle sieben Tage. Zwei zusätzliche Wochenportionen müssen noch gezielt wählbar werden. |
 | 13 | Bedarfsdeckung und Muskelaufbau | Offen | Die Trainingsspanne ist umgesetzt. Hauptziel und Vergleichsziel lassen sich noch nicht umschalten. |
 | 14 | Ähnlicher Nutzen bei fehlendem Preis | Offen | Preis und Aufwand als optionale Sortierkriterien einbauen. Unbekannte Preise bleiben offen. |
-| 15 | Fehler an einer Quelle melden | Teilweise | Der Fußbereich öffnet eine E-Mail ohne Profildaten. Direkter Bezug zu Quelle und Fassung mit Vorschau fehlt. |
+| 15 | Fehler an einer Quelle melden | Teilweise | Fußbereich und FAQ ermöglichen E-Mail-Entwürfe ohne angefügtes Profil. Direkter Bezug zu Quelle und Fassung mit Vorschau fehlt. |
 | 16 | Mahlzeiten und Liste wechseln | Im Kern umgesetzt | Zuordnung und Summen bleiben erhalten. T-PLAN |
 | 17 | Salz oberhalb der Orientierung | Im Kern umgesetzt | [Salzbeispiel](https://naehrstoffatlas.engert.me/#beispiel-salz) zeigt die Richtung und unterscheidet offene Beiträge. T-SALZ |
 | 18 | Haferdrink gegen angereicherten Sojadrink tauschen | Im Kern umgesetzt | Bei 250 g ändern sich Energie, Protein und Calcium. Verwerfen erhält die Ausgangswerte, Übernehmen aktualisiert die Erfassung. T-PLAN und T-SIM |
@@ -59,36 +59,38 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 25 | Fiktive Mindestwerte 25 und 35, Zufuhr 30 | Offen | Das Diagramm kann zwei Marker zeigen. Die Beurteilung einer Differenz anhand der Unsicherheit der Zufuhr ist noch zu entwickeln. |
 | 26 | Identische Marker nach Umrechnung | Im Kern umgesetzt | Die berechneten 35 g bei 2.500 kcal teilen sich eine Position mit beiden Quellenzeichen. Herleitung pro Quelle. T-FASER |
 | 27 | Unvereinbare klinische Unter- und Obergrenze | Teilweise | Der konkrete Proteinfall ist abgesichert. Der allgemeine Test für mindestens 35 und höchstens 25 über alle Filter, Ansichten und Ausgaben steht aus. |
-| 28 | Kein Evidenzgrad im Original | Teilweise | Die Lehrfälle erklären einzelne Originalgrade. Der neue Bereich kennzeichnet redaktionelle Stufen. Fehlende Originalgrade, eigene Prüfung und Freigabe durchgängig getrennt je Aussage hinterlegen. |
+| 28 | Kein Evidenzgrad im Original | Teilweise | Die Evidenztabelle unterscheidet redaktionelle Stufen und mit ★ markierte Originalbewertungen. Fehlende Originalgrade, eigene Prüfung und Freigabe durchgängig getrennt je Aussage hinterlegen. |
 | 29 | Quellenwechsel und Simulation | Im Kern umgesetzt | Die Quellenauswahl ändert die Zufuhr nicht. Ausgangs- und Vergleichsspur verwenden dieselbe Auswahl. T-REF und T-PLAN |
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## In welcher Reihenfolge weiterarbeiten?
+## Roadmap ab 0.11.0
 
-**Abgeschlossen am 23.12.2026** · Jan Engert hat [Vitamin B12](Vitamin-B12.md), [Folat bei Erwachsenen](Folat-und-B2.md#folat-bei-erwachsenen), [Vitamin B2 im Stand 0.9.2](Folat-und-B2.md#vitamin-b2), den [Jodsalzvergleich aus 0.9.3](Jod.md) und den [Zinkvergleich aus 0.9.4](Zink.md) fachlich abgenommen. Der technische Abgleich mit Foodie ist für die [dokumentierten Stände](Materia-Abgleich.md) abgeschlossen.
+**Nächster fachlicher Schritt ist Calcium.** Der vorhandene [Getränkevergleich](https://naehrstoffatlas.engert.me/#calcium) eignet sich als Ausgangspunkt. Lässt sich die Zufuhr mit einem konkreten Getränketausch verbessern und was passiert, wenn die Anreicherung fehlt? Dabei kommen zwei Aufgaben zusammen, die für viele weitere Nährstoffe wichtig sind. Wir überprüfen die Quellen und machen unbekannte Produktwerte erkennbar.
 
-**Jetzt prüfen** · Das [Selenbeispiel](Selen.md), [IOM bei Zink](Zink.md), [Protein und Sport](Protein-und-Sport.md) sowie den [Abschnitt zu Jod](Jod.md#schwangerschaft-und-stillzeit) beurteilen. Die dritte B2-Perspektive und die Folsäureprävention separat prüfen.
+**Nächster technischer Schritt ist das lokale Wiederöffnen.** Wer eine Woche erfasst hat, verliert beim Neuladen den bearbeitbaren Stand. Die installierbare App hält die Webdateien offline bereit. Die heutige CSV enthält Ergebnisse. Für den Wiedereinstieg brauchen wir eine bewusst gespeicherte lokale Datei mit den zugrunde liegenden Eingaben und einem überprüfbaren Datenstand.
 
-| Priorität | Was zuerst zu tun ist | Woran wir die Fertigstellung erkennen |
+### Was hat sich bei den 29 Fällen geändert?
+
+Die Prüfung vom 23.12.2026 berücksichtigt die neuen Funktionen. Die Ergebnisse der Tabelle bleiben gleich. Die [Frage per E-Mail](https://naehrstoffatlas.engert.me/#frage-stellen) unterstützt Fall 15, bis zur gezielten Quellenkorrektur fehlen Quellenschlüssel und Fassung. Die [Evidenztabelle](https://naehrstoffatlas.engert.me/#evidenz) verbessert Fall 28, ein fehlender Originalgrad ist noch nicht bei jeder einzelnen Empfehlung ausdrücklich ausgewiesen. Das [Proteinmodell](Protein-bei-Adipositas.md) ergänzt die Fälle 1, 2 und 6. Einen Wechsel zwischen Bedarfsdeckung und Muskelaufbau nach Fall 13 bietet es noch nicht.
+
+Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10.0 ist dokumentiert. Die Freigabe zur Veröffentlichung ist vom fachlichen Nachweis der Einzelregeln getrennt. Das [Prüfbuch](Pruefstand.md) hält diese Grenzen fest.
+
+### Reihenfolge und Abnahme
+
+| Priorität | Arbeit und Bezug zu den Fällen | Woran wir die Fertigstellung erkennen |
 |---|---|---|
-| **P0 · Jod** | [Schwangerschaft, Stillzeit und Schilddrüse](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) prüfen. | Die Präparatmenge zählt zur Gesamtzufuhr. Bei Schilddrüsenerkrankungen ist ärztliche Abstimmung nötig. |
-| **P0 · Selen und Zink** | [Selen](https://naehrstoffatlas.engert.me/#beispiel-selen) und [IOM beim Phytatwechsel](https://naehrstoffatlas.engert.me/#beispiel-zink) prüfen. | Unbekannt bleibt offen. Der IOM-Wert für Zink ändert sich nur mit der Gruppe. |
-| **P0 · Protein** | [Rechner und klinische Texte](Protein-und-Sport.md) prüfen. | Kein doppelter Energiezuschlag, klare Bezugsgewichte und klinische Sperren. |
-| **P0 · Web-App** | [Installation auf einem iPhone](PWA.md), Neustart im Flugmodus, App-Wechsel und Update. | Die installierte App startet und rechnet ohne Netz. Kein erzwungenes Neuladen bei Eingaben. |
-| **P0 · IOM bei Vitamin B2** | [IOM zuschalten und Alter wechseln](https://naehrstoffatlas.engert.me/#beispiel-b2). | Der Wechsel auf 51 Jahre ändert allein die DGE/ÖGE-Marker. Gemeinsame Werte lassen sich beiden Quellen zuordnen. |
-| **P0 · Neue Präventionsinformation** | [Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch) redaktionell prüfen. | Die beiden Einnahmezeiten lassen sich ohne Verwechslung mit den Folatreferenzen erkennen. Keine individuelle Dosis im Profil, in der Vorschau oder in der CSV. |
-| **P1 · Materia beim nächsten Versionswechsel** | Gemeinsame Energieformel mit zwei Eingabeprüfungen. FOL und RIBF als erste zusätzliche Foodie-Felder aus dem Auszug ableiten. | Alle bisherigen Grenz- und Profilfälle sowie 194 Portionsvergleiche stimmen weiter. Freigabe, Datenherkunft und Rückweg für beide Projekte dokumentiert. |
-| **P1 · Produktangaben erweitern** | Weitere Produkte und Anreicherungen mit Herkunft und Bezugsmenge erfassen. B6 und Magnesium als Gegenprobe für Sicherheitsgrenzen nutzen. | Bei gleicher Gesamtmenge kann sich der relevante Anteil für eine Grenze unterscheiden. Unbekannte Mengen bleiben offen. Originalwerte sind wiederherstellbar. Fall 5. |
-| **P2 · Eigene Protokolle** | Lokales Wiederöffnen vor externen Importen. Anonymisierte Muster zunächst für Fddb, dann für MyFitnessPal und YAZIO bei belegtem Format. | Export und Wiederöffnen unter gleicher Version erhalten Herkunft, Status und Ergebnis. Keine Schätzung ohne Kennzeichnung. Leere Tage, Zurücksetzen, Tabwechsel, Netzwerk und Speicher geprüft. Fälle 8, 9 und 11. |
-| **P3 · Alltag und Ziele** | Wochentage, Haupt- und Vergleichsziel, fachliche oder persönliche Sortierung. Kosten und Aufwand ergänzen, sobald belastbare Daten vorliegen. | Von drei auf fünf Tage ergeben sich zwei zusätzliche Portionen. Ziele und Sortierung ändern die dokumentierte Zufuhr nicht. Fehlende Preise bleiben offen. Fälle 12, 13 und 14. |
-| **P4 · Zeit und Quellen** | Eigenen Verlauf, Leitlinienstand und BLS-Version getrennt zeigen. Fehler an der Quelle melden können. | Bei festgehaltenem Essen ist die Ursache einer Änderung erkennbar. Ein Meldetext enthält nur öffentliche Angaben. Fälle 7 und 15. |
-| **P4 · Klinische Kombinationen** | Unsicherheit bei verschiedenen Zielwerten und bei unvereinbaren Unter- und Obergrenzen in allen Ansichten berücksichtigen. | Für 30 bei Vorgaben von 25 und 35 beide Ergebnisse mit Unsicherheit zeigen. Bei unlösbarem Konflikt bleiben Zielzahl und Ausweichwert auch in Simulation und Export gesperrt. Fälle 25 und 27. |
+| **P0 · Medizinische Grenzen** | [Bezugsgewicht](Protein-bei-Adipositas.md) mit und ohne Ausschluss prüfen. Ergänzungen zu [Jod](Jod.md), [Folsäure und B2/IOM](Folat-und-B2.md) gesondert beurteilen. Fälle 6, 21, 27 und 28. | Für jede Regel sind Population, Stichtag, Quelle, Grad oder fehlender Originalgrad und verantwortliche Prüfung dokumentiert. Bei Konflikten bleibt die Warnung in beiden Ansichten, beim Quellenwechsel, in der Vorschau und im Export sichtbar. |
+| **P0 · Mobil und Datenschutz** | [App auf einem echten iPhone](PWA.md) über das Symbol starten, offline neu öffnen, wieder online aktualisieren. Den Kontaktweg in Mail mit einem fiktiven Text bis zur Vorschau prüfen. Fall 9. | Offline bleiben Suche und Analyse nutzbar. Es gibt keine Übertragung von Profil oder Mahlzeiten. Im Entwurf erscheinen nur Empfänger, Betreff und eingegebene Frage. Das Update warnt vor Verlust flüchtiger Eingaben. |
+| **P1 · Calcium und Magnesium** | Calcium in Lebensmitteln, Wasser und angereicherten Drinks. Danach Magnesium mit und ohne Präparat. Fälle 4, 5 und 18. | Bei gleicher Portionsgröße ändern sich nur belegte Beiträge. Unbekannte Werte bleiben offen. Die Obergrenze ist nur für die jeweils erfassten Formen und Quellen sichtbar. |
+| **P1 · Eigenes Protokoll** | Lokale Datei mit Version, Tagen, Mahlzeiten, Einheiten, BLS-Codes, eigenen Produktwerten und manuellen Lücken. Keine automatische Speicherung. Fälle 8, 9 und 16. | Nach Export, neuem Tab und Wiederöffnen stimmen Werte, Datenlücken und Quellen. Bei ungültiger oder neuerer Datei bleibt der aktuelle Stand erhalten. Erst danach Fddb, MyFitnessPal und YAZIO mit anonymisierten Formatmustern erproben. |
+| **P2 · Wochenplanung** | Modellanteile sichtbar trennen und Häufigkeiten pro Wochentag wählen. Fälle 11, 12 und 22. | Eine Änderung von drei auf fünf Tage ergibt genau zwei zusätzliche Portionen. Zurücknehmen stellt den früheren Stand vollständig her. |
+| **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Unterschiedliche Schwellen, unsichere Zufuhr und echte Konflikte getrennt erklären. Fälle 13, 25 und 27. | Ein Zielwechsel verändert die Zufuhr nicht. Bei 30 und zwei Mindestwerten von 25 und 35 werden die Aussagen getrennt. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
+| **P3 · Zeit, Quellen und Auswahl** | Eigener Verlauf, Lebensphasen und historische Leitlinien getrennt anzeigen. Meldung direkt an einer Quelle mit sichtbarer Vorschau. Reihenfolge nach Nutzen, Kosten oder Aufwand. Fälle 7, 14 und 15. | Bei identischem Essen bleibt die Ursache einer Änderung erkennbar. Öffentliche Quellendaten lassen sich ohne Profil teilen. Fehlender Preis gilt als unbekannt. |
 
-### Nach der Prüfung von Selen
+### Laufende Arbeit
 
-**Weitere Themen** · Für gesunde Erwachsene folgen gemäß [Prüfreihenfolge](Vergleich.md) Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser sowie die übrigen Vitamine, Spurenelemente und Fettsäuren. Die sechs geplanten Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung.
-
-**Zielgruppen** · Zuerst pflanzenbasierte Kost, Sport und Gewichtsreduktion vertiefen, danach Diabetes, Adipositas, Nierenkrankheit und Sarkopenie. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen brauchen eigene Module mit Einschluss, Ausschluss und Freigabe.
-
-**Fortlaufend** · Den DDG-Volltext 2026 mit der Fassung 2025 abgleichen, die 43 offenen Salzbeiträge im gesamten BLS klären und jede neue Regel fachlich prüfen. Mobile Bedienung und Offline-Nutzung mit jeder Version erneut prüfen. Die [Quellenpflege](Quellenpflege.md) ist geplant, ein monatlicher Lauf ist nicht aktiviert. Die [FAQ](https://naehrstoffatlas.engert.me/#fragen) bleiben auf Ernährung, Verständnis und Grenzen des Atlas ausgerichtet.
+- **Materia und Foodie** · Die gemeinsame Basis ist [erneut geprüft](Materia-Abgleich.md). Beim nächsten Versionswechsel FOL und RIBF im Foodie-Auszug prüfen. Die Gewichtsannahme bleibt vorerst im Atlas. Gemeinsame Faktoren werden in Materia gepflegt.
+- **Quellen** · Die 43 offenen Salzbeiträge, den DDG-Volltext 2026 gegenüber 2025 und den Stand der Originalgrade verfolgen. Keine feste Quote für „bewertete“ Fragen anstreben. Unter den 225 Fragen sind auch sachlich unpassende Fragestellungen. Änderungen benötigen einen belegten Grund.
+- **Weitere Beispiele** · Nach Calcium und Magnesium folgen Kalium, Phosphor, Natrium und Wasser, danach weitere Vitamine, Spurenelemente und Fettsäuren nach [Prüfreihenfolge](Vergleich.md).
+- **Zielgruppen** · Für gesunde Erwachsene zuerst die Grundlagen vervollständigen. Dann pflanzliche Ernährung, Sport und Gewichtsreduktion vertiefen. Klinische Konstellationen benötigen eigene Regeln. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen bleiben gesonderte Aufgaben.

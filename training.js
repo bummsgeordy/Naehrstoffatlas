@@ -39,7 +39,8 @@ function trainingResult(){
  const energy=v.open?'Alltag ohne Training':'Geschätzter Verbrauch'
  const calculation=`≈ ${fmt(v.rest,0)} kcal in Ruhe × PAL ${fmt(v.pal)}${v.bonus?' + ≈ '+fmt(v.bonus,0)+' kcal Training pro Tag':''}`
  const sport=p.training===1
- const protein=sport&&suitable()?`<p><b>Sport · ${trainingRange(p.kg).map(x=>fmt(x,0)).join('–')} g Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('sport')}</p>`:sport?'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>':''
+ const weight=proteinWeight(p)
+ const protein=weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:sport&&suitable()?`<p><b>Sport · ${trainingRange(p.kg).map(x=>fmt(x,0)).join('–')} g Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('sport')}</p>`:sport?'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>':''
  return `<div class="materia-output"><div>${energy}<b>≈ ${fmt(v.kcal??v.baseKcal,0)} kcal/Tag</b></div><div>BMI<b>≈ ${fmt(v.bmi,1)} kg/m²</b></div></div>
  <div class="materia-note">${calculation}. ${v.open?(p.netWeek==null?'Gesamtverbrauch offen.':'Bitte eine positive ganze Zahl angeben. Gesamtverbrauch offen.'):''}${protein}</div>`
 }

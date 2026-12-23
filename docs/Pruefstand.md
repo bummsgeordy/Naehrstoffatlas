@@ -1,4 +1,4 @@
-# Prüfbuch · 0.10.0 · 23. Dezember 2026
+# Prüfbuch · 0.11.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -6,7 +6,24 @@
 - Jan Engert hat am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. Die neue Präventionsinformation bleibt separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
 - Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive bleibt gesondert zu prüfen.
 - Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüsenerkrankungen bleibt zur Durchsicht.
-- Die [Zink-Grundlagen](Zink.md) aus 0.9.4 sind abgenommen. IOM bei Zink, [Selen](Selen.md) sowie [Protein und Sport](Protein-und-Sport.md) sind neue Inhalte ohne fachliche Gesamtfreigabe.
+- Die [Zink-Grundlagen](Zink.md) aus 0.9.4 sind abgenommen. Die Ergänzungen aus 0.10.0 zu IOM bei Zink, [Selen](Selen.md), [Protein und Sport](Protein-und-Sport.md) und den USA sind für die Veröffentlichung übernommen. Das ist keine fachliche Gesamtfreigabe.
+
+## Prüfung von 0.11.0
+
+Am 23.12.2026 mit fiktiven Eingaben. Die lokalen Prüfungen und die in `python3 build.py --test --quellen` enthaltenen Tests sind getrennt zu lesen.
+
+| Prüfung | Beobachtung |
+|---|---|
+| Build und Quellen | 146 IDs und 32 Testgruppen verknüpft. 360 Quellenschlüssel im öffentlichen Register. Service Worker einschließlich Versionswechsel, fehlgeschlagener Speicherung und Reparatur geprüft. |
+| [Protein ab BMI 30](Protein-bei-Adipositas.md) | T-MODELL prüft die beiden Gewichtsformeln, den ungerundeten Übergang bei 30, die Altersgrenze, Energiemodell, Export und Sperren. Die Zahlen von Omni beschreiben eine Rechenkonvention. Die Anwendung für Protein bleibt eine Modellannahme. |
+| Evidenztabelle und Sitemap | T-EVIDENZ vergleicht alle Fragen und Einordnungen mit ihren Belegen, inklusive leerer Gruppen. T-KONTAKT findet alle 38 Analyse-, 40 Vergleichs- und 45 Wissensziele genau einmal im Themenverzeichnis. |
+| Mail | Leerer Entwurf, Umlaute, Zeilenumbrüche, Sonderzeichen und Überlänge geprüft. Beim simulierten Aufruf enthält die Adresse ausschließlich Empfänger, festen Betreff und Fragetext. Eine Testnachricht wurde nicht verschickt. |
+| Mobil | Im Testfenster mit 402 × 700 CSS-Pixeln beginnt Energie bei 372 und Protein bei 530 Pixeln. Beide Zeilen einschließlich der Marker sind bis Pixel 694 vollständig sichtbar. Die Legende steht direkt über der Gruppe. |
+| Lesbarkeit | Bei 320 × 660 Pixeln auch mit 200 % Grundschrift ohne seitlichen Seitenüberlauf in Analyse, Frageformular, Themenverzeichnis, Evidenztabelle und Modelltext. Desktop 1.280 × 800 mit gemeinsamer Öffnung der Nährstoffzeilen. Die Lebensmittelbeiträge blieben geschlossen. |
+| Tastatur und Update | Wechsel der Ansicht und Aufruf des Quellenfensters per Eingabetaste. Escape bringt den Fokus zum Proteinmarker zurück. Lokales Update im Browser bis „Offline bereit“ geprüft. Ein physisches iPhone einschließlich Mail und Flugmodus steht noch aus. |
+| Ergänzende lokale Gegenproben | [Materia und Foodie](Materia-Abgleich.md) sowie 264 Bedienfolgen für Folat, B2, Jod, Zink und Selen. Profiländerung, medizinische Sperre, Statusfilter mit Suche und Verwerfen des Entwurfs zusätzlich im simulierten Dokument geprüft. |
+
+Die [Roadmap](Projektplan.md#roadmap-ab-0110) bewertet die ursprünglichen Prüfsituationen gesondert. Die Prüfung der Tabellenzuordnung ersetzt keine unabhängige Literaturprüfung aller 225 Aussagen.
 
 ## Selen, Protein und Web-App in 0.10.0
 

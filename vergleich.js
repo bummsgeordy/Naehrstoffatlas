@@ -1,6 +1,6 @@
 // Fachliche Einordnung und Darstellung. Die Berechnung bleibt in Materia.
 function authorApplies(){
- return p.age<65&&refs(4,0).some(o=>o.k==='protein')
+ return suitable()&&p.age<65&&refs(4,0).some(o=>o.k==='protein')
 }
 const proteinOpinion='Für mich sind die aus Stickstoffbilanzen abgeleiteten 0,8 g/kg täglich eher ein Mindestmaß. Ein Optimum ist damit nicht belegt. Gesunden, normalgewichtigen Erwachsenen von 19 bis 64 Jahren empfehle ich als Orientierung 1,2 g/kg täglich, den unteren Rand der US-Ernährungsleitlinie.'
 function proteinVoice(example=false){

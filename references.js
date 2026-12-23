@@ -58,7 +58,7 @@ const agencies={
 }
 const moreRows=new Set()
 const unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
-const kind={interval:'Schätzbereich',gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
+const kind={adjusted:'Atlas-Modell mit korrigiertem Gewicht',interval:'Schätzbereich',gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
 const refs=(i,cal=sum().t[3])=>tagged(i,cal,p)
 function scope(i){
@@ -72,6 +72,7 @@ function scope(i){
  }
  if(i===3&&trainingModel(p)?.open)return 'Gesamtverbrauch offen'
  if(i===4&&p.training===1&&normal())return 'Sport · über 5 Std./Woche'
+ if(i===4&&proteinWeight(p))return 'Korrigiert · ≈ '+fmt(proteinWeight(p).adjusted,1)+' kg'
  if(i===4&&!normal())return 'Bezugsgewicht offen'
  if(i===36&&!refs(36,0).length)return p.iron===4?'Nach Geburt · Zeitraum offen':p.iron===2?'Gruppe offen':'Angabe fehlt'
  if(i===39&&!p.phytate)return 'Phytat offen'
@@ -84,16 +85,17 @@ function why(i){
   if(i===3)return 'Für den Alltag allein sind es etwa '+fmt(trainingModel(p).baseKcal,0)+' kcal pro Tag. Ohne zusätzliche Trainingsenergie ist der Gesamtverbrauch offen.'
   if([46,47].includes(i))return 'Die EFSA rechnet pro Energieeinheit. Dafür fehlt die Trainingsenergie.'
  }
+ if(i===4&&modelEligible(p))return p.skipModel?modelExcluded:'Die gestrichelten Marker zeigen eine Modellrechnung des Atlas mit korrigiertem Gewicht. Die Fachgesellschaften liefern die Faktoren. Bitte plane die persönliche Menge individuell.'
  if(!p.diabetes)return ''
  if(i===4)return 'Für die Proteinbereiche von EASD und DDG sind unter anderem Nierenfunktion und Gewichtsziel wichtig. Ohne diese Einordnung bleibt der Marker offen. Laborwerte werden hier nicht erhoben.'
  if([5,6].includes(i))return 'Für Typ-2-Diabetes ist hier keine pauschale Makronährstoffverteilung hinterlegt. Die Auswahl der Lebensmittel und die individuelle Therapie sind mitentscheidend.'
  if([7,28,40].includes(i))return 'Für diesen Vergleich gelten die hinterlegten Diabetesempfehlungen.'
  return 'In den hier ausgewerteten Quellen ist für Typ-2-Diabetes kein eigener Zahlenwert für diese Zeile hinterlegt. Als Orientierung dient der allgemeine Vergleich.'
 }
-const fmtRef=(o,i)=>o.t==='interval'?o.x.map(x=>fmt(x,2)).join('–')+' '+unit(i):i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'Obergrenze ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
+const fmtRef=(o,i)=>o.t==='adjusted'?'≈ '+fmt(o.x,0)+' g':o.t==='interval'?o.x.map(x=>fmt(x,2)).join('–')+' '+unit(i):i===31?vitDRef(o):o.t==='band'?o.x.join('–')+' E%':[5,6].includes(i)?(o.t==='gt'?'> ':'')+fmt(o.x)+' E%':({min:'≥ ',max:'≤ ',lt:'< ',ul:'Obergrenze ',group:'≈ ',energy:'≈ '}[o.t]||'')+fmt(o.x,i===3?0:i===7?1:2)+' '+unit(i)
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
-const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
+const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||'offen'
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
 const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`

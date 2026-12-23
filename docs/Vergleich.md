@@ -1,8 +1,10 @@
 # Welche Referenz gilt für wen?
 
-Stand 23. Dezember 2026 · Atlas 0.10.0 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 23. Dezember 2026 · Atlas 0.11.0 · Materia 0.8.0-local · fachliche Freigabe offen
 
 [Vergleich öffnen](https://naehrstoffatlas.engert.me/#vergleich) · [Eisen ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [Vitamin B12 prüfen](https://naehrstoffatlas.engert.me/#vergleich-b12)
+
+Im [Themenverzeichnis](https://naehrstoffatlas.engert.me/#themen) führt „Vergleich“ zum festen internationalen Beispiel, „Zufuhr“ zu den erfassten Mengen und „Wissen“ zum redaktionellen Text. Das [korrigierte Gewicht](Protein-bei-Adipositas.md) wirkt nur im personenbezogenen Atlas-Modell. Die internationale Tabelle bleibt unverändert.
 
 ## Umfang und Datenweg
 

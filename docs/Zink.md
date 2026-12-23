@@ -1,6 +1,6 @@
 # Zink und Phytat im Wochenplan
 
-**23. Dezember 2026 · Atlas 0.10.0 · Grundlagen aus 0.9.4 abgenommen, IOM-Ergänzung zur Prüfung**
+**23. Dezember 2026 · Atlas 0.11.0 · Grundlagen aus 0.9.4 abgenommen, IOM-Ergänzung aus 0.10.0 übernommen**
 
 [Beispiel ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-zink) · [Persönliche Analyse](https://naehrstoffatlas.engert.me/#analyse-39) · [Präparate und Risiken](https://naehrstoffatlas.engert.me/#wissen-zinc) · [Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich-zinc)
 

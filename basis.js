@@ -6,7 +6,8 @@ let expert=false
 function tagged(i,cal,person,rules=materiaRules){
  const {age,kg,activity,sex,iron,phytate}=person
  const items=wider[i]&&rules===materiaRules?additionalRules(i,person):rules(i,cal,person)
- const result=rules===materiaRules?trainingRules(i,person,items):items
+ const weight=i===4&&rules===materiaRules?proteinWeight(person):null
+ const result=weight?adjustedRules(person,weight):rules===materiaRules?trainingRules(i,person,items):items
  return result.map(o=>({...o,basis:{cal,age,kg,activity,sex,iron,phytate}}))
 }
 function ageLine(a){

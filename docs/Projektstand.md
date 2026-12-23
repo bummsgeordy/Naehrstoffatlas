@@ -1,8 +1,16 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.10.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Elf [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.11.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Elf [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 142 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 146 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.11.0
+
+- [Evidenz](https://naehrstoffatlas.engert.me/#evidenz) führt von jeder Frage und jeder Zahl zu den einzelnen Einstufungen. 108 bewertet, 82 offen und 35 entfallen. Die Suche bleibt beim Wechsel der Einordnung erhalten.
+- [Themenverzeichnis](https://naehrstoffatlas.engert.me/#themen) mit getrennten Zielen für Erfassung, internationale Vergleiche und Wissen. [Frage stellen](https://naehrstoffatlas.engert.me/#frage-stellen) bereitet den selbst eingegebenen Text im Mailprogramm vor. Die Person schickt die Nachricht dort selbst ab.
+- [Proteinmodell](Protein-bei-Adipositas.md) ab BMI 30 mit korrigiertem Gewicht und den bisherigen Faktoren. Energie und medizinische Sperren bleiben unverändert. Der [Abgleich mit Foodie](Materia-Abgleich.md) ist erneut bestanden.
+- Mobile [Analyse](https://naehrstoffatlas.engert.me/#analyse) ohne grünes Statusbanner. Die Legende steht direkt über Energie und Makronährstoffen. 146 Einträge in der Quellenmatrix, 32 Testgruppen, 360 Quellenschlüssel.
+- Selen, IOM bei Zink, die Sport- und US-Ergänzungen sowie die Web-App aus 0.10.0 sind übernommen. [Roadmap mit den 29 ursprünglichen Fällen](Projektplan.md#roadmap-ab-0110) und [Prüfgrenzen](Pruefstand.md).
 
 ## Version 0.10.0
 
@@ -86,7 +94,7 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Selen, Protein und Ergänzungen** · [Schwangerschaft, Stillzeit und Schilddrüse](Jod.md), [IOM bei Zink](Zink.md), [Selen](Selen.md), [Protein](Protein-und-Sport.md) sowie die dritte B2-Perspektive prüfen. Die neue Information zu Kinderwunsch und Schwangerschaft gesondert beurteilen. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
+3. **Protein und Ergänzungen** · Das [Gewichtsmodell](Protein-bei-Adipositas.md) nachvollziehen. [Jod in Schwangerschaft und Stillzeit](Jod.md), [die IOM-Perspektive bei B2 und Folsäure bei Kinderwunsch](Folat-und-B2.md) getrennt prüfen.
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau

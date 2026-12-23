@@ -3,6 +3,7 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.question)questionAction(d.question)
  if('bEdit'in d)b12Dialog(+d.bEdit)
  if('bSave'in d)b12Commit(+d.bSave)
  if(b.id==='compareExpand')updateComparison(true)
@@ -51,6 +52,13 @@ document.addEventListener('click',event=>{
 
 })
 document.addEventListener('input',e=>{
+ if(e.target.id==='mapSearch')filterMap(e.target.value)
+ if(e.target.id==='evidenceSearch')filterEvidence(e.target.value)
+ if(e.target.id==='readerQuestion'){
+  questionDraft=e.target.value
+  $('questionFeedback').textContent=''
+  e.target.removeAttribute('aria-invalid')
+ }
  if(e.target.id==='bGrams')updateB12Demo()
  if(['bValue','bWeight'].includes(e.target.id))b12Preview()
  if(e.target.id==='ddgSearch')filterDdg(e.target.value)

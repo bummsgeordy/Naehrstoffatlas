@@ -19,20 +19,6 @@ const knowledgeLimits=()=>fold('Was bedeuten Obergrenze, sichere Aufnahme und AD
  <p>Eine <b>als sicher bewertete Aufnahme</b> nennt die EFSA auch dann, wenn die Daten für eine Obergrenze nicht reichen. Was darüber passiert, ist weniger klar. Der <b>ADI</b> beschreibt eine lebenslang täglich akzeptable Menge, meist bezogen auf das Körpergewicht.</p>
  <p>Eine einzelne Überschreitung belegt keinen Schaden. Ein fehlender Grenzwert bedeutet keine Entwarnung. Hohe Einzeldosen und Arzneimittel brauchen eine eigene Beurteilung.</p>
  <p>Das <b>Bundesinstitut für Risikobewertung (BfR)</b> macht vorsorgliche Vorschläge für die Tagesportion eines einzelnen Nahrungsergänzungsmittels. Diese Werte sind weder gesetzliche Höchstmengen noch persönliche Dosierungen.</p>${knowledgeReading([5,10,11])}`)
-const knowledgeCount=j=>{
- const answers=Object.values(knowledgeTopics).map(t=>t.answers[j].grade)
- const count=g=>answers.filter(t=>t===g).length
- return [answers.length-count('Offen')-count('Entfällt'),count('Offen'),count('Entfällt')]
-}
-function knowledgeIndex(){
- return `<h2>Wie viele Fragen lassen sich beantworten?</h2>
- <p class="small">Jeder Balken steht für 45 Themen. „Bewertet“ umfasst alle vier Evidenzstufen, auch sehr unsichere Ergebnisse.</p>
- <div class="kSummary">${knowledgeQuestions.map((title,i)=>{
-    const counts=knowledgeCount(i)
-    return `<div><b>${title}</b><div class="kBar" aria-hidden="true">${counts.map(n=>`<i style="width:${n*100/45}%"></i>`).join('')}</div>${axis(45,"Themen")}<div class="kLegend">${counts.map((n,j)=>`<span>${n} ${['bewertet','offen','entfallen'][j]}</span>`).join('')}</div></div>`
- }).join('')}</div>${knowledgeGuide()}
- <p class="small">${knowledgeScope}</p>`
-}
 function knowledgeAnswers(answers){
  return `<p class="small">Redaktionelle Einschätzung je Frage. „Hoch“ kann auch einen gut belegten fehlenden Zusatznutzen beschreiben. ★ bezeichnet eine in der Übersicht zitierte Originalbewertung.</p>${knowledgeGuide()}
  <ol class="kAnswers">${answers.map((a,i)=>`<li><div class="spread"><h3>${i+1} · ${knowledgeQuestions[i]}</h3><span class="kGrade ${['Offen','Entfällt'].includes(a.grade)?'kNeutral':''}">${a.grade}${a.marked?' ★':''}</span></div><p>${a.text}</p>${knowledgeReading(a.refs)}</li>`).join('')}</ol>`

@@ -922,6 +922,46 @@
       ]
     },
     {
+      "id": "bmiWho",
+      "titel": "WHO · BMI-Grenzen für Erwachsene",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "zeilen": [
+        "Protein · korrigiertes Gewicht"
+      ]
+    },
+    {
+      "id": "omniWeight",
+      "titel": "Omni Calculator · Adjusted Body Weight",
+      "url": "https://www.omnicalculator.com/health/adjusted-weight",
+      "zeilen": [
+        "Protein · korrigiertes Gewicht"
+      ]
+    },
+    {
+      "id": "robinson",
+      "titel": "Robinson et al. · Gewicht zur Arzneimitteldosierung, 1983",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6869387/",
+      "zeilen": [
+        "Protein · korrigiertes Gewicht"
+      ]
+    },
+    {
+      "id": "aspenWeight",
+      "titel": "Krenitsky · Adjusted Body Weight, Pro, 2005",
+      "url": "https://aspenjournals.onlinelibrary.wiley.com/doi/10.1177/0115426505020004468",
+      "zeilen": [
+        "Protein · korrigiertes Gewicht"
+      ]
+    },
+    {
+      "id": "adjCaution",
+      "titel": "Gemeinsame Stellungnahme zu GLP-1 und Ernährung · 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/",
+      "zeilen": [
+        "Protein · korrigiertes Gewicht"
+      ]
+    },
+    {
       "id": "folFaq",
       "titel": "DGE · Folat, Umrechnung",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/folat/",

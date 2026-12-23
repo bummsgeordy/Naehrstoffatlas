@@ -2,6 +2,12 @@
 
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
+## Gegenprobe für Atlas 0.11.0
+
+[Foodie 7b85604](https://github.com/bummsgeordy/Foodie/commit/7b85604458fc4c545b415d281208f903a68ab50b) wurde lokal mit `node abgleich-foodie.cjs` erneut geprüft. Die gemeinsamen Dateien für Rechner, Lebensmittel und Manifest stimmen überein. Bestanden sind acht Grundprofile, 24 Sportfälle, zwei PAL-Gleichwerte, 97 Lebensmittel mit je 138 Komponenten, 679 Hauptfelder, 194 B2- und Folatportionen sowie 14 Lebensmittelprüfungen in den Ansichten und im CSV.
+
+Die beiden Apps verwenden weiterhin dieselben Grundfunktionen. Der Atlas wählt **nur für die eigene Proteinansicht** ab BMI 30 ein [korrigiertes Bezugsgewicht](Protein-bei-Adipositas.md) und übergibt es an die vorhandene Funktion `Materia.protein`. Die Gegenprobe der gemeinsamen Funktionen belegt keine Übernahme dieser redaktionellen Entscheidung in Foodie. Weder Foodie noch Materia wurden dazu geändert.
+
 ## Ergänzung für Atlas 0.10.0
 
 Die Gegenprobe mit [Foodie 669633e](https://github.com/bummsgeordy/Foodie/commit/669633e8b49b75d31452dee8985b27b503404889) bedient die Sportauswahl in beiden Formularen. Der Atlas verwendet weiterhin denselben Materia-Stand. Bei über fünf Stunden Training ist die aktive Wochenenergie optional. Der [Vergleichstest](../abgleich-foodie.cjs) prüft den offenen Fall und 2.100 kcal zusätzlich pro Woche. Die zweite Eingabe ist eine Erweiterung des Atlas. [Energie und Proteinzufuhr](Protein-und-Sport.md).

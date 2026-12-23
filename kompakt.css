@@ -3,7 +3,6 @@
 .head{gap:.65rem;flex-wrap:wrap}
 #nav{flex-wrap:wrap;column-gap:clamp(.65rem,1.42vw,1.35rem)}
 #nav a{font-size:.92rem}
-.testnotice{background:#e5f3ed;color:#1c523f;font-size:.85rem;padding:.38rem 0}
 .overview{padding-top:1.05rem}
 .overview .headline{padding-block:.15rem .65rem}
 .overview h1{font-size:clamp(1.6rem,3vw,2.25rem);margin:.1rem 0}

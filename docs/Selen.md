@@ -1,6 +1,6 @@
 # Selen bei fehlenden Lebensmitteldaten
 
-23. Dezember 2026 · Atlas 0.10.0 · [Lehrbeispiel öffnen](https://naehrstoffatlas.engert.me/#beispiel-selen) · Zur fachlichen Prüfung
+23. Dezember 2026 · Atlas 0.11.0 · [Lehrbeispiel öffnen](https://naehrstoffatlas.engert.me/#beispiel-selen) · Lehrbeispiel aus 0.10.0 übernommen
 
 ## Was lässt sich aus einem Protokoll ablesen?
 

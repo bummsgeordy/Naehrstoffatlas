@@ -6,7 +6,7 @@ body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}html{scroll-paddi
 .floating button:hover,.pill:hover,.foundItem button:hover,.foodpick:hover{background:#e8f4ef;border-radius:.45rem}.floating .dim{text-decoration:line-through;color:#526362}
 .floating button:first-child{border-right:1px solid var(--line);font-weight:500;color:var(--green)}
 .chartline .rmark{position:absolute;height:calc(100% + 10px);top:-5px;border-left:2px solid currentColor;transform:translateX(-1px);filter:drop-shadow(0 0 1px white)}
-.rmark.est,.rmark.energy{border-left-style:dashed}.rmark.ul{border-left:4px double}
+.rmark.adjusted,.rmark.est,.rmark.energy{border-left-style:dashed}.rmark.ul{border-left:4px double}
 .rmark b,.midshape{position:absolute;bottom:100%;left:-1px;transform:translateX(-50%);line-height:1;font-size:.75rem;font-style:normal}
 .rmark.second b{bottom:auto;top:100%}.rmark.min:after,.rmark.max:after,.rmark.lt:after{content:'';position:absolute;top:50%;width:.65rem;border-top:3px solid;margin-top:-1px}
 .rmark.max:after,.rmark.lt:after{right:0}.midshape{margin-bottom:6px}

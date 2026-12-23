@@ -41,6 +41,7 @@ function nutrient(i,s,base){
  ${miss&&!wider[i]?.[3]?.length&&wider[i]?'':miss?`<p class="hint note little">Nicht quantifizierbar für ${[...s.gaps[i]].join(', ')}. Nur bekannte Mengen zählen.</p>`:''}
  ${i===28&&(miss||sim&&prevMiss)?'<p class="small">Der BLS berechnet Salz aus Natrium. Wenn für Natrium keine Menge vorliegt, bleibt auch der Salzbeitrag offen.</p>':''}
  <div class="detailLinks">
+ ${i===4&&modelEligible(p)?jump(...weightRoute):''}
  ${i===4?jump('protein','Protein im Nährstoffatlas · Grundlagen'):i===10&&!special()?jump('calcium','Calcium im Glas'):[9,29].includes(i)?jump(i===9?'beispiel-b2':'beispiel-folat',i===9?'Vitamin B2 im Wochenplan':'Folat und Folsäure im Wochenplan'):''}
  ${i===29?jump(...folPregnancyRoute):i===37?iodineLink()+jump(...iodinePregnancyRoute):i===39?zincLink():i===54?seleniumLink():''}
  ${[4,5,6,40].includes(i)?jump(...usRoute):''}
