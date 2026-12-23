@@ -1,0 +1,35 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const assert=require('node:assert/strict')
+const files=['rechner.js','regeln.js','bls.js','auswahl.js','lebensmittel.js']
+const script=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')
+const {Materia:M, rules,db}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,db:BLSIndex(BLS,quick)})')
+const base={age:40,kg:70,cm:175,sex:0,activity:0,iron:0,phytate:0}
+for(let sex of [0,1]) for (let activity of [0,1,2,3]){
+ let p={...base,sex,activity}
+ const atlas=M.calculate(M.normalized(p))
+ const food=M.calculate(M.normalized({...p,sex:1-sex,training:0},'foodie'))
+ assert(atlas.ok&&food.ok)
+ assert.equal(atlas.raw,food.raw)
+ assert.equal(atlas.kcal,food.kcal)
+ if(!activity)assert.equal(atlas.kcal,[1980,2320][sex])
+ assert.equal(atlas.bmi.toFixed(1),'22.9')
+}
+assert.equal(M.calculate({...M.normalized(base),training:'example'}).ok,false)
+assert.equal(M.calculate(M.normalized({...base,training:1},'foodie')).scope,'Alltag ohne Training')
+assert.equal(M.valid({...base,age:18}),false)
+assert.equal(M.valid({...base,kg:null}),false)
+assert.equal(M.contribution(150,db.food[db.codes.F110100][3]),87)
+assert.equal(M.contribution(50,null),null)
+assert.equal(M.contribution(50,0),0)
+assert.equal(M.protein(70,64).dge,56)
+assert.equal(M.protein(70,65).dge,70)
+assert.equal(M.protein(70,65).type,'est')
+assert.equal(rules(7,2000,{...base,diabetes:true})[1].x,28)
+assert.equal(rules(7,2500,{...base,diabetes:true})[1].x,35)
+assert.equal(rules(31,2000,base)[1].t,'ul')
+assert.equal(rules(4,2000,{...base,kidney:true,sarc:true}).length,0)
+assert.equal(rules(36,2000,base).length,0)
+for(const iron of [1,2,3,4])assert.equal(rules(36,2000,{...base,iron})[0].x,[0,16,14,11,16][iron])
+assert(M.form(base,'z-').includes('id="z-kg"'))
+console.log('Materia · Rechenmodelle, Eingaben, BLS und Referenzen erfolgreich geprüft.')
+

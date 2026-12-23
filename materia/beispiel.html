@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Gemeinsamer Rechner · Einbaubeispiel</title>
+<link rel="stylesheet" href="rechner.css">
+<style>body{font:17px/1.5 system-ui;color:#253536;max-width:32rem;margin:5vh auto;padding:1rem}main{background:#f2f7f5;border:1px solid #d7e1df;border-radius:1rem;padding:1rem}h1{font-size:1.55rem;font-weight:600;margin:0 0 .4rem}p{color:#526362;margin:0 0 1rem}#ausgabe{padding:1rem 0 0;border-top:1px solid #d7e1df;margin-top:1rem}small{color:#2f795f}button{background:white;border:1px solid #2f795f;border-radius:.5rem;padding:.65rem;color:#2f795f;font:inherit;width:100%;margin-top:1rem}</style></head>
+<body><main><small>engert.me · Einbaubeispiel für Foodie</small><h1>Für wen rechnest du?</h1><p>Beispiel für gesunde Erwachsene. Die Eingaben bleiben in diesem Tab.</p>
+<div id="eingabe"></div><div id="ausgabe" aria-live="polite"></div><button id="reset">Beispiel wiederherstellen</button></main>
+<script src="rechner.js"></script><script>
+const byId=id=>document.getElementById(id)
+function update(){
+ const values=Object.fromEntries(['age','sex','cm','kg','activity'].map(k=>[k,byId(k).value===''?null:Number(byId(k).value)]))
+ byId('ausgabe').innerHTML=Materia.result(values)
+}
+function reset(){
+ byId('eingabe').innerHTML=Materia.form({age:40,kg:70,cm:175,sex:0,activity:0})
+ update()
+}
+byId('eingabe').addEventListener('input',update)
+byId('reset').addEventListener('click',reset)
+window.addEventListener('pageshow',reset)
+reset()
+</script></body></html>
