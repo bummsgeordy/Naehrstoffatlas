@@ -239,6 +239,44 @@
    }
  })
  check('T-SALZ', () => {
+   assert.equal(lessonRoutes['beispiel-salz'],28)
+   const [, ,label,min,max,step]=lessons[28]
+   assert.equal(label,'Zusätzliches Salzäquivalent')
+   assert.deepEqual([min,max,step],[0,4,.05])
+   const stored=JSON.stringify(csvRows())
+   for(let j=0;j<=80;j++){
+     const data=lessonData(28,j/20)
+     assert.equal(data.val,(90+j)/20)
+     assert.deepEqual(data.rs.map(o=>[o.k,o.t,o.x]),[['salt','max',6],['whosalt','lt',5],['ada','lt',5.75]])
+     const html=lessonChart(28,data)
+     assert.equal(html.match(/class="rmark /g).length,3)
+     assert.match(html,/DGE · Orientierungswert.*≤ 6 g.*WHO · Erwachsene.*< 5 g.*ADA · Bei Typ-2-Diabetes.*< 5,75 g.*klinischer Eignung/)
+     assert.doesNotMatch(html,/NaN|undefined|DGE\/ÖGE/)
+     assert.ok(html.includes(fmt(data.val,2)+' g pro Tag'))
+     const expected=j<10?/unter allen drei/:j===10?/Genau 5 g erfüllen die WHO-Empfehlung nicht/:
+       j<25?/über der WHO-Marke.*unter der ADA-Marke/:j===25?/Genau 5,75 g entsprechen 2.300 mg Natrium.*ADA empfiehlt weniger/:
+       j<30?/über den Marken von WHO und ADA.*unter dem Orientierungswert/:j===30?/Genau 6 g liegen noch innerhalb/:/über allen drei/
+     assert.match(data.note,expected)
+   }
+   const marks=lessonData(28,1.25).rs
+   assert.match(saltReading(marks),/#page=20".*BLS 4.0/)
+   assert.match(saltReading(marks),/2.300 mg Natrium.*klinisch geeignet.*2,5.*5,75 g Salzäquivalent.*dc27-S005/)
+   const buttons=saltButtons(marks)
+   for(const [delta,amount] of [['0.5','5'],['1.25','5,75'],['1.5','6']]){
+     assert.ok(buttons.includes(`data-salt-extra="${delta}" aria-pressed="false">${amount} g`))
+   }
+   assert.match(sourceLink(28,marks[2]),/5\.19 zu Natrium.*dc27-S005/)
+   assert.match(evidence(marks[2],28),/Evidenzgrad B.*2.300 mg Natrium.*klinisch geeignet/)
+   assert.equal(JSON.stringify(csvRows()),stored)
+   const saved=p
+   for(const flag of ['kidney','sarc','stage','absorb']){
+     p={...defaults(),diabetes:true,[flag]:true}
+     sim={from:0,to:foodId('F110100'),g:150}
+     assert.equal(lessonData(28,1.25).rs.length,3)
+     assert.deepEqual(refs(28),[])
+     assert.doesNotMatch(rowFor(28)[2]+rowFor(28)[6],/ADA|WHO|DGE/)
+   }
+   p=saved; sim=null
    assert.deepEqual(rulesFor(28),[['salt','max',6],['whosalt','lt',5]])
    assert.deepEqual(rulesFor(40),[['sodium','est',1500]])
    const items=totals(), values={...sum(items,1),items}
@@ -251,6 +289,8 @@
    const salt=foodId('R111000')
    close(sum([[salt,1]],1).t[28],0.953625)
    close(sum([[salt,1]],1).t[40],381.45)
+   close(4.5+sum([[salt,.5]],1).t[28],4.9768125)
+   assert.equal(lessonData(28,.5).val,5)
    p.diabetes=true
    assert.deepEqual(rulesFor(40),[['ada','lt',2300]])
    for(const i of [28,40])assert.match(refstr(i),/klinischer Eignung.*2027.*5\.19/)

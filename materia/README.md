@@ -1,4 +1,4 @@
-# Materia · Entwicklungsstand 0.7.3-local
+# Materia · Entwicklungsstand 0.7.4-local
 
 Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,10 @@
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Umstieg auf 0.7.4-local
+
+Für Kochsalz ergänzt `materiaLessonRules(28, kcal, profil)` im allgemeinen Lehrfall die ADA als dritte Perspektive für ein separates Typ-2-Beispiel. Die beiden allgemeinen Marken bleiben DGE und WHO. Bei gesperrtem Profil gibt es keine Marke. `materiaRules` behält seine persönliche Auswahl und alle Zahlen bei. Die ADA-Einträge für Salz und Natrium stellen zusätzlich `sodiumMg` und `saltFactor` bereit. Aus der Natriumangabe der ADA (2027, 5.19) berechnet die Regel das Salzäquivalent nach BLS 4.0. Beide betreffen dieselbe Menge. Die persönlichen Vergleiche, BLS-Daten, Energie-API und die acht Vergleichsprofile bleiben mit 0.7.3-local kompatibel. Foodie wurde nicht geändert.
 
 ## Umstieg auf 0.7.3-local
 

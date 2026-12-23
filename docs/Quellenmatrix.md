@@ -1,6 +1,6 @@
 # Quellenmatrix für die fünf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.1 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.2 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -8,9 +8,9 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M2** ergänzt die DDG, aktualisiert den ADA-Bezug und folgt auf M1 in Atlas 0.8.0. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M3** ergänzt auf Basis von M2 (Atlas 0.8.1) den ADA-Salzvergleich im Lehrbeispiel und die Prüffrage D04. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
-- Der Prototyp verwendet Materia `0.7.3-local`, Regeln `2026-12-23-prototyp-r3` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Der Prototyp verwendet Materia `0.7.4-local`, Regeln `2026-12-23-prototyp-r4` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
@@ -97,13 +97,15 @@ Die [DGE-Stellungnahme von 2016](https://www.dge.de/wissenschaft/stellungnahmen-
 | S03 | WHO, derselbe Endpunkt, als Salz | < 5 g Salz, exakt 5 g fallen nicht mehr darunter | `whosalt`, zweite Marke · T-SALZ |
 | S04 | [DGE/ÖGE, Natrium](https://www.dge.de/wissenschaft/referenzwerte/natrium/), Ableitung 2016, vier Erwachsenenzeilen | Schätzwert für angemessene Zufuhr 1.500 mg, Fußnote a zur mmol-Einheit | `sodium` beantwortet eine eigene Frage · T-SALZ |
 | S05 | A26, 5.20, Diabetes, sofern klinisch geeignet | < 2.300 mg Natrium, B | Historischer Stand bis 0.8.0, siehe S06 · T-SALZ |
-| S06 | A27, 5.19, Nachfolger von S05 | Gleiche Grenze, Bedingung und Einstufung B | `ada` bei Typ 2. Klinische Eignung an beiden Marken genannt, keine automatische Beurteilung · T-SALZ |
-| S07 | MRI, BLS 4.0, Dokumentation S. 20, NACL | Salzäquivalent in g = Natrium in mg × 2,5 / 1.000 | S06 ergibt < 5,75 g als Atlas-Rechnung. Nicht mit Natrium addieren · T-SALZ |
+| S06 | A27, 5.19, Nachfolger von S05 | Gleiche Grenze, Bedingung und Einstufung B | `ada` bei Typ 2 und als dritte Perspektive im Lehrfall. Klinische Eignung genannt, keine automatische Beurteilung · T-SALZ |
+| S07 | [MRI, BLS 4.0, S. 20, 5.8](https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00069363/BLS_4_0_Dokumentation_DE.pdf#page=20), NACL | Salzäquivalent in g = Natrium in mg × 2,5 / 1.000 | S06 ergibt < 5,75 g als Atlas-Rechnung. Nicht mit Natrium addieren · T-SALZ |
 | S08 | KDIGO 2024, 3.3.2.1, CKD | < 2 g Natrium pro Tag, Vorschlag 2C | Vorläufig gesperrt, auch bei gleichzeitigem Diabetes · T-KLIN |
 
 Die WHO beschreibt Ausnahmen bei Störungen des Wasser- und Natriumhaushalts, entsprechender Medikation und ärztlich geführten Spezialdiäten. Die App erfasst diese Voraussetzungen nicht vollständig. Die DNSG grenzt Natrium in ihrem Methodenteil als anderweitig behandeltes Thema ab. Daraus entsteht keine eigene EASD-Zahl.
 
-**Messgrenze und Salzmenge.** NACL ist bereits im BLS berechnet. Wenn NA keine Zahl enthält, wertet Materia auch den davon abhängigen NACL-Beitrag als offen. Die [Auswertungsregel B2](Projektstand.md) lässt die Originalwerte und Herkunftsangaben unverändert. Außerdem entspricht 1 g des BLS-Lebensmittels `R111000` anhand von 381,45 mg Natrium rechnerisch 0,953625 g Salzäquivalent. Der Lehrregler addiert dagegen vereinfachend 1 g direkt. Bei 4,5 g Ausgangswert und 0,5 g Zugabe liegen beide Rechnungen auf unterschiedlichen Seiten der WHO-Grenze. Regler als Zuwachs des **Salzäquivalents** kennzeichnen oder die Eingabe als Lebensmittel rechnen.
+**Messgrenze und Salzmenge.** NACL ist bereits im BLS berechnet. Wenn NA keine Zahl enthält, wertet Materia auch den davon abhängigen NACL-Beitrag als offen. Die [Auswertungsregel B2](Projektstand.md) lässt die Originalwerte und Herkunftsangaben unverändert. Außerdem entspricht 1 g des BLS-Lebensmittels `R111000` anhand von 381,45 mg Natrium rechnerisch 0,953625 g Salzäquivalent. Im Lehrbeispiel ist die Zugabe explizit ein Salzäquivalent. 4,5 g und 0,5 g zusätzlich ergeben exakt 5 g. Die gleiche Masse des BLS-Lebensmittels ergäbe rechnerisch 4,9768125 g insgesamt. Die beiden Eingaben sind deshalb getrennt.
+
+**Lehrbeispiel ab 0.8.2.** Die WHO-Empfehlung ist bei genau 5 g und die ADA-Empfehlung bei genau 5,75 g bereits nicht mehr erfüllt. Die DGE-Orientierung schließt 6 g ein. Die ADA-Zahl bezieht sich auf ein separates Diabetesbeispiel. Der Vergleich der drei Stellen ändert die Quellenwahl im persönlichen Profil und im CSV-Export nicht.
 
 ## Vitamin D
 
@@ -112,10 +114,13 @@ Die WHO beschreibt Ausnahmen bei Störungen des Wasser- und Natriumhaushalts, en
 | D01 | [DGE/ÖGE 2012](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/), 15 bis unter 65, im Atlas ab 19, a/c | 20 µg bei fehlender endogener Synthese, Schätzwert | `vd` als bedingter Vergleich. Gemeinsame Alterszeile mit Fußnote c · T-D, T-BLS |
 | D02 | DGE/ÖGE, ab 65, a/c | Gleicher Schätzwert 20 µg unter derselben Bedingung | Alterszeile ab 65, Fußnote c. Keine Ableitung der Hautsynthese aus Nahrung · T-D |
 | D03 | [EFSA 08.08.2023, 8145](https://doi.org/10.2903/j.efsa.2023.8145), Abstract, Erwachsene | UL 100 µg Vitamin-D-Äquivalente (VDE) pro Tag für langfristige orale Gesamtzufuhr | `efUL` bleibt beim Ausblenden der EFSA sichtbar. Der Lebensmittelanteil allein reicht für eine Entwarnung nicht aus · T-D |
+| D04 | [EFSA 2016, 4547, Abstract und Abschnitte 5.3.2 und 6.1](https://doi.org/10.2903/j.efsa.2016.4547), Erwachsene | Angemessene Zufuhr (AI) 15 µg täglich unter der Annahme minimaler Eigenbildung | Zur Besprechung, aktuell keine dritte Marke. T-D prüft die bestehende Auswahl |
 
 Die DGE stützt sich auf die Beziehung zwischen Zufuhr und Versorgung bei fehlender Eigenbildung. Kein zusätzlicher formaler Grad in der Tabelle. Die EFSA identifizierte anhaltende Hyperkalziurie als entscheidenden Endpunkt. Aus zwei randomisierten Studien leitete sie 250 µg als niedrigste beobachtete schädliche Dosis und mit Unsicherheitsfaktor 2,5 den UL ab. Das ist eine Sicherheitsbewertung ohne klinischen Empfehlungsgrad.
 
-Der BLS beschreibt VITD als D₂ plus D₃ (Dokumentation S. 19). EFSA berücksichtigt zusätzlich Calcidiol-Monohydrat. Präparate sind im aktuellen Protokoll nicht erfasst. **20 bis 100 µg ist kein Zielbereich.** Die Sicherheitsgrenze ist auch keine Dosierungsempfehlung. Die 20 µg geben keinen Aufschluss über einen individuellen Mangel.
+**Nächste Prüffrage.** D04 verwendet eine Metaregression zur Beziehung von Zufuhr und 25-Hydroxyvitamin D bei angenommener minimaler Eigenbildung. Die EFSA konnte keinen Durchschnittsbedarf oder PRI ableiten und wählte eine angemessene Zufuhr. D01 und D02 setzen fehlende Eigenbildung voraus. Im Beispiel mit 5 µg aus dem Essen ist die tatsächliche Hautsynthese unbekannt. Die Differenz ist keine Dosierungsempfehlung. Soll D04 die beiden Schätzungen vergleichbar machen und D03 einen getrennten Sicherheitshinweis erhalten?
+
+Der [BLS 4.0, S. 19](https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00069363/BLS_4_0_Dokumentation_DE.pdf#page=19) beschreibt VITD als D₂ plus D₃. EFSA berücksichtigt zusätzlich Calcidiol-Monohydrat. Präparate sind im aktuellen Protokoll nicht erfasst. **20 bis 100 µg ist kein Zielbereich.** Die Sicherheitsgrenze ist auch keine Dosierungsempfehlung. Die 20 µg geben keinen Aufschluss über einen individuellen Mangel.
 
 ## Eisen
 

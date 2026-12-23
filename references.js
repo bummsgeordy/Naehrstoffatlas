@@ -59,4 +59,4 @@ const fmtRef=(o,i)=>o.t==='band'?o.x.join('–')+' %':({min:'≥ ',max:'≤ ',lt
 const ref=i=>refs(i)[0]?.x??null
 const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>agencies[o.a][0]+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]).join(' | ')||scope(i)||'offen'
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
-const badge=a=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${agencies[a][0]}`
+const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`

@@ -1,4 +1,12 @@
-# Prüfbuch · 0.8.1 · 23. Dezember 2026
+# Prüfbuch · 0.8.2 · 23. Dezember 2026
+
+## Kochsalz in 0.8.2
+
+- **Quellen** · [61 Einträge](Quellenmatrix.md) in neun Testgruppen. DGE, WHO und ADA 2027, Tabelle 5.1, 5.19 abgeglichen. Der Bundeslebensmittelschlüssel 4.0 nennt in Abschnitt 5.8 auf S. 20 die Umrechnung von Natrium in Salz. D04 hält eine Prüffrage für den nächsten Lehrfall fest. Die Vitamin-D-Marken sind unverändert.
+- **T-SALZ** · Alle 81 Stellungen von 0 bis 4 g zusätzlichem Salzäquivalent in Schritten zu 0,05 g. Von 4,5 g aus ergeben sich bei Zugaben von 0,50, 1,25 und 1,50 g genau die drei Marken. Die WHO- und ADA-Aussagen sind bei Gleichheit nicht erfüllt. Die DGE schließt ihren Orientierungswert ein. Bei der Erfassung von 0,5 g des BLS-Lebensmittels R111000 kämen rechnerisch 0,4768125 g hinzu. Die beiden Arten der Eingabe bleiben getrennt.
+- **Datenweg** · Die allgemeine Analyse behält DGE und WHO, das geeignete Typ-2-Profil die ADA. Die drei Quellen zusammen gibt es im separaten Lehrbeispiel. Die Prüfung umfasst CSV vor und nach dem Aufruf sowie gesperrte Profile in der Simulation.
+- **Browser** · In der lokalen Testfassung den Dialog mit Tastatur, Schnellwahl, Pfeiltasten und Escape geprüft. ADA-Nachweis beim Verstellen erhalten. Stichproben bei 320, 375 und 1.280 CSS-Pixeln, auch mit verdoppelter Grundschrift im schmalen Fenster. BLS-Verweis auf S. 20 geprüft. Physisches Mobilgerät, Screenreader, vollständiger Browserzoom und fachliche Abnahme stehen aus.
+- **Build** · `python3 build.py --test --quellen` einschließlich Materia 0.7.4-local und der acht Vergleichsprofile. SHA-256 der Offline-Datei `13044c123ccc77bf2cd58eff145fbac0d78e95cb1a8aae3b7064895bdc3be33c`. Quellenregister unverändert.
 
 ## Ballaststoffe und DDG in 0.8.1
 

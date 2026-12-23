@@ -95,3 +95,11 @@
   .overview .headline{min-width:0;overflow-wrap:anywhere}
  }
 }
+#dialogContent .demo:has(#saltControls) label{hyphens:auto}
+#saltControls+#exampleChart .rmark:after{width:clamp(2px,1.2vw,.6rem)}
+.saltbuttons{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap;margin:0 0 1rem;color:#354f53;font-size:.86rem}
+.saltbuttons>span{margin-right:.25rem}
+#dialogContent .saltbuttons .pill{min-height:44px;background:white;padding:.35rem .7rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dialogContent .saltbuttons .pill[aria-pressed=true]{color:white;background:#2f795f;border-color:#2f795f}
+#dialogContent .saltbuttons .pill:focus-visible{outline:2px solid #213f59;outline-offset:2px}
+@media(max-width:540px){.saltbuttons>span{flex-basis:100%}}

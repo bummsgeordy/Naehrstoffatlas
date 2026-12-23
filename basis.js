@@ -21,7 +21,7 @@ function originText(i,o){
  case 'senior':return `mindestens ${fmt(o.perKg)} g/kg Körpergewicht × ${fmt(kg,3)} kg`
  case 'energy':return `${fmt(kg,3)} kg · ${age} Jahre · ${sexes[sex].toLowerCase()} · ${['überwiegend sitzend','sitzend mit Gehpausen','stehend oder gehend','körperlich schwere Arbeit'][activity]}`
  case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
- case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?'Natrium unter 2.300 mg · Salzfaktor 2,5 · bei klinischer Eignung':'bei klinischer Eignung'
+ case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?`Natrium unter ${fmt(o.sodiumMg,0)} mg · Salzfaktor ${fmt(o.saltFactor)} · bei klinischer Eignung`:'bei klinischer Eignung'
  case 'ddg':return `Dichte ${o.per1000} g je 1.000 kcal${o.densityAmount==null?' · Umrechnung offen':` · bei ${kcal} rechnerisch ${fmt(o.densityAmount,2)} g`} · kein zweites Ziel`
  case 'easd':return 'Tagesangabe · Dichte in der Quelle 4 g je 1.000 kJ'
  case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr'

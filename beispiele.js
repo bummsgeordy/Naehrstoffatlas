@@ -1,18 +1,47 @@
 
+const saltBase=4.5
 const lessons={
  4:['Was ändert sich mit 65?','Gesundes Beispielprofil · 70 kg, 175 cm · 60 g Protein täglich','Alter',40,85,1,64,'Jahre'],
  7:['Warum bewegt sich nur eine Marke?','Typ-2-Diabetes · 32 g Ballaststoffe täglich','Energie aus der Nahrung',1200,3200,50,2000,'kcal'],
- 28:['Wie viel Salz kommt hinzu?','Allgemeiner Vergleich · 4,5 g Salz aus Lebensmitteln','Zusätzliches Speisesalz',0,4,.1,1,'g'],
+ 28:['Wann ist die Salzmenge zu hoch?',`Erwachsene · ${fmt(saltBase)} g Salzäquivalent aus Lebensmitteln pro Tag`,'Zusätzliches Salzäquivalent',0,4,.05,1,'g'],
  31:['Was bedeuten die zwei Linien?','Gesunde Erwachsene · nur Lebensmittel, keine Präparate','Vitamin D aus Lebensmitteln',0,30,1,5,'µg'],
  36:['Wann verändert sich der Vergleich?','Weibliche Referenzgruppe · 40 Jahre · 13 mg Eisen täglich','Bezugsgruppe',1,4,1,1,'']
 }
 const ironLabels=['','Menstruation','Postmenopause','Vor der Menopause ohne Menstruation','Nach einer Geburt, nicht stillend']
+function lessonBadge(o){
+ return badge(o.a,o.k==='salt'?'DGE':undefined)
+}
+function saltButtons(rs){
+ const buttons=rs.slice().sort((a,b)=>a.x-b.x).map(o=>{
+  const extra=+(o.x-saltBase).toFixed(2)
+  return `<button type="button" class="pill" data-salt-extra="${extra}" aria-pressed="false">${fmt(o.x,2)} g</button>`
+ }).join('')
+ return `<div class="saltbuttons" role="group" aria-label="Tagesmenge direkt wählen"><span>Tagesmenge testen</span>${buttons}</div>`
+}
+function saltExplanation(val,rs){
+ const [dge,who,ada]=rs
+ const g=o=>fmt(o.x,2)+' g'
+ if(val<who.x)return 'Die Tagesmenge liegt unter allen drei Marken. Die Angaben dienen der Begrenzung. Es besteht kein Anlass, bis zu einer Marke nachzusalzen.'
+ if(val===who.x)return `Genau ${g(who)} erfüllen die WHO-Empfehlung nicht. Sie verlangt weniger als ${g(who)}. Die Menge liegt noch unter den Marken von ADA und DGE.`
+ if(val<ada.x)return 'Die Tagesmenge liegt über der WHO-Marke. Sie bleibt innerhalb der DGE-Orientierung und unter der ADA-Marke für Menschen mit Diabetes.'
+ if(val===ada.x)return `Genau ${g(ada)} entsprechen ${fmt(ada.sodiumMg,0)} mg Natrium. Die ADA empfiehlt weniger als diese Menge. Die WHO-Marke ist überschritten, die DGE-Orientierung noch eingehalten.`
+ if(val<dge.x)return 'Die Tagesmenge liegt über den Marken von WHO und ADA, aber noch unter dem Orientierungswert der DGE.'
+ if(val===dge.x)return `Genau ${g(dge)} liegen noch innerhalb der DGE-Orientierung. „Bis zu“ schließt die Marke ein. Die Werte von WHO und ADA sind überschritten.`
+ return 'Die Tagesmenge liegt über allen drei Marken.'
+}
+function saltReading(rs){
+ const ada=rs.find(o=>o.k==='ada')
+ const source=link(src.blsdoc[1].split('#')[0]+'#page=20','BLS 4.0 · Salzberechnung, S. 20')
+ return `<h3 class="top">Warum Salzäquivalent?</h3>
+  <p>Der Regler erhöht das Salzäquivalent direkt. Bei einem Lebensmittel ermittelt der Bundeslebensmittelschlüssel diesen Wert aus dem Natriumgehalt. Natrium und Salz werden deshalb nur einmal gezählt. ${source}</p>
+  <p>Die ADA empfiehlt bei Diabetes weniger als ${fmt(ada.sodiumMg,0)} mg Natrium pro Tag, sofern klinisch geeignet. Mit dem Faktor ${fmt(ada.saltFactor)} entspricht das weniger als ${fmt(ada.x,2)} g Salzäquivalent. ${cite('ada')}</p>`
+}
 function explore(i){
  const buttons=[...priority,0].map(k=>`<button data-lesson="${k}" aria-pressed="${i===k}" class="pill ${k===i?'chosen':''}">${titles[k]}</button>`).join('')
  const lead=`<div class="overline">Beispiele · unabhängig von deiner Erfassung</div><div class="sourcebuttons">${buttons}</div>`
  if(i===0){showDialog(lead+`<h2>Zwei Ziele im Blick</h2><p>Beispiel · 78 Jahre, chronische Nierenkrankheit und Sarkopenie</p>`+clinical());return}
  const [q,detail,label,min,max,step,v,u]=lessons[i]
- showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`<select id="exampleInput" data-id="${i}">${ironLabels.slice(1).map((l,k)=>`<option value="${k+1}">${l}</option>`).join('')}</select>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
+ showDialog(lead+`<h2>${q}</h2><p class="small">${detail}</p><div class="demo"><label for="exampleInput">${label}<output id="exampleOutput"></output></label>${i===36?`<select id="exampleInput" data-id="${i}">${ironLabels.slice(1).map((l,k)=>`<option value="${k+1}">${l}</option>`).join('')}</select>`:`<input id="exampleInput" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-id="${i}">`}${i===28?'<div id="saltControls"></div>':''}<div id="exampleChart" aria-live="polite"></div></div><div id="exampleRead"></div>`)
  refreshLesson(i,v)
 }
 function lessonData(i,x){
@@ -20,7 +49,7 @@ function lessonData(i,x){
  if(i===4)person.age=x
  if(i===36)person.iron=x
  if(i===7)person.diabetes=true
- const val=({4:60,7:32,28:4.5+x,31:x,36:13})[i]
+ const val=({4:60,7:32,28:+(saltBase+x).toFixed(2),31:x,36:13})[i]
  const mx=({4:90,7:50,28:10,31:110,36:20})[i]
  const rs=tagged(i,i===7?x:2000,person,materiaLessonRules)
  let note
@@ -35,8 +64,9 @@ function lessonData(i,x){
   const difference=ada.x===easd.x?'EASD und ADA stimmen bei dieser Energiezufuhr überein. 32 g liegen unter der gemeinsamen Marke.':
     val>=ada.x?'Die 32 g erreichen die ADA-Mindestmenge und liegen unter der Tagesangabe der EASD.':'Die 32 g liegen unter den Mindestmengen von ADA und EASD.'
   note=`${difference} Die ADA bezieht sich auf die Energie aus dem Essen. Die EASD nennt eine feste Tagesmenge.</p><p><strong>Was bedeuten die ${fmt(ddg.x)} g?</strong> Die DDG nennt sie als Orientierung für die Beratung. Für die genaue Menge ist die Evidenz gering. ${ddg.densityAmount===ddg.x?'Bei dieser Energiezufuhr passen Tagesangabe und Dichte genau zusammen.':'Tagesangabe und Dichte passen nur bei 2.000 kcal genau zusammen.'}</p><p class="small">Für DDG und EASD zeigt die Grafik jeweils die Tagesangabe. Die Dichte steht zum Vergleich darunter.`
+ }else if(i===28){
+  note=saltExplanation(val,rs)
  }else note=({
- 28:val<5?'Die Salzmenge liegt unter beiden Vergleichswerten.':val<=6?'Die WHO empfiehlt weniger als 5 g. Die deutsche Orientierung von bis zu 6 g ist noch eingehalten.':'Die Salzmenge überschreitet beide Orientierungen.',
  31:'Die DGE setzt fehlende Eigenbildung voraus. Die EFSA bewertet die langfristige Gesamtzufuhr einschließlich Präparaten. Die Fläche dazwischen ist kein Idealbereich. Aus diesem Beispiel lässt sich kein Vitamin-D-Status ablesen.',
  36:`Die Zufuhr bleibt gleich. Für die ausgewählte Gruppe zeigt die DGE ${rs[0].x} mg. Wie viel Eisen der Körper tatsächlich aufnimmt, ist damit nicht bestimmt.`
  })[i]
@@ -58,15 +88,25 @@ function referenceMarks(rs,mx){
   return `<i class="rmark ${types} ${j%2?'second':''}" style="color:${agencies[items[0].a][2]};left:${pct(100*value/mx)}"><b>${symbols}</b></i>`
  }).join('')
 }
+function lessonLabel(o,i){
+ if(i===28)return {salt:'Orientierungswert',whosalt:'Erwachsene',ada:'Bei Typ-2-Diabetes'}[o.k]
+ return o.k==='senior'?'Geriatrische Empfehlung':o.t==='min'?'Mindestmenge':kind[o.t]
+}
 function lessonChart(i,{val,mx,rs,note}){
- const rows=rs.map(o=>`<div class="refdemo"><span>${badge(o.a)} · ${o.k==='senior'?'Geriatrische Empfehlung':o.t==='min'?'Mindestmenge':kind[o.t]}</span><b>${fmtRef(o,i)}</b>${smallBasis(i,o)}</div>`).join('')
- return `<div class="spread small"><span>Beispielzufuhr</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${referenceMarks(rs,mx)}</div>${rows}<p class="top">${note}</p>`
+ const rows=rs.map(o=>`<div class="refdemo"><span>${lessonBadge(o)} · ${lessonLabel(o,i)}</span><b>${fmtRef(o,i)}</b>${smallBasis(i,o)}</div>`).join('')
+ return `<div class="spread small"><span>${i===28?'Salzäquivalent insgesamt':'Beispielzufuhr'}</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${referenceMarks(rs,mx)}</div>${rows}<p class="top">${note}</p>`
 }
 function refreshLesson(i,x){
  const data=lessonData(i,x),{rs}=data
- $('exampleOutput').textContent=i===36?'':fmt(x)+' '+lessons[i][7]
+ $('exampleOutput').textContent=i===36?'':fmt(x,2)+' '+lessons[i][7]
+ if(i===28){
+  const controls=$('saltControls')
+  if(!controls.childElementCount)controls.innerHTML=saltButtons(rs)
+  for(const button of controls.querySelectorAll('[data-salt-extra]'))button.setAttribute('aria-pressed',String(+button.dataset.saltExtra===x))
+  $('exampleInput').setAttribute('aria-valuetext',`${fmt(x,2)} g zusätzlich, insgesamt ${fmt(data.val,2)} g pro Tag`)
+ }
  $('exampleChart').innerHTML=lessonChart(i,data)
  const remember=new Set(Array.from($('exampleRead').querySelectorAll('details[open]'),d=>d.dataset.ref))
- $('exampleRead').innerHTML=`<h3 class="top">Wie gut ist das belegt?</h3>${rs.map(o=>`<details class="fold" data-ref="${o.k}" ${remember.has(o.k)?'open':''}><summary>${badge(o.a)} · ${fmtRef(o,i)}</summary>${smallBasis(i,o)}${sourceLink(i,o)}${evidence(o,i)}</details>`).join('')}${i===4?`<p>${cite('foodPro')}</p>`:i===7?`<h3 class="top">Was kommt auf den Teller?</h3><p>Die DDG empfiehlt täglich verschiedene natürliche Quellen. Zum Beispiel liefern Haferflocken, Linsen, Gemüse und Obst unterschiedliche Ballaststoffe.</p>${ddgLink()}`:''}`
+ $('exampleRead').innerHTML=`${i===28?saltReading(rs):''}<h3 class="top">Wie gut ist das belegt?</h3>${rs.map(o=>`<details class="fold" data-ref="${o.k}" ${remember.has(o.k)?'open':''}><summary>${lessonBadge(o)} · ${fmtRef(o,i)}</summary>${smallBasis(i,o)}${sourceLink(i,o)}${evidence(o,i)}</details>`).join('')}${i===4?`<p>${cite('foodPro')}</p>`:i===7?`<h3 class="top">Was kommt auf den Teller?</h3><p>Die DDG empfiehlt täglich verschiedene natürliche Quellen. Zum Beispiel liefern Haferflocken, Linsen, Gemüse und Obst unterschiedliche Ballaststoffe.</p>${ddgLink()}`:''}`
 }
 

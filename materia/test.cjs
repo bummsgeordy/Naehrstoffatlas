@@ -45,6 +45,22 @@ for(const [energy,density] of [[1200,18],[2000,30],[2500,37.5],[3200,48],[0,null
 assert.equal(rules(7,2000,base).some(o=>o.k==='ddg'),false)
 for(const flag of ['kidney','sarc','stage','absorb'])assert.equal(rules(7,2000,{...type2,[flag]:true}).length,0)
 assert.equal(rules(7,2000,{...type2,age:18}).length,0)
+const saltExample=lesson(28,2000,base)
+assert.equal(saltExample.length,3)
+assert.deepEqual(saltExample.slice(0,2),rules(28,2000,base))
+assert.deepEqual(saltExample.slice(2),rules(28,2000,type2))
+assert.deepEqual(lesson(28,2000,type2),rules(28,2000,type2))
+assert.equal(saltExample[2].t,'lt')
+assert.equal(saltExample[2].x,5.75)
+assert.equal(saltExample[2].sodiumMg,2300)
+assert.equal(saltExample[2].saltFactor,2.5)
+assert.equal(saltExample[2].sodiumMg,rules(40,2000,type2)[0].x)
+assert.equal(base.diabetes,undefined)
+for(const profile of [base,type2]){
+ for(const change of [{kidney:true},{sarc:true},{stage:1},{stage:2},{absorb:true},{age:18},{age:96}]){
+  assert.equal(lesson(28,2000,{...profile,...change}).length,0)
+ }
+}
 assert.equal(rules(31,2000,base)[1].t,'ul')
 assert.equal(rules(4,2000,{...base,kidney:true,sarc:true}).length,0)
 for(const age of [40,64,65,85]){

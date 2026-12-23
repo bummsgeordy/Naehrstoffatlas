@@ -22,7 +22,13 @@ function materiaRules(i,cal,p){
     note:'Die DDG empfiehlt täglich unterschiedliche natürliche Ballaststoffquellen. Die Tagesmenge dient der Beratung. Die Evidenz für die genaue Zahl ist gering. Die Dichte ist keine zusätzliche Vorgabe.'})
    return list
   }
-  if(i===28||i===40){put('A','lt',i===28?5.75:2300,'ada','ADA 5.19 nennt bei klinischer Eignung weniger als 2.300 mg Natrium. Als Salzäquivalent sind das 5,75 g (Faktor 2,5). Beide Zeilen betreffen dieselbe Zufuhr.');return list}
+  if(i===28||i===40){
+   // ADA 2027, 5.19 gibt Natrium in mg an. BLS 4.0, NACL nutzt den Faktor 2,5.
+   const sodiumMg=2300,saltFactor=2.5,saltG=sodiumMg*saltFactor/1000
+   list.push({a:'A',t:'lt',x:i===28?saltG:sodiumMg,k:'ada',sodiumMg,saltFactor,
+    note:`ADA 5.19 nennt bei klinischer Eignung weniger als ${fmt(sodiumMg)} mg Natrium pro Tag. Das entspricht weniger als ${fmt(saltG,2)} g Salzäquivalent (Faktor ${fmt(saltFactor)}). Beide Zeilen betreffen dieselbe Zufuhr.`})
+   return list
+  }
   if([4,5,6].includes(i))return []
  }
  switch(i){
@@ -53,6 +59,11 @@ function materiaRules(i,cal,p){
 // Nur für unabhängige Lehrfälle. Keine zusätzliche Marke im persönlichen Profil.
 function materiaLessonRules(i,cal,person){
  const rs=materiaRules(i,cal,person)
+ // Zwei getrennte Beispielsituationen. Keine Marke bei gesperrtem Ausgangsprofil.
+ if(i===28&&rs.some(o=>o.k==='salt')){
+  const diabetes=materiaRules(i,cal,{...person,diabetes:true})
+  rs.push(...diabetes.filter(o=>o.k==='ada'))
+ }
  if(i===4&&person.age>=65&&rs.some(o=>o.k==='protein')){
   const perKg=1 // ESPEN 2022, Geriatrie, R2. Menge individuell anpassen.
   rs.push({a:'S',k:'senior',t:'min',perKg,x:person.kg*perKg})
