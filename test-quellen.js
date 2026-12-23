@@ -970,8 +970,8 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,9)
-   for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod']){
+   assert.equal(lessonLinks().length,10)
+   for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
    }
@@ -1015,6 +1015,71 @@
     assert.deepEqual(refs(37),[])
     assert.equal(iodineDemo(),page)
     assert.deepEqual(csvRows(),saved)
+   }
+ })
+ check('T-JODPLUS',()=>{
+   const page=iodinePregnancy(),notice=iodineCaution()
+   assert.match(page,/Schwangerschaft.*100–150\sµg Jod täglich als Präparat.*220\sµg Jod pro Tag.*Während der Stillzeit.*100\sµg Jod täglich als Präparat.*230\sµg Jod pro Tag/s)
+   assert.match(page,/Gesamtzufuhr umfasst das Jod aus Essen und Präparaten.*Kombipräparat.*keine persönliche Dosis.*EFSA.*200\sµg Jod pro Tag insgesamt/s)
+   assert.match(notice,/ausgeprägter Hashimoto-Thyreoiditis.*Schilddrüsenüberfunktion.*Morbus Basedow.*keine Jodpräparate auf eigene Faust.*hohe zusätzliche Jodmengen.*Jodsalz.*unbedenklich/)
+   assert.match(page,/Thyreostatika.*Levothyroxin.*Verordnete Präparate nur nach Rücksprache/i)
+   assert.ok(knowledgeDetail('iodine').includes(notice))
+   assert.match(knowledgeDetail('iodine'),/höchstens 150\sµg Jod pro Tagesportion eines Produkts.*keine Einnahmeempfehlung/)
+   for(const key of ['iod','iodSalt','iodEF','iodATA','iodFAQ'])assert.ok(page.includes(src[key][1]),key)
+   assert.ok(iodineDemo().includes(page))
+   for(const block of [profile(),folateDemo(),comparisonRead('iodine',0,false),nutrient(37,sum(),sum()),faq('iodine'),sitemap(),sources()]){
+    assert.ok(block.includes('href="#jod-schwangerschaft-stillzeit"'),'Einstieg Jod in Schwangerschaft und Stillzeit')
+   }
+   for(const stage of [1,2]){
+    p={...defaults(),stage}
+    manual=true;manualDraft={37:'220'}
+    const saved=csvRows()
+    assert.deepEqual(refs(37),[])
+    assert.equal(iodinePregnancy(),page)
+    assert.deepEqual(csvRows(),saved)
+   }
+ })
+ check('T-ZINK',()=>{
+   const saved=csvRows(),page=zincDemo()
+   assert.equal(catalog.fields[39-3],'ZN')
+   assert.equal(fullLimits[39],25)
+   assert.deepEqual(dgePhytateMg,[0,330,660,990])
+   assert.match(page,/Weißbrot ≈ 0,7\smg.*Weizenvollkornbrot ≈ 1,5\smg.*Sauerteiggärung.*Kupferaufnahme/s)
+   for(const key of ['zinc','efZn','znFAQ','bls'])assert.ok(page.includes(src[key][1]),key)
+   for(const block of [iodineDemo(),faq('zinc'),sitemap(),sources(),comparisonRead('zinc',0,false),nutrient(39,sum(),sum())])assert.ok(block.includes('#beispiel-zink'),'Einstieg Zink')
+   assert.deepEqual(csvRows(),saved)
+   for(const sex of [0,1])for(const phytate of [0,1,2,3]){
+    p={...defaults(),sex,phytate}
+    const dge=sex?[11,14,16]:[7,8,10],efsa=sex?[9.4,11.7,14]:[7.5,9.3,11]
+    const expected=phytate?[['D','zinc','point',dge[phytate-1]],['E','efZn','pri',efsa[phytate-1]]]:[]
+    const values=marks=>marks.map(o=>[o.a,o.k,o.t,o.x])
+    assert.deepEqual(values(refs(39)),expected)
+    assert.ok(zincContext(2000).includes(dge[0]+', '+dge[1]+' oder '+dge[2]+' mg'))
+    for(let plan=0;plan<3;plan++){
+     const {totals,marks}=zincWeek(plan,sex,phytate)
+     close(totals.t[39],[13.557989735714285,14.361518307142857,13.463335449999999][plan])
+     assert.equal(totals.gaps[39].size,0)
+     assert.deepEqual(values(marks),expected)
+     const read=zincReading(plan,sex,phytate)
+     assert.match(read,/≈ \d+\smg.*25\smg.*Obergrenze.*langfristige Gesamtzufuhr/s)
+     assert.equal((read.match(/class="rmark /g)||[]).length,phytate?2:0)
+     assert.equal(read.includes('Phytatzufuhr unbekannt'),phytate===0)
+     if(phytate){
+      assert.equal(marks[1].mg,300*phytate)
+      assert.match(sourceLink(39,marks[1]),sex?/Tabelle 5.*#page=45/:/Tabelle 7.*#page=47/)
+      for(const mg of [dgePhytateMg[phytate],300*phytate])assert.ok(read.replace(/\s+/g,' ').includes('bei '+mg+' mg Phytat'))
+     }
+     assert.doesNotMatch(read,/undefined|NaN|Infinity|<select/)
+    }
+   }
+   for(const context of [{stage:1},{stage:2},{kidney:true},{age:0},{sex:null}]){
+    p={...defaults(),phytate:2,...context}
+    manual=true;manualDraft={39:'9'}
+    const before=csvRows()
+    assert.deepEqual(refs(39),[])
+    assert.equal(zincContext(2000),'')
+    assert.equal(zincDemo(),page)
+    assert.deepEqual(csvRows(),before)
    }
  })
  check('T-SIM',()=>{

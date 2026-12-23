@@ -120,7 +120,7 @@ function comparisonRead(id,sex,show){
  <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">Weitere Referenzwerke (4)</button>
  <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
  <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
- ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?iodineLink():''}
+ ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():''}
  ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
  ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
 }

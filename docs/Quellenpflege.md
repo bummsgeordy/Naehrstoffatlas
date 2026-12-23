@@ -1,6 +1,11 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 345 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 347 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Jod in Schwangerschaft und Stillzeit und Zink
+
+- [J06–J10](Jod.md) und T-JODPLUS bei Änderungen von DGE/ÖGE, EFSA, BfR oder ATA gemeinsam prüfen. Die Fußnoten b und c der Jodtabelle mit den allgemeinen Ernährungshinweisen abgleichen. Gesamtzufuhr, Ergänzung und Produktvorschlag getrennt halten. Die Übertragbarkeit bei Schilddrüsenerkrankungen erneut bewerten.
+- [Z01–Z05](Zink.md), T-ZINK und T-PLAN bei geänderten Zinkreferenzen, Obergrenzen, Phytatannahmen oder BLS-Daten prüfen. Beide Geschlechtsspalten, drei Stufen und die fehlende Zuordnung bei unbekannter Zufuhr kontrollieren.
 
 ## Jod und IOM bei Vitamin B2
 
@@ -16,7 +21,7 @@ Die [DDG-Ausgabe 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 er
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die neun Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die zehn Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

@@ -1,8 +1,8 @@
 # Jod und Jodsalz im Wochenplan
 
-**23. Dezember 2026 · Atlas 0.9.3 · Zur fachlichen Prüfung**
+**23. Dezember 2026 · Atlas 0.9.4 · Salzvergleich abgenommen · Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüse zur Durchsicht**
 
-[Beispiel ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-jod) · [Jod in der Analyse](https://naehrstoffatlas.engert.me/#analyse-37) · [Wissen und Sicherheit](https://naehrstoffatlas.engert.me/#wissen-iodine)
+[Beispiel ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-jod) · [Schwangerschaft und Stillzeit](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) · [Jod in der Analyse](https://naehrstoffatlas.engert.me/#analyse-37) · [Wissen und Sicherheit](https://naehrstoffatlas.engert.me/#wissen-iodine)
 
 ## Was lässt sich aus einem unvollständigen Protokoll lernen?
 
@@ -32,10 +32,29 @@ Alle Lebensmittelwerte stammen aus dem [Bundeslebensmittelschlüssel 4.0, MRI](h
 - **Haferdrink C660000 oder C660200** liefert bei 250 g im Modell rund 5 bzw. 56 µg. Der Wechsel betrifft beide Wochen gleichermaßen. Die ausgewiesene Differenz durch das Salz bleibt deshalb gleich. Diese zwei Einträge stehen für Beispielprodukte. Die Zusammensetzung anderer Marken kann abweichen.
 - **Kabeljau T204132** liefert pochiert 208 µg je 100 g. Die getrennte Beispielportion von 150 g enthält rechnerisch 312 µg. Eine solche Portion in sieben Tagen entspricht rund 45 µg im Tagesmittel. Sie fließt in keinen der beiden Balken ein.
 
-## Fragen für die Abnahme
+## Was ist abgenommen?
 
-1. Ist auf Anhieb klar, dass die gleiche Menge Würzsalz ersetzt wird?
-2. Lässt sich die sichere Aussage über den Unterschied von den offenen Tagesmengen unterscheiden?
-3. Reicht das getrennte Fischbeispiel als Einordnung einer gelegentlich verzehrten Jodquelle?
+Jan Engert hat den Salzvergleich aus 0.9.3 am 23.12.2026 fachlich abgenommen. Er umfasst den Austausch gleicher Salzmengen, die Teilsummen, den Frühstücksdrink, den gesonderten Fischvergleich und die zwei Referenzen für gesunde Erwachsene. Die folgenden Ergänzungen in 0.9.4 bleiben gesondert zu prüfen.
 
-[Quellenmatrix J01–J05](Quellenmatrix.md) · [Berechnung und Oberfläche](../jod.js) · [Prüfung T-JOD](../test-quellen.js). Bei geänderten BLS-Daten, Referenzwerten oder Vorgaben zur Anreicherung erneut prüfen.
+## Schwangerschaft und Stillzeit
+
+Die [DGE/ÖGE-Jodtabelle von 2025, Fußnoten b und c](https://www.dge.de/wissenschaft/referenzwerte/jod/) nennt die tägliche Gesamtzufuhr und die Ergänzung zu einer ausgewogenen Ernährung mit Jodsalz. Die Präparatmenge zählt zur Gesamtzufuhr. Sie wird weder zusätzlich zur Zielzahl addiert noch aus einem Protokoll errechnet.
+
+| Lebensphase | DGE/ÖGE insgesamt | Davon als Präparat nach ärztlicher Absprache | EFSA insgesamt |
+|---|---:|---:|---:|
+| Gesamte Schwangerschaft | 220 µg/Tag | 100–150 µg/Tag | 200 µg/Tag |
+| Stillzeit | 230 µg/Tag | 100 µg/Tag | 200 µg/Tag |
+
+**Warum 230 µg in der Stillzeit?** Die [allgemeine DGE-Seite zur Ernährung in Schwangerschaft und Stillzeit](https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/) nennt noch 260 µg. Für die Gesamtzufuhr hat die speziell für Jod überarbeitete Referenztabelle Vorrang. Bei der Ergänzung von 100 µg in der Stillzeit stimmen beide überein. Die [EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/3660) leitet Schätzwerte ab und berücksichtigt in der Stillzeit Reserven bei guter Versorgung vor der Schwangerschaft.
+
+**Wie unterscheiden sich Produktvorschlag und Empfehlung?** Der [BfR-Höchstmengenvorschlag von 2025, Tabelle 1](https://www.bfr.bund.de/veroeffentlichung/aktualisierung-2025-hoechstmengenvorschlaege-fuer-jod-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln/) bezieht sich auf die empfohlene Tagesportion eines einzelnen Nahrungsergänzungsmittels. Allgemein schlägt das BfR ab 15 Jahren 100 µg vor, für Schwangere und Stillende 150 µg. Das ist weder eine Dosieranweisung noch die Obergrenze für Jod aus allen Quellen. Bei Kombipräparaten bereits enthaltenes Jod beachten.
+
+## Was gilt bei Schilddrüsenerkrankungen?
+
+Bei ausgeprägter Hashimoto-Thyreoiditis, Überfunktion oder Morbus Basedow sollen Leserinnen und Leser eigenständig begonnene Jodpräparate und hohe Zusatzmengen aus jodreichen Algen vermeiden. Für Lebensmittel mit üblichen Mengen Jodsalz sieht das [BfR bei Hashimoto und Basedow](https://www.bfr.bund.de/fragen-und-antworten/thema/jodversorgung-in-deutschland-wieder-ruecklaeufig-tipps-fuer-eine-gute-jodversorgung/) keinen Anlass zum Verzicht.
+
+Die [ATA-Leitlinie 2026, Tabelle 3](https://journals.sagepub.com/doi/pdf/10.1177/10507256261445624#page=11) bezieht Schwangere unter Thyreostatika bei Basedow oder Levothyroxin bei Unterfunktion in die risikobezogene Abwägung ein. Die Empfehlung ist bedingt, die Evidenzsicherheit gering. Über eine Ergänzung oder Änderung verordneter Präparate entscheidet die behandelnde Ärztin oder der behandelnde Arzt mit der Patientin. Der Atlas übernimmt daraus keine Dosierungsregel.
+
+**Zur Durchsicht** · Ist der Unterschied zwischen Gesamtzufuhr, Ergänzung und Produktvorschlag deutlich? Gelingt die Abgrenzung zwischen dem Verzicht auf Selbstmedikation und einer individuell ärztlich geplanten Ergänzung?
+
+[Quellenmatrix J01–J10](Quellenmatrix.md) · [Berechnung und Oberfläche](../jod.js) · [Prüfungen T-JOD und T-JODPLUS](../test-quellen.js). Bei geänderten BLS-Daten, Referenzwerten, Leitlinien oder Vorgaben zur Anreicherung erneut prüfen.

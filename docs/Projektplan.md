@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**23. Dezember 2026 · [Atlas 0.9.3](https://naehrstoffatlas.engert.me/) · Vitamin B12, Folat- und B2-Grundlagen abgenommen · Gesamtfreigabe offen**
+**23. Dezember 2026 · [Atlas 0.9.4](https://naehrstoffatlas.engert.me/) · Vitamin B12 sowie Grundlagen zu Folat, B2 und Jod abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,7 +9,7 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
-| Wie gut ist das begründet? | [Neun Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md) sowie [Jod](Jod.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
+| Wie gut ist das begründet? | [Zehn Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md) und [Zink](Zink.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, geprüfte Importe und Wiederöffnen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
 | Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Häufigkeiten pro Woche, Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
@@ -34,7 +34,7 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 |---:|---|---|---|
 | 1 | Protein mit 70 Jahren, 70 kg, 60 g Zufuhr | Im Kern umgesetzt | [Lehrfall](https://naehrstoffatlas.engert.me/#beispiel-protein) mit 70 und 58,1 g sowie getrennter ESPEN-Einordnung. |
 | 2 | Wechsel von 64 auf 65 Jahre | Im Kern umgesetzt | Menge und Referenztyp wechseln, die Zufuhr bleibt konstant. T-PROT |
-| 3 | 12 mg Zink und unbekannte Phytatzufuhr | Im Kern umgesetzt | Die Auswahl bleibt offen, drei Szenarien sind wählbar. Keine automatische Ableitung aus der Ernährungsform. T-PLAN |
+| 3 | 12 mg Zink und unbekannte Phytatzufuhr | Im Kern umgesetzt | Die Auswahl bleibt offen, drei Szenarien sind wählbar. Keine automatische Ableitung aus der Ernährungsform. [Wochenvergleich](Zink.md). T-PLAN · T-ZINK |
 | 4 | Pflanzendrink mit unbekannter Anreicherung | Im Kern umgesetzt | [B12](Vitamin-B12.md) bleibt bei C650000 offen, die Energie zählt. Bei 15 Pflanzendrinks lässt sich B12 für eine Zeile ändern und zurücksetzen. T-ETIKETT |
 | 5 | Obergrenze für bestimmte Verbindungen | Teilweise | [B6](https://naehrstoffatlas.engert.me/#wissen-b6) und [Magnesium](https://naehrstoffatlas.engert.me/#wissen-magnesium) trennen im Lehrfall die Mengen. Im eigenen Protokoll fehlen Form, Herkunft und transparente Behandlung unklarer Anteile. |
 | 6 | Nierenkrankheit und mögliche Sarkopenie | Im Kern umgesetzt | Gezielte Sperre der Proteinempfehlung, beide Quellen und Hinweis auf ärztliche Planung einschließlich Simulation und CSV. T-KLIN |
@@ -66,13 +66,14 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 ## In welcher Reihenfolge weiterarbeiten?
 
-**Abgeschlossen am 23.12.2026** · Jan Engert hat [Vitamin B12](Vitamin-B12.md), [Folat bei Erwachsenen](Folat-und-B2.md#folat-bei-erwachsenen) und [Vitamin B2 im Stand 0.9.2](Folat-und-B2.md#vitamin-b2) fachlich abgenommen. Der technische Abgleich mit Foodie ist für die [dokumentierten Stände](Materia-Abgleich.md) abgeschlossen.
+**Abgeschlossen am 23.12.2026** · Jan Engert hat [Vitamin B12](Vitamin-B12.md), [Folat bei Erwachsenen](Folat-und-B2.md#folat-bei-erwachsenen), [Vitamin B2 im Stand 0.9.2](Folat-und-B2.md#vitamin-b2) und den [Jodsalzvergleich aus 0.9.3](Jod.md) fachlich abgenommen. Der technische Abgleich mit Foodie ist für die [dokumentierten Stände](Materia-Abgleich.md) abgeschlossen.
 
-**Jetzt prüfen** · Im [Jodbeispiel](Jod.md) den berechenbaren Salzeffekt bei unvollständiger Tagesmenge und im [B2-Beispiel](Folat-und-B2.md#vitamin-b2) die neue dritte Perspektive prüfen. Die ergänzende Präventionsinformation zur Folsäure bleibt von der individuellen Zielwertberechnung getrennt.
+**Jetzt prüfen** · Den [neuen Abschnitt zu Jod](Jod.md#schwangerschaft-und-stillzeit) und den [Zinkvergleich](Zink.md) beurteilen. Die dritte B2-Perspektive und die Folsäureprävention separat prüfen.
 
 | Priorität | Was zuerst zu tun ist | Woran wir die Fertigstellung erkennen |
 |---|---|---|
-| **P0 · Jod** | [Salzsorte, Menge und Haferdrink vergleichen](https://naehrstoffatlas.engert.me/#beispiel-jod). | Der Tausch von 1 g Würzsalz bringt rund 20 µg mehr Jod. Bei 0 g sind beide Seiten gleich. Die fehlenden Jodwerte bleiben erkennbar. |
+| **P0 · Jod** | [Schwangerschaft, Stillzeit und Schilddrüse](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) prüfen. | Die Präparatmenge zählt zur Gesamtzufuhr. Bei Schilddrüsenerkrankungen ist ärztliche Abstimmung nötig. |
+| **P0 · Zink** | [Phytatstufen wechseln](https://naehrstoffatlas.engert.me/#beispiel-zink), beide Referenzgruppen und Brotvergleich prüfen. | Nur die Referenzen wandern. Ohne Phytatannahme bleiben sie offen. Beispiele verändern das Protokoll nicht. |
 | **P0 · IOM bei Vitamin B2** | [IOM zuschalten und Alter wechseln](https://naehrstoffatlas.engert.me/#beispiel-b2). | Der Wechsel auf 51 Jahre ändert allein die DGE/ÖGE-Marke. Gemeinsame Werte lassen sich beiden Quellen zuordnen. |
 | **P0 · Neue Präventionsinformation** | [Kinderwunsch und Schwangerschaft](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch) redaktionell prüfen. | Die beiden Einnahmezeiten lassen sich ohne Verwechslung mit den Folatreferenzen erkennen. Keine individuelle Dosis im Profil, in der Vorschau oder in der CSV. |
 | **P1 · Materia beim nächsten Versionswechsel** | Gemeinsame Energieformel mit zwei Eingabeprüfungen. FOL und RIBF als erste zusätzliche Foodie-Felder aus dem Auszug ableiten. | Alle bisherigen Grenz- und Profilfälle sowie 194 Portionsvergleiche stimmen weiter. Freigabe, Datenherkunft und Rückweg für beide Projekte dokumentiert. |
@@ -82,9 +83,9 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 | **P4 · Zeit und Quellen** | Eigenen Verlauf, Leitlinienstand und BLS-Version getrennt zeigen. Fehler an der Quelle melden können. | Bei festgehaltenem Essen ist die Ursache einer Änderung erkennbar. Ein Meldetext enthält nur öffentliche Angaben. Fälle 7 und 15. |
 | **P4 · Klinische Kombinationen** | Unsicherheit bei verschiedenen Zielwerten und bei unvereinbaren Unter- und Obergrenzen in allen Ansichten berücksichtigen. | Für 30 bei Vorgaben von 25 und 35 beide Ergebnisse mit Unsicherheit zeigen. Bei unlösbarem Konflikt bleiben Zielzahl und Ausweichwert auch in Simulation und Export gesperrt. Fälle 25 und 27. |
 
-### Nach der Prüfung von Jod
+### Nach der Prüfung von Zink
 
-**Weitere Themen** · Für gesunde Erwachsene folgen gemäß [Prüfreihenfolge](Vergleich.md) Zink und Selen, weitere Mineralstoffe sowie die übrigen Vitamine, Spurenelemente und Fettsäuren. Die sechs geplanten Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung.
+**Weitere Themen** · Für gesunde Erwachsene folgen gemäß [Prüfreihenfolge](Vergleich.md) Selen mit einem Beispiel zu fehlenden Lebensmittelwerten, weitere Mineralstoffe sowie die übrigen Vitamine, Spurenelemente und Fettsäuren. Die sechs geplanten Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung.
 
 **Zielgruppen** · Zuerst pflanzenbasierte Kost, Sport und Gewichtsreduktion vertiefen, danach Diabetes, Adipositas, Nierenkrankheit und Sarkopenie. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen brauchen eigene Module mit Einschluss, Ausschluss und Freigabe.
 

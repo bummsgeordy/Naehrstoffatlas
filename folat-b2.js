@@ -34,7 +34,7 @@ function folPregnancy(){
  <h3>Wie passen dazu die Folatwerte für Schwangere?</h3>
  <p>Für die gesamte Schwangerschaft empfehlen DGE/ÖGE <b>550 µg Folatäquivalente (FÄ) pro Tag</b>. Die EFSA schätzt <b>600 µg FÄ pro Tag</b> als angemessen ein. Diese Zahlen beschreiben die Folatzufuhr und sind keine Tablettendosen. Die Empfehlung zur Vorbeugung gilt auch bei folatreicher Ernährung. Die Folatmenge aus dem Essen wird dabei nicht abgezogen.</p>
  <p class="small">Der Atlas berechnet für Schwangerschaft und Stillzeit keine persönlichen Zielwerte.</p>
- <div class="detailLinks">${cite('folStart')}${cite('folPreg')}</div>
+ <div class="detailLinks">${cite('folStart')}${cite('folPreg')}${jump(...iodinePregnancyRoute)}</div>
  ${fold('Belege zu Folatwerten und besonderen Risiken',`<p>${cite('fol')} · ${cite('folPri')} · ${cite('folFaq')}</p>`)}
  </section>`
 }

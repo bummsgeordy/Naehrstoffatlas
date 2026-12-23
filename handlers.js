@@ -62,6 +62,7 @@ document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
  updateMicro(k)
  if(['iodPlan','iodGrams','iodDrink'].includes(k))updateIodine()
+ if(['znPlan','znSex','znPhy'].includes(k))updateZinc()
  if(k==='bUnit'){
   $('bWeight').value='';$('bValue').value=''
   b12Preview()

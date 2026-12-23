@@ -1,10 +1,21 @@
-# Prüfbuch · 0.9.3 · 23. Dezember 2026
+# Prüfbuch · 0.9.4 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
 - **[Vitamin B12](Vitamin-B12.md)** hat Jan Engert am 23.12.2026 fachlich abgenommen. Diese Entscheidung aktualisiert den offenen Stand aus dem Prüfprotokoll zu 0.8.6.
 - Jan Engert hat am 23.12.2026 den [Folat-Wochenvergleich und die Folsäureumrechnung](Folat-und-B2.md) des Standes 0.9.1 abgenommen. Die neue Präventionsinformation bleibt separat zu prüfen. T-FOLAT prüft zusätzlich die Möhrenwoche und alle sechs Kombinationen von Folsäuremenge und Einnahmezeit. T-BZWEI prüft die unveränderte Zufuhr mit 50 und 51 Jahren und die Kennzeichnung gleicher gerundeter Werte bei fehlendem Reisdrink-Beitrag.
-- Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive und [Jod](Jod.md) bleiben zur Durchsicht.
+- Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive bleibt gesondert zu prüfen.
+- Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüsenerkrankungen sowie [Zink](Zink.md) bleiben zur Durchsicht.
+
+## Jod und Zink in 0.9.4
+
+- 132 verknüpfte Matrixeinträge, 26 Testgruppen und 347 Quellenschlüssel. Materia 0.8.0-local mit acht Profilvergleichen und 7.140 Lebensmitteln blieb unverändert.
+- **T-JODPLUS** prüft beide Gesamtmengen und Ergänzungen, die EFSA-Einordnung, den BfR-Produktvorschlag, Warnhinweise, Belege und Einstiege. Bei Schwangerschaft und Stillzeit bleiben persönliche Ziele gesperrt. Manuelle Eingaben und CSV bleiben unverändert.
+- **T-ZINK** prüft 24 Kombinationen aus drei Wochen, zwei Referenzgruppen und vier Einstellungen für Phytat. Geprüft sind auch die beiden Brote, Balken und Obergrenze, Fundstellen, gesperrte Situationen, ungültige Grundprofile und manuelle Eingaben.
+- Mit synthetischen Eingaben in jsdom über die Bedienelemente der gebauten Datei 30 Abläufe für Folat, 144 für B2, 18 für Jod und 24 für Zink geprüft.
+- Browser bei 1.208 und 320 CSS-Pixeln sowie 720 Pixeln mit 200 % Grundschrift. Jod und Zink ohne horizontales Überlaufen. Direktaufrufe und Sprung aus der Jod-FAQ, Verknüpfung zur Folsäure, Phytatwechsel per Leertaste, Wechsel zur Analyse und EFSA-Dialog bei 320 Pixeln. Escape gab den Fokus an den Auslöser zurück.
+- Die kleinen Fenster simulieren die Breite. Tests auf einem physischen Mobilgerät und mit Screenreader stehen aus. Die Prüfungen bestätigen keine klinische Wirksamkeit.
+- SHA-256 der Offline-Datei `8304ca619a5fa59a914640b56371c0f4beb000cc6b0717e73282906e19bb8876`. Quellenexport `3958bfad89dc06d7c130cd9fde015e3815dad6d4f0029f43e46ea73da13f3f75`.
 
 ## Vitamin B2 mit IOM und Jod in 0.9.3
 

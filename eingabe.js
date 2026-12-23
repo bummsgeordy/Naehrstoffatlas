@@ -76,7 +76,8 @@ function prepareProfile(){
 }
 
 const ironChoice=()=>pick('Bezugsgruppe für Eisen','iron',['Noch offen','Menstruation','Postmenopause','Keine Menstruation vor der Menopause','Nach einer Geburt'],p.iron)
-const phytateChoice=()=>pick('Phytatzufuhr','phytate',['Unbekannt','Niedrig','Mittel','Hoch'],p.phytate)
+const phytateOptions=['Unbekannt','Niedrig','Mittel','Hoch']
+const phytateChoice=()=>pick('Phytatzufuhr','phytate',phytateOptions,p.phytate)
 function targetChoices(){
  if(unavailable()||!valid())return ''
  return `<section class="health"><h3>${!p.sex&&p.age<65?'Eisen und Zink':'Zink'}</h3><p class="small">Wenn du die Bezugsgruppe oder die Phytatzufuhr nicht kennst, lass die jeweilige Auswahl offen. Dann zeigt der Atlas für diese Zeile kein persönliches Ziel.</p>${!p.sex&&p.age<65?ironChoice():''}${phytateChoice()}<p class="small">Vollkorn und Hülsenfrüchte liefern Phytat. Die Ernährungsform allein gibt die Stufe nicht vor.</p></section>`

@@ -1,15 +1,15 @@
-# Quellenmatrix für die neun Lehrfälle
+# Quellenmatrix für die zehn Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.3 · Vitamin B12, Folat- und B2-Grundlagen abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.4 · Vitamin B12 sowie Grundlagen zu Folat, B2 und Jod abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
-[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Jod](Jod.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
+[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Jod](Jod.md) · [Zink](Zink.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M10** ergänzt M9 (K01 bis K05 zur Folsäure) um L11 zum IOM und J01 bis J05 zu Jod. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
-- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md) und der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M11** ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md), der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md) und des [Jodvergleichs](Jod.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
@@ -274,7 +274,7 @@ Gezielter Quellenabgleich am 23.12.2026. Die [Ergänzung](Folat-und-B2.md) zeigt
 
 ## Vitamin B2 und Jod in 0.9.3
 
-Gezielter Quellenabgleich am 23.12.2026 für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Die [B2-Grundlagen](Folat-und-B2.md) sind abgenommen. Die ergänzende IOM-Perspektive und der neue [Jodvergleich](Jod.md) stehen zur Durchsicht. Die Lebensmittelbeispiele prüfen weder die Versorgung einzelner Personen noch einen Bevölkerungsdurchschnitt.
+Gezielter Quellenabgleich am 23.12.2026 für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Die [B2-Grundlagen](Folat-und-B2.md) sind abgenommen. Der [Jodvergleich](Jod.md) für Erwachsene ist abgenommen. Die zusätzliche IOM-Perspektive für B2 bleibt getrennt zu prüfen. Die Lebensmittelbeispiele prüfen weder die Versorgung einzelner Personen noch einen Bevölkerungsdurchschnitt.
 
 | ID | Fundstelle | Zuordnung und Prüfung |
 |---|---|---|
@@ -284,3 +284,20 @@ Gezielter Quellenabgleich am 23.12.2026 für gesunde Erwachsene außerhalb von S
 | J03 | [BfR, Jodversorgung, Gehalt im Jodsalz](https://www.bfr.bund.de/fragen-und-antworten/thema/jodversorgung-in-deutschland-wieder-ruecklaeufig-tipps-fuer-eine-gute-jodversorgung/) | 15–25 mg je kg entsprechen 15–25 µg je g. Der Bereich erklärt die Produktunterschiede. Zum Vergleich der Salzportionen dient allein der BLS. T-JOD |
 | J04 | [BLS 4.0, MRI, Iodid ID](https://doi.org/10.25826/Data20251217-134202-0) · [Rechenweg und Codes](Jod.md) | Identische Menge Würzsalz, optional angereicherter Haferdrink auf beiden Seiten. Restliche Woche unverändert. Unbekannte Beiträge bleiben offen, die Salzdifferenz wird direkt berechnet. Fisch separat. T-JOD · T-BLS |
 | J05 | [DGE, FAQ Jod, Obergrenze und Algen](https://www.dge.de/gesunde-ernaehrung/faq/jod/) | 600 µg täglich für die langfristige Gesamtzufuhr bei Erwachsenen. Kein Ziel und keine Einzeldosis. Stark schwankende Gehalte bei Algen. T-JOD · T-SKALA · T-WISSEN |
+
+## Schwangerschaft, Stillzeit und Zink in 0.9.4
+
+Gezielter Quellenabgleich vom 23.12.2026. [Jod in Schwangerschaft und Stillzeit](Jod.md) ist eine allgemeine Information. Die Referenzen im [Zinkbeispiel](Zink.md) gelten für gesunde Erwachsene außerhalb dieser Phasen. Beide Ergänzungen bleiben zur fachlichen Durchsicht.
+
+| ID | Fundstelle | Zuordnung und Prüfung |
+|---|---|---|
+| J06 | [DGE/ÖGE, Tabelle Jod 2025, Fußnote b](https://www.dge.de/wissenschaft/referenzwerte/jod/) | Schwangerschaft, 220 µg täglich insgesamt, davon 100–150 µg als Präparat zu einer ausgewogenen Ernährung mit Jodsalz. Ärztliche Rücksprache, besonders bei Schilddrüsenerkrankungen. T-JODPLUS |
+| J07 | [DGE/ÖGE, Tabelle Jod 2025, Fußnote c](https://www.dge.de/wissenschaft/referenzwerte/jod/) | Stillzeit, 230 µg täglich insgesamt, davon 100 µg als Präparat. Zum abweichenden älteren Wert siehe [Einordnung](Jod.md). Keine Dosis aus dem Protokoll. T-JODPLUS |
+| J08 | [EFSA, DRV for iodine 2014, Abstract](https://www.efsa.europa.eu/en/efsajournal/pub/3660) | AI 200 µg täglich insgesamt in beiden Phasen. Bei Stillenden berücksichtigt die EFSA Reserven bei guter Versorgung vor der Schwangerschaft. T-JODPLUS |
+| J09 | [BfR, Jodversorgung, Schilddrüse und Jodsalz](https://www.bfr.bund.de/fragen-und-antworten/thema/jodversorgung-in-deutschland-wieder-ruecklaeufig-tipps-fuer-eine-gute-jodversorgung/) · [ATA 2026, Tabelle 3](https://journals.sagepub.com/doi/pdf/10.1177/10507256261445624#page=11) | Hohe zusätzliche Zufuhr und eigenständige Einnahme vermeiden. Übliche Lebensmittel mit Jodsalz bei Hashimoto und Basedow zulässig. Ärztlich abgestimmte Ausnahme in der Schwangerschaft unter Thyreostatika bei Basedow oder Levothyroxin bei Unterfunktion, bedingte Empfehlung bei geringer Evidenzsicherheit. T-JODPLUS |
+| J10 | [BfR, Jod 2025, Tabelle 1](https://www.bfr.bund.de/veroeffentlichung/aktualisierung-2025-hoechstmengenvorschlaege-fuer-jod-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln/) | Höchstmengenvorschlag je Tagesportion eines Nahrungsergänzungsmittels 100 µg ab 15 Jahren, für Schwangere und Stillende 150 µg. Keine Einnahmeempfehlung, getrennt von J06 und J07. T-JODPLUS |
+| Z01 | [DGE/ÖGE, Tabelle Zink 2019, Fußnoten a–d](https://www.dge.de/wissenschaft/referenzwerte/zink/) | Für etwa 330, 660 oder 990 mg Phytat pro Tag beträgt die empfohlene Zinkzufuhr für Frauen 7, 8 oder 10 mg pro Tag und für Männer 11, 14 oder 16 mg. Ohne Auswahl keine Zielmarke. T-ZINK · T-PLAN |
+| Z02 | [EFSA, DRV Summary Report, S. 42, Tabellen 5 und 7](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=45) | PRI für 300, 600, 900 und 1.200 mg Phytat täglich, Frauen 7,5 / 9,3 / 11 / 12,7 mg Zink, Männer 9,4 / 11,7 / 14 / 16,3 mg. Die ersten drei Stufen stehen neben der jeweiligen DGE/ÖGE-Stufe. T-ZINK |
+| Z03 | [DGE, FAQ Zink, Fragen 5–8](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-zink/) | Phytat und Verfügbarkeit, Einfluss von Keimen, Einweichen und Gärung. Keine automatische Ableitung aus dem Speiseplan. T-ZINK |
+| Z04 | [BLS 4.0, MRI, Zink ZN](https://doi.org/10.25826/Data20251217-134202-0) · [Rechenweg](Zink.md) | Tagesmittel aus sieben Tagen. B311000 und B111000 je 100 g getrennt gegenübergestellt. Keine Berechnung der resorbierten Menge. T-ZINK · T-BLS |
+| Z05 | [BfR, Zink, S. 1 und Tabelle 2](https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-zink-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=1) · [DGE, FAQ Zink](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-zink/) | UL 25 mg täglich für die langfristige Gesamtzufuhr Erwachsener, siehe L06. Hohe Mengen können die Kupferaufnahme hemmen. Keine Ableitung einer Präparatdosis. T-ZINK · T-SKALA |

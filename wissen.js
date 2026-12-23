@@ -94,10 +94,11 @@ function knowledgeAminoPage(){
 }
 function knowledgeDetail(id){
  const t=knowledgeTopics[id]
- const product=t.bfr==='–'?'':`<div><b>BfR · Tagesportion eines Produkts</b><p>${t.bfr}</p>${id==='folate'?`<small>Der allgemeine Produktvorschlag und die gezielte Vorbeugung bei Kinderwunsch haben unterschiedliche Zwecke. ${cite('folBfr')}</small>`:''}<small>${t.bfr.includes('†')?'† Laut BfR-Tabelle in Überarbeitung. ':''}${t.bfr.includes('Kein Zusatz')?'Dies betrifft den Zusatz zu ernährungsphysiologischen Zwecken. ':t.bfr==='Keine Höchstmenge'?'Das BfR schlägt hier keine Zahl vor. ':''}Vorsorglicher Vorschlag, keine gesetzliche Höchstmenge oder Dosierung.</small></div>`
+ const product=t.bfr==='–'?'':`<div><b>BfR · Tagesportion eines Produkts</b><p>${t.bfr}</p>${id==='iodine'?`<small>Für Schwangere und Stillende schlägt das BfR höchstens 150 µg Jod pro Tagesportion eines Produkts vor. Das ist keine Einnahmeempfehlung. ${knowledgeRefs([89])}</small>`:''}${id==='folate'?`<small>Der allgemeine Produktvorschlag und die gezielte Vorbeugung bei Kinderwunsch haben unterschiedliche Zwecke. ${cite('folBfr')}</small>`:''}<small>${t.bfr.includes('†')?'† Laut BfR-Tabelle in Überarbeitung. ':''}${t.bfr.includes('Kein Zusatz')?'Dies betrifft den Zusatz zu ernährungsphysiologischen Zwecken. ':t.bfr==='Keine Höchstmenge'?'Das BfR schlägt hier keine Zahl vor. ':''}Vorsorglicher Vorschlag, keine gesetzliche Höchstmenge oder Dosierung.</small></div>`
  const compare=Object.hasOwn(materiaIndex.rows,id)?jump('vergleich-'+id,'Referenzwerte vergleichen','btn'):''
  return `<h1>${t.title}</h1>
  <p class="small">${knowledgeScope}</p>
+ ${id==='iodine'?iodineCaution()+jump(...iodinePregnancyRoute):''}
  ${id==='folate'?`<p>Für die Vorbeugung von Neuralrohrdefekten gibt es eine eigene Empfehlung. ${jump(...folPregnancyRoute)}</p>`:''}
  <section class="kSafety"><h2>Worauf bei höheren Mengen achten?</h2>
  <p>${t.risk}</p>
@@ -105,7 +106,7 @@ function knowledgeDetail(id){
  ${knowledgeReading([...new Set([...t.refs,...(product?[11,10]:[])])],'Belege und Bezugsgrößen')}</section>
  ${knowledgeLimits()}
  ${Object.hasOwn(supplementExamples,id)?supplementExample(id):''}
- <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
+ <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='zinc'?zincLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
  <h2 class="gap">Fünf Fragen zu ${t.title}</h2>${knowledgeAnswers(t.answers)}
  ${knowledgeCases(id)}
  <div class="links top">${knowledgeLink('praeparate','Präparate und Wechselwirkungen','btn')}${knowledgeLink('','Alle Themen','btn')}</div>`

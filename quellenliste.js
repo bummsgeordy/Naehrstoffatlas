@@ -19,6 +19,9 @@ for(const [id,[titel,url]] of Object.entries(lessonSources)){
 for(const [id,[titel,url]] of Object.entries(iodineSources)){
  register.set(id,{id,titel,url,zeilen:['Jod · Lehrbeispiel']})
 }
+for(const [id,[titel,url]] of Object.entries(zincSources)){
+ register.set(id,{id,titel,url,zeilen:['Zink · Lehrbeispiel']})
+}
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
  if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})
 }

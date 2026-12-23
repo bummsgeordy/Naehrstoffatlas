@@ -1010,11 +1010,27 @@
       ]
     },
     {
+      "id": "iodATA",
+      "titel": "ATA 2026 · Jod in der Schwangerschaft, Tabelle 3",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/10507256261445624#page=11",
+      "zeilen": [
+        "Jod · Lehrbeispiel"
+      ]
+    },
+    {
       "id": "iodSalt",
-      "titel": "BfR · Jodsalz in Deutschland",
+      "titel": "BfR · Jodsalz und Schilddrüsenerkrankungen",
       "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/jodversorgung-in-deutschland-wieder-ruecklaeufig-tipps-fuer-eine-gute-jodversorgung/",
       "zeilen": [
         "Jod · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "znFAQ",
+      "titel": "DGE · Zink, Phytat und Vollkornbrot",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-zink/",
+      "zeilen": [
+        "Zink · Lehrbeispiel"
       ]
     },
     {

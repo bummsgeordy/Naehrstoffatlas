@@ -1,8 +1,14 @@
 # Projektstand am 23. Dezember 2026
 
-**Atlas 0.9.3 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat und Vitamin B2 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Neun [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.9.4 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2 und Jod sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Zehn [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 122 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 132 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.9.4
+
+- Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die [Ergänzung für Schwangerschaft und Stillzeit](https://naehrstoffatlas.engert.me/#jod-schwangerschaft-stillzeit) unterscheidet die Gesamtzufuhr und den darin enthaltenen Beitrag des Präparats. Bei Schilddrüsenerkrankungen verweist sie auf ärztliche Rücksprache.
+- Im zehnten Beispiel [Zink und Phytat](https://naehrstoffatlas.engert.me/#beispiel-zink) ändert die angenommene Phytatzufuhr die Referenzen. Die Zinkmenge der ausgewählten Woche bleibt gleich. Ohne Annahme entfällt die Zielmarke. [Rechenweg und Prüffragen](Zink.md).
+- [Quellenmatrix M11](Quellenmatrix.md) mit J06–J10 und Z01–Z05. Die neuen Informationen ändern weder die persönlichen Zielregeln noch Materia oder Foodie.
 
 ## Version 0.9.3
 
@@ -73,12 +79,12 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Jod und B2** · [Salztausch und Teilsummen](Jod.md) sowie die dritte B2-Perspektive prüfen. Die neue Information zu Kinderwunsch und Schwangerschaft gesondert beurteilen. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
+3. **Jod, Zink und B2** · [Schwangerschaft, Stillzeit und Schilddrüse](Jod.md), [Phytat und Zink](Zink.md) sowie die dritte B2-Perspektive prüfen. Die neue Information zu Kinderwunsch und Schwangerschaft gesondert beurteilen. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den neun Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den zehn Lehrbeispielen zunächst Selen, dann die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

@@ -122,3 +122,13 @@
 .weekDemo #iodOutput .weekReading .spread{align-items:flex-start}
 .weekDemo #iodOutput .weekReading strong{font-variant-numeric:tabular-nums}
 .weekDemo #iodOutput .hint{font-size:.93rem}
+
+/* Im Zinkbeispiel stehen die Modellannahmen direkt neben den jeweiligen Referenzen. */
+#znOutput .weekLines{margin:.65rem 0;padding:.85rem 1rem}
+.znValues{display:flex;flex-wrap:wrap;gap:.22rem 1.2rem;font-size:.94rem}
+.znValues+p,.znLevels{margin-block:.45rem}
+.znLevels{padding-left:1.2rem}
+.znLevels li+li{margin-top:.28rem}
+.weekDemo .folPregnancy .hint{line-height:1.47;margin:.75rem 0}
+.weekDemo .folDoses h3{margin:0 0 .45rem}
+.weekDemo .folDoses b{color:var(--navy)}

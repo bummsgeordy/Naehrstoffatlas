@@ -40,7 +40,7 @@ function missingGuide(i,refs){
  if(refs.length)return ''
  if(unavailable())return clash()&&i===4?'Nierenkrankheit und Muskelabbau erfordern individuelle Ziele.':'Keine freigegebene Referenz für diese Situation.'
  if(i===36)return p.iron===4?'Nach Geburt ist der Zeitraum offen.':p.iron===2?'Für diese Altersgruppe ohne Menstruation fehlt ein passender Wert.':'Für die Eisenreferenz fehlt die Angabe zur Menstruation.'
- if(i===39)return 'Für den Zinkbedarf fehlt die Phytatstufe.'
+ if(i===39)return valid()?'Für den Zinkbedarf fehlt die Phytatstufe.':'Für die Zinkreferenz fehlen gültige Profilangaben.'
  if(i===4&&!normal())return 'Bezugsgewicht außerhalb des Normalbereichs.'
  if(p.diabetes)return i===4?'Nierenfunktion und Gewichtsziel müssen berücksichtigt werden.':'Bei Diabetes wird die Verteilung individuell vereinbart.'
  return 'Keine passende Referenz für diese Gruppe.'

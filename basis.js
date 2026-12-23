@@ -10,6 +10,7 @@ function tagged(i,cal,person,rules=materiaRules){
 function ageLine(a){
  return a<25?'19 bis unter 25 Jahre':a<51?'25 bis unter 51 Jahre':a<65?'51 bis unter 65 Jahre':'65 Jahre und älter'
 }
+const dgePhytateMg=[0,330,660,990]
 function originText(i,o){
  if(o.basisText)return o.basisText
  const {kg,cal,age,activity,sex,phytate,iron}=o.basis
@@ -33,7 +34,7 @@ function originText(i,o){
  case 'vd':return 'bei fehlender Eigenbildung'
  case 'efVitD':return 'bei minimaler Eigenbildung'
  case 'efUL':return 'Vitamin-D-Äquivalente · langfristige orale Gesamtzufuhr einschließlich Präparaten'
- case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr · ca. '+[0,330,660,990][phytate]+' mg'
+ case 'zinc':return [null,'niedrige','mittlere','hohe'][phytate]+' Phytatzufuhr · ca. '+dgePhytateMg[phytate]+' mg'
  case 'iomFe':if(!sex&&iron===1)return 'Menstruation ohne orale Kontrazeptiva'
  case 'efFe':case 'fe':return sex?'männliche Referenzgruppe':age>=65?'weiblich · ab 65 Jahren':ironLabels[iron]
  default:return ''
@@ -46,7 +47,7 @@ function locator(i,o){
  const table=title=>`Tabelle „${title}“ · Erwachsene · ${a} · ${sexes[sex].toLowerCase()}`
  if(atlasCells[o.k]){
   const [n,a]=atlasCells[o.k],row=materiaIndex.rows[materiaRows[n]]
-  const at=({dgeFat:'Tabelle Fett · Erwachsene, Aktivität beachten',efZn:'Tabellen 5 und 7 · '+originText(i,o),efFe:'Abstract · PRI · '+originText(i,o)})[o.k]||row.refs[a].at
+  const at=({dgeFat:'Tabelle Fett · Erwachsene, Aktivität beachten',efZn:(sex?'Tabelle 5, S. 45':'Tabelle 7, S. 47')+' · '+originText(i,o),efFe:'Abstract · PRI · '+originText(i,o)})[o.k]||row.refs[a].at
   return materiaIndex.systems[a]+' · '+row.label+' · '+at
  }
  return ({
@@ -83,7 +84,7 @@ function sourceLink(i,o){
  const [title,url]=src[o.k]
  // Text fragments contain only published table labels. All links work without fragment support.
  const fragment=o.k==='protein'?ageLine(o.basis.age):o.k==='fiber'?'Wie hoch ist der Richtwert für die Zufuhr von Ballaststoffen':o.k==='salt'?'Gibt es einen Orientierungswert für die Speisesalzzufuhr':''
- const target=fragment?url+'#:~:text='+encodeURIComponent(fragment):url
+ const target=o.k==='efZn'&&o.basis.sex===0?url.replace('#page=45','#page=47'):fragment?url+'#:~:text='+encodeURIComponent(fragment):url
  return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich am 23.12.2026</small></div>`
 }
 function modelNotice(){
