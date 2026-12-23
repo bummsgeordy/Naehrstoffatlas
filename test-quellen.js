@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,23)
+   assert.equal(lessonLinks().length,25)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1427,7 +1427,7 @@
    assert.match(questionBox(),/Fehler gefunden.*Ich lese alle Rückmeldungen/s)
    assert.ok(pages.info().includes('#frage-stellen')&&faq().includes('#frage-stellen'))
    assert.ok(!pages.info().includes('jan@'))
-   assert.doesNotMatch(questionBox()+start()+pages.protein()+pages.info()+sources(),/Jan Engert|%%materia|%%foodie/)
+   assert.doesNotMatch(questionBox()+start()+pages.protein()+sources(),/Jan Engert|%%materia|%%foodie/)
    assert.match(comparisonRead('potassium',0,true),/NASEM · DRI USA/)
    assert.match(comparisonRead('phosphorus',0,true),/IOM · DRI USA/)
  })
@@ -1605,6 +1605,40 @@
    assert.ok(!charts().includes('id="paneButton"'))
    p.kidney=true
    assert.ok(nutrient(50,s,s).includes(shortFacts[50]))
+ })
+ check('T-AE',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const [i,route,field] of [[41,'vitamin-a','VITAA'],[42,'vitamin-a','VITA'],[43,'vitamin-e','VITE']]){
+    const id=atlasRows[i],page=i===42?41:i
+    for(const html of [sources(),sitemap(),knowledgeDetail(id),comparisonRead(id,0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const [j,[code]] of vitaminFoods[page].entries())for(const g of aePortions[page]){
+     const raw=catalog.component(code,field)
+     assert.equal(raw.unit,i===43?'mg':'µg')
+     assert.equal(raw.basisGrams,100)
+     assert.ok(Number.isFinite(raw.value))
+     const {rows,retinol}=aeExample(page,j,g,0,40)
+     assert.equal(rows.length,2)
+     for(const r of rows.filter(r=>r.field===i))close(r.value,raw.value*g/100)
+     if(page===41)close(retinol,catalog.component(code,'RETOL').value*g/100)
+     else assert.equal(retinol,null)
+     const html=vitaminReading(page,j,g,0,40)
+     assert.doesNotMatch(html,/undefined|NaN|Infinity/)
+     assert.equal(html.split('class="track"').length,3)
+    }
+    for(const age of [19,40,64,65,95])for(const sex of [0,1]){
+     const refs=tagged(i,0,{...defaults(),age,sex})
+     assert.deepEqual(refs.map(o=>[o.t,o.x]),i===41?[['point',sex?(age<65?850:800):700]]:i===42?[['pri',sex?750:650]]:[['est',8],['ai',sex?13:11]])
+     for(const o of refs)assert.ok(findings[o.k])
+    }
+    for(const opts of [{stage:1},{stage:2},{absorb:1},{kidney:1},{sarc:1}])assert.equal(tagged(i,0,{...defaults(),...opts}).length,0)
+   }
+   assert.deepEqual(aeExample(41,0,50,0).rows.map(r=>r.value),[472.5,945])
+   assert.match(pages['vitamin-a'](),/3.000 µg RE.*Retinol.*Kinderwunsch.*rauchst/s)
+   assert.match(pages['vitamin-e'](),/300 mg.*Gerinnungshemmer.*Vitamin K/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+   assert.match(pages.info(),/Jan Engert.*Hobbyprojekt.*Codex.*keine medizinische Beratung.*#frage-stellen.*id="privacy"/s)
+   assert.equal(pages.info().split('Jan Engert').length,2)
+   assert.deepEqual(lessonSections.get('datenschutz'),['info','privacy'])
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())

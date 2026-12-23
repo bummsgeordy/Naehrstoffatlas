@@ -1,6 +1,6 @@
-# Quellenmatrix für die 23 Lehrfälle
+# Quellenmatrix für die 25 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.17.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6 und Niacin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.18.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure und Biotin sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -382,3 +382,10 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | V05 | [DGE Pantothensäure](https://www.dge.de/wissenschaft/referenzwerte/pantothensaeure/) · [EFSA](https://doi.org/10.2903/j.efsa.2014.3581) | Schätzwert für Erwachsene, 5 mg täglich. BLS PANTAC. T-PANTO |
 | V06 | [DGE Biotin](https://www.dge.de/wissenschaft/referenzwerte/biotin/) · [EFSA](https://doi.org/10.2903/j.efsa.2014.3580) · [ATA](https://www.thyroid.org/patient-thyroid-information/ct-for-patients/january-2022/vol-15-issue-1-p-7-8/) | Schätzwert für Erwachsene, 40 µg täglich. BLS BIOT. Hinweise zur möglichen Messstörung, keine automatische Pausenregel. T-PANTO |
 | M14 | [Kurztexte und Nachweise](Vitamin-B5-und-Biotin.md) · [DGE Ballaststoffe](https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Ballaststoffe-2021.pdf) · [NICE](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) | Analyse, lösliche und unlösliche Fasern, Eingabefelder und BMI-Hilfe. T-KURZ |
+
+## Vitamin A und Vitamin E in 0.18.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| V07 | [DGE Vitamin A](https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/) · [EFSA](https://doi.org/10.2903/j.efsa.2015.4028) · [Obergrenze](https://doi.org/10.2903/j.efsa.2024.8814) | VITAA und VITA getrennt. RETOL separat, keine Summierung oder Bewertung der Gesamtäquivalente gegen die Retinolgrenze. T-AE |
+| V08 | [DGE Vitamin E](https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/) · [EFSA](https://doi.org/10.2903/j.efsa.2015.4149) · [Obergrenze](https://doi.org/10.2903/j.efsa.2024.8953) | VITE, natürliches α-Tocopherol. Schätzwerte und Einschränkungen bei Blutungsrisiko. T-AE |

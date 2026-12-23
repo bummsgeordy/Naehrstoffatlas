@@ -1,6 +1,8 @@
 # Welche Referenz gilt für wen?
 
-Stand 23. Dezember 2026 · Atlas 0.15.0 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 23. Dezember 2026 · Atlas 0.18.0 · Materia 0.8.0-local · fachliche Freigabe offen
+
+[Vitamin A und E](Vitamin-A-und-E.md) veranschaulichen an derselben Portion, was unterschiedliche Einheiten und Schätzwerte bedeuten.
 
 [Vergleich öffnen](https://naehrstoffatlas.engert.me/#vergleich) · [Eisen ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [Vitamin B12 prüfen](https://naehrstoffatlas.engert.me/#vergleich-b12)
 

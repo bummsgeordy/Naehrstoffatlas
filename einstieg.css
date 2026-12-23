@@ -175,3 +175,20 @@
 @container bars (max-width:39rem){
  #bars #allRows span{display:block;font-size:.91em}
 }
+
+/* Projektlinks mit den Buchzeichen aus der engert.me-Familie */
+footer .footLinks,footer .footProjects{display:flex;align-items:center;flex-wrap:wrap;gap:.12rem 1.3rem}
+footer .footLinks a,footer .footProjects a{display:inline-flex;align-items:center;min-height:2rem;color:var(--ink);font-weight:600;text-decoration:none}
+footer .footProjects{margin:.4rem 0 .62rem;column-gap:1.7rem}
+footer .footProjects a{gap:.5rem;min-height:2.5rem;font-size:1.05rem;letter-spacing:-.015em;line-height:1.2}
+footer .footProjects img{flex:none}
+footer .atlasFoot p{margin:.15rem 0;line-height:1.42;max-width:none}
+footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:40rem){
+ footer .footLinks,footer .footProjects{gap:0 .9rem}
+ footer .footProjects a{font-size:.98rem}
+ footer .footProjects img{width:1.8rem;height:1.8rem}
+ footer .atlasFoot{overflow-wrap:anywhere}
+}
+.aePair{display:flex;justify-content:space-between;align-items:baseline;gap:.12rem .75rem;flex-wrap:wrap;margin-top:.6rem;font-variant-numeric:tabular-nums}
+.aePair span{font-size:.92em}

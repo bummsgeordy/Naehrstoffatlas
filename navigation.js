@@ -1,5 +1,5 @@
 // Öffentliche Navigation. Kein individuelles Profil in URLs, Themen und Links aus den Fachverzeichnissen.
-const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz'],['beispiel-zink','Zink und Phytat'],['beispiel-selen','Selen'],['calcium','Calcium · Getränke'],['magnesium','Magnesium · Essen und Präparate'],['kalium','Kalium · Obst tauschen'],['phosphor','Phosphor · Käse vergleichen'],['natrium','Natrium und Salz'],['wasser','Wasser in Getränken und Speisen'],['vitamin-c','Vitamin C · Obst und Gemüse'],['vitamin-b1','Vitamin B1 · Energiebedarf'],['vitamin-b6','Vitamin B6 · Bedarf und Obergrenze'],['vitamin-b3','Niacin · Vitamin B3'],['vitamin-b5','Pantothensäure · Vitamin B5'],['vitamin-b7','Biotin · Vitamin B7']])
+const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz'],['beispiel-zink','Zink und Phytat'],['beispiel-selen','Selen'],['calcium','Calcium · Getränke'],['magnesium','Magnesium · Essen und Präparate'],['kalium','Kalium · Obst tauschen'],['phosphor','Phosphor · Käse vergleichen'],['natrium','Natrium und Salz'],['wasser','Wasser in Getränken und Speisen'],['vitamin-c','Vitamin C · Obst und Gemüse'],['vitamin-b1','Vitamin B1 · Energiebedarf'],['vitamin-b6','Vitamin B6 · Bedarf und Obergrenze'],['vitamin-b3','Niacin · Vitamin B3'],['vitamin-b5','Pantothensäure · Vitamin B5'],['vitamin-b7','Biotin · Vitamin B7'],['vitamin-a','Vitamin A · RAE und RE'],['vitamin-e','Vitamin E · Schätzwerte']])
 const inlineLinks=items=>items.map(([id,label])=>jump(id,label)).join('')
 const compareGroups=['Makronährstoffe und Wasser','Vitamine und Cholin','Salz und Mineralstoffe','Spurenelemente']
 const referenceMenu=(current='')=>compareGroups.map((label,j)=>`<div><h3>${label}</h3><div class="topicLinks">${Object.entries(materiaIndex.rows).filter(([,r])=>r.section===j).map(([id,r])=>`<a href="#vergleich-${id}" ${id===current?'aria-current="true"':''}>${r.label}</a>`).join('')}</div></div>`).join('')
@@ -47,7 +47,7 @@ function sitemap(){
  ${branch('Erfassen und auswerten',[['erfassen','Ernährung erfassen'],['naehrwerte','Nährwerte aus einer App eingeben'],['kalium-liste','Kalium und Phosphor · Lebensmittel nach Portion'],['deutschland','Deutschland im Vergleich'],['analyse','Nährstoffanalyse'],['protein','Proteingrundlagen im Atlas'],weightRoute,['qualitaet','Proteinqualität']])}
  ${branch('Lehrbeispiele',lessonLinks())}
  ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['protein-aminosaeuren','Protein und Aminosäuren'],['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Hast du einen Fehler gefunden oder fehlt eine Frage?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
- ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Atlas und Datenschutz']])}
+ ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Nährstoffatlas und Datenschutz']])}
  </div>
  ${topicMap()}</div>`
 }
@@ -96,7 +96,7 @@ function connectFAQ(topic){
  if(!article)return
  for(const a of article.querySelectorAll('a[href^="#"]')){
   const to=a.hash.slice(1)
-  if(!/^(?:beispiel-|vergleich-|evidenz-|vitamin-(?:d|c|b1|b3|b5|b6|b7)$|usa$|calcium$|magnesium$|kalium(?:-liste)?$|phosphor(?:-liste)?$|natrium$|wasser$|iom$|materia$)/.test(to))continue
+  if(!/^(?:beispiel-|vergleich-|evidenz-|vitamin-(?:a|d|e|c|b1|b3|b5|b6|b7)$|usa$|calcium$|magnesium$|kalium(?:-liste)?$|phosphor(?:-liste)?$|natrium$|wasser$|iom$|materia$)/.test(to))continue
   const area=a.closest('#faqTopic,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
   const origin=area?.id==='faqTopic'&&knowledgeTopics[topic]?['wissen-'+topic,knowledgeTopics[topic].title]:faqOrigins[area?.id]
   if(!origin)continue

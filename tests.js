@@ -3,7 +3,7 @@ ok(catalog.fast.length===34&&BLS.rows.length===7140&&BLS.rows.every(r=>r[3].leng
 ok(catalog.search('B121000')[0]===38110&&catalog.search('Apfel').length>5,'Suchtest')
 for(diet of [0,1,2])for(week of [false,true])for(grouped of [true,false]){
  sim=null
- for(let k in pages){let h=pages[k]();ok(!/NaN|undefined|Hobbyprojekt|id="toggle"/.test(h),k+' '+h.match(/.{0,30}(?:NaN|undefined).{0,30}/)?.[0])}
+ for(let k in pages){let h=pages[k]();ok((k==="info"||!h.includes("Hobbyprojekt"))&&!/NaN|undefined|id="toggle"/.test(h),k+' '+h.match(/.{0,30}(?:NaN|undefined).{0,30}/)?.[0])}
  const before=JSON.stringify(entries())
  for(sim of scenarios()){
  const v=sum(altered(),1)
@@ -94,5 +94,5 @@ for(const profile of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults()
    seenKeys.add(o.k)
  }
 }
-console.log('0.17.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
+console.log('0.18.0 · Bezugsgrößen, Anzeige, Quellen und Beispielhinweise geprüft.',seenKeys.size,'Quellenschlüssel')
 

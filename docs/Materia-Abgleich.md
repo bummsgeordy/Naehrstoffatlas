@@ -2,6 +2,10 @@
 
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
+## Gegenprobe für Atlas 0.18.0
+
+Erneut mit dem lokalen Foodie-Stand 4b1c2b6 geprüft. `node abgleich-foodie.cjs` bestätigt beide Eingabeformulare, acht Grundprofile, 16 Sportfälle, acht Vergleiche mit Trainingszuschlag, 97 Lebensmittel mit je 138 Komponenten und die bisherigen Portions- und Ausgabetests. Die neuen A- und E-Beispiele greifen direkt auf denselben BLS-Stand zu. Ihre Erklärungen und Referenzmarker gehören zum Atlas. Foodie wurde nicht geändert.
+
 ## Gegenprobe für Atlas 0.15.0
 
 Lokal mit Foodie 4b1c2b6 geprüft. Die gemeinsame Materia-Fassung bleibt unverändert. Im Atlas werden die Gesamtaktivität oder bei über fünf Trainingsstunden optional die zusätzlichen aktiven Wochenkalorien verwendet. Beim Umschalten bleibt die allgemeine Kalorienschätzung erhalten, solange der Sport bereits in der Aktivität enthalten ist. Die Proteinspanne wird nur bei passendem Profil angezeigt.

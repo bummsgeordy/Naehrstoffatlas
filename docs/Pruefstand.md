@@ -1,4 +1,4 @@
-# Prüfbuch · 0.17.0 · 23. Dezember 2026
+# Prüfbuch · 0.18.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -12,6 +12,13 @@
 - Die bisherigen Beispiele zu [Kalium und Phosphor](Kalium-und-Phosphor.md) sowie die Gestaltung zu Materia und Mako habe ich am 23.12.2026 freigegeben.
 
 - [Natrium und Wasser](Natrium-und-Wasser.md) aus 0.14.0 sind fachlich abgenommen. Die Ergänzung zur Flüssigkeitsregulation ist im Fachblatt dokumentiert.
+
+## Prüfung von 0.18.0
+
+- Ich habe [B5 und Biotin](Vitamin-B5-und-Biotin.md) am 23.12.2026 abgenommen. Die [neuen Lehrfälle zu A und E](Vitamin-A-und-E.md) sind zur fachlichen Durchsicht veröffentlicht. Diese Einordnung bezieht sich nur auf die jeweiligen Beispiele.
+- `python3 build.py --test --quellen` prüft 171 Regel-IDs in 46 Testgruppen sowie die PWA. T-AE prüft die beiden Vitamin-A-Felder, enthaltenes Retinol, Vitamin E, Alter, Geschlecht, Sicherheitsinformationen, Verlinkung und die Trennung von eigenen Eingaben. [Materia-Abgleich](Materia-Abgleich.md) mit 97 gemeinsamen Lebensmitteln bestanden.
+- Lokal zusätzlich 202 interne Sprungziele, Portionswechsel und Modi im DOM geprüft. Im Browser Installationsdialog mit Escape, Vitamin A und Datenschutzsprung bei 390 px, Vitamin E mit Wechsel zu Sonnenblumenkernen und Männern bei 320 px, beide Beispiele bei 740 px mit doppelter Schrift und die Projektseite bei 1.240 px geprüft. Kein physisches iPhone, kein realer Mailversand.
+- SHA-256 der Offline-Datei `60b5224758d6eeb6ceab100999757414ec671cf9f62b609fab649ac4c69965ee`. Quellenexport `6eec33ae3527616fecb1cfbe16bd07fefae5ffaec67a2726aa50363ff15c4c84`.
 
 ## Prüfung von 0.17.0
 

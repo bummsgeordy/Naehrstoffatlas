@@ -1,6 +1,6 @@
 # Pantothensäure und Biotin
 
-**Atlas 0.17.0 · 23. Dezember 2026 · zur fachlichen Durchsicht**
+**Atlas 0.17.0 · 23. Dezember 2026 · fachlich abgenommen**
 
 Für gesunde Erwachsene ab 19 Jahren außerhalb von Schwangerschaft und Stillzeit. Verglichen wird eine Portion mit der angemessenen täglichen Zufuhr. Beide Beispiele sind von den persönlichen Angaben unabhängig.
 
@@ -15,7 +15,7 @@ Die Schätzwerte beruhen auf beobachteter Zufuhr. Die [EFSA-Übersicht](https://
 
 ## Biotin und Schilddrüsenwerte
 
-**Zur Abnahme** · Einige Messverfahren können nach zusätzlicher Biotineinnahme eine Schilddrüsenüberfunktion vortäuschen. Betroffen sind unter anderem bestimmte Tests für TSH, freies T4 und T3. Die [Information des BfR](https://www.bfr.bund.de/fragen-und-antworten/thema/biotin-supplemente-koennen-laboruntersuchungen-verfaelschen) ist der Ausgangspunkt für die Rücksprache mit Praxis und Labor.
+**Abgenommen** · Einige Messverfahren können nach zusätzlicher Biotineinnahme eine Schilddrüsenüberfunktion vortäuschen. Betroffen sind unter anderem bestimmte Tests für TSH, freies T4 und T3. Die [Information des BfR](https://www.bfr.bund.de/fragen-und-antworten/thema/biotin-supplemente-koennen-laboruntersuchungen-verfaelschen) ist der Ausgangspunkt für die Rücksprache mit Praxis und Labor.
 
 - Die [American Thyroid Association](https://www.thyroid.org/patient-thyroid-information/ct-for-patients/january-2022/vol-15-issue-1-p-7-8/) nennt 3 bis 5 Tage als Orientierung vor Schilddrüsentests. Die dort besprochene Studie untersuchte 10 mg pro Tag. Diese Empfehlung ist keine universelle Mindestdauer.
 - [Zhang et al., 2020](https://pubmed.ncbi.nlm.nih.gov/32118725/) untersuchten zehn gesunde Erwachsene nach 5 bzw. 10 mg täglich mit drei Testsystemen. Je nach Dosis und Verfahren reichte die beobachtete Störung von keiner bis zu ein oder zwei Tagen. Die kleine Stichprobe erlaubt keine individuelle Vorhersage. [Ylli et al., 2021](https://pubmed.ncbi.nlm.nih.gov/34042535/) beschreiben ebenfalls Unterschiede zwischen Verfahren.

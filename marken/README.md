@@ -13,3 +13,5 @@ Create a single highly art-directed landscape editorial illustration for the bra
 ## Mako
 
 [Das Mako-Zeichen](mako.svg) steht für den interaktiven Teil der Website. Materia stellt Lebensmitteldaten und gemeinsame Rechenregeln bereit. Mako verbindet die Auswahl, die Menge und die Ansicht im Browser. Das ist eine Bezeichnung für den Ablauf innerhalb der Website und keine eigenständige Bibliothek. Beispiel mit Banane in [Materia](https://naehrstoffatlas.engert.me/#materia). Das [Buchzeichen des Atlas](atlas.svg) entspricht dem bisherigen Zeichen im Seitenkopf. Beide Projekte werden auf der Startseite mit ihren jeweiligen Originalzeichen vorgestellt.
+
+Das [Buch mit Sonne](engert.svg) stammt aus dem Fußbereich von Foodie. Es kennzeichnet den externen Link zu engert.me. Das [Atlas-Zeichen](atlas.svg) führt zur Projektbeschreibung. Beide sind in die Offline-Datei eingebettet.

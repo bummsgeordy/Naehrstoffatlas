@@ -1158,6 +1158,57 @@
       ]
     },
     {
+      "id": "aFaq",
+      "titel": "DGE · Vitamin A und seine Vorstufen",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-vitamin-a/",
+      "zeilen": [
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "aEfsa",
+      "titel": "EFSA · Vitamin A in RE (2015)",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4028",
+      "zeilen": [
+        "Vitamin A"
+      ]
+    },
+    {
+      "id": "aLimit",
+      "titel": "EFSA · Retinol und Beta-Carotin (2024)",
+      "url": "https://doi.org/10.2903/j.efsa.2024.8814",
+      "zeilen": [
+        "Vitamin A",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "eFaq",
+      "titel": "DGE · Wie der Schätzwert entsteht",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-e/",
+      "zeilen": [
+        "Vitamin E",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
+      "id": "eEfsa",
+      "titel": "EFSA · Vitamin E (2015)",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4149",
+      "zeilen": [
+        "Vitamin E"
+      ]
+    },
+    {
+      "id": "eLimit",
+      "titel": "EFSA · Vitamin E und Blutungsrisiko (2024)",
+      "url": "https://doi.org/10.2903/j.efsa.2024.8953",
+      "zeilen": [
+        "Vitamin E",
+        "Evidenz und Risiken"
+      ]
+    },
+    {
       "id": "b5Efsa",
       "titel": "EFSA · Pantothensäure, Schätzwert",
       "url": "https://doi.org/10.2903/j.efsa.2014.3581",
@@ -2503,15 +2554,6 @@
       ]
     },
     {
-      "id": "wissen_44",
-      "titel": "EFSA 2024 · Obergrenze vorgebildetes Vitamin A und β-Carotin",
-      "url": "https://doi.org/10.2903/j.efsa.2024.8814",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin A"
-      ]
-    },
-    {
       "id": "wissen_45",
       "titel": "NIH Office of Dietary Supplements · Vitamin A",
       "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
@@ -2572,15 +2614,6 @@
       "zeilen": [
         "Evidenz und Risiken",
         "Vitamin D"
-      ]
-    },
-    {
-      "id": "wissen_53",
-      "titel": "EFSA 2024 · Obergrenze Vitamin E",
-      "url": "https://doi.org/10.2903/j.efsa.2024.8953",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin E"
       ]
     },
     {
@@ -3205,15 +3238,6 @@
       "id": "wissen_146",
       "titel": "Nordic Nutrition Recommendations 2023 · Vitamin e",
       "url": "https://pub.norden.org/nord2023-003/vitamin-e-.html",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Vitamin E"
-      ]
-    },
-    {
-      "id": "wissen_147",
-      "titel": "DGE · Vitamin E, FAQ",
-      "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-e/",
       "zeilen": [
         "Evidenz und Risiken",
         "Vitamin E"

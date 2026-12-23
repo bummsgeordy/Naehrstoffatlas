@@ -41,7 +41,7 @@ def verify_matrix():
 template = read("vorlage.html")
 html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
 # Bilder bleiben auch in der Offline-Datei verfügbar. Kein Abruf bei Foodie.
-for asset, mime in [("atlas.svg", "svg+xml"), ("materia.webp", "webp"), ("materia.svg", "svg+xml"), ("foodie.svg", "svg+xml"), ("mako.svg", "svg+xml")]:
+for asset, mime in [("atlas.svg", "svg+xml"), ("engert.svg", "svg+xml"), ("materia.webp", "webp"), ("materia.svg", "svg+xml"), ("foodie.svg", "svg+xml"), ("mako.svg", "svg+xml")]:
     raw = (root / "marken" / asset).read_bytes()
     if asset.endswith(".svg"):
         if ElementTree.fromstring(raw).tag != "{http://www.w3.org/2000/svg}svg":

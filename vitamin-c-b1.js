@@ -38,7 +38,7 @@ const vitaminFoods={
  38:[['G543100','Rote Paprika'],['G520100','Gurke'],['F603100','Orange'],['F110100','Apfel']],
  46:[['C133000','Haferflocken'],['B121000','Roggenvollkornbrot'],['B511000','Weizenbrötchen'],['G770432','Kichererbsen, gekocht']]
 }
-const vitaminLink=i=>i===48?jump('vitamin-b5','Pantothensäure · B5 im Alltag'):i===50?jump('vitamin-b7','Biotin · Essen und Schilddrüsentests'):i===49?jump('vitamin-b6','Vitamin B6 · Bedarf und Obergrenze'):i===47?jump('vitamin-b3','Niacin · Was bedeutet mg NE?'):i===38?jump('vitamin-c','Vitamin C · Obst und Gemüse vergleichen'):jump('vitamin-b1','Vitamin B1 · Wie zählt die Energie?')
+const vitaminLink=i=>i===41||i===42?jump('vitamin-a','Vitamin A · Warum zwei Einheiten?'):i===43?jump('vitamin-e','Vitamin E · Warum zwei Schätzwerte?'):i===48?jump('vitamin-b5','Pantothensäure · B5 im Alltag'):i===50?jump('vitamin-b7','Biotin · Essen und Schilddrüsentests'):i===49?jump('vitamin-b6','Vitamin B6 · Bedarf und Obergrenze'):i===47?jump('vitamin-b3','Niacin · Was bedeutet mg NE?'):i===38?jump('vitamin-c','Vitamin C · Obst und Gemüse vergleichen'):jump('vitamin-b1','Vitamin B1 · Wie zählt die Energie?')
 function vitaminExample(i,foodIndex,grams,sex,age,activity,smoking){
  const [code,label]=vitaminFoods[i][foodIndex]
  const value=Materia.contribution(grams,ensureFood(catalog.codes[code])[i])
@@ -50,6 +50,7 @@ function vitaminExample(i,foodIndex,grams,sex,age,activity,smoking){
  return {code,label,value,target,efsa:smoker?null:e.x,kcal:trainingModel(person).kcal,smoker}
 }
 function vitaminReading(i,...opts){
+ if(i===41||i===43)return aeReading(i,...opts)
  const {code,label,value,target,efsa,kcal,smoker}=vitaminExample(i,...opts)
  const energyBased=i===46||i===47
  const end=niceEnd(1.1*Math.max(value,target,efsa))

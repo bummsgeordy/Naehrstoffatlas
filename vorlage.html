@@ -25,8 +25,8 @@ small,.small,.tag{font-size:.902rem;color:var(--muted);line-height:1.5}button,in
 
 header{position:sticky;top:0;background:#fff;z-index:8;border-bottom:1px solid var(--line)}
 .head{border:0}.brandbox{display:flex;align-items:center;gap:1rem}
-.family{font-size:.87rem;font-weight:500;white-space:nowrap;color:var(--green);border-left:1px solid var(--line);padding-left:1rem;text-decoration:none}
-.family:hover{text-decoration:underline}
+
+
 html{scroll-padding-top:6rem}
 .profile{position:static}.health{padding-block:1.2rem;border-top:1px solid var(--line)}.health h3{margin-bottom:.5rem}.check{align-items:flex-start}.check input{flex-shrink:0;margin-top:.18rem}
 .switch{display:inline-flex;padding:.22rem;border-radius:.65rem;background:var(--fog);border:1px solid var(--line)}
@@ -55,11 +55,11 @@ html{scroll-padding-top:6rem}
 .group .fold>summary{font-weight:550}.group .inside .row{padding-inline:.4rem}.group .fold .inside{padding-bottom:.65rem}
 .editing .row>summary,.editing .rowhead{grid-template-columns:.75rem minmax(9.6rem,1.3fr) minmax(5rem,.86fr) minmax(6rem,1.65fr) minmax(7rem,1fr);gap:.72rem}
 .editing .legend{font-size:.87rem;gap:.55rem 1rem}
-@media(min-width:1061px) and (max-width:1180px){.brandbox{display:block}.family{border:0;padding:0 0 0 3.25rem;display:block;margin-top:-.6rem}}
+
 @media(max-width:1090px){.layout.editing{display:block}.panel{margin-bottom:1rem;position:static;max-height:none;overflow:visible}.ideas{grid-template-columns:repeat(3,minmax(0,1fr))}.lab{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .8rem}.lab>*:not(label){grid-column:1/-1}.lab button.none{padding:.65rem}}
 @media(max-width:1060px){.brandbox{display:flex;justify-content:space-between;width:100%}.head{padding:.5rem 0 0;gap:.25rem}nav{display:flex;justify-content:space-between}nav a{padding:.56rem 0}html{scroll-padding-top:7.8rem}}
 @media(max-width:740px){
-.brandbox{gap:.25rem}.family{font-size:.8rem;border:0;padding-left:.2rem}
+.brandbox{gap:.25rem}
 nav{display:flex;flex-wrap:wrap;justify-content:center;column-gap:1.05rem;row-gap:0}
 nav a{font-size:.905rem;line-height:1.18;padding:.52rem .1rem;border:none;border-bottom:2px solid transparent;white-space:nowrap}
 nav [aria-current]{background:transparent;border-bottom-color:var(--green)}
@@ -71,17 +71,25 @@ html{scroll-padding-top:8.6rem}.head{min-height:0}
 .panel{padding:.88rem}.ideas{display:flex;flex-direction:column}.lab{display:block}.lab button.none{padding:.55rem .1rem}.panel .lab label{min-width:0}.panel select,.mealblock td select:not(.move){font-size:1rem}
 .comparehead{gap:.5rem;flex-wrap:wrap}.mealblock .move{font-size:.9rem;min-height:1.65rem}
 }
-@media(max-width:520px){nav{display:grid;grid-template-columns:auto auto auto;gap:0;justify-content:space-between}nav a{text-align:center}nav a:nth-child(4){grid-column:1/3;justify-self:center}nav a:nth-child(5){justify-self:center}.brandbox .brand{font-size:1.05rem}.family{font-size:.79rem}}
-@media(max-width:365px){nav a{font-size:.81rem}.brandbox .brand{font-size:.94rem}.brand img{width:30px}.family{font-size:.74rem}.row .amt{max-width:5.6rem}.switch button{padding-inline:.65rem}.lab .btn{margin-right:.2rem}}
+@media(max-width:520px){nav{display:grid;grid-template-columns:auto auto auto;gap:0;justify-content:space-between}nav a{text-align:center}nav a:nth-child(4){grid-column:1/3;justify-self:center}nav a:nth-child(5){justify-self:center}.brandbox .brand{font-size:1.05rem}}
+@media(max-width:365px){nav a{font-size:.81rem}.brandbox .brand{font-size:.94rem}.brand img{width:30px}.row .amt{max-width:5.6rem}.switch button{padding-inline:.65rem}.lab .btn{margin-right:.2rem}}
 
 .effects{display:flex;flex-wrap:wrap;gap:.22rem 1rem;margin-top:.32rem;color:var(--navy);font-size:.92rem}.effects b{font-weight:600;white-space:nowrap}.comparehead .none{flex:none}
 @media(min-width:1091px){.panel{scrollbar-width:thin}.panel .spread h2{flex:1}}
 @media(max-width:740px){.group .inside .row{padding-inline:0}.nm small{line-height:1.35}.panel{scroll-margin:0}.comparehead .none{padding:.15rem 0}.comparehead{gap:.4rem}}
 @@materia/rechner.css@@@@extra.css@@@@design.css@@@@kompakt.css@@@@anzeige.css@@@@atlas.css@@@@profil.css@@@@vergleich-portion.css@@@@einstieg.css@@</style></head>
-<body><header><div class="wrap head"><div class="brandbox"><a class="brand" href="#start"><img alt="" src="%%atlas.svg%%">Nährstoffatlas</a><a href="https://engert.me/" class="family" target="_blank" rel="noopener noreferrer">Teil von engert.me ↗</a></div><nav aria-label="Hauptnavigation" id="nav"></nav></div></header>
+<body><header><div class="wrap head"><div class="brandbox"><a class="brand" href="#start"><img alt="" src="%%atlas.svg%%">Nährstoffatlas</a></div><nav aria-label="Hauptnavigation" id="nav"></nav></div></header>
 <div id="appUpdate" class="band" hidden><div class="wrap updateBox" role="status"><div><b>Eine neue Version ist verfügbar.</b> Beim Neuladen gehen deine Eingaben verloren. Sichere bei Bedarf zuerst die Auswertung als CSV.</div>
  <div class="flex"><button id="restartApp" class="btn main">Jetzt neu laden</button><button id="laterApp" class="link">Später</button></div></div></div>
-<main id="page" tabindex="-1"></main><footer><div class="wrap spread"><span>Ein Projekt von <a href="https://engert.me/" target="_blank" rel="noreferrer">Jan Engert</a></span><div class="links"><a href="#app">App &amp; Offlinebetrieb</a><a href="#sitemap">Seitenübersicht</a><a href="#info">Über den Atlas &amp; Datenschutz</a><a href="#frage-stellen">Fehler, Fragen und Anregungen</a></div></div></footer>
+<main id="page" tabindex="-1"></main><footer><div class="wrap atlasFoot">
+ <div class="footLinks"><a href="#app">App &amp; Offlinebetrieb</a><a href="#sitemap">Seitenübersicht</a><a href="#datenschutz">Datenschutz</a><a href="#frage-stellen">Fehler melden</a></div>
+ <div class="footProjects">
+  <a href="#info"><img src="%%atlas.svg%%" width="32" height="32" alt="">Über den Nährstoffatlas</a>
+  <a href="https://engert.me/" target="_blank" rel="noopener noreferrer"><img src="%%engert.svg%%" width="32" height="32" alt="">engert.me ↗</a>
+ </div>
+ <p>Der Nährstoffatlas ist mein privates, nicht-journalistisches Hobbyprojekt. Ich habe ihn mit Unterstützung von Codex programmiert.</p>
+ <p>Der Atlas ersetzt keine medizinische Beratung. <a href="#frage-stellen">Du hast weitere Fragen? Schreib mir.</a></p>
+</div></footer>
 <dialog id="installHint" aria-labelledby="hintTitle"></dialog>
 <dialog id="overlay" aria-label="Details"><div class="dlgClose"><button class="none" data-act="close">Schließen ×</button></div><div id="dialogContent"></div></dialog><script>(()=>{'use strict'
 const icons={
@@ -451,6 +459,7 @@ const quality=()=>`<div class="faqInline"><section><h2>Was sagt die Proteinquali
 @@vitamin-c-b1.js@@
 @@vitamin-b6-b3.js@@
 @@vitamin-b5-b7.js@@
+@@vitamin-a-e.js@@
 @@einstieg.js@@
 const calcium=()=>mineralPage(10),magnesium=()=>mineralPage(11)
 const basicAnswers=(open='',detail='',proteinOnly=false)=>[
@@ -469,14 +478,21 @@ const sources=(selection=null)=>`<div class="read article sources"><h1>Quellen u
  <section class="directory"><h2>Referenzwerte nach Nährstoff</h2><div class="topicGroup">${referenceMenu()}</div></section>
 <section class="gap"><h2>Welche Empfehlung passt?</h2><p>${jump('vergleich','40 Einträge aus sechs Referenzwerken vergleichen '+icon('go'),'btn')}</p><p>Für gesunde Erwachsene zeige ich DGE/ÖGE und EFSA gemeinsam, wenn beide zur Bezugsgruppe passen. DGE/ÖGE bleibt die Grundlage der Einordnung. Weitere Werte öffnest du direkt in der Zeile. Im getrennten Proteinbeispiel zeige ich ab 65 Jahren zusätzlich die geriatrische Empfehlung der ESPEN. WHO und US-Referenzwerte ergänzen einzelne Fragen.</p><p>Bei Typ-2-Diabetes vergleiche ich DNSG/EASD, ADA und die Deutsche Diabetes Gesellschaft (DDG). Einzelne Studien dienen der Einordnung. Wenn Angaben zur Anwendbarkeit fehlen, bleibt der Marker offen. Die Beurteilung einer einzelnen Aussage lässt sich nicht auf alle Aussagen einer Fachgesellschaft übertragen.</p></section>
 <section><h2>Wie typisch sind die Beispielpläne?</h2><p>Die drei Menüs sind selbst zusammengestellt. Die Mengen stammen aus keinem deutschen Verzehrsdurchschnitt. Der BLS beschreibt die Zusammensetzung der Lebensmittel. Wie viel Menschen davon essen, untersuchen Verzehrsstudien.</p><p>Die ${cite('nvs')} erfasste den Verzehr 2005 bis 2007. Die kleine Berliner ${cite('rbvd')} verglich vegane Ernährung und Mischkost. ${cite('coplant')} untersucht mehrere Ernährungsformen. Die ${jump('deutschland','22 historischen Vergleichswerte')} stammen aus den Tabellen der NVS II. Aus ihnen leite ich keine Tagespläne ab.</p><p>${cite('vegan')} · ${cite('eisenInfo')}</p></section><section><h2>Wie berechne ich die Nährwerte?</h2><p>${jump('materia','Materia und der Bundeslebensmittelschlüssel')} bilden die Grundlage. Im Atlas kannst du 7.140 Einträge mit je 138 Komponenten durchsuchen. Unter „Daten“ steht die Herkunft je Komponente. Die kurze Vorauswahl übernimmt gekürzte Namen aus Foodie und ergänzt Speisesalz. Die Portionsgewichte sind veränderbare Beispiele.</p><p>${cite('bls')} · ${cite('foodie')}</p><p>Je Lebensmittel rechne ich Menge in Gramm × Gehalt je 100 g ÷ 100. In der Woche werden sieben Tage gemittelt. Fehlende Werte bleiben offen. Bei 43 Lebensmitteln liegt für Natrium keine Zahl vor. Materia lässt dort auch den daraus berechneten Salzbeitrag offen. Für die Energieanteile zählen 4 kcal je Gramm verfügbare Kohlenhydrate und 9 kcal je Gramm Fett, bezogen auf die summierte Energie.</p><p>Trocken- und Rohgewichte gelten wie angegeben. Zusätzliche Garverluste und die individuelle Aufnahme im Darm kann ich damit nicht berechnen.</p></section>${[['Referenzwerte',['method','atlas_53_D','atlas_53_E','fe','iod','zinc','vitc','sodium','whosalt','efUL','usb12','energy','protein','efsa','carb','fat','fiber','ca','mg','b2','b12','salt','fol','pot','vd','sugar','blsdoc','foodPro']],['Studien, Einordnung und Leitlinien',['senior','efFiber','ada','easd','who','diaas','sport','study','ckd','vegan']]].map(([h,l])=>`<section><h2>${h}</h2>${l.map(k=>'<div class="line">'+cite(k)+'</div>').join('')}</section>`).join('')}</div>`
-const info=()=>`<div class="read article"><h1>Über den Atlas &amp; Datenschutz</h1><p>Mit dem Nährstoffatlas zeige ich dir, wie du deine Zufuhr als erwachsene Person einschätzen kannst. Daraus kann ich weder einen Mangel ableiten noch eine individuelle Behandlung planen. Version 0.17.0.</p><h2 class="gap">Was passiert mit meinen Angaben?</h2><p>Diese Datei rechnet im geöffneten Tab. Der Atlas sendet deine Eingaben an keinen Server und legt kein Profil auf deinem Gerät an. Beim Neuladen beginnt wieder das Standardbeispiel. Deinen aktuellen Stand kannst du unter „Ernährung erfassen“ zurücksetzen.</p><p>Nur beim bewussten Export wird eine Ergebnisdatei erzeugt. Wie dein Gerät Downloads und Sicherungen verwaltet, hängt von deinen Einstellungen ab. Externe Links öffnen die jeweilige Website ohne deine Einträge. Unter „Hast du einen Fehler gefunden oder fehlt eine Frage?“ kannst du deine Rückmeldung ausdrücklich an dein Mailprogramm übergeben. Sie bleibt bis dahin nur im geöffneten Tab. Der Atlas fügt keine Profildaten hinzu. Mit „Leeren“ kannst du den Entwurf im Atlas verwerfen. Beim Versand erhalte ich auch deine Absenderadresse.</p><p>Beim Aufruf der Website protokolliert GitHub Pages die IP-Adresse zu Sicherheitszwecken. Die Berechnung läuft anschließend lokal. Der Atlas sendet weder Angaben zum Profil noch zum Essen an GitHub. Der Browser merkt sich lediglich, dass er dir den Installationshinweis schon gezeigt hat. Für den ${jump('app','Offlinebetrieb')} speichert dein Browser die öffentlichen Programmdateien. Er kann online nach Aktualisierungen suchen. Eine lokal geöffnete Einzeldatei benötigt dafür keine Verbindung.</p><p>${link('https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages','GitHub Pages und IP-Adressen')} · ${link('https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement','Datenschutz bei GitHub')}</p><p>Browser und Betriebssystem können den Besuch, Downloads und Sicherungen unabhängig vom Atlas aufbewahren. Bitte verwende für die Erprobung fiktive Angaben.</p><h2 class="gap">Ergänzungen und Korrekturen</h2><p>Über einen Hinweis zur betroffenen Seite und Quelle freue ich mich. Bitte schicke keine Gesundheitsdaten oder Ernährungsprotokolle mit.</p><p>${jump('frage-stellen','Schreib mir')}</p></div>`
+const info=()=>`<div class="read article"><h1>Über den Nährstoffatlas</h1>
+ <p>Ich bin Jan Engert. Mit dem Nährstoffatlas möchte ich dir zeigen, welche Lebensmittel zu deiner Nährstoffzufuhr beitragen und wie Fachgesellschaften ihre Empfehlungen begründen.</p>
+ <p>Der Atlas ist mein privates Hobbyprojekt ohne journalistischen Anspruch. Bei der Programmierung hat mich Codex unterstützt. Meine weiteren Projekte findest du auf ${link('https://engert.me/','engert.me')}.</p>
+ <p><b>Der Nährstoffatlas ersetzt keine medizinische Beratung.</b> Aus deinem Essensprotokoll lässt sich kein Mangel feststellen. Besprich persönliche Gesundheitsfragen mit deiner Ärztin oder deinem Arzt.</p>
+ <p>Hast du eine Frage zum Atlas oder eine Anregung? ${jump('frage-stellen','Schreib mir gerne.')} Bitte sende keine Gesundheitsdaten mit.</p>
+ <p class="small">Version 0.18.0</p>
+ <h2 class="gap" id="privacy">Datenschutz · Was passiert mit meinen Angaben?</h2><p>Diese Datei rechnet im geöffneten Tab. Der Atlas sendet deine Eingaben an keinen Server und legt kein Profil auf deinem Gerät an. Beim Neuladen beginnt wieder das Standardbeispiel. Deinen aktuellen Stand kannst du unter „Ernährung erfassen“ zurücksetzen.</p><p>Nur beim bewussten Export wird eine Ergebnisdatei erzeugt. Wie dein Gerät Downloads und Sicherungen verwaltet, hängt von deinen Einstellungen ab. Externe Links öffnen die jeweilige Website ohne deine Einträge. Unter „Hast du einen Fehler gefunden oder fehlt eine Frage?“ kannst du deine Rückmeldung ausdrücklich an dein Mailprogramm übergeben. Sie bleibt bis dahin nur im geöffneten Tab. Der Atlas fügt keine Profildaten hinzu. Mit „Leeren“ kannst du den Entwurf im Atlas verwerfen. Beim Versand erhalte ich auch deine Absenderadresse.</p><p>Beim Aufruf der Website protokolliert GitHub Pages die IP-Adresse zu Sicherheitszwecken. Die Berechnung läuft anschließend lokal. Der Atlas sendet weder Angaben zum Profil noch zum Essen an GitHub. Der Browser merkt sich lediglich, dass er dir den Installationshinweis schon gezeigt hat. Für den ${jump('app','Offlinebetrieb')} speichert dein Browser die öffentlichen Programmdateien. Er kann online nach Aktualisierungen suchen. Eine lokal geöffnete Einzeldatei benötigt dafür keine Verbindung.</p><p>${link('https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages','GitHub Pages und IP-Adressen')} · ${link('https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement','Datenschutz bei GitHub')}</p><p>Browser und Betriebssystem können den Besuch, Downloads und Sicherungen unabhängig vom Atlas aufbewahren. Bitte verwende für die Erprobung fiktive Angaben.</p></div>`
 // Nur die Namen der unabhängigen Beispiele sind verlinkbar. Keine Profilwerte in URLs.
 const lessonRoutes={'beispiel-protein':4,'beispiel-ballaststoffe':7,'beispiel-salz':28,'beispiel-vitamin-d':31,'beispiel-eisen':36}
 @@wegweiser.js@@
 @@navigation.js@@
 @@pwa/hilfe.js@@
-const pages={start,app:appPage,usa:usPage,sitemap,deutschland:germany,erfassen:record,analyse:analysis,fragen:faq,wissen:knowledgePage,'beispiel-b12':b12Demo,'beispiel-folat':folateDemo,'beispiel-b2':riboDemo,'beispiel-jod':iodineDemo,'beispiel-zink':zincDemo,'beispiel-selen':seleniumDemo,quellen:sources,evidenz:sources,vergleich:comparisonPage,ddg:ddgPage,'vitamin-d':vitDPage,info,protein,qualitaet:quality,calcium,magnesium,kalium:()=>kpPage(30),phosphor:()=>kpPage(53),'kalium-liste':()=>renalPage(30),'phosphor-liste':()=>renalPage(53),natrium:sodiumPage,wasser:waterPage,'vitamin-c':()=>vitaminLesson(38),'vitamin-b1':()=>vitaminLesson(46),'vitamin-b6':()=>vitaminLesson(49),'vitamin-b3':()=>vitaminLesson(47),'vitamin-b5':()=>vitaminLesson(48),'vitamin-b7':()=>vitaminLesson(50)}
+const pages={start,app:appPage,usa:usPage,sitemap,deutschland:germany,erfassen:record,analyse:analysis,fragen:faq,wissen:knowledgePage,'beispiel-b12':b12Demo,'beispiel-folat':folateDemo,'beispiel-b2':riboDemo,'beispiel-jod':iodineDemo,'beispiel-zink':zincDemo,'beispiel-selen':seleniumDemo,quellen:sources,evidenz:sources,vergleich:comparisonPage,ddg:ddgPage,'vitamin-d':vitDPage,info,protein,qualitaet:quality,calcium,magnesium,kalium:()=>kpPage(30),phosphor:()=>kpPage(53),'kalium-liste':()=>renalPage(30),'phosphor-liste':()=>renalPage(53),natrium:sodiumPage,wasser:waterPage,'vitamin-c':()=>vitaminLesson(38),'vitamin-b1':()=>vitaminLesson(46),'vitamin-b6':()=>vitaminLesson(49),'vitamin-b3':()=>vitaminLesson(47),'vitamin-b5':()=>vitaminLesson(48),'vitamin-b7':()=>vitaminLesson(50),'vitamin-a':()=>aeLesson(41),'vitamin-e':()=>aeLesson(43)}
 const lessonSections=new Map([
+ ['datenschutz',['info','privacy']],
  ['materia',['quellen','materiaProfile']],['mako',['quellen','materiaProfile']],['iom',['quellen','iomProfile']],
  [folPregnancyRoute[0],['beispiel-folat','folPregTitle']],
  [iodinePregnancyRoute[0],['beispiel-jod','iodPregTitle']],
@@ -510,14 +526,14 @@ function render(){
  if(deep&&!openRows.includes(deep))openRows.push(deep)
  active=path
 
- $('nav').innerHTML=Object.entries(navs).map(([id,t])=>`<a href="#${id}" ${id===path||id==='fragen'&&['wissen','protein','qualitaet'].includes(path)||id==='quellen'&&['ddg','usa','vitamin-d','vergleich','beispiel-b12','beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','deutschland','evidenz'].includes(path)?'aria-current="page"':''}>${t}</a>`).join('')
+ $('nav').innerHTML=Object.entries(navs).map(([id,t])=>`<a href="#${id}" ${id===path||id==='fragen'&&['wissen','protein','qualitaet'].includes(path)||id==='quellen'&&['ddg','usa','vitamin-d','vergleich','beispiel-b12','beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','deutschland','evidenz'].includes(path)?'aria-current="page"':''}>${t}</a>`).join('')
  $('page').innerHTML=selectedEvidence?sources(selectedEvidence):path==='wissen'?faq(topic||''):['protein','qualitaet'].includes(path)?faq('',path):referenceId?comparisonPage(referenceId):pages[path]();if(path==='erfassen'){prepareProfile();syncTraining()}if(path==='analyse')restore()
  if($('renalTable'))updateRenal()
  if($('readerQuestion')){$('readerQuestion').value=questionDraft;connectFAQ(topic)}
  const faqBack=returnToFAQ(k,section)
  if(topicFilter&&$('evidenceSearch')){$('evidenceSearch').value=topicFilter;filterEvidence(topicFilter)}
  $('page').focus({preventScroll:true})
- window.scrollTo(0,path==='analyse'&&['protein','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','qualitaet','ddg','vitamin-d','vergleich','wissen','beispiel-b12','beispiel-folat','beispiel-b2','beispiel-jod','beispiel-zink','beispiel-selen'].includes(last)?scrollY0:0)
+ window.scrollTo(0,path==='analyse'&&['protein','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','qualitaet','ddg','vitamin-d','vergleich','wissen','beispiel-b12','beispiel-folat','beispiel-b2','beispiel-jod','beispiel-zink','beispiel-selen'].includes(last)?scrollY0:0)
  if(faqBack)faqBack.id='faqBack'
  const target=faqBack?'faqBack':section?section[1]:deep?'nut'+deep:
   ['protein','qualitaet'].includes(path)?'faqProteinDetail':
@@ -533,7 +549,7 @@ function fresh(){renalPortions.clear();questionDraft='';compareGender=0;manual=f
 const customKey=()=>example?diet:3
 function csvRows(){
  const s=sum(),v=sim?sum(altered(),1):null
- const header=[`Tageswerte · Atlas 0.17.0 · Materia ${Materia.version} · BLS 4.0 · Stand 23.12.2026`,headline(),'Referenzen der Analyse ohne zusätzliche Ländervergleiche','Status']
+ const header=[`Tageswerte · Atlas 0.18.0 · Materia ${Materia.version} · BLS 4.0 · Stand 23.12.2026`,headline(),'Referenzen der Analyse ohne zusätzliche Ländervergleiche','Status']
  if(v)header.push('Simulation · '+descriptions().join(' · '),'Datenlage','Referenz Simulation')
  function value(u,i){
   const {text,status}=amount(u,i)

@@ -68,7 +68,7 @@
   header{position:static}
   .brandbox .brand{flex-wrap:nowrap}
   nav{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.6rem}
-  nav a,.family{white-space:normal;overflow-wrap:anywhere}
+  nav a{white-space:normal;overflow-wrap:anywhere}
   .overview{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
   .cols{overflow-wrap:anywhere}
   .profile .materia-inputs,.profile .materia-output{grid-template-columns:minmax(0,1fr)}
