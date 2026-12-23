@@ -3,6 +3,8 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if('bEdit'in d)b12Dialog(+d.bEdit)
+ if('bSave'in d)b12Commit(+d.bSave)
  if(b.id==='compareExpand')updateComparison(true)
  if(d.more){
   event.preventDefault()
@@ -44,6 +46,8 @@ document.addEventListener('click',event=>{
  }
 })
 document.addEventListener('input',e=>{
+ if(e.target.id==='bGrams')updateB12Demo()
+ if(['bValue','bWeight'].includes(e.target.id))b12Preview()
  if(e.target.id==='ddgSearch')filterDdg(e.target.value)
  if(e.target.id==='exampleInput')refreshLesson(+e.target.dataset.id,+e.target.value)
  if(e.target.id==='lookup'){pageLimit=36;matches()}
@@ -51,6 +55,11 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const k=e.target.id
+ if(k==='bUnit'){
+  $('bWeight').value='';$('bValue').value=''
+  b12Preview()
+ }
+ if(['bPlan','bDrink','bIom'].includes(k))updateB12Demo()
  if(k==='knowledgeSelect'){
   const id=e.target.value
   location.hash=knowledgeRoute(id)?'wissen-'+id:'wissen'

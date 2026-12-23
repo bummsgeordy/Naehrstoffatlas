@@ -1,14 +1,14 @@
-# Quellenmatrix für die fünf Lehrfälle
+# Quellenmatrix für die sechs Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.5 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.8.6 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
-[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
+[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M5** ergänzt gegenüber M4 den Eisenvergleich, die internationale Übersicht und die ausdrücklich persönliche Proteineinordnung. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M6** ergänzt gegenüber M5 die B12-Modellwochen, Produktangaben, die FAQ und die Prüfung der Bezugsgrößen. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
@@ -195,6 +195,21 @@ Stand 23.12.2026 · [Prüfumfang und Grenzen](Wissen.md) · ausschließlich reda
 | W03 | WHO/FAO/UNU TRS 935, Tab. 23 und [IOM Kap. 10](https://doi.org/10.17226/10490) | Neun Positionen in mg/kg pro Tag, Mittelwerte und empfohlene Zufuhr getrennt. Nur WHO-Werte in der bestehenden Analyse · T-WISSEN |
 | W04 | [WHO](https://www.who.int/publications/i/item/9789240000124), [NICE](https://www.nice.org.uk/guidance/ng239/chapter/Recommendations) und [NIH](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) | Eine FAQ zur Abgrenzung. Keine Laborwertverarbeitung oder Testempfehlung · T-WISSEN |
 | W05 | [Abgleich zum ursprünglichen Ziel](Projektplan.md) | Ergänzende Stichproben mit festen BLS-Einträgen, Profil- und Ansichtswechsel, Quellenfilter sowie Änderungen an einer Kopie des Tages · T-PLAN |
+
+## Vitamin B12 · Lehrfall, Produktangaben und FAQ
+
+Stand 23.12.2026 · [Fachlicher Abgleich und Beispiele](Vitamin-B12.md) · Die persönlichen Mengenregeln bleiben unverändert.
+
+| ID | Grundlage | Anwendung und Test |
+|---|---|---|
+| C01 | [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/), [Herleitung, Fragen 8 bis 10](https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/) | Erwachsene 4 µg täglich als Schätzwert. Altersspalten und Einschränkungen prüfen · T-BZW |
+| C02 | [EFSA Journal 2015, 4150](https://doi.org/10.2903/j.efsa.2015.4150), Zusammenfassung | Erwachsene 4 µg täglich als AI. Gleiche Position, unabhängige Einordnung · T-BZW |
+| C03 | [IOM 1998, Vitamin B12, Adults](https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable), [NIH, Tabelle 1](https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/) | US-RDA 2,4 µg für Erwachsene. Dritte Perspektive auf Wunsch · T-BZW |
+| C04 | [DGE · vegane Ernährung](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/), [BLS 4.0](https://blsdb.de/download) | Drei Modellwochen ohne Präparate, vier Frühstücksdrinks, bekannte Null und unbekannte Beiträge. Veganer Plan mit ausdrücklicher Einordnung · T-BZW |
+| C05 | [EU 1169/2011, Anhang XIII Teil A](https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:32011R1169#page=44) | 2,5 µg ausschließlich für die Kennzeichnung. Produkt je 100 g, je 100 ml oder Portion nur mit belegtem Gewichtsbezug · T-BZW und T-ETIKETT |
+| C06 | [Onkopedia, Abschnitte 3.5 und 3.6](https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html), DGE Frage 8 und NIH zu B12 | Ausgewählte Marker nur in der FAQ. Keine Befundauswertung oder Eingabefelder · T-BZW |
+| C07 | [Produktangabe](../produkt-b12.js) und [Erfassung](../vorlage.html) | Nur B12 der gewählten Zeile. Identische Produkte an anderen Tagen behalten ihre Daten. Unbekannt, null, Teilsumme, Berechnung, Simulation, CSV und Rücknahme · T-ETIKETT |
+| C08 | [Anzeige der Zufuhr](../chart.js) | Lebensmittelbeiträge im Wochenmittel durch sieben, simulierte Tagesbeiträge durch eins teilen. Summen in allen 18 Hauptzeilen abgleichen · T-BZW |
 
 ## Suchprotokoll
 

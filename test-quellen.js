@@ -636,5 +636,121 @@
    assert.equal(refs(10,2000)[0].x,1000)
    assert.equal(refs(4,2000).length,0)
  })
+ check('T-BZW',()=>{
+   assert.equal(pages['beispiel-b12'],b12Demo)
+   const all=b12Demo()
+   assert.match(all,/B12.*angereicherter Drink.*2,5 µg.*4 µg/s)
+   for(const id of ['b12','efB12','usb12','iomB12','b12Label','b12Met','vegan'])assert.ok(all.includes(src[id][1]),id)
+   for(const word of ['Holo-Transcobalamin','Methylmalonsäure','Ferritin','Transferrin','Transferrinsättigung','lösliche Transferrinrezeptor','Vitamin D'])assert.ok(faq().includes(word),word)
+   assert.ok(faq().includes(src.ironStatus[1]))
+   const labs=/Ferritin|Methylmalonsäure|Holo-Transcobalamin|Transferrin/i
+   assert.doesNotMatch(all+analysis()+sources()+comparisonPage('b12')+knowledgePage('b12'),labs)
+   for(const age of [19,40,64,65,95]){
+    p.age=age
+    const list=refs(8,2000)
+    assert.deepEqual(list.map(t=>t.x),[4,4,2.4])
+    assert.deepEqual(list.map(t=>t.t),['est','ai','rda'])
+    assert.match(locator(8,list[0]),/Schätzwert für Erwachsene/)
+    assert.doesNotMatch(locator(8,list[0]),/weiblich|männlich/)
+    for(const o of list)assert.match(evidence(o,8),/Datengrundlage.*Sicherheit der Evidenz.*Stärke der Empfehlung.*Unsere Einordnung/)
+   }
+   for(const [d,mean] of [[0,4.360571428571428],[1,1.217],[2,.76]]){
+    const fixed=b12Week(d,0,250)
+    close(fixed.avg.t[8],mean)
+    assert.equal(fixed.totals.length,7)
+    assert.equal(fixed.totals.filter(t=>t.gaps[8].size>0).length,d===2?4:0)
+    for(const choice of [0,1,2,3])for(const grams of [0,25,250,400]){
+     const {avg,totals}=b12Week(d,choice,grams)
+     close(avg.t[8],mean+grams*[0,.85,.38,0][choice]/100)
+     assert.equal(!!avg.gaps[8].size,d===2||choice===3&&!!grams)
+     for(const day of totals)assert.ok(day.t[8]<=11)
+     assert.doesNotMatch(b12Graphic(d,choice,grams,false),/undefined|NaN|Infinity|IOM ·/)
+     assert.match(b12Graphic(d,choice,grams,true),/IOM · 2,4 µg/)
+    }
+   }
+   for(const flag of ['kidney','sarc','stage','absorb']){
+    p={...defaults(),[flag]:1}
+    assert.deepEqual(refs(8,2000),[])
+    assert.equal(b12Demo(),all)
+    assert.equal(rowFor(8)[2],'Klinische Einordnung offen')
+   }
+   p=defaults();week=true
+   const meal=sum()
+   assert.equal(meal.daysCount,7)
+   assert.match(contributions(8,meal.items,meal.daysCount),/Gouda.*45 g pro Tag.*0,8 µg/)
+   for(const i of mainIds){
+    const counts=new Map()
+    for(const [id,g] of meal.items)counts.set(id,(counts.get(id)||0)+g/7)
+    close(sum([...counts],1).t[i],meal.t[i])
+   }
+   assert.equal(sum(altered(),1).daysCount,1)
+ })
+ check('T-ETIKETT',()=>{
+   const base=foodId('C650000')
+   assert.equal(Object.keys(catalog.food).filter(hasDrinkLabel).length,15)
+   assert.equal(hasDrinkLabel(foodId('X9A2020')),false)
+   for(const bad of ['',' ','NaN','-1','1,0.2','Infinity','20 %','0.38 mg','1e3','--','<1'])assert.equal(b12Entry('g',bad),null)
+   for(const bad of ['','0','-1','0,0'])assert.equal(b12Entry('ml','0.4',bad),null)
+   assert.equal(b12Entry('portion','0.6','200').per100,.3)
+   assert.equal(b12Entry('g','0,38').per100,.38)
+   assert.equal(b12Entry('g','0').per100,0)
+   assert.equal(b12Entry('ml','0,38','95').per100,.4)
+   assert.equal(b12Entry('nrv',.4,100),null)
+   example=false
+   const row=[base,250,0],second=[base,100,1]
+   current()[0]=[row]
+   current()[1]=[second]
+   const original=csvRows(),known=sum()
+   const standard=b12Demo()
+   assert.equal(rowFor(8)[1],'offen')
+   assert.ok(!b12Set(row,null))
+   assert.ok(b12Set(row,b12Entry('ml','0,38','95')))
+   const s=sum()
+   close(s.t[8],1)
+   assert.equal(s.gaps[8].size,0)
+   for(const i of mainIds.filter(i=>i!==8)){
+    close(s.t[i],known.t[i])
+    assert.deepEqual(rowFor(i),original.find(r=>r[0]===name(i)))
+   }
+   assert.ok(row[0]<0)
+   assert.equal(second[0],base)
+   assert.equal(catalog.food[base][8],null)
+   assert.equal(catalog.component('C650000','VITB12').value,null)
+   assert.match(rowFor(8)[3],/Etikett · 0,38 µg je 100 ml .95 g/)
+   assert.match(contributions(8),/Produktangabe.*1 µg/)
+   sim={from:row[0],to:row[0],g:125}
+   assert.equal(rowFor(8)[4],'0,5 µg')
+   assert.match(rowFor(8)[5],/Etikett/)
+   sim={from:row[0],to:38136,g:125}
+   assert.equal(rowFor(8)[4],'0 µg')
+   assert.doesNotMatch(rowFor(8)[5],/Etikett/)
+   sim=null;week=true
+   close(sum().t[8],1/7)
+   assert.equal(rowFor(8)[3].startsWith('Teilsumme'),true)
+   week=false
+   assert.equal(standard,b12Demo())
+   b12Set(row,b12Entry('unknown'))
+   assert.equal(rowFor(8)[1],'offen')
+   b12Set(row,b12Entry('g',0))
+   assert.equal(rowFor(8)[1],'0 µg')
+   b12Set(row,b12Entry('portion',1.25,250))
+   assert.equal(rowFor(8)[1],'1,25 µg')
+   assert.equal(b12Products.size,1)
+   b12Set(row,b12Entry('bls'))
+   assert.deepEqual(csvRows(),original)
+   assert.deepEqual(row,[base,250,0])
+   assert.equal(b12Products.size,0)
+   const oat=[38136,250,0]
+   current()[0]=[oat]
+   const calciumBefore=caDemo(250,2)
+   b12Set(oat,b12Entry('g','.38'))
+   assert.equal(caDemo(250,2),calciumBefore)
+   assert.equal(scenarios()[0].from,oat[0])
+   const last=oat[0]
+   b12Clear()
+   assert.equal(food[last],undefined)
+   assert.equal(b12Products.size,0)
+   menus={}
+ })
  console.log('Lehrfälle und Datenweg geprüft · '+[...tested].join(', '))
 }

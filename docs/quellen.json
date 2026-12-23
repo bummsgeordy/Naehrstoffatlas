@@ -605,8 +605,32 @@
       ]
     },
     {
+      "id": "ironStatus",
+      "titel": "Onkopedia · Eisenstoffwechsel, Abschnitt 3.5",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "b12Label",
+      "titel": "EU · Nährwertkennzeichnung, Anhang XIII Teil A",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:32011R1169#page=44",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
+      "id": "b12Met",
+      "titel": "MHRA · Metformin und Vitamin B12",
+      "url": "https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk",
+      "zeilen": [
+        "Vergleich und Hintergrund"
+      ]
+    },
+    {
       "id": "dgeB12FAQ",
-      "titel": "DGE · Vitamin B12 und vegane Ernährung",
+      "titel": "DGE · Vitamin B12, Fragen und Antworten",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/",
       "zeilen": [
         "Vergleich und Hintergrund",

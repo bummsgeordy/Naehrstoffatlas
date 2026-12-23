@@ -2,7 +2,11 @@
 const knowledgeRoute=id=>Object.hasOwn(knowledgeTopics,id)||['praeparate','aminosaeuren'].includes(id)
 const knowledgeId=id=>id==='sodiumPrevent'?'sodium':id
 const knowledgeLink=(id,label,style='')=>jump('wissen'+(id?'-'+knowledgeId(id):''),label,style)
-const knowledgeFAQ='Für viele Nährstoffe gibt es keinen einzelnen Laborwert, der die Versorgung zuverlässig abbildet. Bei Eisen, Vitamin B12 und Vitamin D geben Laborwerte vergleichsweise verlässliche Hinweise. Auch hier zählt der medizinische Zusammenhang. Der Nährstoffatlas schätzt, was du über Lebensmittel aufnimmst. Er wertet keine Laborbefunde aus und stellt keine Diagnosen. Ob eine Untersuchung für dich sinnvoll ist, besprich bitte mit deiner Ärztin oder deinem Arzt.'
+const knowledgeFAQ=`<p>Für viele Nährstoffe gibt es keinen einzelnen Laborwert, der die Versorgung zuverlässig abbildet. Bei Eisen, Vitamin B12 und Vitamin D können gezielte Untersuchungen jedoch hilfreiche Hinweise geben.</p>
+ <p><strong>Vitamin B12</strong> · <strong>Holo-Transcobalamin</strong> (Holo-TC) ist die Transportform von Vitamin B12, die den Zellen zur Verfügung steht. Die <strong>Methylmalonsäure</strong> (MMA) kann ergänzend zeigen, ob genügend Vitamin B12 für den Stoffwechsel verfügbar ist.</p>
+ <p><strong>Eisen</strong> · <strong>Ferritin</strong> gibt Hinweise auf die Eisenspeicher. <strong>Transferrin</strong> transportiert Eisen im Blut. Die <strong>Transferrinsättigung</strong> zeigt, welcher Anteil seiner Bindungsstellen mit Eisen besetzt ist. Der <strong>lösliche Transferrinrezeptor</strong> (sTfR) kann ergänzend Hinweise darauf geben, ob für die Blutbildung genügend Eisen zur Verfügung steht.</p>
+ <p>Einzelne Werte können täuschen. So kann Ferritin bei einer Entzündung erhöht sein und die Methylmalonsäure bei eingeschränkter Nierenfunktion.</p>
+ <p>Der Nährstoffatlas schätzt deine Zufuhr über Lebensmittel. Er wertet keine Laborbefunde aus und stellt keine Diagnosen. Welche Untersuchungen für dich sinnvoll sind und wie die Ergebnisse einzuordnen sind, besprich bitte mit deiner Ärztin oder deinem Arzt.</p>`
 const knowledgeRefs=ids=>`<span class="kRefs">${ids.map(i=>link(knowledgeSources[i].url,knowledgeSources[i].label)).join('')}</span>`
 const knowledgeReading=(ids,title='Quellen')=>`<details class="kCites"><summary>${title} (${ids.length})</summary>${knowledgeRefs(ids)}</details>`
 const knowledgeScope='Orientierung für gesunde, normalgewichtige Erwachsene am Beispiel von 40 Jahren, ohne Rauchen, Schwangerschaft oder Stillzeit. Abweichende Studiengruppen sind angegeben. Die Beispiele sind unabhängig von deinen Eingaben.'
@@ -110,7 +114,7 @@ function knowledgeDetail(id){
  ${knowledgeReading([...new Set([...t.refs,...(product?[11,10]:[])])],'Belege und Bezugsgrößen')}</section>
  ${knowledgeLimits()}
  ${Object.hasOwn(supplementExamples,id)?supplementExample(id):''}
- <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():''}</div>
+ <div class="links top">${compare}${id==='protein'?knowledgeLink('aminosaeuren','Aminosäuren vergleichen','btn'):id==='vitd'?vitDLink():id==='b12'?b12Link():''}</div>
  <h2 class="gap">Fünf Fragen zu ${t.title}</h2>${knowledgeAnswers(t.answers)}
  ${knowledgeCases(id)}
  <div class="links top">${knowledgeLink('praeparate','Präparate und Wechselwirkungen','btn')}${knowledgeLink('','Alle Themen','btn')}</div>`

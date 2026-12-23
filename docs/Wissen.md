@@ -2,7 +2,7 @@
 
 [Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
 
-**23. Dezember 2026 · Testversion 0.8.5 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
+**23. Dezember 2026 · Testversion 0.8.6 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
 
 ## Fünf verschiedene Fragen
 
@@ -39,7 +39,7 @@ Der [Überblick](https://naehrstoffatlas.engert.me/#wissen-praeparate) trennt Ve
 
 Die fünf Hinweise betreffen Levothyroxin, Vitamin-K-Antagonisten, kaliumhaltigen Salzersatz, Biotin und das Zusammenspiel von Folsäure und B12. Für Präparate werden keine persönlichen Dosen, Pausenzeiten oder Untersuchungen vorgeschlagen.
 
-Die Frage nach dem Nutzen von Bluttests steht ausschließlich in den FAQ. Grundlage sind unter anderem die Grenzen der [Magnesiumbeurteilung](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/), die [WHO zu Eisen](https://www.who.int/publications/i/item/9789240000124), [NICE zu B12](https://www.nice.org.uk/guidance/ng239/chapter/Recommendations) und [NIH zu Vitamin D](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/). Es gibt keine Laborfelder und keine Befundauswertung.
+Die Frage nach dem Nutzen von Bluttests steht ausschließlich in den FAQ. Grundlage sind unter anderem die Grenzen der [Magnesiumbeurteilung](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/), die [WHO zu Eisen](https://www.who.int/publications/i/item/9789240000124), [NICE zu B12](https://www.nice.org.uk/guidance/ng239/chapter/Recommendations) und [NIH zu Vitamin D](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/). Die Erläuterungen zum B12- und Eisenstatus folgen den [DGE-FAQ, Frage 8](https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/), [NIH zu Vitamin B12](https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/) und [Onkopedia, Abschnitte 3.5 und 3.6](https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html). Es gibt keine Laborfelder und keine Befundauswertung.
 
 ## Datenweg und offene Prüfung
 

@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**Stand 23. Dezember 2026 · [Testversion 0.8.5](https://naehrstoffatlas.engert.me/) · Fachliche Freigabe offen**
+**Stand 23. Dezember 2026 · [Testversion 0.8.6](https://naehrstoffatlas.engert.me/) · Fachliche Freigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,8 +9,8 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 18 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
-| Wie gut ist das begründet? | [Fünf Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
-| Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Eingabe, Mahlzeiten oder Liste, Tag und Wochenmittel. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Eigene Produkte und Anreicherungen korrigieren, unvollständige Tage erklären, geprüfte Importe und Wiederöffnen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
+| Wie gut ist das begründet? | [Sechs Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
+| Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Eingabe, Mahlzeiten oder Liste, Tag und Wochenmittel. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, geprüfte Importe und Wiederöffnen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
 | Welche Änderung hilft und was verändert sie noch? | Austausch, Mengenänderung und mehrere reversible Schritte mit Vergleich der Nährstoffe | Häufigkeiten pro Woche, Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
 Die drei Zahlen 18, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen sich weder addieren noch als einheitliche Abdeckungsquote lesen. Die [gemeinsame Bibliothek Materia](../materia/README.md) liegt als 0.8.0-local im Atlas. Acht Kombinationen der beiden Eingabeformate werden getestet. Der Einbau in Foodie und die Prüfung an beiden echten Formularen sind ein eigener Auftrag.
@@ -19,19 +19,19 @@ Die drei Zahlen 18, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen si
 
 | Einschätzung | Anzahl | Bedeutung |
 |---|---:|---|
-| Im Kern umgesetzt | **15** | Das wesentliche Verhalten ist in der Testversion vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
-| Teilweise | **8** | Es gibt eine konkrete Teilfunktion oder ein Lehrbeispiel. Mindestens ein wichtiger Schritt fehlt. |
+| Im Kern umgesetzt | **16** | Das wesentliche Verhalten ist in der Testversion vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
+| Teilweise | **7** | Es gibt eine konkrete Teilfunktion oder ein Lehrbeispiel. Mindestens ein wichtiger Schritt fehlt. |
 | Offen | **5** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
 | Geändert | **1** | Eine spätere Entscheidung hat die ursprüngliche Vorgabe ersetzt. |
 
-**Einordnung des Abstands.** Rund die Hälfte der beschriebenen Situationen lässt sich im Kern durchspielen. 13 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
+**Einordnung des Abstands.** 16 der 29 Situationen lassen sich im Kern durchspielen. 12 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
 
 | Nr. | Prüfsituation | Stand | Beleg oder verbleibender Schritt |
 |---:|---|---|---|
 | 1 | Protein mit 70 Jahren, 70 kg, 60 g Zufuhr | Im Kern umgesetzt | [Lehrfall](https://naehrstoffatlas.engert.me/#beispiel-protein) mit 70 und 58,1 g sowie getrennter ESPEN-Einordnung. |
 | 2 | Wechsel von 64 auf 65 Jahre | Im Kern umgesetzt | Menge und Referenztyp wechseln, die Zufuhr bleibt konstant. T-PROT |
 | 3 | 12 mg Zink und unbekannte Phytatzufuhr | Im Kern umgesetzt | Die Auswahl bleibt offen, drei Szenarien sind wählbar. Keine automatische Ableitung aus der Ernährungsform. T-PLAN |
-| 4 | Pflanzendrink mit unbekannter Anreicherung | Teilweise | Beim Reisdrink C650000 bleibt B12 offen, die Energie zählt. Selektive Korrektur anhand des Etiketts fehlt. |
+| 4 | Pflanzendrink mit unbekannter Anreicherung | Im Kern umgesetzt | [B12](Vitamin-B12.md) bleibt bei C650000 offen, die Energie zählt. Bei 15 Pflanzendrinks lässt sich B12 für eine Zeile ändern und zurücksetzen. T-ETIKETT |
 | 5 | Obergrenze für bestimmte Verbindungen | Teilweise | [B6](https://naehrstoffatlas.engert.me/#wissen-b6) und [Magnesium](https://naehrstoffatlas.engert.me/#wissen-magnesium) trennen im Lehrfall die Mengen. Im eigenen Protokoll fehlen Form, Herkunft und transparente Behandlung unklarer Anteile. |
 | 6 | Nierenkrankheit und mögliche Sarkopenie | Im Kern umgesetzt | Gezielte Sperre der Proteinempfehlung, beide Quellen und Hinweis auf ärztliche Planung einschließlich Simulation und CSV. T-KLIN |
 | 7 | Frühere und heutige Leitlinien bei gleichem Essen | Offen | Versionen der Empfehlung und der Lebensmittelbasis getrennt umschaltbar machen. |
@@ -62,14 +62,27 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 ## In welcher Reihenfolge weiterarbeiten?
 
-| Schritt | Ziel | Woran wir die Fertigstellung erkennen |
+**Empfehlung für die nächste Runde** · B12 anhand der drei unten genannten Fragen fachlich abschließen. Danach Folat vor B2 bearbeiten. Bei Folat entscheidet bereits die Angabe der chemischen Form und der Bezugsgröße darüber, was sich addieren lässt. Davon profitieren später auch die Produktangaben für B6 und Magnesium.
+
+| Priorität | Was zuerst zu tun ist | Woran wir die Fertigstellung erkennen |
 |---|---|---|
-| **1 · Den ersten vollständigen Alltagstest abschließen** | B12, Folat und B2 anhand der drei Modellwochen fachlich prüfen. Eigene Produkte mit Angaben je Portion oder 100 g ergänzen, unbekannte Anreicherung offen lassen. B6 und Magnesium als Kontrollfälle für unterschiedliche Quellen nutzen. | Bei demselben Getränk ändert ein korrigierter B12-Wert nur die betroffenen Summen. Quelle, Einheit und Unsicherheit sind sichtbar. Das ursprüngliche Protokoll lässt sich wiederherstellen. |
-| **2 · Eigene Daten verlässlich nutzen** | Lokales Wiederöffnen, anonymisierte Importmuster zuerst für Fddb, danach MyFitnessPal und YAZIO bei belegtem Format. Modellanteile sichtbar trennen. | Export und Wiederöffnen liefern bei gleicher Version dieselben Zahlen. Netzwerk- und Speichertests, leere Tage, Zurücksetzen und Tabwechsel bestehen. Keine Kontoverknüpfung. |
-| **3 · Alltag und Ziele vergleichen** | Wochenhäufigkeit, Haupt- und Vergleichsziel, fachliche oder persönliche Sortierung. Die sechs Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung. Kosten und Aufwand ergänzen, sobald belastbare Daten vorliegen. | Drei auf fünf Tage ergibt zwei zusätzliche Portionen. Ziele und Sortierung ändern die dokumentierte Zufuhr nicht. Fehlende Preise bleiben offen. |
-| **4 · Quellen und Zeit verständlich machen** | Lebensphasen, eigener Verlauf und historischer Wissensstand separat zeigen. Evidenz und Empfehlung je Endpunkt dokumentieren. Rückmeldungen direkt an öffentlichen Belegen ermöglichen. | Bei festgehaltenem Essen ist erkennbar, welche Änderung von der Leitlinie und welche vom BLS kommt. Ein Meldetext enthält nur öffentliche Angaben. |
-| **5 · Geltungsbereich erweitern** | Nach gesunden Erwachsenen vegetarische und vegane Kost, Sport und Gewichtsreduktion, Diabetes und Adipositas, Nierenkrankheit und Sarkopenie. Danach Schwangerschaft und Stillzeit, Kinder und Jugendliche, Resorptionsstörungen und weitere Erkrankungen. | Pro Modul sind Einschluss, Ausschluss, Quellenkonflikte und Freigabe geprüft. Bei ungelösten Konflikten erscheint in keiner Ansicht eine Ausweichzahl. |
+| **P0 · B12 abnehmen** | [Modellwochen, Etikett und Grenzen](Vitamin-B12.md) anhand der Rechenbeispiele prüfen. | Herkunft und Rundung sind für alle drei Pläne nachvollziehbar. Kein Schaden an anderen Nährwerten durch die Korrektur. Dokumentierte fachliche Entscheidung über Texte und Beispiele. |
+| **P0 · Parallel in Foodie** | Dieselbe Materia-Fassung und den zugehörigen BLS-Auszug in einer lokalen Foodie-Testversion einbinden. | Beide echten Formulare ergeben für vergleichbare Profile denselben Verbrauch. Sport geht einmal ein. Messgrenzen bleiben auch im Rezept erkennbar. Keine Profilübertragung. |
+| **P1 · Folat, dann B2** | Für die nächste fachliche Runde Nahrungsfolat, zugesetzte Folsäure und Äquivalente trennen. Danach B2 bei gleichem Wochenplan vergleichen. | Je Nährstoff ein belegtes Beispiel für Ausgangswert, Austausch und unbekannten Gehalt. Nur vergleichbare Einheiten zusammenführen. Ableitung, Altersgruppen und fehlende Evidenzgrade klar benennen. Fall 28. |
+| **P1 · Produktangaben erweitern** | Weitere Produkte und Anreicherungen mit Herkunft und Bezugsmenge erfassen. B6 und Magnesium als Gegenprobe für Sicherheitsgrenzen nutzen. | Bei gleicher Gesamtmenge kann sich der relevante Anteil für eine Grenze unterscheiden. Unbekannte Mengen bleiben offen. Originalwerte sind wiederherstellbar. Fall 5. |
+| **P2 · Eigene Protokolle** | Lokales Wiederöffnen vor externen Importen. Anonymisierte Muster zunächst für Fddb, dann für MyFitnessPal und YAZIO bei belegtem Format. | Export und Wiederöffnen unter gleicher Version erhalten Herkunft, Status und Ergebnis. Keine Schätzung ohne Kennzeichnung. Leere Tage, Zurücksetzen, Tabwechsel, Netzwerk und Speicher geprüft. Fälle 8, 9 und 11. |
+| **P3 · Alltag und Ziele** | Wochentage, Haupt- und Vergleichsziel, fachliche oder persönliche Sortierung. Kosten und Aufwand ergänzen, sobald belastbare Daten vorliegen. | Von drei auf fünf Tage ergeben sich zwei zusätzliche Portionen. Ziele und Sortierung ändern die dokumentierte Zufuhr nicht. Fehlende Preise bleiben offen. Fälle 12, 13 und 14. |
+| **P4 · Zeit und Quellen** | Eigenen Verlauf, Leitlinienstand und BLS-Version getrennt zeigen. Fehler an der Quelle melden können. | Bei festgehaltenem Essen ist die Ursache einer Änderung erkennbar. Ein Meldetext enthält nur öffentliche Angaben. Fälle 7 und 15. |
+| **P4 · Klinische Kombinationen** | Unsicherheit bei verschiedenen Zielwerten und bei unvereinbaren Unter- und Obergrenzen in allen Ansichten berücksichtigen. | Für 30 bei Vorgaben von 25 und 35 beide Ergebnisse mit Unsicherheit zeigen. Bei unlösbarem Konflikt bleiben Zielzahl und Ausweichwert auch in Simulation und Export gesperrt. Fälle 25 und 27. |
 
-**Durchgehend erforderlich.** Fachliche Prüfung vor Freigabe jeder neuen Regel, Abgleich des DDG-Volltexts 2026, Prüfung der 43 offenen Salzbeiträge, zugängliche mobile und lokale Nutzung sowie reproduzierbare Versionswechsel. Die [Quellenpflege](Quellenpflege.md) ist geplant, ein monatlicher Lauf ist nicht aktiviert. Die [FAQ](https://naehrstoffatlas.engert.me/#fragen) bleiben auf Ernährung, Verständnis und Grenzen des Atlas ausgerichtet.
+### Drei Fragen für die fachliche Abnahme von B12
 
-**Übergabe an Foodie.** Die geprüfte Materia-Fassung mit Manifest, Versionsregeln und BLS-Teilauszug festschreiben. In einem separaten Schritt beide tatsächlichen Eingabeformulare und Ausgaben gegeneinander prüfen, einschließlich Einheiten, fehlender Mengen und Doppelzählung von Sport. Persönliche Angaben bleiben jeweils im eigenen Tab.
+1. Ist am Beispiel des angereicherten Haferdrinks verständlich, warum 85 % der EU-Referenzmenge für die Portion und 2,89 µg pro Tag in der veganen Modellwoche zusammenpassen?
+2. Wird deutlich, warum ein offener Reisdrink oder ein Messwert unter der Nachweisgrenze eine andere Aussage erlaubt als eine belegte Null?
+3. Bleiben die Empfehlung zur Supplementierung bei veganer Ernährung und die Grenzen der Zufuhrschätzung sichtbar, auch wenn rechnerisch eine Marke überschritten wird?
+
+**Weitere Themen** · Für gesunde Erwachsene folgen gemäß [Prüfreihenfolge](Vergleich.md) Jod, Zink und Selen, weitere Mineralstoffe sowie die übrigen Vitamine, Spurenelemente und Fettsäuren. Die sechs geplanten Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung.
+
+**Zielgruppen** · Zuerst pflanzenbasierte Kost, Sport und Gewichtsreduktion vertiefen, danach Diabetes, Adipositas, Nierenkrankheit und Sarkopenie. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen brauchen eigene Module mit Einschluss, Ausschluss und Freigabe.
+
+**Fortlaufend** · Den DDG-Volltext 2026 mit der Fassung 2025 abgleichen, die 43 offenen Salzbeiträge im gesamten BLS klären und jede neue Regel fachlich prüfen. Mobile Bedienung und Offline-Nutzung mit jeder Version erneut prüfen. Die [Quellenpflege](Quellenpflege.md) ist geplant, ein monatlicher Lauf ist nicht aktiviert. Die [FAQ](https://naehrstoffatlas.engert.me/#fragen) bleiben auf Ernährung, Verständnis und Grenzen des Atlas ausgerichtet.

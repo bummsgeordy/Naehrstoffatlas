@@ -1,5 +1,5 @@
 
-const catalog=BLSIndex(BLS,quick),food=catalog.food,safe=catalog.safe
+const catalog=BLSIndex(BLS,quick),food={...catalog.food},safe=catalog.safe
 let pageLimit=36,dialogOrigin=null
 const sizeHint={38147:['Apfel',150],38110:['Scheibe',60],38141:['Ei ohne Schale',60],38277:['Scheibe',30],38205:['Tomate',110],39608:['Brötchen',65],38136:['Glas',250],38969:['Glas',250],38263:['Glas',250],37914:['Portion',60],38563:['Portion',25],41008:['Portion',125]}
 function showDialog(html){
@@ -47,18 +47,21 @@ function useFood(k){
  if(String(dialogOrigin).startsWith('add')){dialogOrigin=current()[day].push([k,isSalt(k)?1:(sizeHint[k]?.[1]||100),+dialogOrigin.slice(3)])-1;edited.add(customKey());updateMeal()}
  const row=current()[day][dialogOrigin]
  if(k!==row[0]){
-  row[0]=k;row[1]=isSalt(k)?1:(sizeHint[k]?.[1]||100)
+  const same=b12Base(row[0])===k
+  b12Remove(row[0]);row[0]=k
+  if(!same)row[1]=isSalt(k)?1:(sizeHint[k]?.[1]||100)
   edited.add(customKey());updateMeal()
  }
  $('meal').querySelector('[data-g="'+dialogOrigin+'"]').focus({preventScroll:true})
 }
 function portionFields(k,i){
+ k=b12Base(k)
  if(!sizeHint[k])return ''
  let [t,w]=sizeHint[k]
  return `<button type="button" class="unitlink" data-size="${i}">1 ${t} ≈ ${w} g</button>`
 }
 function portionDialog(i){
- let [k,g]=current()[day][i],[t,w]=sizeHint[k]
+ let [k,g]=current()[day][i],[t,w]=sizeHint[b12Base(k)]
  showDialog(`<h2>${food[k][0]}</h2><p>Beispielportion · 1 ${t} ≈ ${w} g. Die tatsächliche Größe kann abweichen.</p><div class="inline top">${[.5,1,1.5,2,3].map(q=>`<button class="pill" data-count="${q}">${fmt(q)} ×</button>`).join('')}</div><label class="top label">Anzahl<input type="number" step="any" min="0" max="${5000/w}" value="1" id="units"></label><label class="label">Gramm pro ${t}<input id="weight" type="number" value="${w}" min="0.1" max="5000" step="any"></label><p class="little">Aktuell ${g==null?'offen':portion(g)}</p><button data-portion="${i}" id="commit" class="btn main top">${w} g übernehmen</button><p class="small top">Portionsgrößen sind veränderbare Beispiele. Berechnung und Export verwenden Gramm.</p>`)
 }
 function unitUpdate(){

@@ -2,13 +2,13 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Testversion 0.8.5 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Testversion 0.8.6 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
 [Projektplan mit 29 Abnahmefällen](docs/Projektplan.md) · [Projektstand und offene Entscheidungen](docs/Projektstand.md) · [Quellenmatrix](docs/Quellenmatrix.md) · [Prüfbuch](docs/Pruefstand.md) · [Materia](materia/README.md)
 
 [Testseite auf GitHub Pages](https://naehrstoffatlas.engert.me/) · [Lehrbeispiel Protein](https://naehrstoffatlas.engert.me/#beispiel-protein) · [Lehrbeispiel Ballaststoffe](https://naehrstoffatlas.engert.me/#beispiel-ballaststoffe) · [Lehrbeispiel Kochsalz](https://naehrstoffatlas.engert.me/#beispiel-salz) · [Lehrbeispiel Vitamin D](https://naehrstoffatlas.engert.me/#beispiel-vitamin-d) · [Vitamin D bei besonderen Risiken](https://naehrstoffatlas.engert.me/#vitamin-d) · [Lehrbeispiel Eisen](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [DDG bei Typ-2-Diabetes](https://naehrstoffatlas.engert.me/#ddg)
 
-[Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich) · [Vitamin B12 in drei Beispielplänen](https://naehrstoffatlas.engert.me/#vergleich-b12) · [Datenbasis und nächste Prüfungen](docs/Vergleich.md)
+[Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich) · [Vitamin B12 im Wochenvergleich](https://naehrstoffatlas.engert.me/#beispiel-b12) · [B12-Rechenwege und Prüffälle](docs/Vitamin-B12.md) · [Datenbasis und nächste Prüfungen](docs/Vergleich.md)
 
 [Evidenz zu 45 Themen](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#wissen-aminosaeuren) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Methodik und Grenzen](docs/Wissen.md)
 
@@ -22,7 +22,7 @@ python3 build.py --test --quellen
 
 Danach die erzeugte `index.html` im Browser öffnen. Die gespeicherte Datei enthält alle für die Analyse benötigten Daten. Der Build benötigt keine Paketinstallation und keine Internetverbindung. Ausgehende Links öffnen externe Seiten erst nach Auswahl.
 
-**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel 80,7 g Protein. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Fünf Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
+**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel 80,7 g Protein. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Sechs Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
 
 Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die früheren Hinweise B1 bis B3 sind jetzt verpflichtende Tests. Sie prüfen den Schutz des Proteinvergleichs, unsichere Salzwerte und die Fundstelle für Vitamin D. Die medizinischen Referenzmengen sind unverändert.
 
@@ -34,7 +34,9 @@ Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte ble
 
 ## Beispiele und Grenzen
 
-Gehe zu „Analyse“ und öffne „Fünf Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
+**Vitamin B12 ausprobieren** · Wechsle im [veganen Wochenplan](https://naehrstoffatlas.engert.me/#beispiel-b12) von 250 g Haferdrink ohne Zusatz zu 250 g angereichertem Haferdrink. Die bekannte Menge steigt von 0,76 auf 2,89 µg pro Tag. Warum bleibt es eine Teilsumme? Öffne „Wie wurde gerechnet?“ und vergleiche Montag und Dienstag. In der Erfassung lässt sich der B12-Gehalt von Pflanzendrinks je Zeile korrigieren.
+
+Gehe zu „Analyse“ und öffne „Sechs Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
 
 Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Die persönliche Proteinempfehlung von Jan Engert steht getrennt von den offiziellen Marken. Im Eisenbeispiel lässt sich das IOM zuschalten.
 

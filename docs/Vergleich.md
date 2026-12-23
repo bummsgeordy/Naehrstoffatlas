@@ -1,6 +1,6 @@
 # Welche Referenz gilt für wen?
 
-Stand 23. Dezember 2026 · Atlas 0.8.4 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 23. Dezember 2026 · Atlas 0.8.6 · Materia 0.8.0-local · fachliche Freigabe offen
 
 [Vergleich öffnen](https://naehrstoffatlas.engert.me/#vergleich) · [Eisen ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [Vitamin B12 prüfen](https://naehrstoffatlas.engert.me/#vergleich-b12)
 
@@ -44,5 +44,7 @@ Ergänzend erläutert der Atlas Präventionsziele der [WHO](https://www.who.int/
 | 2 · Jod, Zink und Selen | Was bewirken Jodsalz, Phytat und Lücken in der Lebensmittelanalyse? | Fehlende Angaben führen zu einer Teilsumme oder offenen Zeile. Keine Selenberechnung ohne passende Datenquelle. |
 | 3 · Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser | Welche altersabhängigen Angaben sind tatsächlich vergleichbar? | Lebensphase, Getränke und Wasser in Speisen, Präventionswerte und Salzäquivalente sind getrennt. |
 | 4 · Übrige Vitamine, Spurenelemente und Fettsäuren | Sind Form, Einheit, Bezugsgröße und BLS-Code kompatibel? | Freigabe je Kombination, mit dokumentiertem offenen Fall. Danach pflanzenbasierte Kost und weitere Zielgruppen in der vereinbarten Reihenfolge. |
+
+**Interaktiver B12-Vergleich.** Im [sechsten Lehrbeispiel](https://naehrstoffatlas.engert.me/#beispiel-b12) lassen sich Frühstücksdrink und Menge variieren. Die Produktkorrektur in der Erfassung ist davon unabhängig. [Rechenwege und Prüffälle](Vitamin-B12.md).
 
 **Prüffall B12.** Das Beispiel verwendet die unveränderten Modellmenüs ohne Präparate. Für sieben Tage wird jeder Beitrag einmal summiert und auf den Tag bezogen. Im ersten omnivoren Tag liefern 150 g gedünsteter Lachs 5,4 µg. Im veganen Plan ergeben 200 g angereicherter Sojadrink (H841400) 0,76 µg. Für Tofu (H861000) meldet der [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) einen Wert unter der Nachweisgrenze. Die berechenbare Menge bleibt eine Teilsumme. Der [DGE-Hinweis zur Supplementierung](https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/) bleibt beim Beispiel sichtbar. Die Pläne sind keine Verzehrsstudie.

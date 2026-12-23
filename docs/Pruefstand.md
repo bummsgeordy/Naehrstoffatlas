@@ -1,6 +1,15 @@
-# Prüfbuch · 0.8.5 · 23. Dezember 2026
+# Prüfbuch · 0.8.6 · 23. Dezember 2026
 
-## Wissen, FAQ und Abgleich mit dem ursprünglichen Ziel
+## Vitamin B12, FAQ und Wochenmittel in 0.8.6
+
+- `python3 build.py --test --quellen` prüft [92 Matrixeinträge](Quellenmatrix.md) mit 14 Testgruppen. Das Register enthält 314 Quellenschlüssel. Materia 0.8.0-local bleibt unverändert. Die acht Profilvergleiche und der BLS-Abgleich mit 7.140 Lebensmitteln sowie 43 unklaren Salzbeiträgen laufen weiter.
+- **T-BZW** prüft im [B12-Beispiel](Vitamin-B12.md) die drei Referenzen und ihre Begründung, Altersgruppen, Einschränkungen, die Trennung von Labor-FAQ und Analyse, drei Pläne × vier Getränke × vier Mengen mit und ohne IOM sowie Summen und Tagesbezug aller 18 Hauptzeilen im Wochenmittel.
+- **T-ETIKETT** prüft den Kreis der 15 Getränke, einzelne Produktangaben, Gramm- und Volumenbezug, Mengen je Portion, ungültige Eingaben, Null, offene und berechenbare Werte, andere Zeilen, Simulation, Ergebnis-CSV, Calciumvergleich und Rücknahme.
+- Lokaler Browser mit synthetischen Eingaben bei 320, 360 und 1.280 CSS-Pixeln sowie 200 Prozent Schriftgröße bei 740 Pixeln. Geprüft wurden die Modellwochen, der Wechsel des Frühstücksdrinks, IOM per Leertaste, die Übernahme eines Etiketts, Escape und Fokusrückgabe im Dialog sowie Öffnen der Labor-FAQ per Eingabetaste. Keine horizontale Überbreite in diesen Stichproben.
+- Offen bleiben fachliche Freigabe, vollständige Prüfung auf realen Geräten und mit Screenreader, Import und Wiederöffnen sowie die Gegenprobe mit einem tatsächlich auf Materia umgestellten Foodie.
+- Lokale Offline-Datei · SHA-256 `0ae66443b662469e7679c16f9b5711b467376d1cd6ab45b97e3c87866da457fe`.
+
+## Wissen, FAQ und Abgleich mit dem ursprünglichen Ziel in 0.8.5
 
 - `python3 build.py --test --quellen` prüft [84 Matrixeinträge](Quellenmatrix.md) mit zwölf Testgruppen. Das Register enthält 311 Schlüssel. Materia 0.8.0-local bleibt unverändert. Alle acht Profilpaare, 7.140 Lebensmittel und 43 unklare Salzeinträge im BLS-Abgleich sind berücksichtigt.
 - T-WISSEN kontrolliert die [45 Themen](Wissen.md) und 225 Fragen mit Verweisen, alle 18 Analysezeilen, 40 Vergleichseinstiege, neun Aminosäurepositionen und feste Rechenbeispiele. T-PLAN ergänzt Stichproben zu den [29 Abnahmefällen](Projektplan.md). Eine grüne Testgruppe bedeutet keine fachliche Freigabe.

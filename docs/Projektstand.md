@@ -1,8 +1,15 @@
 # Projektstand am 23. Dezember 2026
 
-**Öffentliche Testversion 0.8.5 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D und Eisen. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Öffentliche Testversion 0.8.6 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D, Eisen und Vitamin B12. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 84 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 92 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Testversion 0.8.6
+
+- [Vitamin B12](Vitamin-B12.md) mit drei Wochenplänen, Tageswerten, Wochenmittel und vier Frühstücksdrinks. Beim Reisdrink ist der B12-Gehalt unbekannt. DGE/ÖGE und EFSA teilen sich die Marke bei 4 µg pro Tag. Das IOM ist zuschaltbar. Die EU-Kennzeichnung wird getrennt erläutert.
+- In der Erfassung bei 15 Pflanzendrinks B12 je Zeile ändern, offenlassen oder zurücksetzen. Die Lebensmittelbeiträge in der Wochenanalyse sind jetzt wie die Gesamtzeile auf einen Tag bezogen.
+- Die [FAQ zur Blutuntersuchung](https://naehrstoffatlas.engert.me/#fragen) erläutert ausgewählte Parameter für B12 und Eisen und verweist zur Einordnung auf das ärztliche Gespräch. Keine Befundauswertung.
+- [29 Prüfsituationen](Projektplan.md) · 16 im Kern umgesetzt, sieben teilweise, fünf offen, eine geändert. Nächster fachlicher Durchgang nach der B12-Abnahme mit Folat und B2. Die eigene Integration von Materia in Foodie steht aus.
 
 ## Testversion 0.8.5
 
@@ -45,5 +52,5 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den fünf Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den sechs Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

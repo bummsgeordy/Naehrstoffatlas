@@ -15,7 +15,8 @@ const altered=(action=sim)=>runOne(pending(),action)
 const steps=()=>[...stack,...(sim&&!sim.placeholder?[sim]:[])]
 function scenarios(){
  const all=pending(),find=k=>all.find(([id])=>id===k)?.[1]||0,out=[]
- if(find(38136))out.push({from:38136,to:38969,g:find(38136),title:'Haferdrink gegen angereicherten Sojadrink tauschen',n:10})
+ const oat=all.find(([id])=>b12Base(id)===38136)?.[0]
+ if(oat)out.push({from:oat,to:38969,g:find(oat),title:'Haferdrink gegen angereicherten Sojadrink tauschen',n:10})
  if(find(90001))out.push({from:90001,to:90001,g:find(90001)/2,title:'Zugegebenes Speisesalz halbieren',n:28})
  if(find(37919))out.push({from:37919,to:38917,g:find(37919),title:'Reis durch Bulgur ersetzen',n:7})
  if(find(37914))out.push({from:37914,to:37914,g:find(37914)+20,title:'20 g mehr Haferflocken',n:7})

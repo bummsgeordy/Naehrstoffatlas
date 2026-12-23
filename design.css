@@ -208,3 +208,43 @@
 .kAmino thead{background:var(--fog)}
 .kAmino tr th:first-child{text-align:left;width:42%}
 @media(max-width:440px){.kAmino table{font-size:.87rem}.kAmino :is(th,td){padding:.5rem .1rem}.kAnswers .spread{gap:.5rem}}
+
+/* Vitamin B12 · Wochenvergleich und freiwillige Produktangabe */
+.bPage,.bPage .line,.bEditDialog{overflow-wrap:anywhere;hyphens:auto}
+.bPage h1{margin-top:.45rem}
+.bControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.15rem;margin:1.35rem 0 .7rem;padding:clamp(.85rem,2.4vw,1.35rem);border-radius:1rem;background:var(--fog);border:1px solid var(--line)}
+.bControls .wide{grid-column:1/-1}
+.bControls label,.bEditDialog label{min-width:0;font-size:1rem;color:var(--ink)}
+.bControls label:not(.check),.bEditDialog label:not([hidden]){display:grid;gap:.2rem;font-weight:600}
+.bControls .label{margin-top:0;font-size:.95rem}
+.bControls select,.bEditDialog :is(input,select){min-width:0;max-width:100%;width:100%;padding:.55rem;border:1px solid #79988a;border-radius:.65rem;background:white;font:inherit;font-weight:450;color:var(--ink);text-overflow:ellipsis;min-height:44px}
+.bControls input[type=range]{width:100%;margin:0;min-height:2rem;accent-color:var(--dark)}
+.bControls .check{margin:0;display:flex;align-items:center;gap:.65rem;line-height:1.42;cursor:pointer}
+.bControls .check input{width:1.2rem;height:1.2rem;flex:none;margin:0}
+.bControls output{color:var(--dark);font-size:1.25rem}
+.bWeekSummary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem;margin:1.5rem 0 .6rem;color:var(--navy);font-weight:600}
+.bWeekSummary strong{font-size:clamp(1.3rem,3vw,1.75rem);letter-spacing:-.03em}
+.bWeekChart{margin:1rem 0 .6rem;padding:.45rem 0;border-block:1px solid var(--line)}
+.bWeekRow{display:grid;align-items:center;grid-template-columns:2.1rem minmax(0,1fr) minmax(6rem,10.5rem);gap:.5rem;line-height:1.3;padding:.45rem 0;font-size:.94rem}
+.bWeekRow strong{text-align:right;font-size:.9rem}
+.bWeekTrack{background:#e8efee;border-radius:.6rem;position:relative;height:.8rem}
+.bWeekTrack i:first-child{display:block;background:var(--blue);border-radius:.6rem;height:100%}
+.bWeekTrack i.partial{background:repeating-linear-gradient(130deg,var(--blue) 0,var(--blue) 4px,#c3d5e4 4px,#c3d5e4 7px)}
+.bGuide,.bKey{border-left:3px solid #184f40;box-shadow:-1px 0 white,1px 0 white}
+.bGuide{position:absolute;top:-.4rem;bottom:-.4rem}
+.bGuide+.bGuide,.bKey.iom{border-left:3px dashed #63345a}
+.bKey{display:inline-block;height:1.1em;margin-inline:.25rem .4rem;vertical-align:middle}
+.bEdit{display:block;min-height:38px;color:var(--dark);text-decoration:underline;text-underline-offset:.2rem;font-size:.87rem;font-weight:550;padding:.25rem}
+.bEditDialog label{margin:.8rem 0}
+.bEditDialog [hidden]{display:none}
+.bEditDialog .links,.bPage .links{flex-wrap:wrap}
+.bPage .line{flex-wrap:wrap}
+.bPage .line span{min-width:0}
+.bEditDialog .info{padding:.75rem}
+@media(max-width:640px){
+ .bControls{grid-template-columns:minmax(0,1fr)}
+ .bWeekRow{grid-template-columns:1.65rem minmax(0,1fr);gap:.25rem .5rem}
+ .bWeekRow strong{grid-area:1/2}
+ .bWeekTrack{grid-area:2/1/3/3;height:.66rem;margin:.25rem 0}
+ .bGuide{top:-.25rem;bottom:-.25rem}
+}

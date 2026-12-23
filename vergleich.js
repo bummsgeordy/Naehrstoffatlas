@@ -104,6 +104,7 @@ function modelB12(){
  <p>Die EFSA gibt eine angemessene Zufuhr an. Das IOM schätzt zunächst den mittleren Bedarf und leitet daraus die empfohlene Tageszufuhr ab. Die beiden Werte beantworten damit unterschiedliche Fragen. ${cite('efB12')} · ${cite('iomB12')}</p>
  <h3>Was ändert ein einzelner Tag?</h3><p>Drei feste Beispielpläne ohne Präparate. Die Balken zeigen die errechnete Zufuhr auf derselben Skala. Im ersten Plan liefert der Lachs am Beispieltag besonders viel B12.</p>
  ${rows}
+ <div class="links top">${b12Link('Pflanzendrink im Wochenplan wechseln')}</div>
  <p>Im veganen Beispiel liefert der angereicherte Sojadrink das berechenbare Vitamin B12. Der Gehalt im Tofu liegt unter der Nachweisgrenze. Deshalb ist die gestreifte Menge eine Teilsumme. ${cite('bls')}</p>
  <p class="hint">Die DGE empfiehlt bei veganer Ernährung, dauerhaft ein Vitamin-B12-Präparat einzunehmen. Das Beispiel lässt es bewusst weg. Aus der Zufuhr allein lässt sich kein Mangel feststellen. ${cite('dgeB12FAQ')}</p></section>`
 }

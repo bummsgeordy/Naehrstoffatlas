@@ -50,7 +50,7 @@ function saltReading(rs){
   <p>Die ADA empfiehlt bei Diabetes weniger als ${fmt(ada.sodiumMg,0)} mg Natrium pro Tag, sofern klinisch geeignet. Mit dem Faktor ${fmt(ada.saltFactor)} entspricht das weniger als ${fmt(ada.x,2)} g Salzäquivalent. ${cite('ada')}</p>`
 }
 function explore(i){
- const buttons=[...priority,0].map(k=>`<button data-lesson="${k}" aria-pressed="${i===k}" class="pill ${k===i?'chosen':''}">${titles[k]}</button>`).join('')
+ const buttons=[...priority,8,0].map(k=>k===8?b12Link('Vitamin B12','pill'):`<button data-lesson="${k}" aria-pressed="${i===k}" class="pill ${k===i?'chosen':''}">${titles[k]}</button>`).join('')
  const lead=`<div class="overline">Beispiele · unabhängig von deiner Erfassung</div><div class="sourcebuttons">${buttons}</div>`
  if(i===0){showDialog(lead+`<h2>Zwei Ziele im Blick</h2><p>Beispiel · 78 Jahre, chronische Nierenkrankheit und Sarkopenie</p>`+clinical());return}
  const [q,detail,label,min,max,step,v,u]=lessons[i]

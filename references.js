@@ -25,7 +25,10 @@ for(const [k,[i,a]] of Object.entries(atlasCells)){
  src[k]=[materiaIndex.systems[a]+' · '+row.label,materiaIndex.urls[row.refs[a].src]]
 }
 const editorialSources={
- dgeB12FAQ:['DGE · Vitamin B12 und vegane Ernährung','https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/'],
+ ironStatus:['Onkopedia · Eisenstoffwechsel, Abschnitt 3.5','https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html'],
+ b12Label:['EU · Nährwertkennzeichnung, Anhang XIII Teil A','https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:32011R1169#page=44'],
+ b12Met:['MHRA · Metformin und Vitamin B12','https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk'],
+ dgeB12FAQ:['DGE · Vitamin B12, Fragen und Antworten','https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/'],
  iomB12:['IOM · Vitamin B12, Summary (1998)','https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable'],
  whoDiet:['WHO · Healthy diet','https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
  dgeSugar:['DGE, DAG und DDG · Freie Zucker','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/'],

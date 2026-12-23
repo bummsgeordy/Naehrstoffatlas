@@ -63,7 +63,7 @@ function locator(i,o){
  ada:`Standards of Care 2027 · Kapitel 5 · Tabelle 5.1 · ${i===7?'Empfehlung 5.23 zu Ballaststoffen':'Empfehlung 5.19 zu Natrium'}`,
  salt:'FAQ Speisesalz · Frage 5 · Orientierungswert für die Speisesalzzufuhr',
  whosalt:'Sodium reduction · WHO recommendations · Adults · Natrium und Salzäquivalent',
- b12:table('Vitamin B12'),usb12:'Vitamin B12 · Health Professional Fact Sheet · Tabelle 1 · 19+ years',
+ b12:'Tabelle „Vitamin B12“ · Schätzwert für Erwachsene · '+a,usb12:'Vitamin B12 · Health Professional Fact Sheet · Tabelle 1 · 19+ years',
  b2:table('Riboflavin'),ca:table('Calcium'),mg:table('Magnesium'),pot:table('Kalium'),fol:table('Folat')+' · Folatäquivalente',
  sodium:table('Natrium'),iod:table('Jod'),vitc:table('Vitamin C')+' · Nichtrauchende',
  vd:`Tabelle „Vitamin D“ · ${age<65?'Jugendliche und Erwachsene (15 bis unter 65 Jahre)':'Erwachsene (ab 65 Jahre)'} · fehlende endogene Synthese · Fußnote c`,
