@@ -2,7 +2,11 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einer Marke lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.9.0 für Erwachsene · 23. Dezember 2026 · fachlich noch nicht freigegeben.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+**Version 0.9.1 · 23. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+
+[Abgleich mit dem veröffentlichten Foodie](docs/Materia-Abgleich.md) · [Folat und Vitamin B2](docs/Folat-und-B2.md) · [Prüfbuch](docs/Pruefstand.md).
+
+**Neu ausprobieren** · Bei [Folat](https://naehrstoffatlas.engert.me/#beispiel-folat) „Nur Möhren“ wählen und danach die Einnahmezeit der Folsäure wechseln. Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#beispiel-b2) 50 und 51 Jahre vergleichen und den Reisdrink wählen. Beide Beispiele lassen die eigene Erfassung unverändert.
 
 [Seitenübersicht](https://naehrstoffatlas.engert.me/#sitemap) · [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) · [App-Werte eingeben](https://naehrstoffatlas.engert.me/#naehrwerte) · [38 Analysezeilen](https://naehrstoffatlas.engert.me/#analyse) · [Deutschland im Vergleich](https://naehrstoffatlas.engert.me/#deutschland)
 
@@ -24,7 +28,7 @@ python3 build.py --test --quellen
 
 Danach die erzeugte `index.html` im Browser öffnen. Die gespeicherte Datei enthält alle für die Analyse benötigten Daten. Der Build benötigt keine Paketinstallation und keine Internetverbindung. Ausgehende Links öffnen externe Seiten erst nach Auswahl.
 
-**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel 80,7 g Protein. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Sechs Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
+**Erste Kontrolle** · Unter „Analyse“ enthält das vegetarische Tagesbeispiel rund 81 g Protein, im Export 80,7 g. Die Marke bei 56 g öffnet die zugrunde liegende DGE/ÖGE-Zeile. Über „Acht Beispiele ausprobieren“ lässt sich der Alterswechsel von 64 auf 65 testen. Das eigene Protokoll bleibt dabei unverändert.
 
 Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die früheren Hinweise B1 bis B3 sind jetzt verpflichtende Tests. Sie prüfen den Schutz des Proteinvergleichs, unsichere Salzwerte und die Fundstelle für Vitamin D. Die medizinischen Referenzmengen sind unverändert.
 
@@ -42,11 +46,13 @@ Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.0-local zu.
 
 Künftige Ansichten zeigen die wesentlichen Einstellungen, Erläuterungen und Alternativen von Anfang an. Eingeklappte Bereiche sind für Quellen, Rechenschritte und weitere Einzelheiten gedacht. Der Atlas zeigt die Analysewerte kompakt. Die Herkunft in Klammern führt mit einem Klick zum Rechenweg. Die [Seitenübersicht](navigation.js) wird aus den vorhandenen Verzeichnissen erstellt.
 
+Die Skala zeigt je Zeile den Endwert mit Einheit. „≈“ kennzeichnet geschätzte Mengen. Originalangaben und strikte Grenzen bleiben genau. Über „Alles ausklappen“ erscheinen zusätzliche Marken, Quellen und Lebensmittelbeiträge. Die getrennte Sicherheitsangabe lässt sich für den Abstand öffnen. Bei fehlenden Werten oder inkompatiblen Formen entfällt der rechnerische Abstand. Unter „Fragen & Antworten“ sind die Präparatebeispiele direkt bedienbar. Unter „Quellen“ führt „Evidenz“ zur Bilanz der 225 Fragen.
+
 ## Beispiele und Grenzen
 
 **Vitamin B12 ausprobieren** · Wechsle im [veganen Wochenplan](https://naehrstoffatlas.engert.me/#beispiel-b12) von 250 g Haferdrink ohne Zusatz zu 250 g angereichertem Haferdrink. Die bekannte Menge steigt von 0,76 auf 2,89 µg pro Tag. Warum bleibt es eine Teilsumme? Öffne „Wie wurde gerechnet?“ und vergleiche Montag und Dienstag. In der Erfassung lässt sich der B12-Gehalt von Pflanzendrinks je Zeile korrigieren.
 
-Gehe zu „Analyse“ und öffne „Sechs Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
+Gehe zu „Analyse“ und öffne „Acht Beispiele ausprobieren“. Die Beispieldaten stehen unabhängig vom Protokoll zur Verfügung. Ändere das Alter von 64 auf 65 Jahre, stelle bei Ballaststoffen 2.500 kcal ein und wähle beim Kochsalz die drei Tagesmengen 5, 5,75 und 6 g. Die ersten beiden Werte erfüllen die jeweilige strikte Begrenzung von WHO und ADA nicht mehr. Die DGE schließt genau 6 g noch ein. Der Regler addiert ein Salzäquivalent. Das Gewicht eines BLS-Lebensmittels wird in der Erfassung separat ausgewertet. Vergleiche bei Vitamin D 5, 15 und 20 µg (200, 600 und 800 I.E.) und öffne die Hinweise zu besonderen Risiken. Die Sicherheitsgrenze steht getrennt vom Balken. Ändere danach die Bezugsgruppe bei Eisen. Der letzte Reiter zeigt ein getrenntes klinisches Beispiel. Über „Wie gut ist das belegt?“ öffnest du die Erläuterungen pro Quelle.
 
 Für gesunde Erwachsene erscheinen DGE/ÖGE und EFSA gemeinsam, soweit die Angaben zur Bezugsgruppe passen. DGE/ÖGE bleibt die Hauptquelle. „Weitere Empfehlungen“ öffnet den Vergleich nur in dieser Zeile. „Alle passenden Quellen“ erweitert alle Zeilen. Sicherheitsangaben, klinische Sperren und die Regeln für Diabetes bleiben erhalten. Der Daumen kennzeichnet die persönliche Proteinempfehlung von Jan Engert. Sie ändert weder die Hauptreferenz noch die Bewertung. Im Eisenbeispiel lässt sich das IOM zuschalten.
 
@@ -57,11 +63,11 @@ Die Kombination Nierenkrankheit und Sarkopenie führt zu einer vorsichtigen Warn
 ## Weitere Tests
 
 1. Gehe direkt zur Analyse des vegetarischen Beispiels. Vergleiche Protein, Vitamin B12 und Kochsalz über die Quellenleiste. Öffne bei Vitamin D die Erklärung zur Sicherheitsgrenze.
-2. Tausche den Haferdrink aus. Kombiniere über „Weitere Änderung“ eine zweite Idee. Nimm sie einzeln zurück. Der Vergleich ändert die Erfassung nicht. Beim erneuten Öffnen der Erfassung endet die Simulation.
+2. Öffne „Änderung ausprobieren“. Kombiniere einen Drinktausch mit einer Suche nach H130100 und entferne den Apfel über das Minus. Prüfe Richtung und Teilsummen. Verwirf die Vorschau oder übernimm alle Schritte in die Erfassung. Neue Einträge tragen „manuell hinzugefügt“. Bei einer Woche gilt ein Zusatz täglich, eine Mengenänderung verteilt sich proportional auf die bisherigen Portionen. Zurück zur Erfassung verwirft nicht übernommene Schritte. Ein Neuladen löscht alle Eingaben.
 3. Wähle in der Erfassung Typ-2-Diabetes und gehe wieder zur Analyse. Vergleiche bei den Ballaststoffen die Tagesmenge der EASD, die energieabhängige Mindestmenge der ADA und den Beratungswert der DDG. Öffne den DDG-Überblick und suche zum Beispiel nach „Metformin“. Die Zusammenfassungen verwenden das Original 2025. Für 2026 steht nur der geprüfte Änderungshinweis im Atlas.
 4. Über einen Lebensmittelnamen öffnest du die 34 Vorschläge und die Suche. Teste „Papaya“ und öffne „Daten“. Die 138 Komponenten gehören zur Lebensmitteldatenbank. Die Analyse zeigt eine Auswahl. Stückgewichte sind veränderbare Beispiele.
 5. Die Rechnerkomponente lässt sich separat unter materia/beispiel.html ausprobieren. Sie verwendet dieselben Dateien wie der Atlas. Die Seite ist ein Einbaubeispiel für gesunde Erwachsene, kein Bestandteil des öffentlichen Foodie.
-6. Öffne in der Analyse die Magnesiumzeile und folge „Evidenz und Risiken“. Im Beispiel zählen 200 mg von insgesamt 520 mg zur Obergrenze. Wechsle zu Vitamin B6 und schalte die Lebensmittel aus. Die beiden Präparate zusammen erreichen dort bereits die Obergrenze.
+6. Öffne in der Analyse die Magnesiumzeile und folge „Nutzen und Risiken“. Im Beispiel zählen 200 mg von insgesamt 520 mg zur Obergrenze. Wechsle zu Vitamin B6 und schalte die Lebensmittel aus. Die beiden Präparate zusammen erreichen dort bereits die Obergrenze.
 
 ## Entwicklung
 
@@ -81,7 +87,7 @@ Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet 
 
 ## Projektgrenzen
 
-Materia ist im Ordner `materia/` enthalten. Ein eigenständiges Paket und eine Integration in Foodie folgen erst nach getrennter Prüfung. Die beiden Anwendungen übertragen keine Eingabedaten untereinander. Die Testseite verwendet die GitHub-Pages-Adresse. Es gibt keine eigene Domain und keine zeitgesteuerten Prüfungen.
+Foodie verwendet seit [59b76f4](https://github.com/bummsgeordy/Foodie/commit/59b76f4497726b2ddd233eea60ae9b31c0f158ca) eine feste Ausgabe von Materia. Die [Gegenprobe](docs/Materia-Abgleich.md) umfasst auch die veröffentlichten Tageswerte in 97beca4. Beide Anwendungen sind eigenständig und übertragen keine Eingabedaten untereinander. Der zusätzliche Test `node abgleich-foodie.cjs` liest den gebauten Nachbarordner `../Foodie` und benötigt Node ab 24 sowie dessen installierte Abhängigkeiten. Der reguläre Atlas-Build bleibt davon unabhängig. Die Adresse lautet [naehrstoffatlas.engert.me](https://naehrstoffatlas.engert.me/). Keine zeitgesteuerten Prüfungen.
 
 ## Veröffentlichung auf GitHub Pages
 

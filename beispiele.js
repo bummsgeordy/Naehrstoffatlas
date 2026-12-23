@@ -109,7 +109,7 @@ function lessonChart(i,data){
  const {val,mx,rs,note}=data
  const open=i===36&&rs.length===1?['E',...(data.iom?['N']:[])].map(a=>`<div class="refdemo"><span>${badge(a)} · keine eigene Angabe</span><b>offen</b></div>`).join(''):''
  const rows=rs.map(o=>`<div class="refdemo"><span>${lessonBadge(o)} · ${lessonLabel(o,i)}</span><b>${fmtRef(o,i)}</b>${smallBasis(i,o)}</div>`).join('')
- return `<div class="spread small"><span>${i===28?'Salzäquivalent insgesamt':'Beispielzufuhr'}</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${referenceMarks(rs,mx)}</div>${rows}${open}<p class="top">${note}</p>`
+ return `<div class="spread small"><span>${i===28?'Salzäquivalent insgesamt':'Beispielzufuhr'}</span><strong>${fmt(val,2)} ${unit(i)} pro Tag</strong></div><div class="track chartline lessontrack" aria-hidden="true"><i class="bar" style="width:${pct(100*val/mx)}"></i>${referenceMarks(rs,mx)}</div>${axis(mx,unit(i))}${rows}${open}<p class="top">${note}</p>`
 }
 function refreshLesson(i,x){
  const data=lessonData(i,x,i===36&&$('showIom').checked),{rs}=data

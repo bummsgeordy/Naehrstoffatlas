@@ -1,8 +1,15 @@
 # Projektstand am 23. Dezember 2026
 
-**Öffentliche Version 0.9.0 für Erwachsene. Fachliche Freigabe offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Die erste Prüfung betrifft Protein, Ballaststoffe, Kochsalz, Vitamin D, Eisen und Vitamin B12. Die restlichen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.9.1 für Erwachsene. Das B12-Modul ist abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. Acht [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 101 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 111 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.9.1
+
+- [Materia-Abgleich](Materia-Abgleich.md) mit Foodie 59b76f4 und 97beca4 bestanden. Die veröffentlichte Tageswertübernahme in Foodie bleibt auf Foodie begrenzt. Keine Änderung des gemeinsamen Regelstands.
+- [Folat und Vitamin B2](Folat-und-B2.md) mit Wochenvergleich, getrenntem Folsäurebeispiel und Referenzgruppenwechsel. [Vitamin B12](Vitamin-B12.md) wurde am 23.12.2026 fachlich abgenommen.
+- Kompakte Proteinlinks und einheitliche Skalen. Die Analyse trennt Näherungen, tatsächliche Tabellenwerte, Sicherheitsangaben und offene Zuordnungen. Jod nach BfR 2025 eingeordnet.
+- [Vorschau](../sim.js) mit Suche, mehreren Änderungen, Entfernen und bewusster Übernahme. „Alles ausklappen“ erfasst auch Unterdetails. Präparatebeispiele stehen in den FAQ, die Übersicht der bewerteten Fragen unter Quellen.
 
 ## Version 0.9.0
 
@@ -17,7 +24,7 @@
 - [Vitamin B12](Vitamin-B12.md) mit drei Wochenplänen, Tageswerten, Wochenmittel und vier Frühstücksdrinks. Beim Reisdrink ist der B12-Gehalt unbekannt. DGE/ÖGE und EFSA teilen sich die Marke bei 4 µg pro Tag. Das IOM ist zuschaltbar. Die EU-Kennzeichnung wird getrennt erläutert.
 - In der Erfassung bei 15 Pflanzendrinks B12 je Zeile ändern, offenlassen oder zurücksetzen. Die Lebensmittelbeiträge in der Wochenanalyse sind jetzt wie die Gesamtzeile auf einen Tag bezogen.
 - Die [FAQ zur Blutuntersuchung](https://naehrstoffatlas.engert.me/#fragen) erläutert ausgewählte Parameter für B12 und Eisen und verweist zur Einordnung auf das ärztliche Gespräch. Keine Befundauswertung.
-- [29 Prüfsituationen](Projektplan.md) · 16 im Kern umgesetzt, sieben teilweise, fünf offen, eine geändert. Nächster fachlicher Durchgang nach der B12-Abnahme mit Folat und B2. Die eigene Integration von Materia in Foodie steht aus.
+- [29 Prüfsituationen](Projektplan.md) · 16 im Kern umgesetzt, sieben teilweise, fünf offen, eine geändert. Der damalige Auftrag für Foodie ist inzwischen technisch abgeschlossen.
 
 ## Testversion 0.8.5
 
@@ -47,18 +54,18 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 | **B2 · Salz** | Bei 43 BLS-Zeilen liegt eine Zahl für das aus Natrium berechnete Salz vor, obwohl Natrium keine Zahl hat. 33 dieser Salzwerte sind null. | Materia hält den Beitrag beider Felder offen. Bei 100 g Kaktusfeige `F556100` stehen beide Mengen auf „offen“. Mit 1 g Speisesalz `R111000` kommen 0,95 g Salz und 381 mg Natrium als Teilsummen hinzu. Anzeige, Simulation, Wochenmittel und Export unterscheiden offene Mengen und belegte Null. Die Lebensmittelansicht erklärt Spuren und Messgrenzen. Siehe T-BLS und T-SALZ. |
 | **B3 · Vitamin D** | Der allgemeine Tabellenverweis nannte im Alter von 40 Jahren „25 bis unter 51“ und eine Geschlechtsspalte. | Die [DGE-Tabelle](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/) nennt eine gemeinsame Zeile für 15 bis unter 65 und eine Zeile ab 65 Jahren. Beide haben Fußnote c. Fachansicht, Dialog und CSV verwenden diese Fundstelle. Der Schätzwert bei fehlender Eigenbildung bleibt 20 µg pro Tag. Siehe T-D. |
 
-**Einordnung von B2.** Im Original stehen für Natrium 26 fehlende Werte, zehn Angaben unter der Bestimmungsgrenze, drei unter der Nachweisgrenze und vier mit kombinierter Kennzeichnung. Alle 7.140 NACL-Werte tragen die Herkunft „Formelberechnung“. Die Entscheidung für offene Beiträge ist eine vorsichtige Auswertungsregel des Projekts. Sie lässt die BLS-Daten unverändert und unterstellt dem MRI keinen Fehler. Die [Quellenmatrix](Quellenmatrix.md) beschreibt die Umrechnung unter S07. Bei Salz und Natrium werden Rundungen auf eine Vergleichsmarke bei Bedarf mit < oder > gekennzeichnet.
+**Einordnung des Salzbefunds B2.** Im Original stehen für Natrium 26 fehlende Werte, zehn Angaben unter der Bestimmungsgrenze, drei unter der Nachweisgrenze und vier mit kombinierter Kennzeichnung. Alle 7.140 NACL-Werte tragen die Herkunft „Formelberechnung“. Die Entscheidung für offene Beiträge ist eine vorsichtige Auswertungsregel des Projekts. Sie lässt die BLS-Daten unverändert und unterstellt dem MRI keinen Fehler. Die [Quellenmatrix](Quellenmatrix.md) beschreibt die Umrechnung unter S07. Bei Salz und Natrium werden Rundungen auf eine Vergleichsmarke bei Bedarf mit < oder > gekennzeichnet.
 
 ## Fachliche Entscheidungen
 
 1. **Salz** · Die Behandlung der 43 offenen Beiträge fachlich bestätigen oder anhand einer dokumentierten Vorgabe des MRI anpassen.
 2. **Typ-2-Diabetes** · Die vollständige DDG-Fassung vom 02.12.2026 mit der Fassung 2025 abgleichen, sobald sie zugänglich ist. Bei der ADA ist die Ausgabe 2027 mit 5.19 und 5.23 übernommen. Zahlen und Vorbehalt sind gleich geblieben.
-3. **Vitamin B12** · Die drei Modellpläne, die Anreicherung und die ausdrücklich als Teilsumme ausgewiesene vegane Variante prüfen.
+3. **Folat und Vitamin B2** · Zuerst die beiden Bezugsgrößen für Folsäure prüfen, anschließend den Wechsel der B2-Referenzgruppe und die offene Teilsumme beim Reisdrink. [Prüffragen](Folat-und-B2.md#annahme-oder-änderungsbedarf).
 4. **Prüfverantwortung** · Fachlich verantwortliche Person, Änderungsdatum und Freigabe je Regel festhalten. Der vorliegende Abgleich ist eine Arbeitsgrundlage.
 
 ## Redaktion und Ausbau
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marken aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den sechs Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
-- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie soll eine festgelegte, geprüfte Ausgabe mit einer Auswahl aus denselben BLS-Daten übernehmen. Die Einbindung und der Test über beide Formulare stehen aus. Die Anwendungen teilen keine persönlichen Eingaben. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.
+- Nach den acht Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

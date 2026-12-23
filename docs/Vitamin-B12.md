@@ -1,6 +1,8 @@
 # Vitamin B12 im Wochenvergleich
 
-**Testversion 0.8.6 · 23. Dezember 2026 · fachliche Freigabe offen**
+**Fachlich abgenommen durch Jan Engert am 23. Dezember 2026 · Atlas 0.9.1**
+
+Die Abnahme gilt für die B12-Darstellung im Atlas mit Wochenvergleich, Referenzen, Etikettangaben und offenen Beiträgen. Das Beispiel besteht seit 0.8.6. Änderungen der Referenzen, Berechnung oder Produktzuordnung benötigen eine erneute Prüfung. Die Labor-FAQ und die Gesamtfreigabe des Atlas bleiben eigenständige Themen.
 
 [Lehrbeispiel öffnen](https://naehrstoffatlas.engert.me/#beispiel-b12) · [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) · [Quellenmatrix C01–C08](Quellenmatrix.md#vitamin-b12--lehrfall-produktangaben-und-faq)
 

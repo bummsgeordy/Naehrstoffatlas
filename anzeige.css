@@ -1,0 +1,91 @@
+/* Skalen und kurze Lesepfade. Absätze nutzen ihre jeweilige Spaltenbreite. */
+:root{--try:#076971;--tint:#eefaf9}
+.scale,.data .scale{display:flex;justify-content:space-between;align-items:baseline;color:#425d60;font-size:.74rem;line-height:1.15;gap:.45rem;font-weight:450;margin-top:.25rem;font-variant-numeric:tabular-nums}
+.scale span:last-child{text-align:right}
+.scale>span{display:inline}
+.scaled,.bScale{min-width:0}
+.scaled .track,.benchLine:has(+.scale){margin-bottom:.2rem}
+#bars .row>summary>.tracks{position:relative;margin:1.15rem .5rem 1.32rem}
+#bars .tracks>.scale{position:absolute;top:100%;left:0;right:0;pointer-events:none}
+#bars .tracks:has(.rmark.second)>.scale{margin-top:1.1rem}
+#bars .row>summary>.tracks:has(.rmark.second){margin-bottom:2.05rem}
+#bars .row .goal .vitLimit{width:auto;padding:.1rem .42rem;min-height:1.55rem;font-size:.78rem;color:#70420a}
+#bars .vitLimit strong{margin-left:.5rem}
+#bars .rowbody{padding:.52rem .45rem .8rem 1.65rem;line-height:1.42}
+#bars .rowbody .top,#bars .rowbody .info{margin-top:.55rem}
+#bars .rowbody h3{margin:.25rem 0;font-size:1.08rem}
+#bars .rowbody .info{padding:.35rem .85rem}
+#bars .rowbody .data{padding:.33rem 0;gap:.24rem .9rem;align-items:center}
+#bars .rowbody .data small{margin-top:.08rem}
+#bars .rowbody .fold>summary{padding-block:.55rem}
+#bars .rowbody p{margin-block:.22rem}
+#bars .safetyContext{padding:.32rem 0;color:#6b4d21}
+.aaHead,.detailLinks{display:flex;flex-wrap:wrap;gap:.15rem 1rem;align-items:baseline;font-size:.88rem}
+.aaHead{justify-content:space-between}
+.detailLinks{padding:.24rem 0 .4rem;border-bottom:1px solid var(--line)}
+.detailLinks button.none{color:var(--green);font:inherit;text-decoration:underline;text-underline-offset:.2rem;padding:.1rem 0}
+.aaHead a,.detailLinks a,.detailLinks button.none{line-height:1.6;overflow-wrap:anywhere}
+.faqPage .proseBlock h3,.faqPage .kAnswers h3,.faqPage .kTry h3{font-size:1.2rem;font-weight:720;color:#162f32;letter-spacing:-.015em;line-height:1.34;margin:.3rem 0 .5rem}
+.tryPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0}
+.tryPair .kTry{margin:0;padding:1rem}
+@container bars (max-width:38rem){
+ #bars .rowbody{padding-inline:.26rem}
+ #bars .rowbody .data{grid-template-columns:minmax(0,1fr) auto}
+ .data .scaled{grid-column:1/-1;grid-row:2}
+ .data span,.data b{overflow-wrap:anywhere}
+}
+@media(max-width:640px){
+ .data .scaled{grid-column:1/-1;grid-row:2}
+ .bScale{grid-area:2/1/3/3}
+ .bScale .bWeekTrack{margin-bottom:.1rem}
+}
+@media(pointer:coarse){.detailLinks>*{padding-block:.42rem!important}}
+
+/* Die Vorschau bleibt auch ohne Farbwahrnehmung an Strichen, Text und Pfeilen erkennbar. */
+#panel{min-width:0;padding:1rem}
+#simSearch{width:100%;margin:.22rem 0 0;background:white;min-width:0}
+#simHits{max-height:17rem;overflow:auto;background:white}
+#simHits:not(:empty){border:1px solid var(--line);border-radius:.5rem;padding:.4rem .6rem}
+#simHits .hit{display:block;color:var(--try);text-align:left;width:100%;border-bottom:1px solid var(--line);padding:.5rem .3rem;font-size:.94rem;overflow-wrap:anywhere}
+#simHits .hit:hover,#simHits .hit:focus-visible{background:var(--tint)}
+.hit small,.originalFood small,.added{display:block;color:var(--muted);font-size:.82rem}
+.added{color:var(--try);font-weight:550}
+#panel .fold{margin-top:1rem}
+#panel .fold summary{font-weight:650;line-height:1.32}
+.originalFood{display:grid;grid-template-columns:1fr 2.45rem;border-bottom:1px solid var(--line);align-items:center;gap:.45rem;padding:.25rem 0}
+.originalFood button.none{text-align:left;overflow-wrap:anywhere;display:block;padding:.36rem 0;color:var(--navy)}
+.originalFood button:disabled{opacity:.55}
+.minusFood{color:var(--try);border-radius:50%;font-weight:650;font-size:1.24rem;background:white;border:1px solid #96bfbf;height:2.4rem;line-height:1}
+.minusFood:enabled:hover{background:#d6eeeb}
+#panel .amount{gap:.4rem;text-align:left;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#panel .amount input{flex-shrink:0;width:5.25rem}
+#panel .draft,#panel .editDraft,.overview .comparehead{
+ padding:.68rem;border-radius:.62rem;font-size:.9rem;line-height:1.4;background:var(--tint);border:2px dashed var(--try);margin:.55rem 0;overflow-wrap:anywhere}
+#panel .editDraft{border-bottom:0;border-bottom-right-radius:0;border-bottom-left-radius:0;margin-bottom:0;padding-bottom:0}
+.editDraft+#stepList .draft{border-top:0!important;margin-top:0!important;border-top-right-radius:0!important;border-top-left-radius:0!important}
+#panel .draft strong,#panel .editDraft label,.overview .comparehead b{color:var(--try)}
+#panel .draft ol{margin:.35rem 0;padding-inline-start:1.2rem}
+#panel .draft .none,.draftActions .none{font-weight:550;color:var(--try);min-height:2rem}
+.draftActions{display:flex;flex-flow:row wrap;gap:.2rem .65rem;align-items:center;margin:.26rem 0}
+.draftActions .btn.main{background:var(--try);font-size:.9rem;padding:.38rem .68rem;min-height:2.35rem}
+#panel #response:not(:empty){margin:.52rem 0;font-weight:600;color:#714319}
+#bars .row.shifted>summary{border-left:2px dashed var(--try);background:var(--tint)}
+#bars .row .amt small.moveTag{display:block;color:var(--try);font-weight:650;font-size:.84rem}
+#bars .shifted .bar.intake{background:var(--try)}
+#bars .shifted .track:nth-child(2){outline:1px dashed var(--try);outline-offset:3px}
+#panel #portion{min-width:0;width:100%;accent-color:var(--try)}
+#panel .editDraft .amount{margin-top:0}
+@media(min-width:1091px){#panel .toBars,.overview .mobileDraft{display:none}}
+@media(max-width:1090px){#panel .toBars{display:block}#panel .editDraft .amount{justify-content:flex-start}}
+
+
+.weekChoices,.weekLines{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.8rem 1.4rem;margin:1.15rem 0}
+.weekChoices>.choices{min-width:0;max-width:100%;margin:0}
+.weekReading{flex:1 1 17rem;min-width:0}
+.weekReading .track{margin:1.6rem .5rem 1.35rem}
+.weekReading .scale{margin-inline:.5rem}
+.weekReading .spread{align-items:baseline;color:var(--navy);font-size:.95rem;gap:.22rem}
+.weekDemo .mathLine{padding:.8rem;background:var(--fog);border-radius:.5rem;color:var(--navy)}
+.weekDemo .detailLinks{margin:1rem 0;padding:.6rem 0}
+.weekDemo .weekLines{padding:1rem;border-radius:.75rem;background:#f4f9f6}
+.weekDemo .weekLines .track{background:#dce7e6}

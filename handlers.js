@@ -8,11 +8,7 @@ document.addEventListener('click',event=>{
  if(b.id==='compareExpand')updateComparison(true)
  if(d.catalog)jumpWithin('compareIndex')
  if(d.jumpGroup)jumpWithin(d.jumpGroup)
- if(b.id==='allRows'){
-   const expand=!!document.querySelector('.row:not([open])')
-   document.querySelectorAll('.row').forEach(row=>row.open=expand)
-   remember();updateBulkLabel()
- }
+ if(b.id==='allRows')toggleAnalysis()
  if(d.opinion){event.preventDefault();showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
  if(d.extra){event.preventDefault();extraDialog(+d.extra,d.ref)}
  if(d.more){
@@ -34,12 +30,13 @@ document.addEventListener('click',event=>{
   input.value=d.saltExtra??d.vitD
   refreshLesson(+input.dataset.id,+input.value)
  }
+ if(d.limit){event.preventDefault();explainLimit(+d.limit)}
  if(d.evidence){event.preventDefault();openEvidence(+d.evidence,d.ref)}
  if('reading' in d){expert=d.reading==='1';redraw();document.querySelector('[data-reading="'+d.reading+'"]').focus({preventScroll:true})}
  if(d.clinical)showDialog(clinical())
  if(d.modeSources){allSources=!allSources;moreRows.clear();hiddenSources.clear();redraw();document.querySelector('[data-mode-sources]').focus({preventScroll:true})}
  if(d.method)explain(d.method)
- if('choose'in d)pickFood(d.choose==='sim'?'sim':+d.choose)
+ if('choose'in d)pickFood(+d.choose)
  if(d.use)useFood(+d.use)
  if(d.db)detailsFood(+d.db)
  if(d.act==='more'){pageLimit+=50;matches()}
@@ -51,12 +48,7 @@ document.addEventListener('click',event=>{
    const row=current()[day][+d.portion];row[1]=unitUpdate();row[3]=+$('weight').value
    edited.add(customKey());$('overlay').close();updateMeal()
  }
- if(d.act==='keep'&&sim&&!sim.placeholder){stack.push(sim);sim={placeholder:true};redraw(true);$('panel').scrollTop=0}
- if(d.act==='backstep'){
-  if(!sim?.placeholder)sim=stack.pop()||null
-  else{stack.pop();sim=stack.pop()||null}
-  redraw(true)
- }
+
 })
 document.addEventListener('input',e=>{
  if(e.target.id==='bGrams')updateB12Demo()
@@ -68,6 +60,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
+ updateMicro(k)
  if(k==='bUnit'){
   $('bWeight').value='';$('bValue').value=''
   b12Preview()
@@ -76,7 +69,7 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.supplement){
   const id=e.target.dataset.supplement
   const selected=[...e.target.closest('fieldset').querySelectorAll('input')].map(el=>el.checked)
-  $('supplementResult').innerHTML=supplementResult(id,selected)
+  e.target.closest('.kTry').querySelector('.supplementResult').innerHTML=supplementResult(id,selected)
   return
  }
  if(k==='showIom'||k==='ironExample')refreshLesson(36,+choice('ironExample'))
@@ -94,4 +87,4 @@ document.addEventListener('change',e=>{
 })
 
 
-document.addEventListener('toggle',e=>{if(e.target.classList.contains('row'))updateBulkLabel()},true)
+document.addEventListener('toggle',e=>{if(e.target.closest?.('.overview'))updateBulkLabel()},true)

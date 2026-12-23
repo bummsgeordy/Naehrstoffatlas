@@ -857,5 +857,152 @@
    assert.match(germany(),/NVS II/)
    assert.ok(record().indexOf('id="entryEnd"')>record().indexOf('Alles zurücksetzen'))
  })
+ check('T-FOLAT',()=>{
+   assert.equal(catalog.fields[26],'FOL')
+   const original=csvRows()
+   for(const [plan,mean] of [333.46142857142866,339.14,337.6828571428573].entries()){
+    const unchanged=weeklyAmounts(29,plan,0,40,0),swap=weeklyAmounts(29,plan,1,40,0)
+    close(unchanged.end.t[29],mean)
+    close(swap.start.t[29],mean)
+    close(swap.end.t[29]-mean,1.5*(107-(4*54+3*22)/7))
+    assert.deepEqual(swap.marks.map(o=>[o.k,o.x]),[['fol',300],['efFol',330]])
+    assert.ok(!swap.end.gaps[29].size&&swap.end.t[29]<600)
+    const carrots=weeklyAmounts(29,plan,2,40,0).end
+    close(carrots.t[29],mean-1.5*(54-22)*4/7)
+    assert.ok(carrots.t[29]>300&&carrots.t[29]<330&&!carrots.gaps[29].size)
+    assert.match(weeklyRead(29,plan,2,40,0),/zwischen den Empfehlungen/)
+    const unknown=weeklyRead(29,plan,3,40,0)
+    assert.match(unknown,/Teilsumme.*Folatgehalt der Beilage fehlt.*offen/s)
+    assert.doesNotMatch(unknown,/zwischen den Empfehlungen|Tagesmittel sind das/)
+   }
+   for(const fasting of [true,false]){
+    assert.equal(folicEquivalent(100,fasting),fasting?200:170)
+    assert.match(folicText(100,fasting),/100 µg Folsäure.*10 % von 1.000 µg/s)
+    assert.match(folicText(100,fasting),fasting?/200 µg FÄ aus Folsäure.*400 µg FÄ/:/170 µg FÄ aus Folsäure.*370 µg FÄ/)
+    assert.match(folicText(200,fasting),fasting?/600 µg FÄ.*20 % von/s:/540 µg FÄ.*20 % von/s)
+    assert.match(folicText(0,fasting),/200 µg FÄ.*0 % von/s)
+   }
+   const before=folateDemo()
+   p.stage=1
+   assert.equal(before,folateDemo())
+   assert.deepEqual(refs(29),[])
+   p=defaults()
+   assert.deepEqual(csvRows(),original)
+   manual=true;manualDraft={29:'300'}
+   assert.equal(sum().t[29],300)
+   assert.doesNotMatch(nutrient(29,sum(),sum()),/data-limit=/)
+ })
+ check('T-BZWEI',()=>{
+   for(const sex of [0,1])for(const age of [19,40,50,51,65,95]){
+    const {marks}=weeklyAmounts(9,1,1,age,sex)
+    assert.deepEqual(marks.map(o=>o.x),[age<51?sex?1.4:1.1:sex?1.3:1,1.6])
+   }
+   for(let j=0;j<3;j++){
+    const {start,end}=weeklyAmounts(9,j,1,40,0)
+    close(start.t[9],[1.5256264285714283,1.274957142857143,1.2877][j])
+    close(end.t[9]-start.t[9],.504)
+    assert.ok(!end.gaps[9].size&&end.t[9]<2.4)
+    const gap=weeklyAmounts(9,j,2,51,1).end
+    assert.ok(gap.gaps[9].size&&gap.t[3]>0)
+    close(gap.t[9],start.t[9]-.0084*2.5)
+    assert.equal(estimate(gap.t[9],9),estimate(start.t[9],9))
+    const unknown=weeklyRead(9,j,2,51,1)
+    assert.match(unknown,/Teilsumme.*B2-Gehalt des Reisdrinks fehlt.*gerundeten Werte.*offen/s)
+    assert.doesNotMatch(unknown,/zwischen den Empfehlungen|Tagesmittel sind das/)
+    for(const variant of [0,1,2])close(weeklyAmounts(9,j,variant,51,1).end.t[9],weeklyAmounts(9,j,variant,50,1).end.t[9])
+   }
+   const before=riboDemo()
+   p.kidney=true
+   assert.deepEqual(refs(9),[])
+   assert.equal(before,riboDemo())
+   assert.equal(lessonLinks().length,8)
+   for(const path of ['beispiel-b2','beispiel-folat']){
+    assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
+    assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
+   }
+ })
+ check('T-SIM',()=>{
+   const hash=()=>JSON.stringify(dayList())
+   const same=()=>{
+    const preview=sum(altered(),1)
+    assert.ok(commitPlan())
+    assert.equal(steps().length,0)
+    const result=sum()
+    for(const i of mainIds){
+     close(result.t[i],preview.t[i])
+     assert.deepEqual(result.gaps[i],preview.gaps[i])
+    }
+   }
+   const original=hash(),nut=foodId('H130100')
+   assert.match(side(),/id="proposals".*id="simSearch".*id="original" class="fold" open.*Angegebene Nahrungsmittel/s)
+   stack=[{from:0,to:nut,g:30},{from:38136,to:38969,g:250}]
+   sim={from:38147,to:38147,g:0}
+   assert.equal(hash(),original)
+   assert.match(side(),/Vorläufig · 3 Änderungen/)
+   assert.match(charts(),/moveTag.*[↑↓]/)
+   assert.equal(csvRows()[0].length,7)
+   same()
+   assert.ok(!entries().some(([k])=>k===38147||k===38136))
+   assert.equal(entries().filter(row=>row[4]).length,2)
+   assert.match(foodTable(),/manuell hinzugefügt/)
+   assert.equal(csvRows()[0].length,4)
+   menus={};week=true
+   const plan0=hash()
+   stack=[{from:37919,to:38917,g:150/7},{from:0,to:41008,g:20}]
+   sim={from:38147,to:38147,g:80}
+   assert.ok(draftPlan())
+   assert.equal(plan0,hash())
+   same()
+   for(const [j,d] of dayList().entries()){
+    assert.equal(d.at(-1)[1],20)
+    assert.equal(d.find(([k])=>k===38147)[1],80)
+    if(j%2)assert.deepEqual(d.find(([k])=>k===38917),[38917,50,1,null,true])
+    else assert.ok(!d.some(([k])=>k===38917))
+   }
+   example=false;week=false
+   current()[0]=[[38136,250,0],[38147,120,1]]
+   const row=current()[0][0]
+   assert.ok(b12Set(row,b12Entry('portion','0.6','250')))
+   const product=row[0]
+   sim={from:product,to:product,g:125}
+   same()
+   assert.ok(b12Origin(product))
+   sim={from:product,to:38969,g:150}
+   same()
+   assert.ok(!b12Origin(product))
+   current()[0]=[[38147,160,1]]
+   for(const a of [{from:38147,to:38147,g:0},{from:0,to:90001,g:101},{from:0,to:38147,g:NaN}]){
+    sim=a;assert.equal(commitPlan(),false)
+    assert.deepEqual(entries(),[[38147,160,1]])
+   }
+   assert.equal(sum([[nut,0],[90001,1]],1).gaps[28].size,0)
+   sim=null
+ })
+ check('T-SKALA',()=>{
+   const s=sum(),html=i=>nutrient(i,s,s)
+   for(const i of mainIds){
+    assert.match(html(i),/class="scale"/)
+    assert.doesNotMatch(html(i),/Keine Marke|NaN|Infinity|undefined/)
+   }
+   assert.match(html(31),/körpereigene Produktion variabel/)
+   assert.match(html(4),/≈ 81 g.*≈ 58 g.*Protein im Nährstoffatlas.*Foodie · Zwei Lebensmittel/s)
+   assert.match(html(6),/100 E%.*≈ 77 g/s)
+   assert.match(html(36),/Eisenreferenz/)
+   assert.match(html(39),/Phytatstufe/)
+   assert.deepEqual(fullLimits,{10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8})
+   assert.match(html(10),/data-limit="10"/)
+   assert.match(html(54),/255 µg.*Anteil offen/)
+   for(const i of [36,56])assert.match(html(i),/kein UL/)
+   for(const i of [11,29,41,42,43,47])assert.doesNotMatch(html(i),/data-limit=/)
+   assert.doesNotMatch(faq(),/Wie viele Fragen lassen sich beantworten/)
+   assert.match(sources(),/Wie viele Fragen lassen sich beantworten/)
+   assert.match(knowledgeSupplementPage(),/data-supplement="b6".*data-supplement="magnesium"/s)
+   assert.doesNotMatch(knowledgeSupplementPage(),/class="btn"/)
+   manual=true;manualDraft={10:'2500',54:'200'}
+   assert.match(nutrient(10,sum(),sum()),/≈ 100 %/)
+   assert.match(nutrient(54,sum(),sum()),/≈ 78 %/)
+   p.kidney=true
+   assert.doesNotMatch(charts(),/data-limit=|data-opinion=|data-extra=/)
+ })
  console.log('Lehrfälle und Datenweg geprüft · '+[...tested].join(', '))
 }

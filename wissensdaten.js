@@ -319,8 +319,8 @@ const knowledgeTopics={
    {"grade":"Moderat","text":"DGE/ÖGE und EFSA nennen 150 µg täglich. Einmal ist es eine empfohlene Zufuhr, einmal ein Schätzwert.","refs":[40,196]},
    {"grade":"Moderat","text":"Wer Salz verwendet, kann mit Jodsalz zur Versorgung beitragen, ohne die Salzmenge zu erhöhen.","refs":[196,87]},
    {"grade":"Offen","text":"Bei normaler Schilddrüsenfunktion und ausreichender Versorgung ist kein Vorteil höherer Mengen gesichert.","refs":[196,87]},
-   {"grade":"Moderat","text":"Das BfR nennt für Deutschland vorsorglich einen niedrigeren Gesamtwert als die europäische Obergrenze.","refs":[5,87]}],
-  "limit":"UL 600 µg gesamt, BfR vorsorglich 500 µg gesamt","bfr":"100 µg","risk":"Ein abrupter Überschuss kann bei Schilddrüsenautonomie eine Überfunktion auslösen. Algenprodukte können sehr unterschiedliche Mengen enthalten.","refs":[87,88,89,86,5,40]},
+   {"grade":"Moderat","text":"Der frühere deutsche Wert von 500 µg pro Tag steht noch in älteren Hinweisen. Laut BfR orientieren sich DGE und ÖGE seit 2025 an der europäischen Obergrenze von 600 µg für Erwachsene.","refs":[5,87,89]}],
+  "limit":"UL 600 µg gesamt für Erwachsene","bfr":"100 µg","risk":"Ein abrupter Überschuss kann bei Schilddrüsenautonomie eine Überfunktion auslösen. Algenprodukte können sehr unterschiedliche Mengen enthalten.","refs":[87,88,89,86,5,40]},
  "zinc":{"title":"Zink","group":5,
   "answers":[
    {"grade":"Offen","text":"Wie viel Zink verfügbar ist, hängt auch von der Zusammensetzung der Mahlzeiten ab.","refs":[197,90]},

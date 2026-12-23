@@ -28,7 +28,7 @@
 .row .goal button.refline small.where{font-size:.77rem;color:#376b95;margin-top:.4rem}
 .location,.modelnote{border-left:3px solid #73b89a;background:#f2f7f5;padding:.7rem 1rem;margin:.75rem 0 .95rem;overflow-wrap:anywhere;line-height:1.5;font-size:.9rem}
 .location strong{color:#213f59}
-.modelnote{max-width:83ch}
+
 .sourceTools .switch{margin:.25rem 0}
 @media(max-width:740px){.row .goal button.refline{min-height:44px}.modelnote{padding:.5rem .65rem}}
 .chartline .rmark.advice{border-left-style:dotted;border-left-width:3px}

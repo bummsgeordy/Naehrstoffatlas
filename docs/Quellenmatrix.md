@@ -1,15 +1,15 @@
-# Quellenmatrix für die sechs Lehrfälle
+# Quellenmatrix für die acht Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.0 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.9.1 · Vitamin B12 abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
-[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
+[Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M7** ergänzt M6 um U01 bis U09 für die zusätzlichen Analysezeilen, die Erfassung und die Deutschlanddaten. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
-- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M8** ergänzt M7 (U01 bis U09) um L01 bis L10 für zwei Lehrbeispiele, Vergleichsmaßstäbe, Sicherheit und Vorschau. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die [Abnahme von Vitamin B12](Vitamin-B12.md) ist auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
@@ -198,7 +198,7 @@ Stand 23.12.2026 · [Prüfumfang und Grenzen](Wissen.md) · ausschließlich reda
 
 ## Vitamin B12 · Lehrfall, Produktangaben und FAQ
 
-Stand 23.12.2026 · [Fachlicher Abgleich und Beispiele](Vitamin-B12.md) · Die persönlichen Mengenregeln bleiben unverändert.
+Das [B12-Modul](Vitamin-B12.md) wurde am 23.12.2026 durch Jan Engert fachlich abgenommen. Die eigenständige Labor-FAQ, insbesondere die Eisenhinweise, ist davon ausgenommen. Die persönlichen Mengenregeln bleiben unverändert.
 
 | ID | Grundlage | Anwendung und Test |
 |---|---|---|
@@ -242,3 +242,20 @@ Erstabgleich am 23.12.2026. Gesunde Erwachsene in der jeweiligen Bezugsgruppe. D
 | U07 | [Vergleich](Vergleich.md) und Einzelfundstellen in Materia | Zusammenfallende Marken teilen eine Linie. Keine gemeinsame Skala bei abweichenden Bezugsgrößen. Die Autorenmeinung und die US-Spanne verändern keine Zielbewertung. Weitere Länder in den neuen Zeilen auf das belegte Vergleichsprofil beschränkt · T-MARKEN |
 | U08 | [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) und Nutzerangaben | 30 g Mandeln sind eine veränderbare Beispielportion. Manuelle Tageswerte ohne Lebensmittelbeiträge. Leeres Feld, Null, unbekannte Anteile und ungültige Zeichen bleiben getrennt. Vitamin D in µg oder I.E. nur für D₂/D₃ · T-EINGABE |
 | U09 | [Max Rubner-Institut, NVS II, Tabellen 3 und 4](https://www.mri.bund.de/fileadmin/MRI/Institute/EV/Lebensmittelverzehr_N%C3%A4hrstoffzufuhr_24h-recalls-neu.pdf#page=12) | 22 historische Zufuhrmediane je Gruppe, 35–50 Jahre, ohne Präparate, Jod gemäß Fußnote 8. Reines Lesebeispiel mit eigener Route. Sitemap, offene Inhalte und stabile Sprungziele · T-WEGE |
+
+## Lehrbeispiele, Einordnung hoher Mengen und Vorschau in 0.9.1
+
+Prüfung am 23.12.2026. Gesunde Erwachsene, außerhalb von Schwangerschaft und Stillzeit. Fachliche Abnahme offen. Die [Ableitungen und Modellannahmen](Folat-und-B2.md) und die [Gegenprobe](Materia-Abgleich.md) dokumentieren die jeweiligen Grenzen. Die Sicherheitsangaben ergänzen die Darstellung im Atlas. Sie verändern keine Regel des gemeinsamen Materia-Stands.
+
+| ID | Fundstelle | Zuordnung und Prüfung |
+|---|---|---|
+| L01 | [DGE/ÖGE · Folat, Erwachsene](https://www.dge.de/wissenschaft/referenzwerte/folat/) · [EFSA 2014, Zusammenfassung](https://www.efsa.europa.eu/en/efsajournal/pub/3893) | Je Tag 300 µg FÄ als Empfehlung und 330 µg DFE als PRI. Der mittlere Bedarf der EFSA von 250 µg ist keine dritte Zielmarke. T-FOLAT |
+| L02 | [DGE · Folat, FAQ zur Umrechnung](https://www.dge.de/gesunde-ernaehrung/faq/folat/) · [NIH · Einnahme nüchtern](https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/) · [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0) | FOL schon als FÄ. Nur getrennt angegebene synthetische Folsäure im Lehrbeispiel mit 1,7 zur Mahlzeit oder 2 nüchtern gewichten. T-FOLAT |
+| L03 | [EFSA 2023, Schlussfolgerungen](https://www.efsa.europa.eu/en/efsajournal/pub/8353) | UL 1.000 µg täglich für die zugelassenen zugesetzten Formen zusammen. Kein Vergleich mit dem Gesamtwert FÄ. T-FOLAT · T-SKALA |
+| L04 | [DGE/ÖGE · Riboflavin, Tabelle Erwachsene](https://www.dge.de/wissenschaft/referenzwerte/riboflavin/) · [FAQ](https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/) | Weiblich/männlich bis 50 Jahre 1,1/1,4 mg, ab 51 Jahren 1,0/1,3 mg pro Tag. Gruppe statt erfasster Tagesenergie. T-BZWEI |
+| L05 | [EFSA 2017, Zusammenfassung und Abschnitte 2 und 6](https://www.efsa.europa.eu/en/efsajournal/pub/4919) | Mittlerer Bedarf 1,3 mg, PRI 1,6 mg am Tag. Für B2 war keine tolerierbare Obergrenze ableitbar. BLS C660000, H841400 und C650000 getrennt abgleichen. T-BZWEI |
+| L06 | [EFSA/SCF · Version 11, Tabellen 1 und 3](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf) | UL pro Tag für Calcium 2.500 mg, Zink 25 mg, B6 12 mg, Selen 255 µg und Molybdän 0,6 mg = 600 µg. Keine Abstandsangabe für eine Teilsumme. Vitamin D siehe T-D. T-SKALA |
+| L07 | [EFSA/SCF · Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf) | Als sicher bewertete Aufnahme aus allen Quellen für Eisen 40 mg und Mangan 8 mg am Tag. Kein UL und keine Einnahmeempfehlung. T-SKALA |
+| L08 | [BfR 19.12.2025, Abschnitt 2.1, S. 3–4](https://doi.org/10.17590/20251219-142600-0) | Jod für Erwachsene, europäischer UL 600 µg am Tag. Frühere deutsche Orientierung 500 µg ist historisch. Produktvorschlag nicht übertragen. T-SKALA |
+| L09 | [EFSA 2024 · Vitamin E, Zusammenfassung](https://www.efsa.europa.eu/en/efsajournal/pub/8953) und [EFSA/SCF · Tabellen 1 und 3, Fußnoten](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf) | Bei besonderen Ausschlüssen, abweichenden Formen oder Bezugsgrößen keine automatischen Abstände. Skalenende und gerundete Werte sind Darstellungsgrößen. T-SKALA |
+| L10 | [Erfassung und Vorschau](../sim.js) · [Materia und Foodie](Materia-Abgleich.md) | Tagesmittel, Verteilung, Rücknahme, Übernahme, Produktidentität, Messgrenzen und Leertagsperre. T-SIM · T-ETIKETT · T-SALZ |

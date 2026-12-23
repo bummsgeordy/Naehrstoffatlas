@@ -920,6 +920,46 @@
       ]
     },
     {
+      "id": "folFaq",
+      "titel": "DGE · Folat, Umrechnung",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/folat/",
+      "zeilen": [
+        "Folat · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "folPri",
+      "titel": "EFSA · Folat, 2014",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3893",
+      "zeilen": [
+        "Folat · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "folUL",
+      "titel": "EFSA · Obergrenze für zugesetzte Folatformen, 2023",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/8353",
+      "zeilen": [
+        "Folat · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "b2Faq",
+      "titel": "DGE · Riboflavin, Ableitung",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/",
+      "zeilen": [
+        "Vitamin B2 · Lehrbeispiel"
+      ]
+    },
+    {
+      "id": "b2Pri",
+      "titel": "EFSA · Riboflavin, 2017",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4919",
+      "zeilen": [
+        "Vitamin B2 · Lehrbeispiel"
+      ]
+    },
+    {
       "id": "ironStatus",
       "titel": "Onkopedia · Eisenstoffwechsel, Abschnitt 3.5",
       "url": "https://www.onkopedia.com/de/onkopedia/guidelines/eisenmangel-und-eisenmangelanaemie/%40%40guideline/html/index.html",
@@ -1553,6 +1593,14 @@
       "titel": "EFSA/SCF · Overview on Tolerable Upper Intake Levels, Version 11, August 2025, Tabellen 1–3",
       "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf",
       "zeilen": [
+        "Calcium · Einordnung der Gesamtzufuhr",
+        "Eisen · Einordnung der Gesamtzufuhr",
+        "Jod · Einordnung der Gesamtzufuhr",
+        "Zink · Einordnung der Gesamtzufuhr",
+        "Vitamin B6 · Einordnung der Gesamtzufuhr",
+        "Selen · Einordnung der Gesamtzufuhr",
+        "Mangan · Einordnung der Gesamtzufuhr",
+        "Molybdän · Einordnung der Gesamtzufuhr",
         "Evidenz und Risiken",
         "Natrium",
         "Kochsalz",

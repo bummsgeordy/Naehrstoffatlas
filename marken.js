@@ -49,10 +49,10 @@ function extraDialog(i,key){
 function compactGoal(i,o,old){
  const [agency,,color]=colorKey(o)
  const own=o.a==='J',context=o.t==='group'?' · Gruppe':o.t==='equiv'?' · Äquivalent':o.t==='context'?' · bis PAL 1,7':o.k==='iomFe'&&o.basis.iron===1?' · bedingt':o.noMark?' · separat':''
- const shown=own?show(o.x,4):markText(o,i)
+ const shown=i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,4):markText(o,i)
  const action=own?'data-opinion="1"':o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
  const details=own?'Persönliche Orientierung · Jan Engert':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
- return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==shown?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${context})</span></button>`
+ return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${context})</span></button>`
 }
 // Markierungen derselben Zahl teilen sich eine Linie. Bereiche haben eigene Spuren.
 function plotGuides(marks,max){

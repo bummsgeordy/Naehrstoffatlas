@@ -29,9 +29,9 @@ function b12Graphic(plan,choice,grams,iom){
  // Feste Skala für alle Varianten mit 0 bis 400 g und die vier möglichen Frühstücksdrinks.
  const max=11
  const row=(summary,value)=>`<div class="bWeekRow"><span>${summary}</span>
- <div class="bWeekTrack" aria-hidden="true"><i class="${value.gaps[8].size?'partial':''}" style="width:${pct(100*value.t[8]/max)}"></i>
+ <div class="bScale"><div class="bWeekTrack" aria-hidden="true"><i class="${value.gaps[8].size?'partial':''}" style="width:${pct(100*value.t[8]/max)}"></i>
  ${[...new Set(refs.map(o=>o.x))].map(x=>`<i class="bGuide" style="left:${pct(100*x/max)}"></i>`).join('')}</div>
- <strong>${amountText(value,8)}</strong></div>`
+ ${axis(max,"µg")}</div><strong>≈ ${amountText(value,8)}</strong></div>`
  const source=`${product[1]} · ${product[8]==null?missingReason(product[1],'VITB12'):fmt(product[8],3)+' µg je 100 g'}`
  const meal=grams===0?'Ohne Frühstücksdrink entfällt dessen Beitrag.':part==null?'Der B12-Beitrag des Reisdrinks ist unbekannt. Die Angabe bleibt offen.':`${grams} g × ${fmt(product[8],3)} µg je 100 g = <b>${show(part,8)}</b> aus dem Frühstücksdrink.${part?' Auf die EU-Referenzmenge für Etiketten bezogen sind das rund '+fmt(100*part/b12Nrv,1)+' %.':''}`
  const story=[
@@ -40,7 +40,7 @@ function b12Graphic(plan,choice,grams,iom){
   'Zum Abendessen gibt es täglich 200 g angereicherten Sojadrink mit 0,76 µg. An vier Tagen ist zusätzlich Tofu dabei. Sein B12-Gehalt liegt unter der Nachweisgrenze. Daher bleibt das Wochenmittel eine Teilsumme.'
  ][plan]
  const caveat=plan===2?`<p class="hint">Bei veganer Ernährung empfiehlt die DGE, dauerhaft und zuverlässig ein Vitamin-B12-Präparat einzunehmen. Die Modellwoche lässt Präparate bewusst weg. Auch ein angereicherter Drink ersetzt diese Empfehlung nicht. ${cite('vegan')}</p>`:''
- return `<div class="bWeekSummary"><span>${diets[plan]} · pro Tag im Wochenmittel</span><strong>${amountText(avg,8)}</strong></div>
+ return `<div class="bWeekSummary"><span>${diets[plan]} · pro Tag im Wochenmittel</span><strong>≈ ${amountText(avg,8)}</strong></div>
  <p class="small">${meal}</p>
  <div class="bWeekChart" role="group" aria-label="Vitamin B12 an den sieben Tagen">${totals.map((v,i)=>row(days[i],v)).join('')}</div>
  <p class="small"><span class="bKey"></span> DGE/ÖGE und EFSA · ${fmtRef(refs[0],8)} pro Tag${iom?`<br><span class="bKey iom"></span> IOM · ${fmtRef(refs[2],8)} pro Tag`:''}${avg.gaps[8].size?'<br>Schraffur · Nur die bekannten Mengen sind enthalten.':''}</p>

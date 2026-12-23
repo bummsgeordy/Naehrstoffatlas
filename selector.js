@@ -39,17 +39,12 @@ function detailsFood(k){
 const isSalt=k=>['R111000','R113000','R113100','R114000','R111100','R112000','R115000','R118000','R118100'].includes(food[k]?.[1])
 function useFood(k){
  $('overlay').close()
- if(dialogOrigin==='sim'){
-  $('to').innerHTML=foodOptions(k)
-  $('grams').value=isSalt(k)?1:(sizeHint[k]?.[1]||100)
-  adjust('to');return
- }
- if(String(dialogOrigin).startsWith('add')){dialogOrigin=current()[day].push([k,isSalt(k)?1:(sizeHint[k]?.[1]||100),+dialogOrigin.slice(3)])-1;edited.add(customKey());updateMeal()}
+ if(String(dialogOrigin).startsWith('add')){dialogOrigin=current()[day].push([k,isSalt(k)?1:(sizeHint[k]?.[1]||100),+dialogOrigin.slice(3),null,true])-1;edited.add(customKey());updateMeal()}
  const row=current()[day][dialogOrigin]
  if(k!==row[0]){
   const same=b12Base(row[0])===k
   b12Remove(row[0]);row[0]=k
-  if(!same){row.length=3;row[1]=isSalt(k)?1:(sizeHint[k]?.[1]||100)}
+  if(!same){row.length=3;row[4]=true;row[1]=isSalt(k)?1:(sizeHint[k]?.[1]||100)}
   edited.add(customKey());updateMeal()
  }
  $('meal').querySelector('[data-g="'+dialogOrigin+'"]').focus({preventScroll:true})

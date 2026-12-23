@@ -1,0 +1,95 @@
+// Isolierte Lehrbeispiele mit denselben sieben Modellmenüs wie bei B12.
+// FOL ist bereits in Äquivalenten angegeben. FOLFD und FOLAC niemals dazuaddieren.
+const lessonSources={
+ folFaq:['DGE · Folat, Umrechnung','https://www.dge.de/gesunde-ernaehrung/faq/folat/'],
+ folPri:['EFSA · Folat, 2014','https://www.efsa.europa.eu/en/efsajournal/pub/3893'],
+ folUL:['EFSA · Obergrenze für zugesetzte Folatformen, 2023','https://www.efsa.europa.eu/en/efsajournal/pub/8353'],
+ b2Faq:['DGE · Riboflavin, Ableitung','https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/'],
+ b2Pri:['EFSA · Riboflavin, 2017','https://www.efsa.europa.eu/en/efsajournal/pub/4919']
+}
+Object.assign(src,lessonSources)
+Object.assign(findings,{
+ fol:['DGE/ÖGE · Folatäquivalente','Für die Beurteilung einer üblichen Zufuhr werden verschiedene Folatformen auf eine Bezugsgröße gebracht.','Wie gut sie aufgenommen werden, hängt auch von der Form und der Mahlzeit ab.','Empfohlene Zufuhr für Erwachsene ohne Mehrbedarf.','Ein schon als Äquivalent angegebener Wert wird nur einmal gezählt.'],
+ efFol:['EFSA · Folat, 2014','Aus dem mittleren Bedarf von 250 µg Folatäquivalenten am Tag leitet die EFSA einen höheren Bevölkerungswert ab.','Der Bedarf variiert. Für den Einzelnen lässt sich daraus keine scharfe Grenze ableiten.','Der PRI von 330 µg soll nahezu alle gesunden Erwachsenen abdecken.','Die Differenz zur DGE ist keine zusätzliche Menge.'],
+ b2:['DGE/ÖGE · Riboflavin','Die Ableitung berücksichtigt den typischen Energiebedarf der jeweiligen Alters- und Geschlechtsgruppe.','Der tatsächliche Bedarf einzelner Personen kann abweichen.','Empfohlene Zufuhr für die jeweilige Referenzgruppe.','Eine zusätzliche Mahlzeit verschiebt die Vergleichsmarke nicht.'],
+ efB2:['EFSA · Riboflavin, 2017','Vier Interventionsstudien lieferten die Grundlage für einen mittleren Bedarf von 1,3 mg pro Tag.','Die EFSA berücksichtigt die Unterschiede zwischen Menschen bei der Ableitung des Bevölkerungswerts.','Für gesunde Erwachsene gilt ein PRI von 1,6 mg pro Tag.','Die EFSA verwendet für alle Erwachsenen denselben Vergleichswert.']
+})
+const folateDemo=()=>weeklyLesson(29)
+const riboDemo=()=>weeklyLesson(9)
+const planSwap=i=>i===29?['Wie im Plan','Spinat, gekocht','Nur Möhren','Beilage ohne Folatangabe']:['Haferdrink','Sojadrink, angereichert','Reisdrink ohne B2-Angabe']
+function weeklyAmounts(i,plan,variant,age,sex){
+ const fol=i===29
+ const original=days.map((d,j)=>menu(j,plan))
+ const codes=fol?['G543100','G620100','G210132']:['C660000','H841400','C650000']
+ const from=codes.slice(0,fol?2:1).map(code=>catalog.codes[code])
+ const replacement=fol?[null,'G210132','G620100',null][variant]:codes[variant]
+ const sample=original.map(rows=>rows.flatMap(row=>{
+  if(!variant||!from.includes(row[0]))return [row]
+  if(!replacement)return [] // Fiktive Beilage, deren Beitrag separat als offen geführt wird
+  return [[catalog.codes[replacement],row[1],row[2]]]
+ }))
+ const start=sum(original.flat(),7),end=sum(sample.flat(),7)
+ if(fol&&variant===3)end.gaps[i].add('Gemüsebeilage ohne Folatangabe')
+ const marks=tagged(i,end.t[3],{...defaults(),sex,age})
+ return {start,end,marks,codes}
+}
+const folicEquivalent=(amount,fasting)=>amount*(fasting?2:1.7)
+function folicText(n,fasting){
+ const extra=folicEquivalent(n,fasting)
+ return `<p class="mathLine">${n?`${fasting?'Nüchtern':'Zur Mahlzeit'} · ${n} µg Folsäure × ${fasting?'2':'1,7'} ≈ ${fmt(extra,0)} µg FÄ<br>200 µg FÄ aus Lebensmitteln + ${fmt(extra,0)} µg FÄ aus Folsäure ≈ `:'Ohne zusätzliche Folsäure bleiben '}<strong>${fmt(200+extra,0)} µg FÄ</strong> pro Tag.</p>
+ <p>Für die Obergrenze zählen hier <b>${n} µg Folsäure</b> (${fmt(n/10)} % von 1.000 µg pro Tag). ${n?'Die Einnahmezeit ändert nur die geschätzte Aufnahme.':'Natürliches Folat zählt dabei nicht mit.'}</p>`
+}
+function weeklyRead(i,plan,variant,age,sex){
+ const {start,end,marks,codes}=weeklyAmounts(i,plan,variant,age,sex)
+ const fol=i===29,max=fol?600:2.4,partial=end.gaps[i].size>0,label=fol?'µg FÄ':'mg'
+ const row=(title,u)=>`<div class="weekReading"><div class="spread"><b>${title}</b><strong>${estimate(u.t[i],i)}${fol?' FÄ':''}${u.gaps[i].size?' · Teilsumme':''}</strong></div>
+ <div class="track chartline lessontrack" aria-hidden="true"><i class="bar ${u.gaps[i].size?'missing':''}" style="width:${pct(100*u.t[i]/max)}"></i>${referenceMarks(marks,max)}</div>${axis(max,label)}</div>`
+ const meaning=partial?
+  (fol?'Der Folatgehalt der Beilage fehlt.':'Der B2-Gehalt des Reisdrinks fehlt.')+
+  (estimate(start.t[i],i)===estimate(end.t[i],i)?' Die gerundeten Werte sehen gleich aus, obwohl der zweite Wert nur eine Teilsumme ist.':'')+
+  ' Der schraffierte Balken zeigt nur die übrigen Lebensmittel. Ob die gesamte Zufuhr steigt oder sinkt, bleibt offen.':
+  variant===0?'Beide Balken zeigen denselben Plan. Tausche eine Zutat und beobachte den zweiten Balken.':
+  'Im Tagesmittel sind das '+estimate(Math.abs(end.t[i]-start.t[i]),i)+(fol?' FÄ':'')+(end.t[i]>start.t[i]?' mehr.':' weniger.')
+ const between=!partial&&marks.length===2&&end.t[i]>marks[0].x&&end.t[i]<marks[1].x
+ return `<div class="weekLines">${row(fol?'Paprika und Möhren':'Haferdrink',start)}${row(planSwap(i)[variant],end)}</div>
+ <div class="detailLinks">${marks.map(o=>`<span>${badge(o.a)} · <b>${fmtRef(o,i)}${fol?' FÄ':''}</b></span>`).join('')}</div>
+ <p>${meaning}${between?' Das Tagesmittel liegt zwischen den Empfehlungen von DGE/ÖGE und EFSA. Daraus allein lässt sich kein Mangel ableiten.':''}</p>
+ <p class="small">${fol?'Im Ausgangsplan gibt es an vier Tagen rote Paprika und an drei Tagen Möhren. Der Tausch gilt für alle sieben Tage. Die Beilage ohne Folatangabe ist fiktiv.':'Für die Anreicherung zählt das konkrete Produkt. Beim Wechsel von 50 auf 51 Jahre ändert sich nur der DGE/ÖGE-Wert. Zufuhr und EFSA-Wert bleiben gleich.'}</p>
+ ${fold('Lebensmittel und Rechenweg',`<p>Jede Tagesmenge in Gramm wird mit dem Gehalt pro 100 g multipliziert und durch 100 geteilt. Die Wochensumme wird durch sieben geteilt.</p>${codes.map(code=>{
+  const k=catalog.codes[code]
+  return `<p>${food[k][0]} · ${code} · ${food[k][i]==null?'offen':fmt(food[k][i],4)+' '+label} je 100 g</p>`
+ }).join('')}<p>${cite('bls')}</p>`)}`
+}
+function weeklyLesson(i){
+ const fol=i===29,id=atlasRows[i]
+ return `<article class="read article weekDemo" data-nutrient="${i}">
+ ${back()}<h1>${fol?'Folat und Folsäure':'Vitamin B2 · Riboflavin'}</h1>
+ <p>${fol?'Wie viel Folat liefert dieselbe Portion Spinat oder Möhren? Folatäquivalente (FÄ) machen die verschiedenen Folatformen vergleichbar.':'Was ändert der Frühstücksdrink? Vitamin B2 hilft dem Körper, die Energie der Nahrung zu nutzen.'} Die Balken zeigen Tagesmittel einer Beispielwoche für gesunde Erwachsene außerhalb von Schwangerschaft und Stillzeit. Deine Erfassung bleibt unverändert.</p>
+ <div class="weekChoices">${pick('Ausgangsplan','microPlan',diets,1)}
+ ${pick(fol?'150 g Gemüse pro Tag':'250 g Frühstücksdrink pro Tag','microSwap',planSwap(i),1)}
+ ${fol?'':pick('Referenzgruppe','microSex',sexes,0)+choices('Alter in Jahren','microAge',[[40,'40'],[50,'50'],[51,'51'],[65,'65']],40)}</div>
+ <div id="weekOutput" role="status">${weeklyRead(i,1,1,40,0)}</div>
+ <h2 class="gap">Warum unterscheiden sich die Empfehlungen?</h2>
+ ${fol?`<p>DGE/ÖGE empfehlen 300 µg FÄ pro Tag. Die EFSA leitet aus einem mittleren Bedarf von 250 µg einen Referenzwert von 330 µg für nahezu alle gesunden Erwachsenen ab. Die beiden Empfehlungen gelten jeweils für sich. Mit „Nur Möhren“ kannst du sehen, wie dieselbe Woche zwischen beiden Werten liegt.</p>
+ <p>${cite('fol')} · ${cite('folPri')}</p>
+ <h2 class="gap">Wann zählt ein Mikrogramm mehr?</h2>
+ <p>Natürliches Nahrungsfolat zählt einfach. Synthetische Folsäure ist besser verfügbar. Dieses zweite Beispiel rechnet mit 200 µg Nahrungsfolat und einer getrennten Folsäuremenge. Es verändert die Woche oben nicht.</p>
+ <div class="weekChoices">${choices('Zusätzliche Folsäure in µg','folAmount',[[0,'0'],[100,'100'],[200,'200']],100)}${pick('Folsäure eingenommen','folTime',['Zur Mahlzeit','Nüchtern'],0)}</div>
+ <div id="folResult" role="status">${folicText(100,false)}</div>
+ <p>Die EFSA-Obergrenze für Erwachsene gilt für die langfristige Summe von zugesetzter Folsäure und bestimmten 5-MTHF-Salzen in angereicherten Lebensmitteln und Präparaten. Natürliches Folat zählt dabei nicht mit. Die Rechenfaktoren hier gelten nur für Folsäure.</p>
+ <p>Der BLS enthält bereits Folatäquivalente. Trage auch beim manuellen Erfassen den Gesamtwert in FÄ nur einmal ein. Aus dem Gesamtwert allein geht der Anteil der Zusätze nicht hervor.</p>
+ <p>Bei Kinderwunsch, Schwangerschaft und Stillzeit gelten gesonderte Empfehlungen. Das Rechenbeispiel ist keine Dosierungsempfehlung. ${cite('folFaq')} · ${cite('folUL')}</p>`:
+ `<p>Die DGE/ÖGE berücksichtigen den typischen Energiebedarf der jeweiligen Gruppe. Die Altersgrenze in der Tabelle beschreibt einen Gruppenwechsel. Der persönliche Bedarf ändert sich am 51. Geburtstag nicht schlagartig. Auch eine einzelne Mahlzeit verschiebt die Empfehlung nicht.</p>
+ <p>Die EFSA wertete vier Interventionsstudien aus. Sie nimmt im Mittel 1,3 mg an und setzt für nahezu alle gesunden Erwachsenen 1,6 mg pro Tag an. Eine persönliche Unterversorgung lässt sich aus einem Abstand nicht ableiten.</p>
+ <p>Für B2 ließ sich keine belastbare Obergrenze festlegen. Daraus folgt keine Empfehlung für hohe Dosen. ${cite('b2')} · ${cite('b2Faq')} · ${cite('b2Pri')} · ${knowledgeRefs([5])}</p>`}
+ <div class="detailLinks">${jump(fol?'beispiel-b2':'beispiel-folat',fol?'Weiter zu Vitamin B2':'Zurück zu Folat')}${jump('vergleich-'+id,'Sechs Referenzwerke vergleichen')}${knowledgeLink(id,'Nutzen und Risiken')}</div></article>`
+}
+function updateMicro(k){
+ if(!k.startsWith('micro')&&!['folTime','folAmount'].includes(k))return
+ if(k.startsWith('fol')){
+  $('folResult').innerHTML=folicText(+choice('folAmount'),!!+choice('folTime'))
+  return
+ }
+ const i=+document.querySelector('.weekDemo').dataset.nutrient
+ $('weekOutput').innerHTML=weeklyRead(i,+choice('microPlan'),+choice('microSwap'),i===9?+choice('microAge'):40,i===9?+choice('microSex'):0)
+}

@@ -45,7 +45,7 @@
 #bars .paired .tracks{gap:2.55rem}
 #bars .nm .status{color:#785117}
 #bars .rowbody{padding:.85rem clamp(.25rem,2vw,1.65rem) 1.1rem}
-#bars .rowbody p{max-width:80ch}
+
 #bars .row .rowbody .rulecard{margin:.35rem 0 0;padding:.48rem 0}
 #bars .row .rowbody .rulecard p{margin-block:.15rem}
 .thumb{height:1.08rem;width:1.08rem;color:#20674e;vertical-align:-.21rem;display:inline-block}

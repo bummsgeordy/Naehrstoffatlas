@@ -29,7 +29,7 @@ function knowledgeIndex(){
  <p class="small">Jeder Balken steht für 45 Themen. „Bewertet“ umfasst alle vier Evidenzstufen, auch sehr unsichere Ergebnisse.</p>
  <div class="kSummary">${knowledgeQuestions.map((title,i)=>{
     const counts=knowledgeCount(i)
-    return `<div><b>${title}</b><div class="kBar" aria-hidden="true">${counts.map(n=>`<i style="width:${n*100/45}%"></i>`).join('')}</div><div class="kLegend">${counts.map((n,j)=>`<span>${n} ${['bewertet','offen','entfallen'][j]}</span>`).join('')}</div></div>`
+    return `<div><b>${title}</b><div class="kBar" aria-hidden="true">${counts.map(n=>`<i style="width:${n*100/45}%"></i>`).join('')}</div>${axis(45,"Themen")}<div class="kLegend">${counts.map((n,j)=>`<span>${n} ${['bewertet','offen','entfallen'][j]}</span>`).join('')}</div></div>`
  }).join('')}</div>${knowledgeGuide()}
  <p class="small">${knowledgeScope}</p>`
 }
@@ -58,10 +58,10 @@ function supplementResult(id,selected){
 }
 function supplementExample(id){
  const {options}=supplementExamples[id]
- return `<section class="info kTry"><h2>Welche Mengen zählen?</h2>
+ return `<section class="info kTry"><h3>${knowledgeTopics[id].title} · Welche Mengen zählen?</h3>
  <p>Fiktiver Tag · Schalte einzelne Quellen ein oder aus. Alle Angaben betreffen ${knowledgeTopics[id].title}.</p>
  <fieldset><legend>Quellen im Beispiel</legend>${options.map(([title,mg])=>`<label><input type="checkbox" checked data-supplement="${id}"><span>${title} · ${fmt(mg)} mg</span></label>`).join('')}</fieldset>
- <div id="supplementResult" role="status" aria-atomic="true">${supplementResult(id,options.map(()=>true))}</div>
+ <div class="supplementResult" role="status" aria-atomic="true">${supplementResult(id,options.map(()=>true))}</div>
  <div class="small">Der UL bezieht sich auf die regelmäßige Zufuhr. Dieses Beispiel prüft weder ein Produkt noch deine persönliche Versorgung.</div>${knowledgeReading([5,id==='b6'?12:14])}</section>`
 }
 
@@ -76,7 +76,7 @@ function knowledgeCases(id){
 function knowledgeSupplementPage(){
  return `<h1>Präparate und Wechselwirkungen</h1>
  <p>Wer mehrere Präparate kombiniert, kann denselben Stoff unbemerkt mehrfach einnehmen. Entscheidend sind Menge, Form und Dauer. Auch Erkrankungen und Arzneimittel spielen eine Rolle.</p>
- <div class="links">${knowledgeLink('b6','Vitamin B6 zusammenzählen','btn')}${knowledgeLink('magnesium','Magnesium ausprobieren','btn')}</div>
+ <div class="tryPair">${supplementExample('b6')}${supplementExample('magnesium')}</div>
  ${knowledgeLimits()}${knowledgeCases()}`
 }
 function knowledgeAminoPage(){

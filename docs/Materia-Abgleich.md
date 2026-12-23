@@ -1,0 +1,63 @@
+# Gemeinsame Rechengrundlage von Atlas und Foodie
+
+**23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
+
+## Stände und Zuständigkeit
+
+| Gegenstand | Beleg |
+|---|---|
+| Atlas | [Ausgangspunkt 0.9.0, 2ed2d19](https://github.com/bummsgeordy/Naehrstoffatlas/commit/2ed2d1985eacfe16332c4f12e56fe9ac0a7c440b), zusätzlich der Build für 0.9.1 |
+| Foodie | Zuerst [59b76f4](https://github.com/bummsgeordy/Foodie/commit/59b76f4497726b2ddd233eea60ae9b31c0f158ca), danach erneut [97beca4](https://github.com/bummsgeordy/Foodie/commit/97beca4b2ebbbe74592a023e33f3612bfb974f42) mit interner Weitergabe der Tageswerte. Die öffentlich abgerufene Formularseite und das jeweilige Skript waren bytegleich mit den getesteten Dateien. |
+| Materia | [Quellstand c6ecefb](https://github.com/bummsgeordy/Naehrstoffatlas/tree/c6ecefba5ebadf5b12de0b4dae15c95dfc5cb622/materia), Git-Baum `b72ad8a871a098913fd0d44939ba87871cf3fddc`. `0.8.0-local`, Regelstand `2026-12-23-prototyp-r6`, `release: false`. |
+| Identität | SHA-256 des Manifests `82eab6887f9282c4a00245a8adef057cf258cc1f251edb7c35f036272ad15d16`. Manifest, Rechner und Lebensmittelmodul bytegleich. Foodie enthält einen Auszug. Sein Ordner hat deshalb einen anderen Git-Baum als die vollständige Bibliothek. |
+| Foodie-Formular bei 97beca4 | [grundlagen-eiweiss.html](https://foodie.engert.me/grundlagen-eiweiss.html) · SHA-256 `20485a77a43d02cf9fc7fd544c60250e0e922fc643d6db42f5a3f78dd2decd45`. [Skript](https://foodie.engert.me/foodie.js?v=f64d205af7) · SHA-256 `1b5f20596627586c0da75cfe0aa482621b5637285340f1a56fdfbd5948bba3a5`. |
+
+**Einmal pflegen** · Die gemeinsame Basis liefert die Energieschätzung im Überschneidungsbereich, DGE/ÖGE- und EFSA-Proteinwerte, die Portionsrechnung und den BLS-Zugriff. Foodie übernimmt sieben Felder beim Bau. Weitere 31 Felder, darunter B2, Folat und Aminosäuren, werden dort noch separat gepflegt und gegen Materia geprüft. Für die nächste Datenübernahme zuerst Folat (FOL, µg FÄ) und B2 (RIBF, mg) auf die schon vorhandene identische Projektion umstellen. Den Bestand von 22 Lebensmitteln außerhalb des Auszugs mit seinen eigenen Quellen erhalten.
+
+**Getrennt entscheiden** · Foodie verantwortet Bezugsgewicht, BMI- und Risikoregeln, Ziele für Sport und Gewichtsreduktion, US-Vergleich, Rezepte und Produktdaten. Seit 97beca4 verwendet Foodie den eigenen Energie- und Proteinwert in Tagesplan und Mahlzeiten. Andere Bezugswerte können dort auch EU-Etikettenwerte sein. Der Atlas bewertet die erfasste Zufuhr mit seinen eigenen Referenzgruppen und klinischen Sperren. Foodies Aminosäurenvergleich bezieht sich auf ein Proteinmuster je Gramm Eiweiß, der Atlas auf die Tagesmenge je kg Körpergewicht.
+
+## Gleiche Fälle in zwei Formularen
+
+Eingaben bei 175 cm und 70 kg. Geschlecht über Gruppennamen vergleichen. Die beiden Formulare kodieren weiblich und männlich umgekehrt. Der Atlas erfasst den gesamten PAL, Foodie Alltag und Sport getrennt. Sportwert 0 bedeutet kein Zuschlag, 2 einmalig +0,3, 1 nur den Alltag bei unbeziffertem Training.
+
+| Fall | Geprüftes Ergebnis |
+|---|---|
+| 40 Jahre, PAL 1,4, männlich / weiblich | 2.320 / 1.980 kcal Verbrauch, Rohwerte 2.318,17572 / 1.980,56432 kcal |
+| Weiblich, 40 Jahre, PAL 2,1 | 2.970 kcal in beiden Formularen, auch bei Foodie 1,8 + 0,3. Ohne beziffertes Training bei 1,8 nur 2.550 kcal. |
+| 64 → 65 Jahre, PAL 1,4 | DGE/ÖGE 56 → 70 g, EFSA durchgehend 58,1 g vor Anzeigerundung. Weiblich jeweils 1.860 kcal nach Rundung. |
+| 95 → 96 → leer → 40 Jahre | Atlas löscht das Ergebnis außerhalb seiner Grenzen. Foodie zeigt bei 96 Jahren ausdrücklich die bisherige Schätzung, bei leerer Angabe keinen alten Wert. Beide rechnen nach gültiger Eingabe erneut. |
+| Risikofall | Foodie verwirft den Tageswert. Der Atlas sperrt bei Nierenerkrankung und Sarkopenie das persönliche Proteinziel einschließlich Vergleich und CSV. |
+
+Acht Grundprofile, 24 Sportkombinationen und zwei weitere Vergleiche bei gleichem effektivem PAL. Rohwerte mit Toleranz unter 10⁻⁸, angezeigte kcal exakt. Die 87 kcal im Apfeltest sind Zufuhr, die oben genannten kcal geschätzter Verbrauch.
+
+**Übrige Doppelpflege** · Der [Foodie-Randpfad](https://github.com/bummsgeordy/Foodie/blob/97beca4b2ebbbe74592a023e33f3612bfb974f42/erweiterung.js) verwendet dieselbe Ruheenergieformel, denselben PAL-Zuschlag und dieselbe Rundung wie [Materia](../materia/rechner.js). Der Unterschied liegt im Anwendungsbereich. Atlas 19–95 Jahre, 130–220 cm, 35–220 kg. Foodie 19–110 Jahre, 120–230 cm, 30–300 kg. Beim nächsten Versionswechsel den arithmetischen Teil auslagern und zwei ausdrücklich begrenzte Eingabeprüfungen vorschalten. Eine gemeinsame breite Freigabe würde Atlas-Sperren aufheben. Abnahmekriterien sind gleiche Rohwerte, erhaltene Hinweise und leere Ausgaben bei ungültigen oder gesperrten Angaben.
+
+## Gleiche Lebensmittel
+
+Die [Foodie-Datendokumentation](https://github.com/bummsgeordy/Foodie/blob/97beca4b2ebbbe74592a023e33f3612bfb974f42/src/materia/DATEN.md) trennt den historischen Vorlagenvergleich vom heutigen Vergleich. 97 von 119 Foodie-Lebensmitteln stammen aus den 7.140 Einträgen des [BLS 4.0](https://doi.org/10.25826/Data20251217-134202-0). Bei allen 13.386 Komponenten stimmen Rohwert, Berechnungswert, Einheit, Messstatus und Herkunft überein. 679 Hauptfelder samt 150-g-Portion sowie separat 194 Portionen für B2 und Folat geprüft. Im **historischen** Vergleich sind 672 numerisch identisch, drei schon vorher offen und vier Salzwerte jetzt offen. Die 3.007 zusätzlichen Felder sind eine eigene Prüfung.
+
+| Prüffall | Auswertung |
+|---|---|
+| 150 g Apfel F110100 | 87 kcal in beiden Rechenwegen |
+| H130100 Haselnuss, H430100 Sonnenblumenkerne, H120100 Walnusskerne | Natrium unter Nachweisgrenze. Aus Natrium abgeleitetes Salz offen. |
+| H742132 Kidneybohnen, gekocht | Natrium unter Bestimmungsgrenze. 0,0012 g Salz/100 g bleiben Rohwert, kein gesicherter Beitrag. |
+| R114000 Jodsalz | Energie belegt null, Eisen offen. |
+| 1 g Jodsalz plus je 30 g der vier Zutaten | Gleicher bekannter Beitrag. Atlas zeigt die Teilsumme mit Grund, Foodies Summenfunktion lässt das Gesamtergebnis offen. Die Tagesansicht kann bekannte Beiträge getrennt zeigen. Bei 0 g der zweiten Zutat besteht keine zusätzliche Lücke. |
+
+Vier der 43 Salzlücken im Atlas befinden sich im Foodie-Auszug. In 14 Fällen wurden beide Atlasansichten und CSV gegen Foodies Portions- und Summenfunktionen geprüft. Das ist keine Abnahme aller Rezepte.
+
+## Wiederholen und zurückwechseln
+
+Im Atlasordner, mit getrennt gebauten Projekten und vorhandenen Foodie-Abhängigkeiten für die optionalen Tests unter Node ab 24.
+
+```sh
+python3 build.py --test --quellen
+node ../Foodie/src/materia/daten-test.cjs
+node ../Foodie/src/materia/profil-test.cjs
+node ../Foodie/src/tageswerte-test.cjs
+node abgleich-foodie.cjs
+```
+
+[Der optionale Test](../abgleich-foodie.cjs) lädt die erzeugten Formulare mit jsdom in zwei getrennten Dokumenten und prüft zusätzlich die Rohwerte. Bei getrennter Ablage den Foodie-Ordner als erstes Argument angeben. Kein Netz, Import oder Schreibzugriff auf Foodie. Der normale Build bleibt unabhängig.
+
+Vor einem Versionswechsel Manifest, Quellbaum, Herkunft, Einheiten, Status, Zuordnung und Grenzen prüfen. Den neuen Stand in jedem Projekt getrennt übernehmen und beide Seiten offline testen. Bei Abweichungen das vorige zusammengehörige Set aus Modul, Manifest und Datenauszug im betroffenen Projekt wiederherstellen und neu bauen. Diese Prüfung hat weder einen Import noch eine Veröffentlichung ausgelöst.

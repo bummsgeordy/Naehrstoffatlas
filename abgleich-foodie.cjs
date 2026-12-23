@@ -1,0 +1,157 @@
+// Optionaler Integrationstest. Liest zwei bereits erzeugte Websites, ohne Import oder Netz.
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const atlas=__dirname,foodie=path.resolve(process.argv[2]||path.join(atlas,'../Foodie'))
+const read=(dir,file)=>fs.readFileSync(path.join(dir,file),'utf8')
+const {JSDOM}=require(require.resolve('jsdom',{paths:[foodie]}))
+const {quelle,lebensmittel,spalten}=require(path.join(foodie,'src/materia/daten.cjs'))
+const rows=lebensmittel().filter(f=>f.code),{index,manifest}=quelle()
+for(const file of ['manifest.json','rechner.js','lebensmittel.js'])
+ assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
+const errors=[]
+function fixture(html,url,script,marker,probe){
+ const page=new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true})
+ const w=page.window
+ w.HTMLElement.prototype.scrollIntoView=w.scrollTo=w.scrollBy=()=>{}
+ w.matchMedia=()=>({matches:false,addEventListener(){}})
+ w.addEventListener('error',e=>errors.push(e.message))
+ assert.ok(script.includes(marker),'Testanschluss prüfen · '+marker)
+ w.eval(script.replace(marker,';window.probe={'+probe+'};'+marker))
+ return w
+}
+const html=read(atlas,'index.html')
+const a=fixture(html,'https://atlas.invalid/#erfassen',html.split('<script>')[1].split('</script>')[0],
+ '\nrender()\n})();','Materia,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
+const f=fixture(read(foodie,'grundlagen-eiweiss.html'),'https://foodie.invalid/grundlagen-eiweiss.html',
+ read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find')
+const A=a.probe,F=f.probe
+const send=(w,el,v)=>{
+ assert.ok(el)
+ if(el.type==='radio')el.checked=true
+ else if(el.type==='checkbox')el.checked=v
+ else el.value=v
+ for(const event of ['input','change'])el.dispatchEvent(new w.Event(event,{bubbles:true}))
+}
+const setA=(k,v)=>send(a,a.document.querySelector('input[name="'+k+'"][value="'+v+'"]')||a.document.getElementById(k),v)
+const setF=(k,v)=>send(f,f.document.getElementById('fx'+k),v)
+const output=(w,id)=>w.document.getElementById(id)?.textContent||''
+const digits=str=>Number(str.replace(/\D/g,''))
+const shownF=()=>{
+ const kcal=digits(output(f,'prDaily'))
+ // Seit Foodie 97beca4 wird die Schätzung innerhalb derselben Seite weitergereicht.
+ if(f.foodieDay){
+  const day=f.foodieDay.get()
+  assert.equal(day.valid,kcal>0)
+  assert.equal(day.kcal,kcal||null)
+  if(!day.valid)assert.equal(day.lo,null)
+ }
+ return kcal
+}
+const shownA=()=>digits(output(a,'calc').match(/[\d.]+\s*kcal/)?.[0]||'')
+const near=(x,y)=>assert.ok(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<1e-8,`${x} ≠ ${y}`)
+const profile={age:40,kg:70,cm:175}
+try{
+ assert.equal(A.Materia.version,manifest.version)
+ assert.equal(A.BLS.version,manifest.dataVersion)
+ assert.equal(rows.length,97)
+ for(const group of ['female','male']){
+  const sex=Number(group==='female')
+  setA('sex',1-sex);setF('Sex',sex)
+  for(const activity of [0,1,2,3]){
+   setA('activity',activity);setF('Activity',activity)
+   const left=A.Materia.calc(A.profile())
+   assert.equal(shownA(),left.kcal)
+   assert.equal(A.Materia.normalized(A.profile()).referenceGroup,group)
+   for(const training of [0,2,1]){
+    setF('Training',training)
+    const right=F.dailyEnergy({...profile,sex,activity,training})
+    near(left.rest,right.rest)
+    near(right.raw,left.raw+(training===2?.3*left.rest:0))
+    assert.equal(shownF(),right.kcal)
+    if(training!==2)assert.equal(left.raw,right.raw)
+    assert.equal(output(f,'fxProtein').includes('Alltag ohne Training'),training===1)
+   }
+  }
+  setF('Activity',2);setF('Training',2)
+  near(A.Materia.calc(A.profile()).raw,F.dailyEnergy({...profile,sex,activity:2,training:2}).raw)
+  assert.equal(shownA(),shownF())
+  if(group==='female')assert.equal(shownF(),2970)
+  setF('Training',0);setF('Activity',0);setA('activity',0)
+  for(const age of [64,65,95,96,'',40]){
+   setA('age',age);setF('Age',age)
+   if(!age||age>95)assert.equal(shownA(),0)
+   if(!age){assert.equal(shownF(),0);continue}
+   assert.equal(output(f,'fxProtein').includes('bisherigen Foodie'),age===96)
+   if(age===96){assert.ok(shownF()>0);continue}
+   assert.equal(shownA(),shownF())
+   if(age===40)assert.equal(shownA(),sex?1980:2320)
+   const [D,E]=A.refs(4,2000),prot=F.Materia.protein(70,age)
+   assert.equal(D.x,age<65?56:70);near(E.x,58.1)
+   assert.equal(prot.dge,D.x);assert.equal(prot.efsa,E.x)
+   const visible=[...f.document.querySelectorAll('#fxProtein .prLine b')].map(e=>digits(e.textContent))
+   assert.deepEqual(visible.slice(0,2),[D.x,Math.round(E.x)])
+   if(f.foodieDay)assert.equal(f.foodieDay.get().lo,D.x)
+  }
+ }
+ setF('Risk',true);assert.equal(shownF(),0);setF('Risk',false)
+ setA('kidney',true);setA('sarc',true)
+ assert.equal(A.refs(4,2000).length,0)
+ assert.match(A.csvRows().find(r=>r[0]==='Protein')[2],/KDIGO.*ESPEN/)
+ setA('sarc',false);setA('kidney',false)
+ const byCode=Object.fromEntries(rows.map(r=>[r.code,r.id]))
+ const total=(list,k)=>F.totalFx(list.map(([c,g])=>[byCode[c],g]),k)
+ for(const row of rows){
+  const c=row.code
+  assert.equal(F.find(row.id).code,c)
+  for(const header of A.BLS.headers){
+   const key=header.split(' ')[0],left=A.catalog.component(c,key),right=index.component(c,key)
+   assert.ok(left&&right)
+   assert.equal(JSON.stringify(left),JSON.stringify(right),c+' '+key)
+  }
+  for(const [name,i] of [['b2',9],['fol',29]]){
+   const value=A.catalog.food[A.catalog.codes[c]][i],v=total([[c,150]],name)
+   if(value===null)assert.equal(v,null,c+' '+name)
+   else near(v,A.Materia.contribution(150,value))
+  }
+  for(const [k,[field]] of Object.entries(spalten)){
+   const value=A.catalog.component(c,field).value
+   assert.equal(F.find(row.id)[k],value,c+' '+k)
+   assert.equal(total([[c,150]],k),A.Materia.contribution(150,value))
+  }
+ }
+ const apple=[['F110100',150]],salt=['R114000',1]
+ assert.equal(total(apple,'e'),87)
+ assert.equal(total([salt],'fe'),null);assert.equal(total([salt],'e'),0)
+ function verify(list,status,reason){
+  let base
+  for(const pro of [false,true]){
+   A.plan(list,pro)
+   const s=A.sum(),html=A.analysis(),csv=A.csvRows()
+   assert.doesNotMatch(html,/NaN|undefined|Infinity/)
+   if(base)assert.deepEqual(csv,base)
+   base=csv
+   if(reason)assert.ok(html.includes(reason))
+   for(const [i,k,label] of [[3,'e','Energie'],[4,'p','Protein'],[28,'s','Kochsalz'],[36,'fe','Eisen'],[9,'b2','Vitamin B2'],[29,'fol','Folat']]){
+    const v=total(list,k),r=csv.find(x=>x[0]===label)
+    if(v===null){assert.ok(s.gaps[i].size);assert.match(r[3],/Offen|Teilsumme/)}
+    else{near(s.t[i],v);assert.equal(s.gaps[i].size,0)}
+    if(i===28&&status)assert.equal(r[3],status)
+   }
+  }
+ }
+ verify(apple);verify([salt])
+ for(const code of ['H130100','H430100','H120100','H742132']){
+  const cell=index.component(code,'NACL')
+  assert.equal(cell.status,'unquantified-sodium')
+  const bean=code==='H742132',reason=bean?'Bestimmungsgrenze':'Nachweisgrenze'
+  assert.equal(cell.dependency.raw,bean?'<LOQ':'<LOD')
+  if(bean)assert.equal(cell.raw,.0012)
+  verify([[code,100]],'Offen',reason)
+  verify([salt,[code,30]],'Teilsumme',reason)
+  near(A.sum().t[28],total([salt],'s'))
+  verify([salt,[code,0]])
+  assert.equal(total([salt,[code,0]],'s'),total([salt],'s'))
+ }
+ assert.deepEqual(errors,[])
+ console.log('OK · zwei Formularmodule, 8 Grundprofile, 24 Sportfälle, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 679 Hauptfelder, 194 B2-/Folatportionen, 14 Lebensmittelprüfungen in beiden Ansichten und CSV.')
+}finally{a.close();f.close()}

@@ -81,7 +81,7 @@ function additionalContext(id){
 function modelB12(){
  const examples=diets.map((label,j)=>({label,one:sum(menu(0,j),1),avg:sum(days.flatMap((_,i)=>menu(i,j)),7)}))
  const max=Math.max(...examples.flatMap(x=>[x.one.t[8],x.avg.t[8]]))
- const showB12=(title,s)=>`<div class="spread small"><span>${title}</span><b>${amountText(s,8)}</b></div>${bar(s.t[8],max,0,false,s.gaps[8].size?'missing':'intake')}`
+ const showB12=(title,s)=>`<div class="spread small"><span>${title}</span><b>≈ ${amountText(s,8)}</b></div>${bar(s.t[8],max,0,false,s.gaps[8].size?'missing':'intake','µg')}`
  const rows=examples.map(({label,one,avg})=>`<div class="b12Menu"><strong>${label}</strong>${showB12('Beispieltag',one)}${showB12('Wochenmittel pro Tag',avg)}</div>`).join('')
  return `<section class="little"><h3>Woher kommen die Unterschiede?</h3>
  <p>Die EFSA gibt eine angemessene Zufuhr an. Das IOM schätzt zunächst den mittleren Bedarf und leitet daraus die empfohlene Tageszufuhr ab. Die beiden Werte beantworten damit unterschiedliche Fragen. ${cite('efB12')} · ${cite('iomB12')}</p>
@@ -112,7 +112,7 @@ function comparisonRead(id,sex,show){
  const comparable=!['vita','vite','epa','la','ala','salt','sodiumPrevent','zinc'].includes(id)&&visible.every(r=>Number.isFinite(r.value)&&r.unit===row.unit&&!r.op&&(!r.form||id==='vitd'))
  const max=comparable?Math.max(...items.map(r=>r.unit===row.unit?r.value||0:0)):0
  const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${id==='iron'&&r.a==='N'?'IOM · ':''}${systemName(r.a)}</strong><b>${cellText(r)}</b></div>
- ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>`:''}
+ ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>${axis(max,row.unit)}`:''}
  <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r)}</div></div>`
  const lesson=({protein:4,iron:36,vitd:31,salt:28,fiber:7})[id]
  return `<h2 class="gap">${row.label}</h2><p class="small">40 Jahre · ${sex?'männlich':'weiblich'}${!sex&&id==='iron'?' · Menstruation mit üblichen Verlusten':''}${id==='vitc'?' · Nichtrauchergruppe':''}</p>
@@ -120,6 +120,7 @@ function comparisonRead(id,sex,show){
  <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">Weitere Referenzwerke (4)</button>
  <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
  <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
+ ${id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan','btn'):id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):''}
  ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
  ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
 }

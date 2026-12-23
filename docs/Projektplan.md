@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**Stand 23. Dezember 2026 · [Version 0.9.0](https://naehrstoffatlas.engert.me/) · Fachliche Freigabe offen**
+**23. Dezember 2026 · [Atlas 0.9.1](https://naehrstoffatlas.engert.me/) · Vitamin B12 abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,11 +9,13 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
-| Wie gut ist das begründet? | [Sechs Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
+| Wie gut ist das begründet? | [Acht Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, geprüfte Importe und Wiederöffnen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
-| Welche Änderung hilft und was verändert sie noch? | Austausch, Mengenänderung und mehrere reversible Schritte mit Vergleich der Nährstoffe | Häufigkeiten pro Woche, Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
+| Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Minus mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Häufigkeiten pro Woche, Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
-Die drei Zahlen 38, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen sich weder addieren noch als einheitliche Abdeckungsquote lesen. Die [gemeinsame Bibliothek Materia](../materia/README.md) liegt als 0.8.0-local im Atlas. Acht Kombinationen der beiden Eingabeformate werden getestet. Foodie übernimmt den festgelegten Stand in einem eigenen Arbeitsschritt. Die gemeinsame Abnahme der Formulare bleibt offen.
+Die drei Zahlen 38, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen sich weder addieren noch als einheitliche Abdeckungsquote lesen.
+
+**P0 · Parallel in Foodie abgeschlossen** · [Beide Formulare und 97 gemeinsame Lebensmittel](Materia-Abgleich.md) wurden mit derselben Materia-Fassung geprüft. Foodie 97beca4 verwendet die Tageswerte intern weiter. Ein neuer Import ist für diesen Stand unnötig. Die fachliche Freigabe bleibt eigenständig.
 
 Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtbar. Die [Sitemap](https://naehrstoffatlas.engert.me/#sitemap) verknüpft die Verzeichnisse. Die 20 neuen Zeilen verwenden die vorhandenen BLS-Felder, soweit verfügbar. Die Einzelprüfung der zugrunde liegenden Empfehlungen und ihrer Übertragbarkeit bleibt eine eigene Aufgabe. Die manuelle Übertragung von Tageswerten ersetzt keinen Dateiimport.
 
@@ -41,17 +43,17 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 9 | Datenschutz bei Eingabe, Import und Export | Teilweise | Verarbeitung im Tab, lokale Datei, keine Profilwerte in den neuen Links. Vollständigen Lauf mit Netzwerk- und Speicherprüfung einschließlich Import und Reset nachholen. |
 | 10 | Früherer Gestationsdiabetes | Im Kern umgesetzt | Die Vorgeschichte ändert die Referenzen nicht. Keine Laborfelder. T-PLAN |
 | 11 | Ernährungsform und zwei Lebensmittel | Teilweise | Modellwoche und eigene Erfassung sind getrennt. Einen ergänzten Schätztag mit nachvollziehbarem Modellanteil gibt es noch nicht. |
-| 12 | Portion an fünf statt drei Wochentagen | Offen | Zwei zusätzliche Wochenportionen müssen gezielt simuliert werden können. |
+| 12 | Portion an fünf statt drei Wochentagen | Offen | Neue Portionen gelten für alle sieben Tage. Zwei zusätzliche Wochenportionen müssen noch gezielt wählbar werden. |
 | 13 | Bedarfsdeckung und Muskelaufbau | Offen | Die Unterscheidung ist erklärt. Hauptziel und Vergleichsziel lassen sich noch nicht umschalten. |
 | 14 | Ähnlicher Nutzen bei fehlendem Preis | Offen | Preis und Aufwand als optionale Sortierkriterien einbauen. Unbekannte Preise bleiben offen. |
 | 15 | Fehler an einer Quelle melden | Teilweise | Der Fußbereich öffnet eine E-Mail ohne Profildaten. Direkter Bezug zu Quelle und Fassung mit Vorschau fehlt. |
 | 16 | Mahlzeiten und Liste wechseln | Im Kern umgesetzt | Zuordnung und Summen bleiben erhalten. T-PLAN |
 | 17 | Salz oberhalb der Orientierung | Im Kern umgesetzt | [Salzbeispiel](https://naehrstoffatlas.engert.me/#beispiel-salz) zeigt die Richtung und unterscheidet offene Beiträge. T-SALZ |
-| 18 | Haferdrink gegen angereicherten Sojadrink tauschen | Im Kern umgesetzt | Bei 250 g ändern sich Energie, Protein und Calcium. Zurücksetzen stellt die Ausgangswerte wieder her. T-PLAN |
+| 18 | Haferdrink gegen angereicherten Sojadrink tauschen | Im Kern umgesetzt | Bei 250 g ändern sich Energie, Protein und Calcium. Verwerfen erhält die Ausgangswerte, Übernehmen aktualisiert die Erfassung. T-PLAN und T-SIM |
 | 19 | Unlösliche Ballaststoffe fehlen | Im Kern umgesetzt | Bei Vollkornnudeln E510000 bleiben 10,2 g je 100 g insgesamt sichtbar. Die Fraktion bleibt offen. T-PLAN |
 | 20 | Typ-2-Diabetes und Ballaststoffe | Im Kern umgesetzt | [Bei 2.000 und 2.500 kcal](https://naehrstoffatlas.engert.me/#beispiel-ballaststoffe) sind die EASD- und ADA-Werte getrennt bzw. deckungsgleich. DDG ist als Beratungswert ergänzt. T-FASER |
 | 21 | Typ-2-Diabetes, Calcium und Protein | Im Kern umgesetzt | Allgemeiner Vergleich für Calcium, keine pauschale Proteinzahl bei fehlendem Kontext. T-PLAN |
-| 22 | Zweite von zwei Änderungen zurücknehmen | Im Kern umgesetzt | Der erste Vergleich lässt sich wiederherstellen. Die ursprüngliche Erfassung bleibt erhalten. T-PLAN |
+| 22 | Zweite von zwei Änderungen zurücknehmen | Im Kern umgesetzt | Der erste Vergleich lässt sich wiederherstellen. Bis zur Übernahme bleibt die Erfassung erhalten. T-PLAN und T-SIM |
 | 23 | Lebensmittel außerhalb der Vorauswahl | Im Kern umgesetzt | Code-Suche, Datenansicht mit Komponenten und Herkunft, Übernahme erst bei Auswahl. T-BLS und T-PLAN |
 | 24 | Ähnliche Quellen automatisch ausblenden | Geändert | Auf Wunsch werden DGE/ÖGE und EFSA bei passendem Profil gemeinsam gezeigt. Weitere Quellen lassen sich einblenden. T-REF |
 | 25 | Fiktive Mindestwerte 25 und 35, Zufuhr 30 | Offen | Das Diagramm kann zwei Marken zeigen. Die Beurteilung einer Differenz anhand der Unsicherheit der Zufuhr ist noch zu entwickeln. |
@@ -64,24 +66,22 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 ## In welcher Reihenfolge weiterarbeiten?
 
-**Empfehlung für die nächste Runde** · B12 anhand der drei unten genannten Fragen fachlich abschließen. Danach Folat vor B2 bearbeiten. Bei Folat entscheidet bereits die Angabe der chemischen Form und der Bezugsgröße darüber, was sich addieren lässt. Davon profitieren später auch die Produktangaben für B6 und Magnesium.
+**Abgeschlossen am 23.12.2026** · Jan Engert hat [Vitamin B12](Vitamin-B12.md) fachlich abgenommen. Der technische Abgleich mit Foodie ist für die [dokumentierten Stände](Materia-Abgleich.md) abgeschlossen.
+
+**Jetzt prüfen** · Die [beiden neuen Wochenbeispiele](Folat-und-B2.md) einzeln bewerten. Die Tests T-FOLAT und T-BZWEI sind bestanden. Die fachlichen Entscheidungen stehen noch aus.
 
 | Priorität | Was zuerst zu tun ist | Woran wir die Fertigstellung erkennen |
 |---|---|---|
-| **P0 · B12 abnehmen** | [Modellwochen, Etikett und Grenzen](Vitamin-B12.md) anhand der Rechenbeispiele prüfen. | Herkunft und Rundung sind für alle drei Pläne nachvollziehbar. Kein Schaden an anderen Nährwerten durch die Korrektur. Dokumentierte fachliche Entscheidung über Texte und Beispiele. |
-| **P0 · Parallel in Foodie** | Dieselbe Materia-Fassung und den zugehörigen BLS-Auszug in einer lokalen Foodie-Testversion einbinden. | Beide echten Formulare ergeben für vergleichbare Profile denselben Verbrauch. Sport geht einmal ein. Messgrenzen bleiben auch im Rezept erkennbar. Keine Profilübertragung. |
-| **P1 · Folat, dann B2** | Für die nächste fachliche Runde Nahrungsfolat, zugesetzte Folsäure und Äquivalente trennen. Danach B2 bei gleichem Wochenplan vergleichen. | Je Nährstoff ein belegtes Beispiel für Ausgangswert, Austausch und unbekannten Gehalt. Nur vergleichbare Einheiten zusammenführen. Ableitung, Altersgruppen und fehlende Evidenzgrade klar benennen. Fall 28. |
+| **P0 · Folat** | [Gemüse und Folsäure vergleichen](https://naehrstoffatlas.engert.me/#beispiel-folat). | 312 µg FÄ sind für die vegetarische Möhrenwoche nachvollziehbar. Die Einnahmezeit ändert die Äquivalente, die zugesetzte Menge bleibt gleich. |
+| **P0 · Vitamin B2** | [Alter und Frühstücksdrink wechseln](https://naehrstoffatlas.engert.me/#beispiel-b2). | Der Wechsel auf 51 Jahre ändert allein die DGE/ÖGE-Marke. Beim Reisdrink ist die Teilsumme trotz gleicher Rundung erkennbar. |
+| **P1 · Materia beim nächsten Versionswechsel** | Gemeinsame Energieformel mit zwei Eingabeprüfungen. FOL und RIBF als erste zusätzliche Foodie-Felder aus dem Auszug ableiten. | Alle bisherigen Grenz- und Profilfälle sowie 194 Portionsvergleiche stimmen weiter. Freigabe, Datenherkunft und Rückweg für beide Projekte dokumentiert. |
 | **P1 · Produktangaben erweitern** | Weitere Produkte und Anreicherungen mit Herkunft und Bezugsmenge erfassen. B6 und Magnesium als Gegenprobe für Sicherheitsgrenzen nutzen. | Bei gleicher Gesamtmenge kann sich der relevante Anteil für eine Grenze unterscheiden. Unbekannte Mengen bleiben offen. Originalwerte sind wiederherstellbar. Fall 5. |
 | **P2 · Eigene Protokolle** | Lokales Wiederöffnen vor externen Importen. Anonymisierte Muster zunächst für Fddb, dann für MyFitnessPal und YAZIO bei belegtem Format. | Export und Wiederöffnen unter gleicher Version erhalten Herkunft, Status und Ergebnis. Keine Schätzung ohne Kennzeichnung. Leere Tage, Zurücksetzen, Tabwechsel, Netzwerk und Speicher geprüft. Fälle 8, 9 und 11. |
 | **P3 · Alltag und Ziele** | Wochentage, Haupt- und Vergleichsziel, fachliche oder persönliche Sortierung. Kosten und Aufwand ergänzen, sobald belastbare Daten vorliegen. | Von drei auf fünf Tage ergeben sich zwei zusätzliche Portionen. Ziele und Sortierung ändern die dokumentierte Zufuhr nicht. Fehlende Preise bleiben offen. Fälle 12, 13 und 14. |
 | **P4 · Zeit und Quellen** | Eigenen Verlauf, Leitlinienstand und BLS-Version getrennt zeigen. Fehler an der Quelle melden können. | Bei festgehaltenem Essen ist die Ursache einer Änderung erkennbar. Ein Meldetext enthält nur öffentliche Angaben. Fälle 7 und 15. |
 | **P4 · Klinische Kombinationen** | Unsicherheit bei verschiedenen Zielwerten und bei unvereinbaren Unter- und Obergrenzen in allen Ansichten berücksichtigen. | Für 30 bei Vorgaben von 25 und 35 beide Ergebnisse mit Unsicherheit zeigen. Bei unlösbarem Konflikt bleiben Zielzahl und Ausweichwert auch in Simulation und Export gesperrt. Fälle 25 und 27. |
 
-### Drei Fragen für die fachliche Abnahme von B12
-
-1. Ist am Beispiel des angereicherten Haferdrinks verständlich, warum 85 % der EU-Referenzmenge für die Portion und 2,89 µg pro Tag in der veganen Modellwoche zusammenpassen?
-2. Wird deutlich, warum ein offener Reisdrink oder ein Messwert unter der Nachweisgrenze eine andere Aussage erlaubt als eine belegte Null?
-3. Bleiben die Empfehlung zur Supplementierung bei veganer Ernährung und die Grenzen der Zufuhrschätzung sichtbar, auch wenn rechnerisch eine Marke überschritten wird?
+### Nach der Prüfung von Folat und Vitamin B2
 
 **Weitere Themen** · Für gesunde Erwachsene folgen gemäß [Prüfreihenfolge](Vergleich.md) Jod, Zink und Selen, weitere Mineralstoffe sowie die übrigen Vitamine, Spurenelemente und Fettsäuren. Die sechs geplanten Ziele sind Mangelvermeidung, Bedarfsdeckung, Prävention, gesundes Altern, Sport und Muskelaufbau sowie Unterstützung einer Behandlung.
 

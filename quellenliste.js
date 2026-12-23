@@ -12,6 +12,9 @@ for(const x of [defaults(),{...defaults(),iron:1,phytate:1},{...defaults(),sex:1
 for(const id of [...Object.keys(vitDSources),'ddgUpdate','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','sport','diaas','who','bls','blsdoc','study']){
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:Object.hasOwn(vitDSources,id)?['Vitamin D · Besondere Risiken']:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
+for(const [id,[titel,url]] of Object.entries(lessonSources)){
+ register.set(id,{id,titel,url,zeilen:[id.startsWith('fol')?'Folat · Lehrbeispiel':'Vitamin B2 · Lehrbeispiel']})
+}
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
  if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})
 }
@@ -33,6 +36,7 @@ for(const [key,{label:titel,url}] of Object.entries(knowledgeSources)){
   entry={id,titel,url,zeilen:[]}
   register.set(id,entry)
  }
+ if(+key===5)entry.zeilen.push(...Object.keys(fullLimits).map(i=>name(+i)+' · Einordnung der Gesamtzufuhr'))
  const areas=Object.values(knowledgeTopics).filter(t=>t.refs.includes(+key)||t.answers.some(a=>a.refs.includes(+key))).map(t=>t.title)
  const label=+key>=209&&+key<=217?'Aminosäuren':+key>=218?'FAQ · Nährstoffversorgung':'Evidenz und Risiken'
  for(const z of [label,...areas])if(!entry.zeilen.includes(z))entry.zeilen.push(z)
