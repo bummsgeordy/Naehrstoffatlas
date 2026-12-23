@@ -14,9 +14,12 @@
    try { run() } catch (error) { console.error('Fehler in '+id); throw error }
    tested.add(id)
  }
- // Beobachtungen dürfen verschwinden, ohne dass der Test einen Fehler konserviert.
- function finding(id, seen, detail) {
-   if (seen) console.warn('Prüfhinweis '+id+' · '+detail)
+ function blockedProtein(){
+   const page=pages.protein()
+   assert.match(page,/data-lesson="4"/)
+   assert.doesNotMatch(page,/compareAge|sourcesChart|gesundes Vergleichsprofil|id="lifespan"|80,7 g/)
+   assert.ok(!page.includes(headline()))
+   for(const age of [19,64,65,70,95])assert.equal(compare(age),'')
  }
 
  check('T-BLS', () => {
@@ -35,6 +38,13 @@
    assert.equal(catalog.full[tea][3][BLS.headers.findIndex(h=>h.startsWith('PROT625 '))],'TR')
    assert.equal(rowFor(4)[3],'Teilsumme')
    assert.equal(rowFor(31)[3],'Teilsumme')
+   assert.match(contributions(4),/Spuren \(TR\)/)
+   assert.match(compare(40),/Teilsumme/)
+   current()[0]=[[tea,100,0]]
+   assert.equal(rowFor(4)[1],'offen')
+   assert.match(compare(40),/Zufuhr<\/b><b>offen/)
+   current()[0]=[]
+   assert.doesNotMatch(compare(40),/<b>Zufuhr<\/b>/)
  })
  check('T-TAG', () => {
    const s=sum()
@@ -63,15 +73,24 @@
      assert.ok(locator(4,d).includes(label))
      assert.ok(rowFor(4)[2].includes(age>=65?'70 g (Schätzwert)':'56 g (Empfohlene Zufuhr)'))
      assert.equal(rowFor(4)[1],'80,7 g')
+     assert.ok(pages.protein().includes('id="compareAge"'))
+     assert.ok(compare(age).includes(fmtRef(d,4))&&compare(age).includes(fmtRef(e,4)))
+     assert.equal(calcAge(age),Materia.protein(1,age).dge)
    }
-   for (const change of [{age:18},{age:96},{kg:50},{kg:90},{kg:null},{diabetes:true}]) {
+   p={...defaults(),kg:66,age:64}
+   assert.match(compare(65),/66 g.*54,78 g/)
+   assert.equal(p.age,64)
+   assert.equal(compare(18),'')
+   for (const change of [{age:18},{age:96},{kg:50},{kg:90},{kg:null},{age:null},{cm:0},{activity:8},{diabetes:true},{stage:2}]) {
      p={...defaults(),...change}
      assert.deepEqual(refs(4),[])
+     blockedProtein()
    }
  })
  check('T-KLIN', () => {
    for (const flag of ['sarc','kidney','stage','absorb']) {
      p={...defaults(),[flag]:1}
+     blockedProtein()
      for(const i of [...priority,40]) assert.deepEqual(refs(i),[])
    }
    p={...defaults(),kidney:true,diabetes:true}
@@ -87,8 +106,12 @@
        assert.doesNotMatch(reference,/DGE|EFSA|\d\s*g\b/)
      }
    }
-   finding('B1',pages.protein().includes('gesundes Vergleichsprofil') && compare(70).includes(headline()),
-     'Direktlink #protein verbindet die Erfassung mit einem gesunden Ersatzprofil.')
+   blockedProtein()
+   assert.match(pages.protein(),/Möglicher Zielkonflikt.*Ärztin.*data-clinical="1".*KDIGO und ESPEN/)
+   openEvidence(4)
+   assert.match(modal,/Möglicher Zielkonflikt[\s\S]*KDIGO[\s\S]*ESPEN/)
+   assert.ok(pages.qualitaet().includes('#protein'))
+   blockedProtein()
  })
  check('T-FASER', () => {
    assert.deepEqual(rulesFor(7,2000),[['fiber','min',30],['efFiber','ai',25]])
@@ -130,23 +153,71 @@
      values.t[28]=x
      assert.equal(nutrient(28,values,values).includes('Grenze beachten'),warn)
    }
-   const ambiguous=Object.values(food).filter(f=>f[40]===null && Number.isFinite(f[28]))
+   assert.equal(amount({...values,t:{...values.t,28:5.749}},28).text,'< 5,75 g')
+   assert.equal(amount({...values,t:{...values.t,28:5.751}},28).text,'> 5,75 g')
+   assert.equal(amount({...values,t:{...values.t,28:5.75}},28).text,'5,75 g')
    example=false
-   current()[0].push([foodId('F556100'),100,0])
-   finding('B2',ambiguous.length && !sum().gaps[28].size && sum().gaps[40].size,
-     ambiguous.length+' BLS-Einträge mit unbestimmtem Natrium und numerischem Salz, davon '+ambiguous.filter(f=>f[28]===0).length+' mit Salz 0.')
+   const missing=foodId('F556100')
+   for(const [code,reason] of [['F556100','ohne Mengenangabe'],['H130100','unter der Nachweisgrenze'],['F302100','unter der Bestimmungsgrenze'],['R421300','unter der Bestimmungsgrenze'],['Q550000','unter der Nachweis- oder Bestimmungsgrenze']]){
+     current()[0]=[[foodId(code),100,0]]
+     for(const i of [28,40]){
+       const u=sum(),html=nutrient(i,u,u)
+       assert.equal(u.gaps[i].size,1)
+       const row=rowFor(i)
+       assert.equal(row[1],'offen')
+       assert.equal(row[3],'Offen')
+       assert.match(html,/class="amt">offen<\/span>/)
+       assert.ok(contributions(i).includes(reason))
+       assert.doesNotMatch(html,/class="bar (reach|above)"/)
+     }
+     assert.match(charts(),/Salz aus Natrium/)
+   }
+   current()[0]=[[foodId('Q140000'),100,0]]
+   assert.equal(rowFor(28)[1],'0 g')
+   assert.equal(rowFor(40)[1],'0 mg')
+   assert.equal(sum().gaps[28].size,0)
+   current()[0]=[[foodId('F110100'),10,0]]
+   assert.equal(rowFor(28)[1],'< 0,01 g')
+   assert.equal(rowFor(40)[1],'< 1 mg')
+   assert.ok(analysis().includes('< 0,01 g'))
+   p.diabetes=false
+   current()[0]=[[missing,100,0]]
+   sim={from:0,to:salt,g:1}
+   assert.deepEqual(rowFor(28).slice(3,6),['Offen','0,95 g','Teilsumme'])
+   assert.deepEqual(rowFor(40).slice(3,6),['Offen','381 mg','Teilsumme'])
+   assert.match(charts(),/Vergleich unvollständig/)
+   current()[0].push([salt,1,0])
+   assert.match(side(),/Zugegebenes Speisesalz halbieren<small>Vergleich unvollständig/)
+   assert.match(charts(),/0,95 g<small>Teilsumme<\/small>/)
+   sim={from:missing,to:missing,g:0}
+   assert.deepEqual(rowFor(28).slice(3,6),['Teilsumme','0,95 g','Berechnet'])
+   assert.deepEqual(rowFor(40).slice(3,6),['Teilsumme','381 mg','Berechnet'])
+   current()[0]=[[salt,1,0]]
+   sim={from:salt,to:missing,g:100}
+   assert.deepEqual(rowFor(28).slice(4,6),['offen','Offen'])
+   assert.match(charts(),/Vergleich unvollständig/)
+   week=true
+   for(let j=1;j<7;j++)current()[j]=[[missing,100,0]]
+   sim={from:missing,to:missing,g:0}
+   assert.deepEqual(rowFor(28).slice(3,6),['Teilsumme','0,14 g','Berechnet'])
+   assert.equal(rowFor(28)[1],'0,14 g')
+   assert.equal(rowFor(40)[3],'Teilsumme')
  })
  check('T-D', () => {
-   for(const age of [19,40,64,65,95]) {
-     p.age=age
+   expert=true
+   for(const age of [19,40,64,65,95]) for(const sex of [0,1]){
+     p={...defaults(),age,sex}
+     const group=age<65?'Jugendliche und Erwachsene (15 bis unter 65 Jahre)':'Erwachsene (ab 65 Jahre)'
+     const expected='Tabelle „Vitamin D“ · '+group+' · fehlende endogene Synthese · Fußnote c'
+     assert.equal(locator(31,refs(31)[0]),expected)
+     openEvidence(31,'vd')
+     for(const text of [rowFor(31)[2],analysis(),modal])assert.ok(text.includes(expected))
      assert.deepEqual(rulesFor(31),[['vd','est',20],['efUL','ul',100]])
      assert.match(rowFor(31)[2],/fehlende endogene Synthese.*UL 100/)
    }
    p.age=40
    hiddenSources.add('E')
    assert.ok(compareSet(31,sum(),sum()).now.some(o=>o.t==='ul'))
-   finding('B3',locator(31,refs(31)[0]).includes('25 bis unter 51'),
-     'Die DGE-Tabelle zu Vitamin D fasst 15 bis unter 65 zusammen.')
  })
  check('T-FE', () => {
    for(const age of [19,24,25,40,50,51,64,65,95]) for(const sex of [0,1]) {

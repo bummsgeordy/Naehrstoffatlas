@@ -14,7 +14,10 @@ function originText(i,o){
  const {kg,cal,age,activity,sex,phytate,iron}=o.basis
  const kcal=cal>0?`${fmt(cal,1)} kcal`:''
  switch(o.k){
- case 'protein':case 'efsa':return `${o.k==='efsa'?'0,83':age>=65?'1,0':'0,8'} g/kg Körpergewicht × ${fmt(kg,3)} kg`
+ case 'protein':case 'efsa':{
+  const factor=Materia.protein(1,age)[o.k==='efsa'?'efsa':'dge']
+  return `${factor.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2})} g/kg Körpergewicht × ${fmt(kg,3)} kg`
+ }
  case 'energy':return `${fmt(kg,3)} kg · ${age} Jahre · ${sexes[sex].toLowerCase()} · ${['überwiegend sitzend','sitzend mit Gehpausen','stehend oder gehend','körperlich schwere Arbeit'][activity]}`
  case 'carb':case 'fat':return kcal?`Anteil an ${kcal} aus der Nahrung`:'Anteil an der Energiezufuhr'
  case 'ada':return i===7?`14 g je 1.000 kcal · ${kcal} Zufuhr`:i===28?'Natrium unter 2.300 mg · Salzfaktor 2,5':'bei klinischer Eignung'
@@ -43,7 +46,7 @@ function locator(i,o){
  b12:table('Vitamin B12'),usb12:'Vitamin B12 · Health Professional Fact Sheet · Tabelle 1 · 19+ years',
  b2:table('Riboflavin'),ca:table('Calcium'),mg:table('Magnesium'),pot:table('Kalium'),fol:table('Folat')+' · Folatäquivalente',
  sodium:table('Natrium'),iod:table('Jod'),vitc:table('Vitamin C')+' · Nichtrauchende',
- vd:table('Vitamin D')+' · fehlende endogene Synthese',
+ vd:`Tabelle „Vitamin D“ · ${age<65?'Jugendliche und Erwachsene (15 bis unter 65 Jahre)':'Erwachsene (ab 65 Jahre)'} · fehlende endogene Synthese · Fußnote c`,
  efUL:'EFSA Journal 2023, 8145 · Abstract · UL für Erwachsene, Gesamtzufuhr',
  fe:table('Eisen')+' · '+originText(i,o)+' · Zuordnung und Fußnoten beachten',
  zinc:table('Zink')+' · '+originText(i,o)

@@ -25,8 +25,11 @@ function evidence(o,i){
  return `<div class="evidence"><small>${f[0]}</small><dl>${['Datengrundlage','Sicherheit der Evidenz','Stärke der Empfehlung','Unsere Einordnung'].map((h,j)=>`<dt>${h}</dt><dd>${parts[j]}</dd>`).join('')}</dl>${o.basis?"":cite(o.k)}</div>`
 }
 const clash=()=>p.kidney&&p.sarc
+function proteinWarning(){
+ return `<div class="clinical"><strong>⚠ Möglicher Zielkonflikt bei Protein</strong><p>Bei einer chronischen Nierenkrankheit und gleichzeitigem Muskelabbau können unterschiedliche Ziele wichtig sein. Hier bleibt die persönliche Zielmenge offen.</p><p>Bitte besprich die Empfehlungen mit deiner Ärztin oder deinem Arzt und plane die passende Zufuhr gemeinsam.</p></div>`
+}
 function clinical(){
- return `<div class="clinical"><strong>⚠ Möglicher Zielkonflikt bei Protein</strong><p>Bei einer chronischen Nierenkrankheit und gleichzeitigem Muskelabbau können unterschiedliche Ziele wichtig sein. Hier bleibt die persönliche Zielmenge offen.</p><p>Bitte besprich die Empfehlungen mit deiner Ärztin oder deinem Arzt und plane die passende Zufuhr gemeinsam.</p></div>
+ return `${proteinWarning()}
  <h3 class="top">Was sagen die Leitlinien?</h3>
  <section class="rulecard"><strong>Nierenfunktion berücksichtigen</strong><p>KDIGO 2024 beschreibt für Erwachsene mit chronischer Nierenkrankheit in den Stadien G3–G5 eine Orientierung von 0,8 g/kg am Tag. Empfehlung 3.3.1.1 trägt den Grad 2C. Praxispunkt 3.3.1.5 nennt für ältere Menschen mit Gebrechlichkeit oder Sarkopenie ausdrücklich die Möglichkeit höherer Protein- und Energieziele.</p>${cite('ckd')}</section>
  <section class="rulecard"><strong>Muskelfunktion erhalten</strong><p>ESPEN 2022 nennt für ältere Menschen allgemein mindestens 1 g/kg am Tag und fordert die individuelle Anpassung an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit. Empfehlung R2 hat Grad B und starken Konsens.</p>${cite('senior')}</section>

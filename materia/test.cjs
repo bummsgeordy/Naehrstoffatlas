@@ -2,7 +2,13 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const assert=require('node:assert/strict')
 const files=['rechner.js','regeln.js','bls.js','auswahl.js','lebensmittel.js']
 const script=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')
-const {Materia:M, rules,db}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,db:BLSIndex(BLS,quick)})')
+const {Materia:M, rules,db,BLS,BLSIndex}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
+const manifest=require('./manifest.json')
+assert.equal(M.version,manifest.version)
+assert.equal(BLS.version,manifest.dataVersion)
+assert.equal(db.component('F110100','ENERCC').unit,'kcal')
+assert.equal(db.component('F110100','VITD').unit,'µg')
+assert.equal(db.component('F556100','NACL').title,'Kaktusfeige roh')
 const base={age:40,kg:70,cm:175,sex:0,activity:0,iron:0,phytate:0}
 for(let sex of [0,1]) for (let activity of [0,1,2,3]){
  let p={...base,sex,activity}
@@ -31,5 +37,49 @@ assert.equal(rules(4,2000,{...base,kidney:true,sarc:true}).length,0)
 assert.equal(rules(36,2000,base).length,0)
 for(const iron of [1,2,3,4])assert.equal(rules(36,2000,{...base,iron})[0].x,[0,16,14,11,16][iron])
 assert(M.form(base,'z-').includes('id="z-kg"'))
-console.log('Materia · Rechenmodelle, Eingaben, BLS und Referenzen erfolgreich geprüft.')
+// Vergleiche die Atlas-Projektion und die benannte Abfrage mit den Originalspalten.
+const NA=BLS.headers.findIndex(h=>h.startsWith('NA ')),NACL=BLS.headers.findIndex(h=>h.startsWith('NACL '))
+let unknown=0,zeros=0
+for(const [code,,,values] of BLS.rows){
+ const na=db.component(code,'NA'),salt=db.component(code,'NACL')
+ assert.equal(salt.source,'Formelberechnung')
+ assert.equal(salt.unit,'g')
+ assert.equal(na.unit,'mg')
+ assert.equal(salt.basisGrams,100)
+ assert.equal(salt.raw,values[NACL])
+ assert.equal(salt.dependency.raw,values[NA])
+ assert.equal(na.value,Number.isFinite(values[NA])?values[NA]:null)
+ if(na.value===null){
+  unknown++;if(salt.raw===0)zeros++
+  assert.equal(salt.status,'unquantified-sodium')
+  assert.equal(salt.value,null)
+ }else assert.equal(salt.value,values[NACL])
+ assert.equal(db.food[db.codes[code]][40],na.value)
+ assert.equal(db.food[db.codes[code]][28],salt.value)
+}
+assert.equal(BLS.rows.length,7140)
+assert.deepEqual([unknown,zeros],[43,33])
+assert.equal(db.component('Q140000','NACL').status,'zero')
+assert.equal(db.component('N630000','PROT625').status,'trace')
+assert.equal(db.component('F556100','NA').status,'missing')
+assert.equal(db.component('F302100','NA').status,'below-limit')
+assert.equal(db.component('F110100','NACL').value,0.002)
+assert.equal(db.component('F110100','UNKNOWN'),null)
+assert.equal(db.component('UNKNOWN','NA'),null)
+const codes=['R111000','F556100','F302100','N630000','Q140000','F110100']
+const rows=codes.map(code=>db.full[db.codes[code]])
+const subset=BLSIndex({...BLS,rows})
+for(const code of codes)for(const field of ['ENERCC','PROT625','NA','NACL']){
+ const c=subset.component(code,field)
+ assert.equal(c.version,BLS.version)
+ assert.deepEqual(c,db.component(code,field))
+ assert.equal(M.contribution(150,c.value),M.contribution(150,db.food[db.codes[code]][3+db.fields.indexOf(field)]))
+}
+const traceRow=rows[0].slice()
+traceRow[3]=traceRow[3].slice()
+traceRow[3][NA]='TR'
+const traces=BLSIndex({...BLS,rows:[traceRow]})
+assert.equal(traces.component('R111000','NA').status,'trace')
+assert.equal(traces.component('R111000','NACL').value,null)
+console.log('Materia '+M.version+' · 8 Profilvergleiche, 7.140 BLS-Zeilen, 43 offene Salzbeiträge, Teilauszug und Referenzen geprüft.')
 

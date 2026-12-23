@@ -1,4 +1,17 @@
-# Prüfbuch · 0.7.1 · 23. Dezember 2026
+# Prüfbuch · 0.7.2 · 23. Dezember 2026
+
+## Technische Nachprüfung für Atlas 0.7.2 und Materia 0.7.1-local
+
+Geprüft mit `python3 build.py --test --quellen` und ausschließlich synthetischen Eingaben. Die medizinische Freigabe steht aus. Die [Quellenmatrix](Quellenmatrix.md) verknüpft 52 Einträge mit acht Testgruppen. B1, B2 und B3 waren Hinweise im Ausgangsstand. In dieser Fassung führen Abweichungen zum Testabbruch.
+
+- **Materia** · Acht Profilvergleiche zwischen den beiden Eingabeformaten. Kontrolle der Originalspalten NA und NACL bei allen 7.140 Lebensmitteln. Prüfung der Werte, Einheiten, Herkunft und Kennzeichnung. Dieselbe Abfrage funktioniert in einem umsortierten Auszug von sechs Lebensmitteln ohne die Zahlen-IDs der Schnellwahl. Die Prüfsummen des Originalarchivs und von `materia/bls.js` stimmen mit dem Übergabestand überein. Das Foodie-Formular blieb unverändert. Der Test mit der neuen Bibliothek in Foodie steht aus.
+- **B1** · Ausgangsprofil und Vergleichsalter getrennt geprüft. Die Tests umfassen ungültige Grundangaben, Gewicht außerhalb des Modellbereichs, Typ-2-Diabetes, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit und Sarkopenie. Im Browser führt der FAQ-Link bei der Kombination aus Nierenkrankheit und Sarkopenie zum Konflikthinweis. Er blieb nach dem Umweg über den Artikel zur Proteinqualität und der Rückkehr sichtbar. Mit Enter und Escape waren die Leitlinien erreichbar. Das getrennte Beispiel zeigte bei 60 g Zufuhr und 70 kg nach einem Pfeiltastenschritt 65 statt 64 Jahre. Die Erfassung behielt 78 Jahre und beide klinischen Merkmale.
+- **B2** · Geprüft wurden fehlende Angaben, Messgrenzen, eine Spur, belegte Null, Rundung kleiner positiver Mengen und Werte beidseits der Marke von 5,75 g. Unvollständige Summen erzeugen keine numerische Differenz. Die CSV des Browserfalls mit 100 g Kaktusfeige und simuliertem Zusatz von 1 g Speisesalz wurde als UTF-8 mit BOM und Semikolon eingelesen. Alle 19 Zeilen mit jeweils sieben Feldern einschließlich Kopfzeile stimmten mit `csvRows()` unter Node überein. Offene Einzelbeiträge bleiben im Dialog über die BLS-Herkunft nachvollziehbar.
+- **B3** · Der automatisierte Vergleich von Dialog, Fachansicht und Export umfasste 19, 40, 64, 65 und 95 Jahre in beiden Referenzgruppen. Im Browser wurden die Zeilen mit 40 und 65 Jahren aufgerufen. In beiden Fällen war Fußnote c sichtbar. Die EFSA-Obergrenze blieb im Modell erhalten.
+- **Darstellung** · Lokale Browserprüfung der Fachansicht mit 320, 375, 768, 960, 1.091 und 1.280 CSS-Pixeln Breite. Die geprüften Ansichten blieben ohne horizontalen Seitenüberlauf. Die Nährstoffzahlen im Datendialog werden zusammengehalten. Beim Wechsel zur Trefferliste kehrte der Fokus ins Suchfeld zurück. In einer getrennten Testkopie mit doppelter Grundschrift (32 statt 16 px) blieben Proteinartikel, Analyse und Vitamin-D-Dialog bei 1.280 px innerhalb der Fensterbreite. Ein echter Browserzoom war über die Tastenkürzel nicht nachweisbar. Physische Mobilgeräte und Screenreader bleiben offen.
+- **Build** · SHA-256 der Offline-Datei `0c0ac87dcb39bab3a5a0c2be12ad31105a3494aba179a425d04fddcafe95bfad`. Das Quellenregister ist unverändert. Eingaben, CSV und Testkopien verbleiben lokal.
+
+## Historischer Übergabestand 0.7.1
 
 **Ausgangslage** · Die angehängte HTML-Datei und die index.html des archivierten 0.7-Pakets stimmen bytegenau überein. SHA-256 der Ausgangsdatei ist `a96ebf16f09b116b10d0df33fd74470e390908bd7120af70bdde75e969610d93`. Das Archiv unter referenz/ erlaubt den Vergleich mit den ursprünglichen Quellen. Der aktuelle Prompt im Hauptordner ist maßgeblich.
 

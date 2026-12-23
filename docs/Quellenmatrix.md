@@ -1,6 +1,6 @@
 # Quellenmatrix für die fünf Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.7.1 · keine fachliche Freigabe**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.7.2 · keine fachliche Freigabe**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -10,13 +10,13 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 - Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M1** gilt für alle Zeilen. Der Versionsschlüssel kombiniert ID, M1 und die jeweils genannte Quellenausgabe. Vorgänger der Matrix gibt es keine. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Fachprüfung, verantwortliche Person und Freigabedatum sind in jeder Zeile **offen**. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
-- Der Prototyp verwendet Materia `0.7.0-local`, Regeln `2026-12-23-prototyp` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Der Prototyp verwendet Materia `0.7.1-local`, Regeln `2026-12-23-prototyp` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marken. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
 ## Protein
 
-**P-D** · [DGE/ÖGE, Protein](https://www.dge.de/wissenschaft/referenzwerte/protein/), Ableitung 2017, Erwachsene, beide Geschlechtsspalten. Fußnote a betrifft das Normalgewicht, b die absoluten Tagesmengen der Tabelle, d den Schätzwert. [FAQ, Frage 4](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) erläutert Stickstoffbilanzen und Funktionserhalt. Die Tabelle gibt keinen separaten Evidenz- oder Empfehlungsgrad an.
+**P-D** · [DGE/ÖGE, Protein](https://www.dge.de/wissenschaft/referenzwerte/protein/), Ableitung 2017, Erwachsene, beide Geschlechtsspalten. Fußnote a betrifft das Normalgewicht, b die absoluten Tagesmengen der Tabelle, d den Schätzwert. Die [Fragen 4 und 6 der FAQ](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) erläutern Stickstoffbilanzen und Funktionserhalt. Die Tabelle gibt keinen separaten Evidenz- oder Empfehlungsgrad an.
 
 **P-E** · [EFSA, Dietary Reference Values for protein, 09.02.2012](https://doi.org/10.2903/j.efsa.2012.2557), Abstract, Erwachsene. Aus Stickstoffbilanzen und der Streuung des Bedarfs wird die Referenzzufuhr für die Bevölkerung (PRI) abgeleitet. Sie umfasst ausdrücklich auch ältere Erwachsene. Im Abstract ist kein klinischer Empfehlungsgrad ausgewiesen.
 
@@ -45,7 +45,7 @@ Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt
 | P12 | KDIGO, Praxispunkt 3.3.1.5, Ältere mit Gebrechlichkeit oder Sarkopenie | Höhere Protein- und Energieziele erwägen, kein gemeinsamer Zahlenwert oder eigener Grad | Individuelle Planung · T-KLIN |
 | P13 | [ESPEN 2022, Geriatrie](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_Clinical_nutrition_and_hydration_in_geriatrics.pdf#page=3), R2, ältere Menschen | ≥ 1 g/kg, Grad B, starker Konsens (100 %), individuell an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit anpassen | `senior` im Konfliktdialog · T-KLIN |
 
-**Einordnung.** Die Leitlinien lassen Spielraum. Die Kombination rechtfertigt einen Hinweis auf einen möglichen Konflikt. Ob tatsächlich verschiedene Ziele unvereinbar sind, hängt von der klinischen Situation ab. Beide CSV-Spuren und die Simulation bleiben ohne Zielwert. Der direkte Artikelaufruf ist separat zu sichern (B1).
+**Einordnung.** Die Leitlinien lassen Spielraum. Die Kombination rechtfertigt einen Hinweis auf einen möglichen Konflikt. Ob tatsächlich verschiedene Ziele unvereinbar sind, hängt von der klinischen Situation ab. Beide CSV-Spuren und die Simulation bleiben ohne Zielwert. Der direkte Artikelaufruf prüft dasselbe Profil. Bei einem Konflikt bleiben die Leitlinien und der getrennte Lehrfall erreichbar (B1).
 
 ## Ballaststoffe
 
@@ -86,14 +86,14 @@ Die [DGE-Stellungnahme von 2016](https://www.dge.de/wissenschaft/stellungnahmen-
 
 Die WHO beschreibt Ausnahmen bei Störungen des Wasser- und Natriumhaushalts, entsprechender Medikation und ärztlich geführten Spezialdiäten. Die App erfasst diese Voraussetzungen nicht vollständig. Die DNSG grenzt Natrium in ihrem Methodenteil als anderweitig behandeltes Thema ab. Daraus entsteht keine eigene EASD-Zahl.
 
-**Messgrenze und Salzmenge.** NACL ist bereits im BLS berechnet. In [Befund B2](Projektstand.md) ist dokumentiert, wann ein Zahlenwert trotz nicht quantifizierbaren Natriums vorliegt. Außerdem entspricht 1 g des BLS-Lebensmittels `R111000` anhand von 381,45 mg Natrium rechnerisch 0,953625 g Salzäquivalent. Der Lehrregler addiert dagegen vereinfachend 1 g direkt. Bei 4,5 g Ausgangswert und 0,5 g Zugabe liegen beide Rechnungen auf unterschiedlichen Seiten der WHO-Grenze. Regler als Zuwachs des **Salzäquivalents** kennzeichnen oder die Eingabe als Lebensmittel rechnen.
+**Messgrenze und Salzmenge.** NACL ist bereits im BLS berechnet. Wenn NA keine Zahl enthält, wertet Materia auch den davon abhängigen NACL-Beitrag als offen. Die [Auswertungsregel B2](Projektstand.md) lässt die Originalwerte und Herkunftsangaben unverändert. Außerdem entspricht 1 g des BLS-Lebensmittels `R111000` anhand von 381,45 mg Natrium rechnerisch 0,953625 g Salzäquivalent. Der Lehrregler addiert dagegen vereinfachend 1 g direkt. Bei 4,5 g Ausgangswert und 0,5 g Zugabe liegen beide Rechnungen auf unterschiedlichen Seiten der WHO-Grenze. Regler als Zuwachs des **Salzäquivalents** kennzeichnen oder die Eingabe als Lebensmittel rechnen.
 
 ## Vitamin D
 
 | ID | Stelle und Population | Aussage | Atlas und Test |
 |---|---|---|---|
-| D01 | [DGE/ÖGE 2012](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/), 15 bis unter 65, im Atlas ab 19, a/c | 20 µg bei fehlender endogener Synthese, Schätzwert | `vd` als bedingter Vergleich. Fundstelle im Atlas zu korrigieren · T-D, T-BLS |
-| D02 | DGE/ÖGE, ab 65, a/c | Gleicher Schätzwert 20 µg unter derselben Bedingung | Keine Ableitung der Hautsynthese aus Nahrung · T-D |
+| D01 | [DGE/ÖGE 2012](https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/), 15 bis unter 65, im Atlas ab 19, a/c | 20 µg bei fehlender endogener Synthese, Schätzwert | `vd` als bedingter Vergleich. Gemeinsame Alterszeile mit Fußnote c · T-D, T-BLS |
+| D02 | DGE/ÖGE, ab 65, a/c | Gleicher Schätzwert 20 µg unter derselben Bedingung | Alterszeile ab 65, Fußnote c. Keine Ableitung der Hautsynthese aus Nahrung · T-D |
 | D03 | [EFSA 08.08.2023, 8145](https://doi.org/10.2903/j.efsa.2023.8145), Abstract, Erwachsene | UL 100 µg Vitamin-D-Äquivalente (VDE) pro Tag für langfristige orale Gesamtzufuhr | `efUL` bleibt beim Ausblenden der EFSA sichtbar. Der Lebensmittelanteil allein reicht für eine Entwarnung nicht aus · T-D |
 
 Die DGE stützt sich auf die Beziehung zwischen Zufuhr und Versorgung bei fehlender Eigenbildung. Kein zusätzlicher formaler Grad in der Tabelle. Die EFSA identifizierte anhaltende Hyperkalziurie als entscheidenden Endpunkt. Aus zwei randomisierten Studien leitete sie 250 µg als niedrigste beobachtete schädliche Dosis und mit Unsicherheitsfaktor 2,5 den UL ab. Das ist eine Sicherheitsbewertung ohne klinischen Empfehlungsgrad.

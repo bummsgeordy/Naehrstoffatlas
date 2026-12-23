@@ -1,4 +1,4 @@
-# Materia · lokaler Stand 0.7.0-local
+# Materia · lokaler Stand 0.7.1-local
 
 Unveröffentlichte Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,17 @@ Unveröffentlichte Arbeitsprobe für Nährstoffatlas und die spätere Prüfung i
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Gemeinsame Lebensmittelbasis ab 0.7.1-local
+
+Beide Anwendungen können `BLSIndex(BLS, quick).component('F556100', 'NACL')` verwenden. Eine Auswahl von Zeilen funktioniert auch ohne `quick`. Der Datensatz trägt die BLS-Fassung in `version`, den BLS-Code in `code` und das Komponentenkürzel in `field`. `title` und `header` sind die originalen Bezeichnungen. `unit` und `basisGrams` geben die Einheit und den Bezug auf 100 g essbaren Anteil an. `source` und `reference` dokumentieren die Herkunft. Unbekannte Codes oder Kürzel liefern `null`. Interne Zahlen-IDs sind nur für die aktuelle Sitzung geeignet.
+
+- `raw` enthält den unveränderten Tabelleninhalt. `value` ist die Zahl für `Materia.contribution` oder `null` bei einem offenen Beitrag. Eine Teilmenge bekannter Beiträge ist als Teilsumme auszuweisen.
+- `status` unterscheidet `value`, `zero`, `trace`, `below-limit` und `missing`. Messgrenzen bleiben in `raw` unterscheidbar. Die Datenansicht greift weiter auf die Originalzeile zu.
+- Für `NACL` ist `dependency` das Feld `NA` mit dessen Rohwert. Fehlt eine Zahl für Natrium, lautet der Status `unquantified-sodium`. Das gilt auch bei einem numerischen Salzrohwert. Dies ist eine vorsichtige Auswertungsregel für BLS 4.0. Quantifizierbare Salzwerte werden unverändert übernommen. Die alte Atlas-Projektion und die benannte Abfrage nutzen dieselbe Regel.
+- Für die spätere Foodie-Integration sind dieselbe Materia-Fassung und dieselbe BLS-Fassung festzuschreiben. Ein Auszug darf Zeilen anhand der Codes auswählen. Spalten und Herkunftsverweise müssen erhalten bleiben. Produktangaben und Preise bleiben in Foodie. Rezeptsummen mit offenen Zutatenbeiträgen sind gesondert zu prüfen.
+
+**Umstieg von 0.7.0-local** · Die Rechnerparameter bleiben gleich. Für Lebensmittel `value` und `status` aus `component` gemeinsam übernehmen. Der Atlas-Eintrag für Salz kann jetzt trotz eines numerischen Rohwerts `null` sein. Das gilt auch für die ergänzende Liste an Position 35, die jetzt die Analysewerte enthält. Für die Originalwerte `raw` oder `full` lesen. Die Umstellung ändert weder die zugrunde liegenden BLS-Daten noch den klinischen Regelsatz.
 
 ## Prüfung und Grenzen
 
