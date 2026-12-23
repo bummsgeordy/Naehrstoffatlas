@@ -1116,19 +1116,92 @@
       ]
     },
     {
+      "id": "mgCramps",
+      "titel": "Cochrane · Magnesium und Muskelkrämpfe",
+      "url": "https://doi.org/10.1002/14651858.CD009402.pub3",
+      "zeilen": [
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "caCalculator",
+      "titel": "IQWiG · Kalzium-Rechner",
+      "url": "https://www.gesundheitsinformation.de/kalzium-rechner.html",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "caKidney",
+      "titel": "Europäischer Konsens · Calcium bei chronischer Nierenkrankheit",
+      "url": "https://doi.org/10.1093/ndt/gfad185",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "caHypo",
+      "titel": "ESE · Chronische Nebenschilddrüsenunterfunktion, 2025",
+      "url": "https://doi.org/10.1093/ejendo/lvaf222",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "caHyper",
+      "titel": "Fünfter internationaler Workshop · Primärer Hyperparathyreoidismus",
+      "url": "https://doi.org/10.1002/jbmr.4677",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "caProduct",
+      "titel": "BfR · Calcium in Nahrungsergänzungsmitteln",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-calcium-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "mgProduct",
+      "titel": "BfR · Magnesium in Nahrungsergänzungsmitteln",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-magnesium-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf",
+      "zeilen": [
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "mgKidney",
+      "titel": "NIH · Risiken hoher Magnesiumzufuhr",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "zeilen": [
+        "Magnesium"
+      ]
+    },
+    {
+      "id": "mineralLimits",
+      "titel": "EFSA · Obergrenzen, Tabelle 1 und Fußnote g",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=2",
+      "zeilen": [
+        "Calcium",
+        "Magnesium"
+      ]
+    },
+    {
       "id": "iomElements",
-      "titel": "IOM · Referenzwerte der USA und Kanadas, Tabelle 3",
+      "titel": "IOM · Referenzwerte der USA und Kanadas, Tabellen 1–3",
       "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
       "zeilen": [
         "Zink",
         "Selen",
+        "Calcium",
+        "Magnesium",
         "Kochsalz",
         "Natrium · Zufuhr",
         "Natrium · Prävention und Grenzen",
         "Chlorid",
         "Kalium",
-        "Calcium",
-        "Magnesium",
         "Phosphor",
         "Eisen",
         "Jod",

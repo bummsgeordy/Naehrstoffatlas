@@ -193,13 +193,7 @@
 .kTry .spread{gap:.1rem .7rem}
 .kGauge{position:relative;margin:1rem 0}
 .kGauge:after{content:'';position:absolute;inset:0 auto 0 80%;border-left:3px solid #142b3c;box-shadow:-1px 0 white,1px 0 white}
-.kAmino{overflow-x:auto;margin:1.3rem 0 .8rem}
-.kAmino table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.96rem}
-.kAmino caption{font-weight:600;text-align:left;padding:.6rem 0}
-.kAmino :is(th,td){padding:.55rem .25rem;border-bottom:1px solid var(--line);text-align:right}
-.kAmino thead{background:var(--fog)}
-.kAmino tr th:first-child{text-align:left;width:42%}
-@media(max-width:440px){.kAmino table{font-size:.87rem}.kAmino :is(th,td){padding:.5rem .1rem}.kAnswers .spread{gap:.5rem}}
+@media(max-width:440px){.kAnswers .spread{gap:.5rem}}
 
 /* Vitamin B12 · Wochenvergleich und freiwillige Produktangabe */
 .bPage,.bPage .line,.bEditDialog{overflow-wrap:anywhere;hyphens:auto}

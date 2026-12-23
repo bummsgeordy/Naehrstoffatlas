@@ -1,27 +1,34 @@
 // Öffentliche Navigation. Kein individuelles Profil in URLs, Themen und Links aus den Fachverzeichnissen.
-const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz'],['beispiel-zink','Zink und Phytat'],['beispiel-selen','Selen']])
+const lessonLinks=()=>Object.entries(lessonRoutes).map(([route,i])=>[route,titles[i]]).concat([['beispiel-b12','Vitamin B12'],['beispiel-folat','Folat und Folsäure'],['beispiel-b2','Vitamin B2'],['beispiel-jod','Jod und Jodsalz'],['beispiel-zink','Zink und Phytat'],['beispiel-selen','Selen'],['calcium','Calcium · Getränke'],['magnesium','Magnesium · Essen und Präparate']])
 const inlineLinks=items=>items.map(([id,label])=>jump(id,label)).join('')
 const compareGroups=['Makronährstoffe und Wasser','Vitamine und Cholin','Salz und Mineralstoffe','Spurenelemente']
 const referenceMenu=(current='')=>compareGroups.map((label,j)=>`<div><h3>${label}</h3><div class="topicLinks">${Object.entries(materiaIndex.rows).filter(([,r])=>r.section===j).map(([id,r])=>`<a href="#vergleich-${id}" ${id===current?'aria-current="true"':''}>${r.label}</a>`).join('')}</div></div>`).join('')
 const knowledgeMenu=(current='')=>knowledgeGroups.map((label,j)=>`<div><h3>${label}</h3><div class="topicLinks">${Object.entries(knowledgeTopics).filter(([,r])=>r.group===j).map(([id,r])=>`<a href="#wissen-${id}" ${id===current?'aria-current="true"':''}>${r.title}</a>`).join('')}</div></div>`).join('')
-const faqSections=()=>`<div class="shortcuts" role="navigation" aria-label="Abschnitte der Fragen und Antworten">${inlineLinks([['fragen','Häufige Fragen'],['wissen','Wissen zu 45 Nährstoffen und Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Deine Frage fehlt?']])}</div>`
-const textBlock=(heading,html)=>`<section class="proseBlock"><h3>${heading}</h3>${html}</section>`
-function faq(topic=''){
- const activeTopic=Object.hasOwn(knowledgeTopics,topic)||topic==='aminosaeuren'
+const faqSections=()=>`<div class="shortcuts" role="navigation" aria-label="Abschnitte der Fragen und Antworten">${inlineLinks([['fragen','Häufige Fragen'],['faq-protein','Protein'],['protein-aminosaeuren','Aminosäuren'],['wissen','Wissen zu 45 Nährstoffen und Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Deine Frage fehlt?']])}</div>`
+const textBlock=(heading,html,id)=>`<section class="proseBlock"${id?` id="${id}"`:''}><h3>${heading}</h3>${html}</section>`
+function faq(topic='',proteinDetail=''){
+ const section=proteinDetail?(proteinDetail==='protein'?protein:quality)():''
+ const detail=proteinDetail?`<section class="faqArea" id="faqProteinDetail">
+ <div class="faqTrail">${jump('fragen','Fragen & Antworten')} › ${proteinDetail==='protein'?jump('faq-protein','Protein')+' › Bedarf':jump('faq-qualitaet','Protein')+' › Qualität'}</div>
+ ${section}<div class="shortcuts">${proteinDetail==='qualitaet'?jump('faq-qualitaet','↑ Zur Frage zur Proteinqualität'):jump('faq-protein','↑ Zur Proteinfrage')}${jump('protein-aminosaeuren','Zur Grafik der Aminosäuren')}${jump('analyse-4','Analyse · Protein')}</div></section>`:''
+ const activeTopic=Object.hasOwn(knowledgeTopics,topic)
  const article=activeTopic?knowledgePage(topic):''
  return `<article class="read article kPage faqPage"><h1>Fragen &amp; Antworten</h1>${faqSections()}
- <section id="faqBasics" class="faqBasics">${basicAnswers()}</section>
+ <section id="faqBasics" class="faqBasics">${basicAnswers(proteinDetail,detail)}</section>
  <section class="faqArea" id="faqKnowledge"><h2>Wissen zu 45 Nährstoffen und Themen</h2>
  <p>Wähle ein Thema. Die Antworten zu Nutzen, Mengen und Risiken erscheinen hier auf der Seite.</p>
  <div class="topicGroup">${knowledgeMenu(topic)}</div>
+ <h3>Wie gut sind die Antworten belegt?</h3>
+ <p class="small">45 Themen mit je fünf Fragen. Der Balken und die Zahlen führen zur Tabelle unter „Quellen › Evidenz“ mit allen Begründungen.</p>
+ <div class="evSummary">${evidenceSummary(-1)}</div>
 
  </section>
- ${activeTopic?`<section class="faqArea" id="faqTopic">${faqSections()}${article}</section>`:''}
+ ${activeTopic?`<section class="faqArea" id="faqTopic"><div class="faqTrail">${jump("fragen","Fragen & Antworten")} › ${jump("wissen","Wissen")} › ${knowledgeTopics[topic].title}</div>${article}<div class="shortcuts">${jump("wissen","↑ Zur Themenauswahl")}${jump("fragen","Zu den häufigen Fragen")}</div></section>`:''}
  <section class="faqArea" id="faqSupplements">${faqSections()}${knowledgeSupplementPage().replace('<h1>','<h2>').replace('</h1>','</h2>')}</section>
  ${questionBox()}
  <div class="shortcuts">${inlineLinks([['fragen','Zu den Fragen'],['wissen','Zum Themenverzeichnis'],['sitemap','Seitenübersicht']])}</div></article>`
 }
-const sourceIndex=()=>`<section class="directory"><h2>Elf Beispiele zum Ausprobieren</h2><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
+const sourceIndex=()=>`<section class="directory"><h2>Dreizehn Beispiele zum Ausprobieren</h2><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
  <h2>Empfehlungen und Leitlinien</h2><div class="topicLinks">${inlineLinks([['vergleich','Internationaler Vergleich'],weightRoute,usRoute,['ddg','Typ-2-Diabetes · DDG'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['deutschland','Verzehr in Deutschland'],['evidenz','Evidenz · Wie viele Fragen lassen sich beantworten?']])}<button type="button" class="none" data-method="all">Marker und Datenqualität</button></div></section>`
 function sitemap(){
  const branch=(title,links)=>`<section class="mapBranch"><h2>${title}</h2><div class="mapLinks">${inlineLinks(links)}</div></section>`
@@ -29,7 +36,7 @@ function sitemap(){
  <p>Von der Eingabe bis zur Originalquelle. ${jump('themen','Direkt zum Nährstoffverzeichnis ↓')}</p>
  <div class="mapRoot">${jump('start','Nährstoffatlas · Startseite')}</div>
  <div class="mapBranches">
- ${branch('Erfassen und auswerten',[['erfassen','Ernährung erfassen'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['analyse','Nährstoffanalyse'],['protein','Proteingrundlagen im Atlas'],weightRoute,['qualitaet','Proteinqualität'],['calcium','Calcium im Glas']])}
+ ${branch('Erfassen und auswerten',[['erfassen','Ernährung erfassen'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['analyse','Nährstoffanalyse'],['protein','Proteingrundlagen im Atlas'],weightRoute,['qualitaet','Proteinqualität']])}
  ${branch('Lehrbeispiele',lessonLinks())}
  ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['protein-aminosaeuren','Protein und Aminosäuren'],['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Deine Frage fehlt?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
  ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Atlas und Datenschutz']])}
@@ -67,4 +74,42 @@ function updateBulkLabel(){
  const closed=canExpand()
  b.textContent=closed?'Alles ausklappen':'Alles einklappen'
  b.setAttribute('aria-expanded',String(!closed))
+}
+
+// Beim Wechsel aus einer Antwort bleibt der direkte Rückweg sichtbar.
+// Die Zuordnung lebt nur bis zum nächsten Seitenwechsel und enthält keine Eingaben.
+const faqOrigins={
+ faqB12:['faq-b12','Vitamin B12'],faqCalcium:['faq-calcium','Calcium'],faqMagnesium:['faq-magnesium','Magnesium'],
+ faqProteinDetail:['protein','Proteinbedarf'],faqKnowledge:['wissen','Wissensübersicht'],faqSupplements:['wissen-praeparate','Präparate und Wechselwirkungen']
+}
+let faqReturn=null
+function connectFAQ(topic){
+ const article=document.querySelector('.faqPage')
+ if(!article)return
+ for(const a of article.querySelectorAll('a[href^="#"]')){
+  const to=a.hash.slice(1)
+  if(!/^(?:beispiel-|vergleich-|evidenz-|vitamin-d$|usa$|calcium$|magnesium$)/.test(to))continue
+  const area=a.closest('#faqTopic,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
+  const origin=area?.id==='faqTopic'&&knowledgeTopics[topic]?['wissen-'+topic,knowledgeTopics[topic].title]:faqOrigins[area?.id]
+  if(!origin)continue
+  if(!a.closest('.evLine')&&!a.textContent.startsWith('Quellen'))a.prepend('Quellen › ')
+  a.addEventListener('click',e=>{
+   if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)faqReturn={to,origin}
+  })
+ }
+}
+function returnToFAQ(route,section){
+ const backTo=faqReturn
+ faqReturn=null
+ if(backTo?.to!==route)return
+ const [hash,label]=backTo.origin
+ const target=(section&&$(section[1]))||$('evidenceResult')||$('page').querySelector('h1')
+ if(!target)return
+ const item=document.createElement('a')
+ item.href='#'+hash
+ item.className='faqReturn'
+ item.textContent='← Fragen & Antworten · '+label
+ if(target.id==='evidenceResult')target.prepend(item)
+ else target.before(item)
+ return section?item:null
 }

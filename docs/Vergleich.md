@@ -1,10 +1,12 @@
 # Welche Referenz gilt für wen?
 
-Stand 23. Dezember 2026 · Atlas 0.11.0 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 23. Dezember 2026 · Atlas 0.12.0 · Materia 0.8.0-local · fachliche Freigabe offen
 
 [Vergleich öffnen](https://naehrstoffatlas.engert.me/#vergleich) · [Eisen ausprobieren](https://naehrstoffatlas.engert.me/#beispiel-eisen) · [Vitamin B12 prüfen](https://naehrstoffatlas.engert.me/#vergleich-b12)
 
 Im [Themenverzeichnis](https://naehrstoffatlas.engert.me/#themen) führt „Vergleich“ zum festen internationalen Beispiel, „Zufuhr“ zu den erfassten Mengen und „Wissen“ zum redaktionellen Text. Das [korrigierte Gewicht](Protein-bei-Adipositas.md) wirkt nur im personenbezogenen Atlas-Modell. Die internationale Tabelle bleibt unverändert.
+
+Der Vergleich öffnet jeden Eintrag mit allen sechs Referenzwerken. Eine Reduktion gilt für den aktuellen Eintrag. Bei [Protein](https://naehrstoffatlas.engert.me/#vergleich-protein) stehen die [USA-Ernährungsleitlinie](https://cdn.realfood.gov/DGA_508.pdf#page=3) für die Essensplanung (1,2–1,6 g/kg) und die [US-kanadische RDA](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html) für die Bedarfsdeckung (0,8 g/kg) getrennt. Das ergibt bei 70 kg 84–112 g beziehungsweise 56 g täglich. Im Atlas bleibt dies ein zusätzlicher Vergleich. [Calcium und Magnesium](Calcium-und-Magnesium.md) haben eigene Beispiele.
 
 ## Umfang und Datenweg
 

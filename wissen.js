@@ -66,24 +66,19 @@ function knowledgeSupplementPage(){
  ${knowledgeLimits()}${knowledgeCases()}`
 }
 function knowledgeAminoPage(){
- return `<h2 id="proteinBausteine">Die Bausteine des Proteins</h2><p>Die WHO-Gruppe und das US-amerikanische Institute of Medicine (IOM) schätzen den mittleren Bedarf. Das IOM leitet daraus auch eine höhere empfohlene Zufuhr ab.</p>
- <p class="small">Zwei Positionen sind Summen. Cystein und Tyrosin sind darin bereits berücksichtigt. Alle Zahlen gelten für Erwachsene.</p>
- <div class="kAmino"><table><caption>Milligramm je Kilogramm Körpergewicht und Tag</caption>
- <thead><tr><th scope="col">Aminosäure</th><th scope="col">WHO</th><th scope="col">IOM<br>EAR</th><th scope="col">IOM<br>RDA</th></tr></thead>
- <tbody>${knowledgeAminos.map(([name,who,ear,rda])=>`<tr><th scope="row">${name}</th><td>${who}</td><td>${ear}</td><td>${rda}</td></tr>`).join('')}</tbody></table></div>
- <p class="small">WHO/FAO/UNU und EAR geben den geschätzten mittleren Bedarf an. RDA ist die empfohlene Zufuhr. Bei 70 kg ergeben zum Beispiel 42 mg Leucin je kg rechnerisch 2,94 g am Tag aus der gesamten Kost.</p>${knowledgeReading([209,210,211,212,213],'Tabellen und Herleitung')}
- <h2 class="gap">Isolierte Aminosäuren</h2>
+ return `${aminoChart()}
+ <h3>Was gilt für isolierte Aminosäuren?</h3>
  <p>Für gesunde Erwachsene nennt das BfR vorsorgliche Werte für die zusätzliche isolierte Einnahme pro Tag. Isoleucin 2,2 g, Leucin 4 g und Valin 2 g ergeben zusammen 8,2 g. Auch jede Einzelmenge zählt. Ein Pulver mit 6 g Leucin läge schon über dem Einzelwert.</p>
  <p>Tryptophan kann zusammen mit Arzneimitteln, die das Serotoninsystem beeinflussen, unerwünschte Wirkungen verstärken. Kombinationen vorab ärztlich oder in der Apotheke abklären.</p>${knowledgeReading([216,217,211])}
- <h2 class="gap">Was gilt für diese neun Positionen?</h2>${knowledgeAnswers(aminoAnswers)}
- <div class="links">${knowledgeLink('protein','Protein','btn')}${jump('qualitaet','Proteinqualität','btn')}</div>`
+ <div class="shortcuts">${jump('protein-aminosaeuren','↑ Zur Grafik') }${jump('faq-protein','↑ Zur Proteinfrage')}</div>`
 }
 function knowledgeDetail(id){
  const t=knowledgeTopics[id]
  const product=t.bfr==='–'?'':`<div><b>BfR · Tagesportion eines Produkts</b><p>${t.bfr}</p>${id==='iodine'?`<small>Für Schwangere und Stillende schlägt das BfR höchstens 150 µg Jod pro Tagesportion eines Produkts vor. Das ist keine Einnahmeempfehlung. ${knowledgeRefs([89])}</small>`:''}${id==='folate'?`<small>Der allgemeine Produktvorschlag und die gezielte Vorbeugung bei Kinderwunsch haben unterschiedliche Zwecke. ${cite('folBfr')}</small>`:''}<small>${t.bfr.includes('†')?'† Laut BfR-Tabelle in Überarbeitung. ':''}${t.bfr.includes('Kein Zusatz')?'Dies betrifft den Zusatz zu ernährungsphysiologischen Zwecken. ':t.bfr==='Keine Höchstmenge'?'Das BfR schlägt hier keine Zahl vor. ':''}Vorsorglicher Vorschlag, keine gesetzliche Höchstmenge oder Dosierung.</small></div>`
- const compare=Object.hasOwn(materiaIndex.rows,id)?jump('vergleich-'+id,'Referenzwerte vergleichen','btn'):''
+ const compare=Object.hasOwn(materiaIndex.rows,id)?jump('vergleich-'+id,'Quellen · Internationaler Vergleich'):''
  return `<h1>${t.title}</h1>
  <p class="small">${knowledgeScope}</p>
+ ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):''}
  ${id==='iodine'?iodineCaution()+jump(...iodinePregnancyRoute):''}
  ${id==='folate'?`<p>Für die Vorbeugung von Neuralrohrdefekten gibt es eine eigene Empfehlung. ${jump(...folPregnancyRoute)}</p>`:''}
  <section class="kSafety"><h2>Worauf bei höheren Mengen achten?</h2>
@@ -92,7 +87,7 @@ function knowledgeDetail(id){
  ${knowledgeReading([...new Set([...t.refs,...(product?[11,10]:[])])],'Belege und Bezugsgrößen')}</section>
  ${knowledgeLimits()}
  ${Object.hasOwn(supplementExamples,id)?supplementExample(id):''}
- <div class="links top">${compare}${id==='protein'?jump('protein','Proteinbedarf und Sport','btn')+jump('qualitaet','DIAAS und Verdaulichkeit'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
+ <div class="links top">${compare}${id==='protein'?jump('protein','Proteinbedarf und Sport')+jump('qualitaet','DIAAS und Verdaulichkeit')+jump('protein-aminosaeuren','Aminosäuren vergleichen'):id==='vitd'?vitDLink():id==='b12'?b12Link():id==='iodine'?iodineLink():id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='b2'?jump('beispiel-b2','B2 im Wochenplan'):id==='folate'?jump('beispiel-folat','Folat und Folsäure im Wochenplan'):''}</div>
  <h2 class="gap">Fünf Fragen zu ${t.title}</h2>${knowledgeAnswers(t.answers)}
  ${knowledgeCases(id)}
  <div class="links top">${knowledgeLink('praeparate','Präparate und Wechselwirkungen','btn')}${knowledgeLink('','Alle Themen','btn')}</div>`

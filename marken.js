@@ -1,5 +1,5 @@
 // Internationale Werte sind Vergleichsmarker. Der persönliche Rechenweg bleibt in Materia.
-const extraNames={R:['NNR','✚','#7650a1'],N:['DRI','■','#206d68'],F:['ANSES','▲','#a45321'],U:['AU/NZ','▼','#216786'],Y:['USA','◆','#7e5d37'],J:['Jan Engert','','#20674e']}
+const extraNames={R:['NNR','✚','#7650a1'],N:['DRI','■','#206d68'],F:['ANSES','▲','#a45321'],U:['AU/NZ','▼','#216786'],Y:['USA · Planung','◆','#7e5d37'],J:['Jan Engert','','#20674e']}
 const thumb=`<svg class="thumb" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10c3.4-2.6 4.5-5.3 5.3-7.5 3.4-.2 3.3 3.4 2.1 6.2h4.5c2.2 0 2.6 1.4 2 3.4l-2 6.3a3 3 0 0 1-3 2.1h-5.3c-1.6 0-2.2-.8-3.6-1.2M3 9.5h4.5v11H3z" fill="currentColor" fill-opacity=".09"/></svg>`
 const moreOpen=i=>allSources!==moreRows.has(i)
 function comparisonExtras(i,rs){
@@ -29,11 +29,12 @@ function comparisonExtras(i,rs){
   const t=Array.isArray(x)?'interval':r.op==='≥'?'min':r.op==='<'?'lt':'extra'
   return {x,a:r.a,k:'int_'+r.a,extra:true,t,r,formula,noMark:!fits||!(Array.isArray(x)?x.every(Number.isFinite):Number.isFinite(x))}
  })
- if(i===4&&suitable())extra.push({a:'Y',k:'usa',extra:true,t:'interval',x:[1.2*p.kg,1.6*p.kg]})
+ if(i===4&&suitable())extra.push({a:'Y',k:'usa',extra:true,t:'interval',x:proteinUS.map(f=>f*p.kg)})
  return extra
 }
 const preference=i=>i===4&&authorApplies()?{a:'J',t:'opinion',x:1.2*p.kg,k:'jan'}:null
 function colorKey(o){
+ if(o.k==='int_N'&&o.r?.id==='protein')return ['USA/Kanada · RDA',...extraNames.N.slice(1)]
  if(o.agency)return [o.agency,...agencies[o.a].slice(1)]
  if(o.a==='N'&&['b2','zinc','selenium'].includes(o.r?.id))return agencies.N
  return o.extra||o.a==='J'?extraNames[o.a]:agencies[o.a]

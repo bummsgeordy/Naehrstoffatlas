@@ -97,30 +97,38 @@ function comparisonPage(first='protein'){
  <div class="overline top">40 Einträge · sechs Referenzwerke</div><h1>Internationaler Vergleich</h1>
  <p>Wie unterscheiden sich die Referenzwerte? Vergleiche die Angaben pro Tag für eine gesunde, normalgewichtige Person mit 40 Jahren. Angenommen sind Nichtrauchen, keine Schwangerschaft oder Stillzeit und kein besonderes Trainingsziel. Deine Erfassung bleibt unverändert.</p>
  <div class="benchActions">${pick('Referenzgruppe','compareSex',sexes,compareGender)}<button type="button" class="btn" data-catalog="1">Anderen Nährstoff wählen ↓</button></div>
- <div id="compareRead" data-item="${first}" aria-live="polite">${comparisonRead(first,compareGender,false)}</div>
+ <div id="compareRead" data-item="${first}" aria-live="polite">${comparisonRead(first,compareGender,true)}</div>
  <section class="directory" id="compareIndex"><h2>Alle Nährstoffe im Vergleich</h2><div class="topicGroup">${referenceMenu(first)}</div></section>
  ${fold('Warum fehlt Fluorid in der Grafik?',`<p>Die DGE nennt für die gesamte Zufuhr 3,0 mg täglich für Frauen und 3,5 mg für Männer. Die EFSA bewertet seit 2025 für Erwachsene 3,3 mg täglich aus allen Quellen als sicher. Dabei zählt auch verschluckte Zahnpasta. Der DGE-Richtwert zur Kariesprävention für Männer liegt darüber.</p><p>Die EFSA-Zahl ist keine scharfe Schadensgrenze. Ein Ernährungsprotokoll deckt zudem nur einen Teil der Quellen ab. Deshalb zeigen wir keinen Balken zum Auffüllen. ${cite('dgeFluoride')} · ${cite('efFluoride')}</p>`)}
  ${fold('Was bedeuten die Abkürzungen?',`<p>PRI, RDA, RI der NNR, RNP, ANC und RDI sind Bezeichnungen für empfohlene Zufuhrmengen. AI, AS und Schätzwert bezeichnen eine für angemessen gehaltene Zufuhr bei begrenzter Datenlage.</p><p>RI-Bereich, IR und AMDR bezeichnen Spannen von Energieanteilen. E% bedeutet Prozent der Nahrungsenergie. Die Grenze eines Bereichs sagt etwas anderes aus als ein Mindestwert oder eine Obergrenze.</p><p>„Offen“ bezeichnet eine Lücke in diesem Vergleich. Sie ist keine Empfehlung, null zuzuführen.</p>`)}
  <p class="small">Stand 23. Dezember 2026 · Die Grafik vergleicht veröffentlichte Zahlen. Eine längere Linie bedeutet keine bessere Versorgung.</p>
  ${jump('analyse','Zur Analyse','btn')}</div>`
 }
-function comparisonRead(id,sex,show){
+const proteinUS=[1.2,1.6]
+function usPlanning(){
+ return `<aside class="usPlanning"><div class="spread"><strong>USA · Ernährungsleitlinie 2025–2030</strong><b>${proteinUS.map(x=>fmt(x,1)).join('–')} g/kg pro Tag</b></div>
+ <div class="usScale"><i></i><b></b></div><div class="spread small"><span>0</span><span>RDA 0,8</span><span>1,6 g/kg</span></div>
+ <p>Für die Essensplanung ergeben sich bei 70 kg <b>84–112 g am Tag</b>, angepasst an den Energiebedarf. Die gemeinsame Referenz für die Bedarfsdeckung in den USA und Kanada (RDA) liegt bei 0,8 g/kg, also 56 g. Sie beantwortet eine andere Frage.</p>
+ <div class="detailLinks">${cite('dgaProtein')}${link(materiaIndex.urls.N_protein,'USA/Kanada · RDA')}${jump(...usRoute)}</div></aside>`
+}
+function comparisonRead(id,sex,show=true){
  const row=materiaIndex.rows[id]
  const items=Object.keys(materiaIndex.systems).map(a=>materiaCell(id,a,sex))
  const visible=show?items:items.slice(0,2)
  // Keine gemeinsame Skala für unterschiedliche Messgrößen, Definitionen und Richtungen.
  const comparable=!['vita','vite','epa','la','ala','salt','sodiumPrevent','zinc'].includes(id)&&visible.every(r=>Number.isFinite(r.value)&&r.unit===row.unit&&!r.op&&(!r.form||id==='vitd'))
  const max=comparable?Math.max(...items.map(r=>r.unit===row.unit?r.value||0:0)):0
- const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${['iron','b2'].includes(id)&&r.a==='N'?'IOM · ':''}${systemName(r.a)}</strong><b>${cellText(r)}</b></div>
+ const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${['iron','b2','calcium','magnesium'].includes(id)&&r.a==='N'?'IOM · ':''}${id==='protein'&&r.a==='N'?'USA/Kanada · RDA für Bedarfsdeckung':systemName(r.a)}</strong><b>${cellText(r)}</b></div>
  ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>${axis(max,row.unit)}`:''}
  <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r)}</div></div>`
  const lesson=({protein:4,iron:36,vitd:31,salt:28,fiber:7})[id]
  return `<h2 class="gap">${row.label}</h2><p class="small">40 Jahre · ${sex?'männlich':'weiblich'}${!sex&&id==='iron'?' · Menstruation mit üblichen Verlusten':''}${id==='vitc'?' · Nichtrauchergruppe':''}</p>
+ ${id==='protein'?usPlanning():id==='proteinPct'?`<p>Die US-Leitlinie gibt das Planungsziel pro kg Körpergewicht an. ${jump('vergleich-protein','USA · 1,2–1,6 g/kg und RDA vergleichen')}</p>`:''}
  <div class="bench">${items.slice(0,2).map(cell).join('')}</div>
- <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">Weitere Referenzwerke (4)</button>
+ <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">${show?'Auf DGE/ÖGE und EFSA reduzieren':'Alle sechs Referenzwerke zeigen'}</button>
  <div id="compareRest" class="bench" ${show?'':'hidden'}>${show?items.slice(2).map(cell).join(''):''}</div>
  <p class="info top">${id==='iron'&&sex?'Alle sechs Werte betreffen Männer. Das Lehrbeispiel zeigt getrennt, wie sich die Empfehlungen für Frauen mit der Menstruation und der Menopause ändern.':readingNotes[id]}</p>${additionalContext(id)}<p>${knowledgeLink(id,'Evidenz und Risiken · '+row.label+' →')}</p>${id==='b12'?modelB12():''}
- ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():id==='selenium'?seleniumLink():''}
+ ${id==='folate'?`<div class="detailLinks">${jump('beispiel-folat','Folat und Folsäure im Wochenplan')}${jump(...folPregnancyRoute)}</div>`:id==='b2'?jump('beispiel-b2','Vitamin B2 im Wochenplan','btn'):id==='iodine'?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}</div>`:id==='zinc'?zincLink():id==='selenium'?seleniumLink():id==='calcium'?mineralLink(10):id==='magnesium'?mineralLink(11):''}
  ${lesson?`<button class="btn" data-lesson="${lesson}">Lehrbeispiel · ${titles[lesson]} ${icon('go')}</button>`:''}
  ${id==='protein'?proteinVoice(true):id==='vitd'?vitDLink():''}`
 }

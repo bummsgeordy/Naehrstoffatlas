@@ -1,6 +1,6 @@
-# Quellenmatrix für die elf Lehrfälle
+# Quellenmatrix für die dreizehn Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.11.0 · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 23.12.2026 · Atlas 0.12.0 · Vitamin B12 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -10,7 +10,7 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 
 ## Leseschlüssel
 
-- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M13** ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
+- Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M14** ergänzt M01–M04, L14–L15 und W07. M13 ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md), der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md), des [Jodvergleichs](Jod.md) und des [Zinkvergleichs](Zink.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marker. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
@@ -329,3 +329,15 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | P20 | P-D, P-E, P17 · [DGE FAQ 7](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) · [Krenitsky 2005](https://aspenjournals.onlinelibrary.wiley.com/doi/10.1177/0115426505020004468) · [Einordnung](Protein-bei-Adipositas.md) | Bestehende Faktoren auf das korrigierte Gewicht übertragen. Alterswechsel, Ausschlüsse, Export und Vorschau. Krenitsky betrifft die Energie in der Klinik. T-MODELL |
 | W06 | [Evidenztabelle](../evidenz-tabelle.js) · [Wissen](Wissen.md) | Alle 225 Zuordnungen einzeln mit Status, Begründung und Originalbelegen aus W01. T-EVIDENZ |
 | L13 | [Kontakt](../frage.js) · [Themenverzeichnis](../wegweiser.js) · [Analyse](../vorlage.html) | Nur eingegebener Fragetext im E-Mail-Entwurf. Getrennte Ziele für Analyse, Vergleich und Wissen. Position der Legende. T-KONTAKT |
+
+## Calcium, Magnesium und Orientierung in 0.12.0
+
+| ID | Fundstelle | Zuordnung und Prüfung |
+|---|---|---|
+| M01 | [DGE/ÖGE Calcium](https://www.dge.de/wissenschaft/referenzwerte/calcium/) · [EFSA S. 25, Tabellen 5 und 7](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=25) | Gesunde Erwachsene ab 19 Jahren. 1.000 mg täglich, EFSA ab 25 Jahren 950 mg. T-MINERAL |
+| M02 | [DGE/ÖGE Magnesium](https://www.dge.de/wissenschaft/referenzwerte/magnesium/) · [EFSA S. 34, Tabellen 5 und 7](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=34) · [IOM, Tabellen 1 und 2](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html) | Frauen 300, Männer 350 mg täglich als Schätzwerte. RDA separat im Beispiel mit 40 Jahren. T-MINERAL |
+| M03 | [BLS 4.0](https://doi.org/10.25826/Data20251217) · [IQWiG](https://www.gesundheitsinformation.de/kalzium-rechner.html) · [Lehrfälle](Calcium-und-Magnesium.md) | Tagesmittel, Getränketausch und Mandeln. Unbekannte Beiträge bleiben offen. T-MINERAL |
+| M04 | [EFSA Tabelle 1, Fußnote g](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=2) · [BfR und klinische Belege](Calcium-und-Magnesium.md) | Obergrenzen in mg täglich. Calcium 2.500 insgesamt, Magnesium 250 für bestimmte Quellen. Keine Berechnung klinischer Zielmengen. T-MINERAL |
+| L14 | P18 · [US-Leitlinie](https://cdn.realfood.gov/DGA_508.pdf#page=3) · [RDA](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html) | 1,2–1,6 und 0,8 g/kg täglich mit unterschiedlichem Zweck. Alle sechs Referenzwerke sichtbar, gleiche Analysewerte in beiden Ansichten. T-ANSICHT |
+| W07 | [Aminosäuren](../aminosaeuren.js) · [Wissensbereich](Wissen.md) | Neun Mengenvergleiche und fünf Bewertungen mit eigenem Geltungsbereich. T-FAQ |
+| L15 | [Installationshilfe](../pwa/hilfe.js) · [Offlinebetrieb](PWA.md) | Einmaliger Hinweis, gerätespezifische Anleitung, blockierter Speicher. T-INSTALL |

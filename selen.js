@@ -1,6 +1,6 @@
 // Das BLS-Modell enthält keine Selenkomponente. Die Mengen hier sind reine Lesebeispiele.
 const seleniumSources={
- iomElements:['IOM · Referenzwerte der USA und Kanadas, Tabelle 3',materiaIndex.urls.N_salt],
+ iomElements:['IOM · Referenzwerte der USA und Kanadas, Tabellen 1–3',materiaIndex.urls.N_salt],
  znNIH:['NIH · Zink, Tabelle 1','https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/'],
  seNIH:['NIH · Selen, Tabelle 1','https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/'],
  seFAQ:['DGE · Selen in Lebensmitteln','https://www.dge.de/gesunde-ernaehrung/faq/selen/'],

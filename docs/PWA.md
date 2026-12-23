@@ -1,6 +1,12 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.11.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.12.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+
+## Einmaliger Hinweis
+
+Beim ersten regulären Aufruf im Browser erscheint eine Anleitung für das erkannte Gerät. Ein vom Browser angebotener Installationsdialog wird erst nach Auswahl des Installationsknopfs geöffnet. Mit Escape oder „Im Browser fortfahren“ lässt sich der Hinweis schließen. Die Anleitung bleibt im Fußbereich unter „App & Offlinebetrieb“ erreichbar.
+
+Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versionswechsel hinweg je Browser und Website. Bei blockiertem dauerhaftem Speicher wird der Sitzungsspeicher versucht. Wenn beides gesperrt ist, entfällt der Hinweis. Das Löschen der Websitedaten setzt ihn zurück. Die installierte App, der direkte Aufruf von `#app`, eingebettete Ansichten, ein bereits offener Lehrdialog und die lokale HTML-Datei sind ausgenommen. Ein Browser kann nicht immer erkennen, ob auf demselben Gerät bereits eine separate App installiert wurde.
 
 ## Auf dem iPhone
 

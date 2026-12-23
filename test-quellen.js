@@ -200,6 +200,8 @@
    assert.equal(refstr(7,2000).includes('DDG'),false)
    p.diabetes=true
    assert.equal(pages.ddg(),guide)
+   assert.doesNotMatch(analysis(),/data-ddg-read=/)
+   expert=true
    for(const i of Object.keys(ddgRows))assert.ok(analysis().includes(`data-ddg-read="${i}"`))
    assert.doesNotMatch(rowFor(4)[2],/DDG|10–25/)
    for(let cal=1200;cal<=3200;cal+=50){
@@ -235,6 +237,8 @@
      assert.deepEqual(refs(7,2500),[])
      assert.doesNotMatch(rowFor(7)[2]+rowFor(7)[6],/DDG|30 g|35 g/)
      assert.equal(pages.ddg(),guide)
+   assert.doesNotMatch(analysis(),/data-ddg-read=/)
+   expert=true
      assert.doesNotMatch(analysis(),/data-ddg-read=/)
      assert.deepEqual(refs(4,2500),[])
    }
@@ -480,6 +484,7 @@
     if(!wider[i]||comparisonExtras(i,refs(i)).length)assert.match(row,/aria-expanded="false" aria-controls="more/)
     assert.doesNotMatch(row,/undefined|NaN|Infinity/)
    }
+   expert=true
    assert.match(nutrient(4,day,day),/Meine Einordnung.*Jan Engert.*Mindestmaß.*1,2 g/s)
    assert.match(nutrient(5,day,day),/> 50 E%.*45–60 E%/s)
    assert.match(nutrient(39,day,day),/600 mg Phytat/)
@@ -532,7 +537,9 @@
     assert.ok(comparisonRead(id,0,false).includes('#wissen-'+knowledgeId(id)))
    }
    const day=sum()
+   expert=true
    for(const i of mainIds)assert.ok(nutrient(i,day,day).includes('#wissen-'+(i===3?'energy':atlasRows[i])))
+   expert=false
    assert.equal(knowledgeRoute('__proto__'),false)
    assert.equal(knowledgeRoute('constructor'),false)
    assert.equal(knowledgePage('<unsafe>'),knowledgePage())
@@ -743,9 +750,9 @@
    assert.equal(b12Products.size,0)
    const oat=[38136,250,0]
    current()[0]=[oat]
-   const calciumBefore=caDemo(250,2)
+   const calciumBefore=mineralReading(10,3,0,40,250,2,0)
    b12Set(oat,b12Entry('g','.38'))
-   assert.equal(caDemo(250,2),calciumBefore)
+   assert.equal(mineralReading(10,3,0,40,250,2,0),calciumBefore)
    assert.equal(scenarios()[0].from,oat[0])
    const last=oat[0]
    b12Clear()
@@ -970,7 +977,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,11)
+   assert.equal(lessonLinks().length,13)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1236,6 +1243,115 @@
    }
    assert.match(map,/Zufuhr – Deine Analyse für Kochsalz.*Vergleich – Internationale Referenzwerte für Kochsalz.*Wissen – Fragen und Antworten für Kochsalz/s)
    assert.match(charts(),/sourceTools.*sectionLinks.*<b>Legende<\/b>.*Marker erklären.*id="group0".*id="nut3"/s)
+ })
+ check('T-MINERAL',()=>{
+   assert.equal(fullLimits[10],2500)
+   assert.equal(supplementExamples.magnesium.ul,250)
+   assert.deepEqual(mineralDrinks.slice(1).map(k=>food[k][1]),['C660000','H841400','M111300','N128000'])
+   for(const sex of [0,1]){
+    for(const age of [19,24,25,40,65,90]){
+     const profile={...defaults(),age,sex}
+     assert.deepEqual(tagged(10,0,profile).slice(0,2).map(o=>o.x),[1000,age<25?1000:950])
+     assert.deepEqual(tagged(11,0,profile).slice(0,2).map(o=>o.x),Array(2).fill(sex?350:300))
+    }
+    assert.equal(iomMineral(10,sex).x,1000)
+    assert.equal(iomMineral(11,sex).x,sex?420:320)
+   }
+   const before=JSON.stringify(entries())
+   for(const plan of [0,1,2,3]){
+    for(const [k,amount] of [null,10.93335,300,292.5,25].entries()){
+     const x=mineralValues(10,plan,k,250)
+     if(k)close(x.contribution,amount)
+     else assert.equal(x.contribution,null)
+     assert.equal(x.personal,plan===3)
+    }
+    close(mineralValues(10,plan,0,0).contribution,0)
+    close(mineralValues(11,plan,0,30).contribution,65.3952)
+   }
+   const ca=mineralValues(10,1,2,250),mg=mineralValues(11,1,0,30)
+   close(ca.baseline,843.9536895357141)
+   close(ca.total,1133.0203395357141)
+   close(mg.total,475.5308613214285)
+   assert.match(mineralReading(10,1,0,40,250,0,500),/Teilsumme.*Abstand zur Obergrenze bleibt offen/s)
+   assert.match(mineralReading(10,1,0,24,250,2,500),/1.633\s+mg insgesamt/)
+   for(const [dose,answer] of [[0,'unter der'],[200,'unter der'],[250,'erreicht'],[300,'50 mg über']]){
+    const html=mineralReading(11,1,0,40,30,0,dose)
+    assert.ok(html.includes(answer)&&html.includes(dose+' mg aus dem Präparat'))
+   }
+   assert.equal(JSON.stringify(entries()),before)
+   week=true
+   close(mineralValues(10,3,2,250).total,ca.total)
+   close(mineralValues(11,3,0,30).total,mg.total)
+   for(const id of ['calcium','magnesium']){
+    const page=pages[id]()
+    assert.doesNotMatch(page,/NaN|undefined|<select/)
+    assert.match(page,/Nieren/)
+    assert.ok(page.includes(src.iomElements[1])&&page.includes(src.mineralLimits[1]))
+    for(const html of [faq(id),comparisonRead(id,0),sources(),sitemap()])assert.ok(html.includes('href="#'+id+'"'))
+   }
+   for(const id of ['caCalculator','caHypo','caHyper','caKidney','caProduct'])assert.ok(calcium().includes(src[id][1]))
+   for(const id of ['mgCramps','mgKidney','mgProduct'])assert.ok(magnesium().includes(src[id][1]))
+   for(const options of [{kidney:true},{stage:1},{absorb:true},{diabetes:true}]){
+    p={...defaults(),...options}
+    assert.doesNotMatch(calcium()+magnesium(),/Meine Lebensmittel/)
+   }
+   p=defaults();manual=true
+   assert.doesNotMatch(calcium()+magnesium(),/Meine Lebensmittel/)
+ })
+ check('T-ANSICHT',()=>{
+   const s=sum()
+   for(const i of [4,5,6,10,11]){
+    expert=false
+    const base=nutrient(i,s,s)
+    assert.doesNotMatch(base,/Herleitung und Quellen|Internationaler Vergleich · 40 Jahre|Evidenz &amp; Quellen|Nutzen und Risiken/)
+    expert=true
+    const pro=nutrient(i,s,s)
+    assert.match(pro,/Herleitung und Quellen/)
+    assert.match(pro,/Internationaler Vergleich · 40 Jahre/)
+    assert.equal(pro.split('</summary>')[0],base.split('</summary>')[0])
+   }
+   for(const id of Object.keys(materiaIndex.rows)){
+    const full=comparisonPage(id)
+    assert.equal((full.match(/class="benchRow /g)||[]).length,6,id)
+    assert.equal((comparisonRead(id,0,false).match(/class="benchRow /g)||[]).length,2,id)
+   }
+   assert.match(comparisonPage('proteinPct'),/#vergleich-protein.*1,2–1,6/)
+   assert.match(comparisonPage(),/1,2–1,6 g\/kg.*84–112 g.*USA\/Kanada · RDA für Bedarfsdeckung.*0,8/s)
+   assert.deepEqual(comparisonExtras(4,refs(4)).find(o=>o.a==='Y').x,[84,112])
+   assert.equal(comparisonExtras(4,refs(4)).find(o=>o.a==='N').x,56)
+ })
+ check('T-FAQ',()=>{
+   assert.equal(knowledgeAminos.length,9)
+   assert.equal((faq().match(/ data-amino=/g)||[]).length,9)
+   assert.deepEqual(aminoFilter('Offen').map(r=>r.i),[0,2,4])
+   assert.deepEqual(aminoFilter('Gering').map(r=>r.i),[1,3])
+   assert.match(aminoChoice(2),/Leucin.*2,94 g/s)
+   assert.match(aminoChoice(4),/Paar zusammen/)
+   for(const [index,[name]] of knowledgeAminos.entries())assert.ok(aminoChoice(index).includes(name))
+   for(const article of ['protein','qualitaet']){
+    const page=faq('',article)
+    assert.equal((page.match(/<h1>/g)||[]).length,1)
+    assert.match(page,/faqBasics.*id="faqProteinDetail".*faqKnowledge.*faqSupplements/s)
+    assert.ok(!page.includes('← Zur Analyse'))
+   }
+   assert.equal(lessonSections.get('wissen-aminosaeuren')[1],'proteinBausteine')
+   assert.match(faq(),/evidenz-alle-bewertet.*evidenz-alle-offen.*evidenz-alle-entfallen/s)
+ })
+ check('T-INSTALL',()=>{
+   assert.doesNotMatch(start(),/App installieren und offline/)
+   assert.match(installSteps('iPhone',1).join(' '),/Teilen.*Zum Home-Bildschirm/)
+   assert.equal(installSteps('Macintosh Safari',5)[0],'iPhone und iPad')
+   assert.equal(installSteps('Macintosh Safari',0)[0],'Safari auf dem Mac')
+   assert.equal(installSteps('Android',2)[0],'Android')
+   const saved=new Map(),storage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)}
+   for(const kind of ['localStorage','sessionStorage']){
+    saved.clear()
+    const browser={[kind]:storage}
+    assert.equal(firstInstallVisit(browser),true)
+    assert.equal(firstInstallVisit(browser),false)
+    assert.deepEqual([...saved],[['naehrstoffatlas-install-hint','1']])
+   }
+   assert.equal(firstInstallVisit({get localStorage(){throw Error('blockiert')}}),false)
  })
  check('T-SIM',()=>{
    const hash=()=>JSON.stringify(dayList())

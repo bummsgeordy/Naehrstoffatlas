@@ -15,6 +15,35 @@ function appPage(){
  <p>Öffne den Atlas über das neue Symbol bei bestehender Internetverbindung. Rufe hier „App &amp; Offlinebetrieb“ auf und warte auf „Offline bereit“. Ein Browser und die installierte App können getrennte Speicher verwenden.</p>
  <p>Das Gerät kann die Dateien bei Platzmangel löschen. Öffne den Atlas dann erneut mit Internetverbindung. Für externe Quellen und Foodie brauchst du weiterhin Netz.</p>
  <h2 class="gap">Was bleibt gespeichert?</h2>
- <p>Die App speichert ausschließlich öffentliche Dateien einschließlich der Lebensmitteltabelle. Profil und Mahlzeiten bleiben im Arbeitsspeicher. Wenn du neu lädst oder das Gerät die App beendet, gehen die Eingaben verloren. Sichere bei Bedarf vorher die Auswertung als CSV.</p>
+ <p>Für den Offlinebetrieb speichert die App öffentliche Dateien einschließlich der Lebensmitteltabelle. Eine lokale Einstellung merkt sich, ob der Installationshinweis schon erschienen ist. Profil und Mahlzeiten bleiben im Arbeitsspeicher. Wenn du neu lädst oder das Gerät die App beendet, gehen die Eingaben verloren. Sichere bei Bedarf vorher die Auswertung als CSV.</p>
  <div class="detailLinks">${jump('info','Über den Atlas und Datenschutz')}${jump('erfassen','Ernährung erfassen')}</div></article>`
+}
+
+function installSteps(agent,touch){
+ if(/iPhone|iPad|iPod/.test(agent)||/Macintosh/.test(agent)&&touch>1)return ['iPhone und iPad','Öffne diese Seite in Safari und tippe auf „Teilen“.','Wähle „Zum Home-Bildschirm“. Fehlt der Eintrag, schau unter „Aktionen bearbeiten“ nach.','Aktiviere gegebenenfalls „Als Web-App öffnen“ und tippe auf „Hinzufügen“.']
+ if(/Android/.test(agent))return ['Android','Öffne das Browsermenü ⋮.','Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“ und bestätige die Installation.']
+ if(/Macintosh/.test(agent)&&/Safari/.test(agent)&&!/Chrome|Chromium|Edg/.test(agent))return ['Safari auf dem Mac','Wähle im Menü „Ablage“ den Eintrag „Zum Dock hinzufügen“.','Bestätige mit „Hinzufügen“.']
+ return ['Am Computer','Klicke in Chrome oder Edge auf das Installationssymbol in der Adressleiste oder wähle im Menü „Seite als App installieren“.','Fehlt die Option, kannst du den Atlas weiterhin im Browser nutzen.']
+}
+function firstInstallHint(){
+ const [platform,...steps]=installSteps(navigator.userAgent,navigator.maxTouchPoints)
+ return `<h2 id="hintTitle">Nährstoffatlas als App?</h2>
+ <p>Öffne den Atlas direkt über ein eigenes Symbol und nutze die Analyse auch ohne Netz.</p>
+ <strong>${platform}</strong><ol>${steps.map(step=>`<li>${step}</li>`).join('')}</ol>
+ <p class="small">Öffne die App einmal online. Unter „App &amp; Offlinebetrieb“ im Fußbereich kannst du später die Anleitung und den Speicherstatus aufrufen. Deine Eingaben bleiben nur im geöffneten Tab.</p>
+ <div class="flex"><button id="nativeInstall" class="btn main" hidden>App installieren</button><button id="dismissInstall" class="btn" autofocus>Im Browser fortfahren</button></div>
+ <a href="#app" class="small">Anleitung und Offline-Status</a>`
+}
+
+function firstInstallVisit(browser){
+ const key='naehrstoffatlas-install-hint'
+ for(const kind of ['localStorage','sessionStorage']){
+  try{
+   const store=browser[kind]
+   if(store.getItem(key))return false
+   store.setItem(key,'1')
+   return true
+  }catch{}
+ }
+ return false
 }

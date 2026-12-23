@@ -1,4 +1,4 @@
-# Prüfbuch · 0.11.0 · 23. Dezember 2026
+# Prüfbuch · 0.12.0 · 23. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -7,6 +7,13 @@
 - Jan Engert hat die [B2-Grundlagen](Folat-und-B2.md#vitamin-b2) aus 0.9.2 am 23.12.2026 fachlich abgenommen. Die zusätzliche IOM-Perspektive bleibt gesondert zu prüfen.
 - Jan Engert hat den [Jodsalzvergleich](Jod.md) aus 0.9.3 am 23.12.2026 fachlich abgenommen. Die Ergänzung zu Schwangerschaft, Stillzeit und Schilddrüsenerkrankungen bleibt zur Durchsicht.
 - Die [Zink-Grundlagen](Zink.md) aus 0.9.4 sind abgenommen. Die Ergänzungen aus 0.10.0 zu IOM bei Zink, [Selen](Selen.md), [Protein und Sport](Protein-und-Sport.md) und den USA sind für die Veröffentlichung übernommen. Das ist keine fachliche Gesamtfreigabe.
+
+## Prüfung von 0.12.0
+
+- Fachlich zur Freigabe vorgelegt sind [Calcium und Magnesium](Calcium-und-Magnesium.md). Die Veröffentlichung als Prüfstand ist ausdrücklich freigegeben.
+- 153 Regel-IDs in 36 Testgruppen, 369 Quellenschlüssel. T-MINERAL prüft unter anderem die EFSA-Altersgrenze, vier BLS-Getränke, unbekannten Gehalt, Mandeln, 250 und 300 mg Magnesium sowie medizinische Ausschlüsse. T-ANSICHT kontrolliert identische Zeilenköpfe und alle 40 internationalen Ansichten. T-FAQ und T-INSTALL kontrollieren Sprungziele, Filter und Anzeigeeinstellung.
+- Browser mit 320, 390 und 1.280 CSS-Pixeln sowie 200 Prozent Schrift bei 740 Pixeln. Einmaliger Hinweis, Escape und Neuladen, Tastaturwahl einer Aminosäure und der Mineralstoffvarianten, Bewertungsfilter, Browser-Zurück, Fachansicht und Ausklappen überprüft. Kein seitlicher Seitenüberlauf in den geprüften Ansichten.
+- Zusätzliche DOM-Tests aller neun Aminosäurezeilen, der Mineralstoffoptionen, des Rückwegs zur FAQ, des Quellenwechsels und der bestehenden 264 Bedienfolgen für Folat, B2, Jod, Zink und Selen. [Abgleich mit Foodie](Materia-Abgleich.md) bestanden. Physisches iPhone, native Installation und dauerhafter Offline-Start auf dem Gerät bleiben offen.
 
 ## Prüfung von 0.11.0
 

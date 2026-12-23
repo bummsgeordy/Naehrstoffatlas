@@ -1,11 +1,11 @@
 /* Quellenübersicht und aufgelöste Fragen */
 .evSummary{margin:1rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
 .evLine{display:grid;grid-template-columns:1.55fr 1fr 2.2fr;align-items:center;gap:.45rem;padding:.38rem .45rem;border-top:1px solid var(--line)}
-#sourceEvidence :is(.evTitle,.evKey),.evKeys,.evState,.evFilter{display:flex;align-items:center}
-#sourceEvidence .evTitle{width:100%;line-height:1.28}
-#sourceEvidence .evTitle span{margin-left:.3em}
-#sourceEvidence a.evKey{flex-flow:row wrap}
-#sourceEvidence .evBar a{display:block}
+:is(#sourceEvidence,.faqPage) :is(.evTitle,.evKey),.evKeys,.evState,.evFilter{display:flex;align-items:center}
+:is(#sourceEvidence,.faqPage) .evTitle{width:100%;line-height:1.28}
+:is(#sourceEvidence,.faqPage) .evTitle span{margin-left:.3em}
+:is(#sourceEvidence,.faqPage) a.evKey{flex-flow:row wrap}
+:is(#sourceEvidence,.faqPage) .evBar a{display:block}
 .evAll{background:var(--fog);border-top:2px solid var(--green)}
 .evTitle{justify-content:space-between;font-weight:620;gap:.35rem;text-decoration:none}
 .evTitle span{color:var(--muted);white-space:nowrap;font-size:.81rem}
@@ -149,4 +149,85 @@
  .overview.wrap{display:block}
  .overview .headline h1{font-size:1.2rem}
  .overview.wrap .workbar #paneButton{margin:.24rem 0}
+}
+
+/* Einmaliger Installationshinweis */
+#installHint{box-sizing:border-box;width:min(28rem,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:1rem;background:white;color:var(--ink);padding:clamp(1rem,4vw,1.55rem);line-height:1.45;overflow-wrap:anywhere}
+#installHint::backdrop{background:rgba(13,42,45,.55)}
+#installHint h2{color:var(--green);font-size:1.35rem}
+#installHint :is(p,ol){margin:.65rem 0}
+#installHint ol{padding-left:1.35em}
+#installHint li+li{margin-top:.28em}
+#installHint .flex{margin:.85rem 0 .45rem;flex-wrap:wrap}
+#installHint [hidden]{display:none}
+#installHint a{font-weight:550}
+
+/* Zugehörige Fragen, Aminosäuren und Bewertungen */
+.faqReturn{display:block;font-weight:600;margin:.28rem 0 .68rem;font-size:.93rem}
+.faqTrail{font-size:.92rem;color:var(--muted);margin:0 0 .55rem}
+.faqPage :is(.faqArea,.proseBlock,.aaChart){scroll-margin-top:5rem;overflow-wrap:anywhere}
+.faqPage #faqProteinDetail,.faqPage #faqTopic{border-left:.21rem solid var(--green);padding:.6rem 0 .85rem clamp(.55rem,2vw,1.15rem);margin:.7rem 0 1.1rem;border-bottom:1px solid var(--line)}
+.faqInline :is(p,.shortcuts){margin-block:.52rem}
+.faqInline h2,.mineralText h2{margin:1rem 0 .25rem;font-size:1.25rem}
+.faqInline>h2:first-child,.faqInline section:first-child h2:first-child{margin-top:0;font-size:1.45rem}
+.faqPage .aaChart{margin:1.1rem 0;border-block:1px solid var(--line);padding:.75rem 0}
+.aaGrid{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.55fr) repeat(3,minmax(0,1fr));align-items:center;width:100%;gap:clamp(.3rem,2vw,1rem);text-align:left;padding:.38rem .55rem;font-size:.95rem;line-height:1.23;min-height:2.72rem;color:var(--ink);border:0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.aaUnit{color:var(--green);font-weight:600;font-size:.9rem}
+.aaHeadings{color:var(--muted);font-size:.85rem}
+button.aaGrid{background:white;border-radius:0;cursor:pointer}
+button.aaGrid[aria-pressed=true],button.aaGrid:hover{background:#e8f4ef;box-shadow:inset .22rem 0 var(--green)}
+button.aaGrid[aria-pressed=true] span{font-weight:680}
+button.aaGrid b{font-weight:560}
+.aaGrid i{display:block;background:var(--blue);height:.36rem;margin-top:.18rem;border-radius:.1rem}
+.aaGrid b:nth-child(3) i{background:#805583}
+.aaGrid b:last-child i{background:var(--green)}
+#aminoRead{border-left:.2rem solid var(--green);margin:.6rem 0;padding:.6rem .8rem}
+#aminoRead p,.aaAnswer p{margin-block:.23rem}
+.aaChart h3:not(:first-child),#aaEvidence h4{margin:.85rem 0 .2rem}
+.aaChart .aaFilters{display:flex;flex-wrap:wrap;gap:.32rem}
+.aaFilters button{background:white;color:var(--green);padding:.42rem .68rem;border:1px solid var(--green);border-radius:.5rem;font-size:.91rem;font-weight:600}
+.aaFilters button[aria-pressed=true]{background:var(--green);color:white}
+.aaAnswer{padding:.52rem 0;border-top:1px solid var(--line)}
+.aaAnswer .kGrade{margin:0 .45rem;display:inline-block}
+@media(max-width:35rem){
+ .aaGrid{grid-template-columns:minmax(0,1.98fr) repeat(3,minmax(0,1fr));padding:.35rem .3rem .35rem .5rem;font-size:.86rem}
+ .aaFilters button{font-size:.84rem;padding:.45rem}
+ .aaHeadings{font-size:.78rem}
+}
+
+/* Vergleich und Mineralstoffbeispiele */
+.usPlanning,.mineralLimit{background:var(--fog);padding:.85rem 1rem;margin:.75rem 0;border-radius:.6rem}
+.usPlanning p,.mineralLimit p{margin:.45rem 0}
+.usScale{position:relative;background:#d1e4dd;height:.7rem;margin:.85rem 0 .35rem;border-radius:.4rem}
+.usScale i{position:absolute;background:var(--green);left:75%;width:25%;height:100%;border-radius:0 .4rem .4rem 0}
+.usScale b{position:absolute;left:50%;border-left:3px solid var(--navy);height:170%;top:-35%}
+.minPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.15rem .9rem}
+.mineralLesson .mineralLab{margin-top:1.1rem;padding:clamp(.7rem,2.4vw,1.35rem);min-width:0}
+.mineralLesson .mineralLab fieldset{margin-block:.48rem;min-width:0}
+.mineralOut{border-top:1px solid var(--line);margin-top:.9rem}
+.mineralOut p,.mineralText p{margin:.55rem 0;line-height:1.46}
+.mineralOut .scaled{margin:.65rem 0 .75rem}
+.mineralLesson .detailLinks,.usPlanning .detailLinks{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.45rem 0 .8rem}
+.mineralLesson .detailLinks a,.usPlanning a{overflow-wrap:anywhere;max-width:100%}
+
+/* Kurze Wege zwischen Zeile, Lebensmitteln und Herleitung */
+#sourceDock .floating{position:static;transform:none;width:auto;max-width:100%;flex-wrap:wrap;box-shadow:none;padding:.2rem .4rem;margin-bottom:.6rem;justify-content:center}
+#bars .modeHint{line-height:1.28;margin:.12rem 0 .22rem}
+#bars .rowbody{padding-block:.32rem .46rem;line-height:1.35}
+#bars .rowbody .detailLinks{margin-block:.24rem;gap:.1rem .85rem}
+#bars .rowbody .fold{margin-block:.18rem 0}
+#bars .rowbody .fold>summary{padding-block:.28rem;min-height:2.1rem}
+#bars .rowbody .fold .inside{padding-block:0 .2rem}
+#bars .rowbody .fold .rulecard{margin:.1rem 0 0;padding:.28rem 0;line-height:1.33}
+#bars .rowbody .fold .rulecard p{margin-block:.08rem}
+#bars .rowbody .fold .data{padding:.19rem 0;gap:.1rem .6rem}
+#bars .rowbody .contributions .inside{line-height:1.3}
+#bars .rowbody .contributions .line{padding-block:.32rem;gap:.1rem .7rem}
+#bars .rowbody .rulecard .location{padding:.32rem .6rem;margin:.25rem 0;line-height:1.32}
+#bars .rowbody .rulecard :is(.basis,small){margin-top:.1rem}
+#bars .rowbody .rulecard .location br:first-of-type{display:none}
+#bars .rowbody .rulecard .location strong{margin-right:.45rem}
+@container bars (max-width:39rem){
+ #bars .sourceTools.everyday{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.05rem .36rem}
+ #bars .sourceTools.everyday .sourceMode{margin-left:0}
 }

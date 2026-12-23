@@ -3,6 +3,12 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if('aaBack' in d)document.querySelector('[data-amino][aria-pressed="true"]').focus()
+ if('amino' in d)selectAmino(b)
+ if('aaGrade' in d){
+  document.querySelectorAll('[data-aa-grade]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  $('aaEvidence').innerHTML=aminoEvidence(d.aaGrade)
+ }
  if(d.question)questionAction(d.question)
  if('bEdit'in d)b12Dialog(+d.bEdit)
  if('bSave'in d)b12Commit(+d.bSave)
@@ -32,7 +38,19 @@ document.addEventListener('click',event=>{
   refreshLesson(+input.dataset.id,+input.value)
  }
  if(d.limit){event.preventDefault();explainLimit(+d.limit)}
- if(d.evidence){event.preventDefault();openEvidence(+d.evidence,d.ref)}
+ if(d.evidence){
+  event.preventDefault()
+  const i=+d.evidence
+  const o=!expert&&b.classList.contains('refline')&&refs(i,currentTotals().t[3]).find(r=>r.k===d.ref)
+  if(o&&o.t!=='ul')showDialog(`<h2>${name(i)} · ${fmtRef(o,i)}</h2><p>${badge(o.a,o.agency)} · ${kind[o.t]}</p>${smallBasis(i,o)}<p>${o.note||why(i)||''}</p><button class="btn little" data-expert-ref="${i}" data-ref="${o.k}">Fachansicht mit Quellen öffnen</button>`)
+  else openEvidence(i,d.ref)
+ }
+ if(d.expertRef){
+  const i=+d.expertRef
+  expert=true;redraw()
+  openEvidence(i,d.ref)
+  $('overlay').addEventListener('close',()=>document.querySelector('#nut'+i+' .refline')?.focus({preventScroll:true}),{once:true})
+ }
  if('reading' in d){expert=d.reading==='1';redraw();document.querySelector('[data-reading="'+d.reading+'"]').focus({preventScroll:true})}
  if(d.clinical)showDialog(clinical())
  if(d.modeSources){allSources=!allSources;moreRows.clear();hiddenSources.clear();redraw();document.querySelector('[data-mode-sources]').focus({preventScroll:true})}
@@ -68,6 +86,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
+ if(['minPlan','minSex','minAge','minDrink','minGrams','minDose'].includes(k))updateMinerals()
  updateMicro(k)
  if(['iodPlan','iodGrams','iodDrink'].includes(k))updateIodine()
  if(['znPlan','znSex','znPhy','znIom'].includes(k))updateZinc()

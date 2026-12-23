@@ -2,9 +2,9 @@
 
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
-## Gegenprobe für Atlas 0.11.0
+## Gegenprobe für Atlas 0.12.0
 
-[Foodie 7b85604](https://github.com/bummsgeordy/Foodie/commit/7b85604458fc4c545b415d281208f903a68ab50b) wurde lokal mit `node abgleich-foodie.cjs` erneut geprüft. Die gemeinsamen Dateien für Rechner, Lebensmittel und Manifest stimmen überein. Bestanden sind acht Grundprofile, 24 Sportfälle, zwei PAL-Gleichwerte, 97 Lebensmittel mit je 138 Komponenten, 679 Hauptfelder, 194 B2- und Folatportionen sowie 14 Lebensmittelprüfungen in den Ansichten und im CSV.
+[Foodie 4fa058c](https://github.com/bummsgeordy/Foodie/commit/4fa058c051b665ad1a2ed8dc36656eb1db449ccf) wurde lokal mit `node abgleich-foodie.cjs` erneut geprüft. Die gemeinsamen Dateien für Rechner, Lebensmittel und Manifest stimmen überein. Bestanden sind acht Grundprofile, 24 Sportfälle, zwei PAL-Gleichwerte, 97 Lebensmittel mit je 138 Komponenten, 679 Hauptfelder, 194 B2- und Folatportionen sowie 14 Lebensmittelprüfungen in den Ansichten und im CSV.
 
 Die beiden Apps verwenden weiterhin dieselben Grundfunktionen. Der Atlas wählt **nur für die eigene Proteinansicht** ab BMI 30 ein [korrigiertes Bezugsgewicht](Protein-bei-Adipositas.md) und übergibt es an die vorhandene Funktion `Materia.protein`. Die Gegenprobe der gemeinsamen Funktionen belegt keine Übernahme dieser redaktionellen Entscheidung in Foodie. Weder Foodie noch Materia wurden dazu geändert.
 

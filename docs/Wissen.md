@@ -2,7 +2,7 @@
 
 [Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
 
-**23. Dezember 2026 · Atlas 0.11.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
+**23. Dezember 2026 · Atlas 0.12.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
 
 ## Von der Übersicht zur Einzelfrage
 
@@ -49,7 +49,7 @@ Die Frage nach dem Nutzen von Bluttests steht ausschließlich in den FAQ. Grundl
 
 ## Protein und Selen in 0.10.0
 
-Die [Frage zur Proteinqualität](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) enthält die Aminosäuretabelle direkt. Der frühere Link bleibt als Sprungziel gültig. [Proteinbedarf und Sport](Protein-und-Sport.md) trennen gesunde Erwachsene, bariatrische Nachsorge und medikamentöse Gewichtsabnahme. [Selen](Selen.md) verdeutlicht, wann eine erfasste Menge nur eine Teilsumme ist. Die Anzahl der Wissensfragen bleibt unverändert.
+Die [Frage zur Proteinqualität](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) enthält die anklickbare Aminosäurengrafik direkt. Sieben Einzelwerte und zwei Paare lassen sich auf 70 kg umrechnen. Die Fragen nach Bedarfsdeckung und Training mit Leucin sind mit geringer Evidenz bewertet. Die Fragen nach Mangelschwelle, Vorbeugung und einer allgemeinen Obergrenze bleiben offen. Diese fünf Fragen werden nicht nochmals für jede einzelne Zeile gezählt. Der frühere Link bleibt als Sprungziel gültig. [Proteinbedarf und Sport](Protein-und-Sport.md) trennen gesunde Erwachsene, bariatrische Nachsorge und medikamentöse Gewichtsabnahme. [Selen](Selen.md) verdeutlicht, wann eine erfasste Menge nur eine Teilsumme ist. Die Anzahl der Wissensfragen bleibt unverändert.
 
 ## Jod und Zink in 0.9.4
 

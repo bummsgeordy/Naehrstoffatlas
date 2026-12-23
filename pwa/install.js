@@ -3,7 +3,22 @@ function setupOffline(){
  const file=location.protocol==='file:'
  const sw=!file&&window.isSecureContext&&navigator.serviceWorker
  let reg,offer,refresh=false,versionChanged=false,previous=sw?.controller,checking=false
- let installed=!!navigator.standalone||!!window.matchMedia?.('(display-mode: standalone)').matches
+ const appMode=window.matchMedia?.('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay)')
+ let installed=!!navigator.standalone||!!appMode?.matches||document.referrer.startsWith('android-app://')
+ const hint=$('installHint')
+ const dismiss=()=>{if(hint.open)hint.close()}
+ function invite(){
+  if(!sw||installed||window.top!==window||location.hash==='#app'||$('overlay').open||!hint.showModal||hint.open)return
+  // Nur eine boolesche Anzeigeeinstellung, unabhängig von App-Version und Profil.
+  if(!firstInstallVisit(window))return
+  hint.innerHTML=firstInstallHint()
+  $('dismissInstall').onclick=dismiss
+  hint.querySelector('a').onclick=dismiss
+  hint.showModal()
+  buttons()
+ }
+ appMode?.addEventListener?.('change',()=>{installed=appMode.matches;if(installed)dismiss();buttons()})
+ window.addEventListener('hashchange',dismiss)
  let lastCheck=Date.now(),failed=false,incomplete=false
  const feedback=text=>{if($('appFeedback'))$('appFeedback').textContent=text}
  const status=(title,text)=>{
@@ -13,6 +28,7 @@ function setupOffline(){
  }
  const available=()=>!!reg?.waiting||versionChanged
  function buttons(){
+  if($('nativeInstall'))$('nativeInstall').hidden=!offer||installed
   if(!$('installApp'))return
   $('installApp').hidden=!offer||installed
   $('appInstructions').hidden=installed||file
@@ -97,18 +113,19 @@ function setupOffline(){
  document.addEventListener('click',async e=>{
   if(e.target.id==='checkApp')check(true)
   if(e.target.id==='showUpdate'){updateNotice();$('restartApp').focus()}
-  if(e.target.id==='installApp'&&offer){
+  if(['installApp','nativeInstall'].includes(e.target.id)&&offer){
    const event=offer
    offer=null
    buttons()
-   try{await event.prompt()}catch{feedback('Verwende bitte das Installationsmenü deines Browsers.')}
+   try{await event.prompt();dismiss()}catch{feedback('Verwende bitte das Installationsmenü deines Browsers.')}
   }
  })
  window.addEventListener('hashchange',offlineInfo)
  window.addEventListener('pageshow',offlineInfo)
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;buttons()})
- window.addEventListener('appinstalled',()=>{installed=true;offer=null;buttons();feedback('Die App wurde installiert.')})
+ window.addEventListener('appinstalled',()=>{installed=true;offer=null;dismiss();buttons();feedback('Die App wurde installiert.')})
  if(!sw){offlineInfo();return}
+ invite()
  sw.addEventListener('controllerchange',()=>{
   if(refresh)return location.reload()
   if(previous&&previous!==sw.controller){versionChanged=true;updateNotice()}
