@@ -8,7 +8,9 @@
       "zeilen": [
         "Energie",
         "Kohlenhydrate",
-        "Fett"
+        "Fett",
+        "Zucker",
+        "Fettsäuren"
       ]
     },
     {
@@ -1187,7 +1189,76 @@
       "zeilen": [
         "Vergleich und Hintergrund",
         "Kohlenhydrate",
-        "Fett"
+        "Fett",
+        "Fettsäuren"
+      ]
+    },
+    {
+      "id": "dgeSugar",
+      "titel": "DGE, DAG und DDG · Freie Zucker",
+      "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/",
+      "zeilen": [
+        "Zucker",
+        "Evidenz und Risiken",
+        "Freie Zucker"
+      ]
+    },
+    {
+      "id": "whoFree",
+      "titel": "WHO · Freie Zucker und Karies",
+      "url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+      "zeilen": [
+        "Zucker"
+      ]
+    },
+    {
+      "id": "efSugar",
+      "titel": "EFSA · Bewertung von Zucker",
+      "url": "https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible",
+      "zeilen": [
+        "Zucker"
+      ]
+    },
+    {
+      "id": "dgaSugar",
+      "titel": "US-Ernährungsleitlinie · Zucker",
+      "url": "https://www.realfood.gov/documents/DGA.pdf#page=5",
+      "zeilen": [
+        "Zucker"
+      ]
+    },
+    {
+      "id": "dgeAcids",
+      "titel": "DGE/ÖGE · Fettsäuren, Fußnote ag",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
+      "zeilen": [
+        "Fettsäuren"
+      ]
+    },
+    {
+      "id": "dgeTrans",
+      "titel": "DGE · Transfettsäuren und Zutatenliste",
+      "url": "https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/",
+      "zeilen": [
+        "Fettsäuren",
+        "Evidenz und Risiken",
+        "Transfettsäuren"
+      ]
+    },
+    {
+      "id": "efAcids",
+      "titel": "EFSA · Fettsäuren, Tabelle 2",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
+      "zeilen": [
+        "Fettsäuren"
+      ]
+    },
+    {
+      "id": "usAcids",
+      "titel": "US-Ernährungsleitlinie · Fette",
+      "url": "https://www.realfood.gov/documents/DGA.pdf#page=4",
+      "zeilen": [
+        "Fettsäuren"
       ]
     },
     {
@@ -1848,32 +1919,6 @@
       "id": "iomB12",
       "titel": "Institute of Medicine (IOM) · Vitamin B12, Summary (1998)",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable",
-      "zeilen": [
-        "Vergleich und Hintergrund"
-      ]
-    },
-    {
-      "id": "dgeSugar",
-      "titel": "DGE, DAG und DDG · Freie Zucker",
-      "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/",
-      "zeilen": [
-        "Vergleich und Hintergrund",
-        "Evidenz und Risiken",
-        "Freie Zucker"
-      ]
-    },
-    {
-      "id": "efSugar",
-      "titel": "EFSA · Bewertung von Zucker",
-      "url": "https://www.efsa.europa.eu/de/news/added-and-free-sugars-should-be-low-possible",
-      "zeilen": [
-        "Vergleich und Hintergrund"
-      ]
-    },
-    {
-      "id": "dgaSugar",
-      "titel": "US-Ernährungsleitlinie · Zucker",
-      "url": "https://cdn.realfood.gov/DGA_508.pdf#page=5",
       "zeilen": [
         "Vergleich und Hintergrund"
       ]
@@ -2633,15 +2678,6 @@
         "Evidenz und Risiken",
         "Gesättigte Fettsäuren",
         "Linolsäure · LA"
-      ]
-    },
-    {
-      "id": "wissen_32",
-      "titel": "DGE · Transfettsäuren",
-      "url": "https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Transfettsäuren"
       ]
     },
     {

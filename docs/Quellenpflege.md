@@ -1,6 +1,8 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 415 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 419 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+Bei [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) die Bezugsgrößen pro Mahlzeit und Tag, die bedingte Empfehlung bei freien Zuckern und die Richtung der Begrenzung bei Transfettsäuren nachprüfen. Bei neuem Datenstand kontrollieren, welche Summenfelder verfügbar sind.
 
 Bei [Kohlenhydraten und Fett](Kohlenhydrate-und-Fett.md) den strikten Richtwert für Kohlenhydrate, die Aktivitätsfußnote für Fett, beide europäischen Bereiche und die vier Lebensmittelpaare gegenprüfen.
 
@@ -45,7 +47,7 @@ Die [DDG-Ausgabe Dezember 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.1
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die 34 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die 36 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

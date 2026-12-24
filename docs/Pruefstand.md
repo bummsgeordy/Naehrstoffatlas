@@ -1,4 +1,4 @@
-# Prüfbuch · 0.22.0 · 23. Dezember 2026
+# Prüfbuch · 0.23.0 · 24. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -18,6 +18,15 @@
 - [Kupfer und Mangan](Kupfer-und-Mangan.md) aus 0.20.0 sind am 23.12.2026 fachlich abgenommen.
 
 - [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) aus 0.21.0 sind am 23.12.2026 fachlich abgenommen.
+
+- [Kohlenhydrate und Fett](Kohlenhydrate-und-Fett.md) aus 0.22.0 sind am 24.12.2026 fachlich abgenommen.
+
+## Prüfung von 0.23.0
+
+- [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) liegen zur Abnahme vor. T-ZUCKER prüft 24 Einstellungen des Beispielfrühstücks. T-FETTSAEUREN prüft 27 Kombinationen mit gleicher Energie je Tausch, die gemeinsame Skala und die ausgewiesene Datenlücke.
+- `python3 build.py --test --quellen` mit 189 Regel-IDs, 55 Testgruppen und 419 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie e0d5adf und 97 gemeinsamen Lebensmitteln.
+- Desktop, 320 und 390 Pixel, doppelte Schrift bei 320 Pixeln, Wechsel per Pfeiltaste, Abkürzungsdialog und Rückweg zur Frage nach freien Zuckern im Browser geprüft. Kein neuer Gerätetest am iPhone.
+- Web-App `ada7e6b87c6f7f65d9c7`. SHA-256 für index.html `5056ba64b5d6a7a8f0675a561a66254021a06446771e80f3f2187e34ac64c624` und für docs/quellen.json `69b9cfd2e778088f1d426291b132ce40428bf1c576f543ee7420bfb3df2b4db8`.
 
 ## Prüfung von 0.22.0
 

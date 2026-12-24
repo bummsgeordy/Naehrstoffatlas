@@ -58,6 +58,8 @@ const guidance={
  'vitamin-c':'Vergleiche den Vitamin-C-Gehalt von Obst und Gemüse mit dem Tageswert.',
  'vitamin-b6':'Vergleiche Portionen mit dem Tagesbedarf und erfahre, wann Präparate die Zufuhr stark erhöhen.',
  'vitamin-b5':'Vergleiche den Beitrag verschiedener Lebensmittel zum Schätzwert für Vitamin B5.',
+ zucker:'Vergleiche Gesamtzucker, freie und zugesetzte Zucker an einem Frühstück mit Joghurt.',
+ fettsaeuren:'Tausche Butter gegen eine andere Energiequelle und vergleiche die Fettsäuren in beiden Portionen.',
  kohlenhydrate:'Probiere aus, wie sich Gramm und Energieanteil verändern. Vergleiche anschließend Brot oder Obst und Saft.',
  fett:'Tausche Fett und Kohlenhydrate bei gleicher Energie und vergleiche die Fettsäuren in Butter und Pflanzenölen.',
  chlorid:'Vergleiche Natrium und Chlorid in derselben Portion mit den Tageswerten für Erwachsene.',

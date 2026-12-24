@@ -33,6 +33,11 @@ for(const id of ['energy','macroWHO','whoDiet']){
  item.zeilen.push(name(5),name(6))
  register.set(id,item)
 }
+for(const [topic,keys] of Object.entries(qualitySources))for(const id of keys){
+ const item=register.get(id)??{id,titel:src[id][0],url:src[id][1],zeilen:[]}
+ if(!item.zeilen.includes(topic))item.zeilen.push(topic)
+ register.set(id,item)
+}
 for(const [id,[titel,url]] of Object.entries(elementSources))register.set(id,{id,titel,url,zeilen:[name(id.startsWith('cl')?52:id.startsWith('mo')?57:58)]})
 for(const [id,[titel,url]] of Object.entries(traceSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('cu')?'Kupfer':'Mangan']})
 for(const [id,[titel,url]] of Object.entries(kcSources))register.set(id,{id,titel,url,zeilen:[id.startsWith('k')?'Vitamin K':'Cholin']})

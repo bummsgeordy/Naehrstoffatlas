@@ -984,7 +984,7 @@
    p.kidney=true
    assert.deepEqual(refs(9),[])
    assert.equal(before,riboDemo())
-   assert.equal(lessonLinks().length,34)
+   assert.equal(lessonLinks().length,36)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
     assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
@@ -1694,6 +1694,59 @@
    assert.match(pages.kupfer(),/Zink.*0,07 mg/s)
    assert.match(pages.mangan(),/8 mg.*Obergrenze.*Lebererkrankungen/s)
    assert.match(ddgPage(),/Nachdrucke.*01472-9.*01471-w/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-ZUCKER',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const [i,topics] of [[5,['carb','sugar']],[6,['fat','sat','trans']]]){
+    const [route]=qualityExamples[i]
+    for(const html of [sources(),sitemap(),macroLesson(i),nutrient(i,sum(),sum()),...topics.map(id=>knowledgeDetail(id)),...topics.filter(id=>materiaIndex.rows[id]).map(id=>comparisonRead(id,0,true))])
+     assert.ok(html.includes('href="#'+route+'"'),route)
+    const page=pages[route]()
+    assert.doesNotMatch(page,/undefined|NaN|Infinity|<select/)
+    for(const k of qualitySources[i===5?'Zucker':'Fettsäuren'])assert.ok(page.includes(src[k][1]),k)
+   }
+   for(const fruit of [0,1])for(const grams of [0,5,10,15]){
+    const {total,free,added}=breakfastSugar(fruit,grams)
+    close(total,1.5*4.13+(fruit?9.585:10.487)+grams)
+    close(free,(fruit?9.585:0)+grams);close(added,grams)
+    assert.ok(added<=free&&free<=total)
+    for(const kcal of [1600,2000,2400]){
+     const html=sugarReading(fruit,grams,kcal)
+     assert.ok(html.includes('weniger als '+kcal/40+' g'))
+     assert.ok(html.includes('Weniger als '+kcal/80+' g'))
+     assert.ok(html.includes(grams<10?'darunter':grams===10?'genau':'darüber'))
+     assert.doesNotMatch(html,/undefined|NaN|Infinity/)
+    }
+   }
+   assert.match(sugarReading(1,5,2000),/20,8.g.*14,6.g.*5 g.*2,9 %/s)
+   assert.match(sugarReading(0,0,2000),/Davon frei.*0 g.*Davon zugesetzt.*0 g/s)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-FETTSAEUREN',()=>{
+   const before=JSON.stringify([p,entries()])
+   for(const option of [0,1,2])for(const g of [10,20,30]){
+    const {kcal,rows}=butterSwap(option,g)
+    close(kcal,7.47*g)
+    for(const r of rows){
+     close(r.grams*catalog.component(r.code,'ENERCC').value/100,kcal)
+     for(const [n,field] of ['FASAT','FAMS','FAPU'].entries())
+      close(r.values[n],r.grams*catalog.component(r.code,field).value/100)
+    }
+    assert.ok(rows[0].values[0]>rows[1].values[0])
+    for(const day of [1600,2000,2400]){
+     const html=fattyReading(option,g,day)
+     assert.doesNotMatch(html,/undefined|NaN|Infinity/)
+     assert.ok(html.includes('10 % rund '+fmt(day/90)+' g'))
+     assert.ok(html.includes('1 % rund '+fmt(day/900)+' g'))
+     assert.match(html,/unter 1 %.*höchstens 1 %/s)
+     const scales=[...html.matchAll(/class="scale"><span>0<.span><span>([^<]+)/g)].map(m=>m[1])
+     assert.equal(scales.length,2);assert.equal(scales[0],scales[1])
+    }
+   }
+   assert.match(fattyReading(0,20,2000),/11,1.g.*16,6.g.*1,2.g.*9,9 g weniger.*4,5 Prozentpunkte/s)
+   assert.match(fattyLesson(),/Transfettsäuren bleibt offen/)
+   assert.match(nutrient(6,sum(),sum()),/Transfettsäuren fehlt ein Gesamtwert/)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
  check('T-MAKRO',()=>{

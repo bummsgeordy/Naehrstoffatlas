@@ -1,6 +1,6 @@
 # Kohlenhydrate und Fett
 
-**23. Dezember 2026 · Atlas 0.22.0 · zur fachlichen Abnahme**
+**23. Dezember 2026 · Atlas 0.22.0 · beide Beispiele fachlich abgenommen am 24. Dezember 2026**
 
 Wie verändert sich die Menge in Gramm, wenn du bei gleicher Tagesenergie Fett und Kohlenhydrate gegeneinander austauschst? Was macht die Lebensmittelauswahl bei gleicher Energie pro Portion aus? Die Beispiele gelten für gesunde Erwachsene mit geringer bis mittlerer Aktivität. Sie lesen kein persönliches Protokoll und verändern keine Eingaben.
 

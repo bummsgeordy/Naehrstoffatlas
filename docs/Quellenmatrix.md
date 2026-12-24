@@ -1,6 +1,6 @@
-# Quellenmatrix für die 34 Lehrfälle
+# Quellenmatrix für die 36 Lehrfälle
 
-**Bestandsaufnahme vom 23.12.2026 · Atlas 0.22.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän und Chrom sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 24.12.2026 · Atlas 0.23.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -423,3 +423,12 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M20 | [DGE/ÖGE · Kohlenhydrate](https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/) und [Fett, Fußnote a](https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/) · [EFSA, S. 13 und 15](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=13) | Gesunde Erwachsene, im Beispiel geringe bis mittlere Aktivität. Mehr als 50 bzw. 30 Energieprozent, europäische Bereiche 45–60 bzw. 20–35. T-MAKRO |
 | M21 | [DGE · Energie pro Gramm](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) · [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download) | 4 und 9 kcal je Gramm. Tagesanteile und Tausch mit konstanter Energie. Für Portionen den Energiegehalt des Lebensmittels direkt nutzen. T-MAKRO |
 | M22 | [WHO · Lebensmittelqualität und Austausch](https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates) · [WHO · freie Zucker](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) | Unterschied zwischen Gesamtzucker und freien Zuckern. Gesättigte und ungesättigte Fettsäuren getrennt vergleichen. T-MAKRO |
+
+## Zucker und Fettsäuren in 0.23.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M23 | [DGE, DAG und DDG](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/) · [WHO 2015](https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children) · [EFSA 2022](https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible) | Freie Zucker unter 10 Energieprozent täglich. Unter 5 Energieprozent als bedingte Empfehlung. Gesamtzucker aus dem BLS, Aufteilung nur anhand bekannter Zutaten. T-ZUCKER |
+| M24 | [US-Leitlinie 2025–2030, S. 5](https://www.realfood.gov/documents/DGA.pdf#page=5) | Höchstens 10 g zugesetzter Zucker je Mahlzeit. Tagesanteil freier Zucker und Menge je Mahlzeit getrennt. T-ZUCKER |
+| M25 | [DGE/ÖGE, Fußnote ag](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123) · [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) · [US-Leitlinie, S. 4](https://www.realfood.gov/documents/DGA.pdf#page=4) · [EFSA, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) | Gesättigte Fettsäuren höchstens 10 Energieprozent. Transfettsäuren unter 1 bei DGE/ÖGE, höchstens 1 bei WHO. EFSA qualitativ. T-FETTSAEUREN |
+| M26 | [DGE · Kennzeichnung und Vorkommen](https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/) · [BLS 4.0](https://blsdb.de/download) | Gleiche Energie, getrennte Fettsäuregruppen. Keine Summenbildung für Transfette. T-FETTSAEUREN |
