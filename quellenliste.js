@@ -33,7 +33,7 @@ for(const id of ['energy','macroWHO','whoDiet']){
  item.zeilen.push(name(5),name(6))
  register.set(id,item)
 }
-for(const [topic,keys] of Object.entries(qualitySources))for(const id of keys){
+for(const [topic,keys] of Object.entries({...qualitySources,Kohlenhydrate:carbReading}))for(const id of keys){
  const item=register.get(id)??{id,titel:src[id][0],url:src[id][1],zeilen:[]}
  if(!item.zeilen.includes(topic))item.zeilen.push(topic)
  register.set(id,item)

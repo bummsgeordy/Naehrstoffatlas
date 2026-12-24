@@ -1,6 +1,8 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 419 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 424 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+Bei [Kohlenhydraten und Diabetes](Kohlenhydrate-und-Diabetes.md) die DDG-Langfassung 2026 zu Messzeiten und Mahlzeiten sowie die ADA-Tabelle 15.2 für Gestationsdiabetes ohne Insulin prüfen. Diagnose und Therapie getrennt halten.
 
 Bei [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) die Bezugsgrößen pro Mahlzeit und Tag, die bedingte Empfehlung bei freien Zuckern und die Richtung der Begrenzung bei Transfettsäuren nachprüfen. Bei neuem Datenstand kontrollieren, welche Summenfelder verfügbar sind.
 

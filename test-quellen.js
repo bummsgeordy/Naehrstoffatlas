@@ -1749,6 +1749,23 @@
    assert.match(nutrient(6,sum(),sum()),/Transfettsäuren fehlt ein Gesamtwert/)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
+ check('T-KHDIABETES',()=>{
+   const before=JSON.stringify([p,entries()])
+   const page=pages.kohlenhydrate()
+   for(const k of carbReading)assert.ok(page.includes(src[k][1]),k)
+   const targets=Array.from(page.matchAll(/data-jump-group="([^"]+)"/g),x=>x[1])
+   assert.deepEqual(targets,['macroEnergy','macroFoods','carbKinds','carbType2','carbPreg'])
+   for(const id of targets)assert.equal(page.split('<h2 id="'+id+'">').length,2)
+   assert.match(page,/Einfachzucker.*Zweifachzucker.*Stärke.*kurzkettigen.*langkettigen.*Weißbrot.*glykämische Last/s)
+   assert.match(page,/Typ-2-Diabetes.*30 g Ballaststoffe.*14 g Ballaststoffe je 1\.000 kcal/s)
+   assert.match(page,/Schwangerschaft.*175 g Kohlenhydrate täglich.*Gestationsdiabetes ohne Insulin.*mg\/dl.*mmol\/l/s)
+   const cells=Array.from(carbGuide().matchAll(/<td>&lt; ([\d,]+)<\/td>/g),x=>x[1])
+   assert.deepEqual(cells,['95','5,3','140','7,8','120','6,7'])
+   assert.match(page,/1 Stunde nach Beginn.*oder nach 2 Stunden.*Zuckerbelastungstest.*Untergrenzen/s)
+   assert.doesNotMatch(carbGuide(),/<input|<select|<details|undefined|NaN|Infinity/)
+   assert.doesNotMatch(pages.fett(),/glucoseGoals|carbPreg/)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
  check('T-MAKRO',()=>{
    const before=JSON.stringify([p,entries()])
    for(const i of [5,6]){

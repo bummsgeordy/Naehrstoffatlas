@@ -2,7 +2,7 @@
 const shortFacts={
  3:'Dein Verbrauch schwankt. Wie viel Energie dein Körper aus dem Essen tatsächlich nutzt, kann vom berechneten Wert abweichen. Um dein Gewicht zu halten, müssen sich Aufnahme und Verbrauch langfristig ausgleichen.',
  4:'Eiweiß liefert lebenswichtige Bausteine für Muskeln und Organe. Dein Bedarf hängt unter anderem von Alter, Körpergewicht, Training und Gesundheit ab. Entscheidend ist auch, welche unentbehrlichen Aminosäuren du wie gut aufnimmst.',
- 5:'Stärke und Zucker liefern viel Energie. Der passende Kohlenhydratanteil kann stark variieren. Bevorzuge ballaststoffreiche Quellen wie Vollkorn und Hülsenfrüchte. Spare vor allem bei zuckerhaltigen Getränken.',
+ 5:'Zucker besteht aus einem oder zwei Bausteinen, Stärke aus langen Ketten. Beides liefert Energie. Auch Stärke aus Weißbrot kann den Blutzucker rasch erhöhen. Wähle öfter Vollkorn und Hülsenfrüchte und trinke Wasser statt Limonade.',
  6:'Fett liefert Energie und lebenswichtige Fettsäuren. Der Körper nutzt Fette als Bausteine für Zellhüllen und zur Bildung von Botenstoffen und Hormonen. Bevorzuge ungesättigte Fette, etwa aus Rapsöl und Nüssen.',
  7:'Ballaststoffe fördern die Verdauung. Deine Darmmikroben gewinnen aus manchen Fasern etwas Energie und beeinflussen, wie gut du sie verträgst. Steigere die Menge langsam. Die DGE nennt für Erwachsene mindestens 30 g am Tag als Richtwert.',
  60:'EPA und DHA sind Omega-3-Fettsäuren aus fettem Fisch und Algenöl. Höhere Mengen können bestimmte Blutfette (Triglyceride) senken. Wie gut zusätzliche Kapseln Gesunde vor Herz-Kreislauf-Erkrankungen schützen, ist weniger klar.',

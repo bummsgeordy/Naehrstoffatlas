@@ -60,7 +60,7 @@ const guidance={
  'vitamin-b5':'Vergleiche den Beitrag verschiedener Lebensmittel zum Schätzwert für Vitamin B5.',
  zucker:'Vergleiche Gesamtzucker, freie und zugesetzte Zucker an einem Frühstück mit Joghurt.',
  fettsaeuren:'Tausche Butter gegen eine andere Energiequelle und vergleiche die Fettsäuren in beiden Portionen.',
- kohlenhydrate:'Probiere aus, wie sich Gramm und Energieanteil verändern. Vergleiche anschließend Brot oder Obst und Saft.',
+ kohlenhydrate:'Vergleiche Portionen und erfahre, wie Zucker und Stärke den Blutzucker beeinflussen.',
  fett:'Tausche Fett und Kohlenhydrate bei gleicher Energie und vergleiche die Fettsäuren in Butter und Pflanzenölen.',
  chlorid:'Vergleiche Natrium und Chlorid in derselben Portion mit den Tageswerten für Erwachsene.',
  molybdaen:'Vergleiche Lebensmittel und entdecke bei den Hülsenfrüchten den Unterschied zwischen null und unbekannt.',

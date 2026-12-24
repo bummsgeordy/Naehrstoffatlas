@@ -722,7 +722,8 @@
       "zeilen": [
         "Ballaststoffe",
         "Kochsalz",
-        "Natrium"
+        "Natrium",
+        "Kohlenhydrate"
       ]
     },
     {
@@ -730,7 +731,8 @@
       "titel": "DDG · Ernährung bei Typ-2-Diabetes 2025, S265",
       "url": "https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8",
       "zeilen": [
-        "Ballaststoffe"
+        "Ballaststoffe",
+        "Kohlenhydrate"
       ]
     },
     {
@@ -1259,6 +1261,46 @@
       "url": "https://www.realfood.gov/documents/DGA.pdf#page=4",
       "zeilen": [
         "Fettsäuren"
+      ]
+    },
+    {
+      "id": "carbTypes",
+      "titel": "Gesundheitsportal Österreich · Zucker, Stärke und Ballaststoffe",
+      "url": "https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "carbLoad",
+      "titel": "DGE · Glykämischer Index und glykämische Last",
+      "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/glykaemischer-index-und-glykaemische-last/",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "ddgPreg",
+      "titel": "DDG · Schwangerschaftsdiabetes und Selbstkontrollen 2026",
+      "url": "https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "ddgTiming",
+      "titel": "DDG · Messzeitpunkte 2025",
+      "url": "https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "adaPreg",
+      "titel": "ADA · Schwangerschaft 2027, Empfehlung 15.8 und Tabelle 15.2",
+      "url": "https://doi.org/10.2337/dc27-S015",
+      "zeilen": [
+        "Kohlenhydrate"
       ]
     },
     {

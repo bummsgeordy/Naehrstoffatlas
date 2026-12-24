@@ -1,10 +1,16 @@
 const macroExamples={
- 5:['kohlenhydrate','Kohlenhydrate · Was liefern Brot, Obst und Saft?'],
+ 5:['kohlenhydrate','Kohlenhydrate aus Brot, Obst und Saft'],
  6:['fett','Fett · Was ändert sich beim Tauschen?']
 }
 Object.assign(src,{
+ carbTypes:['Gesundheitsportal Österreich · Zucker, Stärke und Ballaststoffe','https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html'],
+ carbLoad:['DGE · Glykämischer Index und glykämische Last','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/glykaemischer-index-und-glykaemische-last/'],
+ ddgPreg:['DDG · Schwangerschaftsdiabetes und Selbstkontrollen 2026','https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten'],
+ ddgTiming:['DDG · Messzeitpunkte 2025','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8'],
+ adaPreg:['ADA · Schwangerschaft 2027, Empfehlung 15.8 und Tabelle 15.2','https://doi.org/10.2337/dc27-S015'],
  macroWHO:['WHO · Kohlenhydrate und Fettqualität','https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates']
 })
+const carbReading=['carbTypes','carbLoad','ddg','ada','ddgPreg','ddgTiming','adaPreg']
 Object.assign(findings,{
  dgeCarb:['DGE/ÖGE · Kohlenhydrate','Richtwert für eine vollwertige Mischkost.','Der Spielraum hängt auch vom Energie-, Protein- und Fettbedarf ab.','Mehr als die Hälfte der Nahrungsenergie.','Ich beziehe den Anteil auf die aufgenommene Energie. Bei der Auswahl zählen auch Ballaststoffe und Verarbeitung.'],
  dgeFat:['DGE/ÖGE · Gesamtfett','Richtwert für die Verteilung der Nahrungsenergie.','Bei hohem Energiebedarf kann der passende Anteil höher liegen.','Für gesunde Erwachsene bei geringer bis mittlerer Aktivität.','Die Zusammensetzung der Fettsäuren beurteile ich getrennt.'],
@@ -69,22 +75,61 @@ function macroLesson(i){
  const carbs=i===5,start=carbs?50:30,topic=atlasRows[i]
  return `<article class="read article mineralLesson macroLesson" lang="de"><div class="faqTrail">${jump('quellen','Quellen')} › Lehrbeispiele › ${name(i)}</div>
  <h1>${macroExamples[i][1]}</h1>
- <p>Ein Gramm Kohlenhydrate liefert rund 4 Kilokalorien (kcal), ein Gramm Fett rund 9. Energieprozent (E%) zeigen, wie viel der gesamten Nahrungsenergie darauf entfällt.</p>
- <section class="chart mineralLab"><h2>Was ändert sich bei gleicher Energie?</h2>
- <p class="small">Ich starte mit 50 E% Kohlenhydraten und 30 E% Fett. Die übrigen 20 E% bleiben gleich, etwa aus Eiweiß und Ballaststoffen. Dein Protokoll bleibt unverändert.</p>
- ${choices('Tagesenergie in kcal','macroCal',[1600,2000,2400].map(n=>[n,fmt(n)]),2000)}
- ${choices('Anteil aus '+(carbs?'Kohlenhydraten':'Fett'),'macroPct',[-10,-5,0,5,10].map(n=>[start+n,(start+n)+' %']),start)}
+ ${carbs?`<div class="lessonNav" role="navigation" aria-label="Auf dieser Seite">${[['macroEnergy','Energie'],['macroFoods','Portionen'],['carbKinds','Zucker und Stärke'],['carbType2','Typ-2-Diabetes'],['carbPreg','Schwangerschaftsdiabetes']].map(([id,label])=>`<button type="button" class="none" data-jump-group="${id}">${label}</button>`).join('')}</div>`:''}
+ <p>Kohlenhydrate liefern etwa 4 Kilokalorien (kcal) je Gramm, Fett 9. Energieprozent (E%) beziehen sich auf die Tagesenergie.</p>
+ <section class="chart mineralLab"><h2 id="macroEnergy">Was ändert sich bei gleicher Energie?</h2>
+ <p class="small">Beispiel für gesunde Erwachsene. Du tauschst Kohlenhydrate gegen Fett oder umgekehrt. Die übrigen 20 E% und dein Protokoll bleiben unverändert.</p>
+ <div class="macroControls">${choices('Tagesenergie in kcal','macroCal',[1600,2000,2400].map(n=>[n,fmt(n)]),2000)}
+ ${choices('Anteil aus '+(carbs?'Kohlenhydraten':'Fett'),'macroPct',[-10,-5,0,5,10].map(n=>[start+n,(start+n)+' %']),start)}</div>
  <div class="mineralOut" id="macroDay" data-focus="${i}" aria-live="polite">${macroDay(i,2000,start)}</div></section>
  <h2>Wie lese ich die Marker?</h2>
  <p>Die Linie zeigt den Richtwert der DGE und ÖGE für gesunde Erwachsene mit geringer bis mittlerer Aktivität. Die Fläche zeigt die Spanne der EFSA. ${carbs?'Für Kohlenhydrate empfehlen DGE und ÖGE mehr als 50 E%. Genau 50 E% liegen schon im europäischen Bereich. Bei gleicher Prozentzahl steigt die Grammmenge mit der Tagesenergie.':'Die 30 E% für Fett dienen der Orientierung. Bei hohem Energiebedarf kann der passende Anteil größer sein. Die 35 E% am Rand der Fläche sind keine medizinische Obergrenze.'}</p>
- <section class="chart mineralLab"><h2>Was liefert dieselbe Energie?</h2>
+ <section class="chart mineralLab"><h2 id="macroFoods">Was liefert dieselbe Energie?</h2>
  <p class="small">Hier vergleichst du zwei einzelne Lebensmittel unabhängig vom Beispieltag. Ich passe die Portionsgewichte an die gewählte Energie an.</p>
- ${pick('Lebensmittel','macroPair',macroFoods[i].map(pair=>pair[0]),0,true)}
- ${choices('Energie je Portion','macroAmount',(carbs?[50,100,150]:[45,90,135]).map(n=>[n,n+' kcal']),carbs?100:90)}
+ <div class="macroControls">${pick('Lebensmittel','macroPair',macroFoods[i].map(pair=>pair[0]),0,true)}
+ ${choices('Energie je Portion','macroAmount',(carbs?[50,100,150]:[45,90,135]).map(n=>[n,n+' kcal']),carbs?100:90)}</div>
  <div id="macroTable" data-focus="${i}" aria-live="polite">${macroTable(i,0,carbs?100:90)}</div></section>
- <h2>${carbs?'Welche Kohlenhydrate wähle ich?':'Welche Fette wähle ich?'}</h2>
- <p>${carbs?'Greife oft zu Vollkornprodukten, Hülsenfrüchten, Gemüse und ganzem Obst. Wie dein Blutzucker reagiert, hängt auch von Portion und Verarbeitung ab. Die Tabelle zeigt verwertbare Kohlenhydrate. Stärke und Zucker sind darin enthalten, Ballaststoffe stehen separat. Die Stärkeangabe umfasst auch Dextrine und Glykogen.':'Ersetze einen Teil der gesättigten Fettsäuren durch ungesättigte, etwa mit pflanzlichen Ölen, oder durch ballaststoffreiche Lebensmittel wie Vollkorn. Die Fettsäuren sind Teile des Gesamtfetts. Die aufgeführten Gruppen müssen sich nicht zum Gesamtfett addieren.'}</p>
+ ${carbs?carbGuide():`<h2>Welche Fette wähle ich?</h2>
+ <p>Ersetze einen Teil der gesättigten Fettsäuren durch ungesättigte, etwa mit pflanzlichen Ölen, oder durch ballaststoffreiche Lebensmittel wie Vollkorn. Die Fettsäuren sind Teile des Gesamtfetts. Die aufgeführten Gruppen müssen sich nicht zum Gesamtfett addieren.</p>`}
  <div class="detailLinks small">${link(src.energy[1],'DGE · Energie je Gramm')}</div>
  ${kpRefs('dgeCarb','dgeFat','carb','fat','macroWHO',...(carbs?['whoDiet','blsdoc']:[]))}
  <div class="detailLinks">${jump(...qualityExamples[i])}${jump(...macroExamples[11-i])}${knowledgeLink(topic,'Fragen und Antworten · '+name(i))}${jump('vergleich-'+topic,'Internationaler Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div></article>`
+}
+
+function carbGuide(){
+ return `<section class="carbGuide">
+ <h2 id="carbKinds">Was unterscheidet Zucker und Stärke?</h2>
+ <div class="chainTypes">
+ <div><h3>Einfachzucker</h3><p>Ein Baustein. Traubenzucker (Glukose) und Fruchtzucker (Fruktose) stecken zum Beispiel in Obst.</p></div>
+ <div><h3>Zweifachzucker</h3><p>Zwei verbundene Bausteine. Dazu gehören Haushaltszucker (Saccharose) und Milchzucker (Laktose).</p></div>
+ <div><h3>Stärke</h3><p>Viele Glukosebausteine bilden lange Ketten. Stärke steckt etwa in Brot, Kartoffeln und Linsen.</p></div>
+ </div>
+ <p>Einfach- und Zweifachzucker zählen zu den kurzkettigen Kohlenhydraten, Stärke zu den langkettigen. In der Tabelle zähle ich Zucker und verwertbare Stärke zu den Kohlenhydraten. Die Stärkeangabe umfasst auch Dextrine und Glykogen. Ballaststoffe zeige ich separat.</p>
+ <p><strong>Was ist im Alltag günstig?</strong> Wähle oft Vollkorn, Hülsenfrüchte, Gemüse und ganzes Obst. Sie liefern Ballaststoffe. Trinke lieber Wasser als Limonade oder Saft. Auch ohne Zuckerzusatz zählt der Zucker im Saft zu den freien Zuckern.</p>
+ <h3>Warum kann auch Weißbrot den Blutzucker rasch erhöhen?</h3>
+ <p>Deine Verdauung kann die langen Stärkeketten in fein gemahlenem Brot schnell zerlegen. Die Kettenlänge allein sagt deshalb wenig aus. Auch die Struktur des Lebensmittels, die Portion und die übrige Mahlzeit spielen eine Rolle.</p>
+ <p>Der <strong>glykämische Index</strong> vergleicht die Blutzuckerwirkung bei gleicher Menge verwertbarer Kohlenhydrate. Die <strong>glykämische Last</strong> berücksichtigt zusätzlich die Portion. Zwei gleich große Scheiben desselben Brotes haben zusammen die doppelte Last einer Scheibe. Wie stark dein Blutzucker nach dem Frühstück steigt, lässt sich daraus nicht vorhersagen.</p>
+ ${kpRefs('carbTypes','carbLoad')}
+ <h2 id="carbType2">Welche Kohlenhydrate passen bei Typ-2-Diabetes?</h2>
+ <p>Welcher Anteil für dich passt, hängt von deinen Gewohnheiten, Medikamenten und Behandlungszielen ab. Die Energieanteile im Beispiel oben sind allgemeine Orientierungswerte.</p>
+ <div class="diabetesViews">
+ <div><h3>Deutsche Diabetes Gesellschaft (DDG)</h3>
+ <p>Bevorzuge Vollkorn, Hülsenfrüchte und Nüsse. Für die Beratung nennt die DDG 30 g Ballaststoffe pro Tag. Wenn du abnehmen möchtest, kann es vor allem kurzfristig helfen, die Kohlenhydratmenge moderat zu senken.</p>
+ <div class="detailLinks small">${link(ddgPdf+'#page=4','DDG · Kohlenhydratmenge')}${link(src.ddg[1],'DDG · Auswahl und Ballaststoffe')}${jump('ddg','Alle Empfehlungen der DDG')}</div></div>
+ <div><h3>American Diabetes Association (ADA)</h3>
+ <p>Wähle möglichst wenig verarbeitete Lebensmittel. Die ADA empfiehlt mindestens 14 g Ballaststoffe je 1.000 kcal. Ersetze süße Getränke durch Wasser. Manchen Erwachsenen hilft eine geringere Kohlenhydratmenge bei der Blutzuckerkontrolle.</p>
+ <div class="detailLinks small">${link(src.ada[1],'ADA 2027 · Empfehlungen 5.14, 5.20 und 5.23')}</div></div>
+ </div>
+ <p class="hint">Wenn du Insulin oder Medikamente mit Unterzuckerungsrisiko nutzt, besprich größere Änderungen der Kohlenhydratmenge vorab mit deinem Behandlungsteam.</p>
+ <h2 id="carbPreg">Wie kontrolliere ich den Blutzucker bei Schwangerschaftsdiabetes?</h2>
+ <p>Bei Schwangerschaftsdiabetes (Gestationsdiabetes) planst du Essen, Bewegung und Messzeiten mit deinem Behandlungsteam. Die DDG empfiehlt, nur so oft zu messen, wie es für die Behandlung nötig ist. Verteile ballaststoffreiche Kohlenhydrate über den Tag. Die ADA nennt für die Schwangerschaft mindestens 175 g Kohlenhydrate täglich als Referenzwert. Vermeide strenge Diäten.</p>
+ <table class="glucoseGoals"><caption>ADA-Ziele für die Blutzuckerselbstmessung bei Gestationsdiabetes ohne Insulin</caption>
+ <thead><tr><th scope="col">Zeitpunkt</th><th scope="col">mg/dl</th><th scope="col">mmol/l</th></tr></thead>
+ <tbody><tr><th scope="row">Morgens nüchtern</th><td>&lt; 95</td><td>&lt; 5,3</td></tr>
+ <tr><th scope="row">1 Stunde nach Beginn der Mahlzeit</th><td>&lt; 140</td><td>&lt; 7,8</td></tr>
+ <tr><th scope="row">oder nach 2 Stunden</th><td>&lt; 120</td><td>&lt; 6,7</td></tr></tbody></table>
+ <p class="small">Beide Spalten zeigen dieselben Ziele in Milligramm pro Deziliter (mg/dl) und Millimol pro Liter (mmol/l). Das Zeichen &lt; bedeutet „unter“. Zähle ab dem ersten Bissen und nutze den vereinbarten Zeitpunkt nach einer <strong>oder</strong> zwei Stunden.</p>
+ <p class="hint">Diese Werte gelten für die Behandlung bei bestehendem Schwangerschaftsdiabetes. Für die Diagnose beim Zuckerbelastungstest gelten andere Grenzen. Mit Insulin sind auch Untergrenzen wichtig. Bei wiederholt auffälligen Werten melde dich bei deinem Behandlungsteam. Ändere Medikamente bitte nur nach Rücksprache.</p>
+ ${kpRefs('ddgPreg','ddgTiming','adaPreg')}
+ </section>`
 }

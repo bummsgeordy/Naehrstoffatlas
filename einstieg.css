@@ -266,3 +266,52 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
  .qualityLesson .qualityRef{padding:.55rem .6rem}
  .qualityLesson .fatGroup h3{font-size:1.04rem}
 }
+
+/* Die Legende bleibt als ganzes Wort erreichbar. Der Hinweis darf umbrechen. */
+.guideLine .termJump{flex:none;white-space:nowrap;hyphens:none}
+.guideLine>span{overflow-wrap:break-word;text-wrap:pretty}
+@media(min-width:48rem){
+ #page>.read.mineralLesson,#page:has(>.read.mineralLesson)>.guideLine{width:min(90%,74rem)}
+ #page .article.mineralLesson h1{font-size:clamp(1.9rem,3vw,2.4rem);max-width:none;line-height:1.14;margin-bottom:.6rem}
+ #page .mineralLesson :is(p,h1,h2,h3,button){hyphens:manual}
+ #page .mineralLesson p{max-width:none;text-wrap:pretty}
+}
+@media(min-width:1061px){
+ #page>.read.mineralLesson,#page:has(>.read.mineralLesson)>.guideLine{width:min(87%,74rem)}
+}
+.macroControls,.chainTypes,.diabetesViews{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+.macroControls .choices{grid-column:auto;margin-block:.25rem}
+#page .macroControls fieldset{margin-block:.12rem}
+.macroLesson .lessonNav{display:flex;align-items:center;flex-wrap:wrap;gap:.12rem 1rem;margin:.28rem 0 .58rem}
+.macroLesson .lessonNav button{color:var(--dark);font-size:.94rem;text-decoration:underline;text-underline-offset:.2em;line-height:1.5;padding:.14rem 0}
+#page .macroLesson .mineralLab{margin-top:.8rem;padding:clamp(.65rem,1.6vw,1.15rem)}
+#page .macroLesson .mineralLab h2{margin:.05rem 0 .35rem}
+#page .macroLesson .mineralLab p{margin-block:.35rem;line-height:1.43}
+#page .macroLesson .mineralLab+.mineralLab,#page .macroLesson .mineralLab+h2{margin-top:1.1rem}
+#page .macroLesson .macroLine{margin:.52rem 0 .68rem}
+.chainTypes>div,.diabetesViews>div{border-top:3px solid #59977f;padding:.68rem .88rem;background:var(--fog);border-radius:0 0 .48rem .48rem}
+#page .carbGuide :is(.chainTypes,.diabetesViews) h3{margin:0;color:var(--dark);font-size:1.06rem}
+#page .carbGuide :is(.chainTypes,.diabetesViews) p{margin:.3rem 0 0;line-height:1.46}
+#page .diabetesViews .detailLinks{margin-bottom:0}
+.glucoseGoals{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.glucoseGoals caption{text-align:left;font-weight:600;line-height:1.35;padding-block:.5rem}
+.glucoseGoals :is(th,td){padding:.43rem .62rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.glucoseGoals th:first-child{text-align:left;white-space:normal;width:58%}
+.glucoseGoals thead{background:var(--fog);color:var(--dark)}
+.glucoseGoals tbody th{font-weight:500}
+@media(min-width:48rem){
+ .macroControls{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem}
+ .chainTypes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .diabetesViews{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+}
+@media(max-width:35rem){
+ .glucoseGoals{font-size:.88rem;line-height:1.32}
+ .glucoseGoals :is(th,td){padding:.42rem .2rem}
+ .macroLesson .lessonNav{gap:.15rem .8rem}
+ .macroLesson .lessonNav button{font-size:.87rem}
+}
+@media(max-width:19rem){
+ .glucoseGoals{font-size:.79rem}
+ .glucoseGoals :is(th,td){padding-inline:.07rem}
+ .guideLine .termJump{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+}

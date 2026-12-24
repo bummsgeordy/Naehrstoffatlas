@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**24. Dezember 2026 · [Atlas 0.23.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**24. Dezember 2026 · [Atlas 0.24.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -64,7 +64,9 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## Roadmap ab 0.23.0
+## Roadmap ab 0.24.0
+
+**Neue Ergänzung** · [Kohlenhydrate und Diabetes](Kohlenhydrate-und-Diabetes.md). Sind Kettenlänge und Lebensmittelqualität sowie die Messzeitpunkte und der Geltungsbereich ohne Insulin klar? Den deutschen Volltext bei Verfügbarkeit gegenprüfen.
 
 **Nächste Abnahme** · [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md). Sind zugesetzte und freie Zucker klar getrennt? Wird beim Wechsel des Energieträgers die Bedeutung der Alternative deutlich?
 

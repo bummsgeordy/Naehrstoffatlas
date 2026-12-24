@@ -1,4 +1,4 @@
-# Prüfbuch · 0.23.0 · 24. Dezember 2026
+# Prüfbuch · 0.24.0 · 24. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -20,6 +20,13 @@
 - [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) aus 0.21.0 sind am 23.12.2026 fachlich abgenommen.
 
 - [Kohlenhydrate und Fett](Kohlenhydrate-und-Fett.md) aus 0.22.0 sind am 24.12.2026 fachlich abgenommen.
+
+## Prüfung von 0.24.0
+
+- [Kohlenhydrate und Diabetes](Kohlenhydrate-und-Diabetes.md) liegt zur fachlichen Abnahme vor. T-KHDIABETES prüft fünf Sprungziele und die Messwerte für Gestationsdiabetes ohne Insulin in beiden Einheiten.
+- `python3 build.py --test --quellen` mit 192 Regel-IDs, 56 Testgruppen und 424 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie a178db2 und 97 × 138 Komponenten bestanden.
+- Bei 1.264 × 985 Pixeln sind Hinweis und Artikel rund 1.100 Pixel breit. 320, 390 und 768 Pixel sowie 640 und 1.264 Pixel bei doppelter Schrift ohne horizontales Überlaufen. Pfeiltaste, Dialog, Fokus auf beiden Diabetesüberschriften und mobile Tabelle geprüft. Kein physisches iPhone.
+- Web-App `e0102c3434c58663a462`. SHA-256 für index.html `ebee6e71955308a3806f7f7c6a268c455cfb81c82da319413604f7937f365895` und für docs/quellen.json `d128fbb09597b4a19a7ce408763f3aae112fe32cc231e1da8b72ca0b85edb2e6`.
 
 ## Prüfung von 0.23.0
 

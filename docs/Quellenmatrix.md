@@ -1,6 +1,6 @@
 # Quellenmatrix für die 36 Lehrfälle
 
-**Bestandsaufnahme vom 24.12.2026 · Atlas 0.23.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 24.12.2026 · Atlas 0.24.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -432,3 +432,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M24 | [US-Leitlinie 2025–2030, S. 5](https://www.realfood.gov/documents/DGA.pdf#page=5) | Höchstens 10 g zugesetzter Zucker je Mahlzeit. Tagesanteil freier Zucker und Menge je Mahlzeit getrennt. T-ZUCKER |
 | M25 | [DGE/ÖGE, Fußnote ag](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123) · [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) · [US-Leitlinie, S. 4](https://www.realfood.gov/documents/DGA.pdf#page=4) · [EFSA, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) | Gesättigte Fettsäuren höchstens 10 Energieprozent. Transfettsäuren unter 1 bei DGE/ÖGE, höchstens 1 bei WHO. EFSA qualitativ. T-FETTSAEUREN |
 | M26 | [DGE · Kennzeichnung und Vorkommen](https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/) · [BLS 4.0](https://blsdb.de/download) | Gleiche Energie, getrennte Fettsäuregruppen. Keine Summenbildung für Transfette. T-FETTSAEUREN |
+
+## Kohlenhydrate und Diabetes in 0.24.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M27 | [Gesundheitsportal Österreich](https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html) · [DGE](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/glykaemischer-index-und-glykaemische-last/) | Zucker und Stärke, Verarbeitung, glykämische Last je Portion, keine individuelle Glukoseprognose. T-KHDIABETES |
+| M28 | [DDG 2025, S261 und S265](https://doi.org/10.1055/a-2592-8207) · [ADA 2027, 5.14, 5.20 und 5.23](https://doi.org/10.2337/dc27-S005) | Erwachsene mit Typ-2-Diabetes. Unterschiedliche Bezugsgrößen für Ballaststoffe. T-KHDIABETES |
+| M29 | [DDG 2026](https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten) · [DDG 2025, Messzeiten](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8) · [ADA 2027, 15.8 und Tabelle 15.2](https://doi.org/10.2337/dc27-S015) | Schwangerschaft und Gestationsdiabetes ohne Insulin. Selbstmessung, beide Einheiten, alternative Zeitpunkte. Keine Diagnose- oder Rechenregel. T-KHDIABETES |
