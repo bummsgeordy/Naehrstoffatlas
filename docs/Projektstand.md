@@ -1,8 +1,12 @@
 # Projektstand am 25. Dezember 2026
 
-**Atlas 0.28.1 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.28.2 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
 [Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 203 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.28.2 · Wann brauche ich eine individuelle Planung?
+
+[Protein bei Nierenkrankheit und Muskelabbau sowie Schwangerschaftsdiabetes](Quellen-und-Zielkonflikte-028.md) abgenommen. Die Quellenangaben zur Blutzuckerselbstmessung bleiben getrennt. Auch im Export stehen fehlende Werte und der Hinweis zur ärztlichen Planung nebeneinander.
 
 ## Version 0.28.1 · Ernährung und Aufnahme
 

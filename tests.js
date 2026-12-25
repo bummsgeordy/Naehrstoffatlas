@@ -49,7 +49,7 @@ p.diabetes=true
 ok(compareSet(7,view,view).now.map(o=>o.a).join('')==='GAB','T2D')
 p.kidney=p.sarc=true
 sim={from:0,to:41008,g:50}
-ok(analysis().includes('Möglicher Zielkonflikt')&&!side().includes('data-idea='),'Konflikt bei Simulation')
+ok(analysis().includes('Protein individuell planen')&&!side().includes('data-idea='),'Konflikt bei Simulation')
 const row=csvRows().find(r=>r[0]==='Protein')
 ok(row[2].includes('KDIGO')&&row[6].includes('ESPEN')&&row[3].includes('Ärztlich'),'Warnung in CSV')
 p=defaults();sim=null

@@ -1,6 +1,6 @@
 # Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 25.12.2026 · Atlas 0.28.1 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 25.12.2026 · Atlas 0.28.2 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -439,7 +439,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 |---|---|---|
 | M27 | [Gesundheitsportal Österreich](https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html) · [DGE](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/glykaemischer-index-und-glykaemische-last/) | Zucker und Stärke, Verarbeitung, glykämische Last je Portion, keine individuelle Glukoseprognose. T-KHDIABETES |
 | M28 | [DDG 2025, S261 und S265](https://doi.org/10.1055/a-2592-8207) · [ADA 2027, 5.14, 5.20 und 5.23](https://doi.org/10.2337/dc27-S005) | Erwachsene mit Typ-2-Diabetes. Unterschiedliche Bezugsgrößen für Ballaststoffe. T-KHDIABETES |
-| M29 | [DDG 2026](https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten) · [DDG 2025, Messzeiten](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8) · [ADA 2027, 15.8 und Tabelle 15.2](https://doi.org/10.2337/dc27-S015) | Schwangerschaft und Gestationsdiabetes ohne Insulin. Selbstmessung, beide Einheiten, alternative Zeitpunkte. Keine Diagnose- oder Rechenregel. T-KHDIABETES |
+| M29 | [Deutsche Langfassung 2026, 8-5 bis 8-7, 8-12 bis 8-14, Tabelle 15](https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=86) · [ADA 2027, 15.8 und Tabelle 15.2](https://doi.org/10.2337/dc27-S015) | [Abgenommen](Quellen-und-Zielkonflikte-028.md). 175 g im Expertenkonsens, getrennte Nüchternziele, Selbstmessung, beide Einheiten, alternative Zeitpunkte. Keine Diagnose- oder Rechenregel. T-KHDIABETES |
 
 ## Omega-3 in 0.25.0
 

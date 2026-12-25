@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**25. Dezember 2026 · [Atlas 0.28.1](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**25. Dezember 2026 · [Atlas 0.28.2](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,6 +9,8 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 Der Atlas erklärt Referenzen, kennzeichnet Unsicherheit und hilft dir, einzelne sinnvolle Änderungen zu prüfen. Die automatische Optimierung, Preisvergleiche, Rezepte und Wochenplanung gehören zu Foodie.
 
 **Abgenommen mit 0.28.1** · [Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen](Ernaehrung-und-Aufnahme.md). Die Schutzfunktion setzt alle persönlichen Zielwerte bei gewähltem Warnhinweis aus.
+
+**Abgenommen mit 0.28.2** · [Protein bei Nierenkrankheit und Muskelabbau sowie Schwangerschaftsdiabetes](Quellen-und-Zielkonflikte-028.md). Von einem Zielkonflikt sprechen wir nur bei gleichzeitig geltenden, unvereinbaren Vorgaben für dieselbe Frage, die sich auch anhand der Leitlinien nicht auflösen lassen. Die DDG-Praxisempfehlung zu Typ 2 vom Dezember 2026 ist nur in der Zusammenfassung zugänglich.
 
 ## Vier Fragen aus dem ursprünglichen Auftrag
 
@@ -64,7 +66,7 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 24 | Ähnliche Quellen automatisch ausblenden | Geändert | Auf Wunsch werden DGE/ÖGE und EFSA bei passendem Profil gemeinsam gezeigt. Weitere Quellen lassen sich einblenden. T-REF |
 | 25 | Fiktive Mindestwerte 25 und 35, Zufuhr 30 | Offen | Das Diagramm kann zwei Marker zeigen. Die Beurteilung einer Differenz anhand der Unsicherheit der Zufuhr ist noch zu entwickeln. |
 | 26 | Identische Marker nach Umrechnung | Im Kern umgesetzt | Die berechneten 35 g bei 2.500 kcal teilen sich eine Position mit beiden Quellenzeichen. Herleitung pro Quelle. T-FASER |
-| 27 | Unvereinbare klinische Unter- und Obergrenze | Teilweise | Der konkrete Proteinfall ist abgesichert. Der allgemeine Test für mindestens 35 und höchstens 25 über alle Filter, Ansichten und Ausgaben steht aus. |
+| 27 | Unvereinbare klinische Unter- und Obergrenze | Teilweise | Die individuelle Abwägung bei Protein ist abgesichert und getrennt zu prüfen. Der allgemeine Test für mindestens 35 und höchstens 25 über alle Filter, Ansichten und Ausgaben steht aus. |
 | 28 | Kein Evidenzgrad im Original | Teilweise | Bei der Herleitung sind Tabellenwerte, Modellannahmen und offene Prüfungen gekennzeichnet. Für jede einzelne Regel noch Prüfung und fachlich verantwortliche Freigabe dokumentieren. |
 | 29 | Quellenwechsel und Simulation | Im Kern umgesetzt | Die Quellenauswahl ändert die Zufuhr nicht. Ausgangs- und Vergleichsspur verwenden dieselbe Auswahl. T-REF und T-PLAN |
 
@@ -89,7 +91,7 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 **Vorschlag für die Umsetzung von Stufe 2.** Zuerst zwei Ziele nebeneinander erproben. Mit demselben Testtag sollen Erstbesuchende erkennen, was sich beim Zielwechsel ändert, welche Angaben fehlen und wie sich ein Tausch auf mehrere Nährstoffe auswirkt. Bei einer klinischen Sperre führt der nächste Schritt zur Erklärung. Ohne eigene Evidenz bleibt der Zahlenwert gleich oder offen. Kosten, Rezepte und Wochenplanung bleiben bei Foodie.
 
-## Roadmap ab 0.28.1
+## Roadmap ab 0.28.2
 
 **Neu** · [Schwangerschaft und Stillzeit](Lebensphasen.md) sind in den Fragen und Antworten sowie in Profil, Analyse, Vorschau, Protokoll und Export eingebunden. Die Vereinbarung zur Veröffentlichung erfasst beide Bereiche.
 

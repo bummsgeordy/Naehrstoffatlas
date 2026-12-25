@@ -5,12 +5,13 @@ const macroExamples={
 Object.assign(src,{
  carbTypes:['Gesundheitsportal Österreich · Zucker, Stärke und Ballaststoffe','https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html'],
  carbLoad:['DGE · Glykämischer Index und glykämische Last','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/glykaemischer-index-und-glykaemische-last/'],
- ddgPreg:['DDG · Schwangerschaftsdiabetes und Selbstkontrollen 2026','https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten'],
- ddgTiming:['DDG · Messzeitpunkte 2025','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8'],
+ ddgPreg:['Deutsche Leitlinie 2026 · Ernährung, Empfehlungen 8-5 bis 8-7','https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=86'],
+ ddgTiming:['Deutsche Leitlinie 2026 · Messzeiten, Empfehlungen 8-12 bis 8-14','https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=90'],
+ ddgGoals:['Deutsche Leitlinie 2026 · Blutzuckerziele, Tabelle 15','https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=93'],
  adaPreg:['ADA · Schwangerschaft 2027, Empfehlung 15.8 und Tabelle 15.2','https://doi.org/10.2337/dc27-S015'],
  macroWHO:['WHO · Kohlenhydrate und Fettqualität','https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates']
 })
-const carbReading=['carbTypes','carbLoad','ddg','ada','ddgPreg','ddgTiming','adaPreg']
+const carbReading=['carbTypes','carbLoad','ddg','ada','ddgPreg','ddgTiming','ddgGoals','adaPreg']
 Object.assign(findings,{
  dgeCarb:['DGE/ÖGE · Kohlenhydrate','Richtwert für eine vollwertige Mischkost.','Der Spielraum hängt auch vom Energie-, Protein- und Fettbedarf ab.','Mehr als die Hälfte der Nahrungsenergie.','Ich beziehe den Anteil auf die aufgenommene Energie. Bei der Auswahl zählen auch Ballaststoffe und Verarbeitung.'],
  dgeFat:['DGE/ÖGE · Gesamtfett','Richtwert für die Verteilung der Nahrungsenergie.','Bei hohem Energiebedarf kann der passende Anteil höher liegen.','Für gesunde Erwachsene bei geringer bis mittlerer Aktivität.','Die Zusammensetzung der Fettsäuren beurteile ich getrennt.'],
@@ -122,14 +123,16 @@ function carbGuide(){
  </div>
  <p class="hint">Wenn du Insulin oder Medikamente mit Unterzuckerungsrisiko nutzt, besprich größere Änderungen der Kohlenhydratmenge vorab mit deinem Behandlungsteam.</p>
  <h2 id="carbPreg">Wie kontrolliere ich den Blutzucker bei Schwangerschaftsdiabetes?</h2>
- <p>Bei Schwangerschaftsdiabetes (Gestationsdiabetes) planst du Essen, Bewegung und Messzeiten mit deinem Behandlungsteam. Die DDG empfiehlt, nur so oft zu messen, wie es für die Behandlung nötig ist. Verteile ballaststoffreiche Kohlenhydrate über den Tag. Die ADA nennt für die Schwangerschaft mindestens 175 g Kohlenhydrate täglich als Referenzwert. Vermeide strenge Diäten.</p>
- <table class="glucoseGoals"><caption>ADA-Ziele für die Blutzuckerselbstmessung bei Gestationsdiabetes ohne Insulin</caption>
+ <p>Bei Schwangerschaftsdiabetes (Gestationsdiabetes) hilft dir eine Ernährungsberatung, die Mahlzeiten zu planen. Bevorzuge ballaststoffreiche Lebensmittel mit niedrigem glykämischem Index, etwa Linsen. Die Fachleute der deutschen Leitlinie empfehlen gemeinsam, <strong>175 g Kohlenhydrate täglich</strong> nicht zu unterschreiten. Die amerikanische Diabetesgesellschaft (ADA) nennt diese Menge für Schwangere allgemein.</p>
+ <p>Zu Beginn empfiehlt die deutsche Leitlinie für ein bis zwei Wochen vier Messungen am Tag. Miss morgens nüchtern und eine oder zwei Stunden nach Beginn jeder Hauptmahlzeit. Vereinbare mit deinem Behandlungsteam, welcher Zeitpunkt für dich passt und wie oft du danach messen solltest.</p>
+ <table class="glucoseGoals"><caption>Blutzucker selbst messen · Welche Ziele gelten?</caption>
  <thead><tr><th scope="col">Zeitpunkt</th><th scope="col">mg/dl</th><th scope="col">mmol/l</th></tr></thead>
- <tbody><tr><th scope="row">Morgens nüchtern</th><td>&lt; 95</td><td>&lt; 5,3</td></tr>
- <tr><th scope="row">1 Stunde nach Beginn der Mahlzeit</th><td>&lt; 140</td><td>&lt; 7,8</td></tr>
- <tr><th scope="row">oder nach 2 Stunden</th><td>&lt; 120</td><td>&lt; 6,7</td></tr></tbody></table>
- <p class="small">Beide Spalten zeigen dieselben Ziele in Milligramm pro Deziliter (mg/dl) und Millimol pro Liter (mmol/l). Das Zeichen &lt; bedeutet „unter“. Zähle ab dem ersten Bissen und nutze den vereinbarten Zeitpunkt nach einer <strong>oder</strong> zwei Stunden.</p>
- <p class="hint">Diese Werte gelten für die Behandlung bei bestehendem Schwangerschaftsdiabetes. Für die Diagnose beim Zuckerbelastungstest gelten andere Grenzen. Mit Insulin sind auch Untergrenzen wichtig. Bei wiederholt auffälligen Werten melde dich bei deinem Behandlungsteam. Ändere Medikamente bitte nur nach Rücksprache.</p>
- ${kpRefs('ddgPreg','ddgTiming','adaPreg')}
+ <tbody><tr><th scope="row">Nüchtern und vor dem Essen · deutsche Leitlinie</th><td>65–95</td><td>3,6–5,3</td></tr>
+ <tr><th scope="row">Nüchtern · ADA bei Gestationsdiabetes ohne Insulin</th><td>&lt; 95</td><td>&lt; 5,3</td></tr>
+ <tr><th scope="row">1 Stunde nach Beginn der Mahlzeit · beide</th><td>&lt; 140</td><td>&lt; 7,8</td></tr>
+ <tr><th scope="row">oder nach 2 Stunden · beide</th><td>&lt; 120</td><td>&lt; 6,7</td></tr></tbody></table>
+ <p class="small">Zähle ab dem ersten Bissen. Beide Leitlinien nennen nach dem Essen dieselben oberen Ziele. &lt; bedeutet „unter“. Die Einheiten sind Milligramm pro Deziliter (mg/dl) und Millimol pro Liter (mmol/l).</p>
+ <p class="hint">Halte dich an die mit deinem Team vereinbarten Ziele für die Messung am Finger. Für die Diagnose beim Zuckerbelastungstest gelten andere Grenzen. Mit Insulin sind auch Untergrenzen wichtig. Bei wiederholt auffälligen Werten melde dich bei deinem Behandlungsteam. Ändere Medikamente bitte nur nach Rücksprache.</p>
+ ${kpRefs('ddgPreg','ddgTiming','ddgGoals','adaPreg')}
  </section>`
 }

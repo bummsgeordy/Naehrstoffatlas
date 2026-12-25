@@ -131,7 +131,7 @@
    sim={from:0,to:foodId('F110100'),g:150}
    for (expert of [false,true]) for(allSources of [false,true]) {
      assert.equal(compareSet(4,currentTotals(),sum()).now.length,0)
-     assert.ok(analysis().includes('Möglicher Zielkonflikt'))
+     assert.ok(analysis().includes('Protein individuell planen'))
      assert.ok(!side().includes('data-idea='))
      for (const reference of [rowFor(4)[2],rowFor(4)[6]]) {
        assert.match(reference,/KDIGO.*ESPEN/)
@@ -139,11 +139,40 @@
      }
    }
    blockedProtein()
-   assert.match(pages.protein(),/Möglicher Zielkonflikt.*Ärztin.*data-clinical="1".*KDIGO und ESPEN/)
+   assert.match(pages.protein(),/Protein individuell planen.*Ärztin.*data-clinical="1".*KDIGO und ESPEN/)
    openEvidence(4)
-   assert.match(modal,/Möglicher Zielkonflikt[\s\S]*KDIGO[\s\S]*ESPEN/)
+   assert.match(modal,/Protein individuell planen[\s\S]*KDIGO[\s\S]*ESPEN/)
    assert.ok(pages.qualitaet().includes('#protein'))
    blockedProtein()
+   for(const opts of [{age:40},{age:75},{age:74,diabetes:true},{age:66,training:1,splitSport:true,netWeek:2100},{age:33,stage:1,trimester:2},{age:34,stage:2},{age:76,lowIntake:true},{age:50,absorb:true}]){
+    p={...defaults(),kidney:true,sarc:true,...opts}
+    assert.equal(clinical().includes('auf dein Alter'),p.age<65)
+    assert.match(clinical(),/keine feste Obergrenze/)
+    for(expert of [false,true])for(allSources of [false,true]){
+     hiddenSources=new Set(allSources?[]:['D','E','S'])
+     manual=false
+     sim={from:0,to:foodId('F110100'),g:150}
+     assert.deepEqual(refs(4),[])
+     assert.equal(preference(4),null)
+     assert.equal(compareSet(4,currentTotals(),sum()).now.length,0)
+     assert.match(analysis(),/Protein individuell planen/)
+     const row=rowFor(4)
+     assert.notEqual(row[1],row[4])
+     for(const refText of [row[2],row[6]]){
+      assert.match(refText,/individuell planen.*KDIGO.*ESPEN/)
+      assert.doesNotMatch(refText,/\d\s*g\b|DGE|EFSA/)
+     }
+     manual=true;manualDraft={4:'48'};sim=null
+     assert.match(rowFor(4)[1],/48/)
+     assert.match(rowFor(4)[2],/individuell planen/)
+     assert.deepEqual(refs(4),[])
+    }
+   }
+   manualDraft={3:'350'}
+   assert.equal(rowFor(4)[3],'Keine Angabe · Ärztlich klären')
+   manual=false;example=false
+   current()[0]=[[foodId('F110100'),150,0],[foodId('N630000'),100,0]]
+   assert.equal(rowFor(4)[3],'Teilsumme · Ärztlich klären')
  })
  check('T-FASER', () => {
    assert.deepEqual(rulesFor(7,2000),[['fiber','min',30],['efFiber','ai',25]])
@@ -1970,6 +1999,11 @@
    assert.match(page,/Einfachzucker.*Zweifachzucker.*Stärke.*kurzkettigen.*langkettigen.*Weißbrot.*glykämische Last/s)
    assert.match(page,/Typ-2-Diabetes.*30 g Ballaststoffe.*14 g Ballaststoffe je 1\.000 kcal/s)
    assert.match(page,/Schwangerschaft.*175 g Kohlenhydrate täglich.*Gestationsdiabetes ohne Insulin.*mg\/dl.*mmol\/l/s)
+   assert.match(page,/Fachleute der deutschen Leitlinie.*175 g.*nicht zu unterschreiten.*vier Messungen.*65–95.*3,6–5,3.*ADA bei Gestationsdiabetes ohne Insulin/s)
+   for(const [key,n] of [['ddgPreg',86],['ddgTiming',90],['ddgGoals',93]]){
+     assert.match(src[key][1],/register\.awmf\.org.*057-008l.*2026-12\.pdf/)
+     assert.ok(src[key][1].endsWith('#page='+n))
+   }
    const cells=Array.from(carbGuide().matchAll(/<td>&lt; ([\d,]+)<\/td>/g),x=>x[1])
    assert.deepEqual(cells,['95','5,3','140','7,8','120','6,7'])
    assert.match(page,/1 Stunde nach Beginn.*oder nach 2 Stunden.*Zuckerbelastungstest.*Untergrenzen/s)
@@ -2129,7 +2163,7 @@
      sim={from:0,to:foodId('F110100'),g:150}
      assert.deepEqual(comparisonExtras(4,refs(4)),[])
      if(clash()){
-      assert.match(analysis(),/Möglicher Zielkonflikt/)
+      assert.match(analysis(),/Protein individuell planen/)
       for(const field of [rowFor(4)[2],rowFor(4)[6]])assert.match(field,/KDIGO.*ESPEN/)
      }
     }

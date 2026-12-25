@@ -1,6 +1,6 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 430 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet in Version 0.28.2 insgesamt 509 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
 
 Bei [Omega-3](Omega-3.md) die beiden Referenzwerte, die BLS-Codes, die Daten zu Vorhofflimmern und die Übertragbarkeit der Ergebnisse von Arzneimittelstudien prüfen.
 
@@ -48,6 +48,8 @@ Bei Änderungen der [deutschen Handlungsempfehlungen](https://www.gesund-ins-leb
 Die beiden Frühjahrspublikationen der Deutschen Diabetes Gesellschaft (DDG) sind Nachdrucke. Der Hinweis auf Seite 603 zu [Typ 1](https://doi.org/10.1007/s11428-026-01471-w) verweist auf [Rubin et al. 2025](https://doi.org/10.1055/a-2592-8166), der auf Seite 617 zu [Typ 2](https://doi.org/10.1007/s11428-026-01472-9) auf [Skurk et al. 2025](https://doi.org/10.1055/a-2592-8207). Die 35 Kästen zum Typ 2 und der Geltungsbereich der Ballaststoffregel bleiben unverändert.
 
 Die [DDG-Ausgabe Dezember 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.12.2026 erschienen. Der öffentliche Änderungshinweis benennt die Ernährung unter GLP-1- bzw. GIP/GLP-1-Rezeptoragonisten. Für eine Umstellung des Überblicks und der Ballaststoffregel den Volltext mit den 35 Kästen von 2025 vergleichen. Besonders auf Population, Evidenz, Zahlen und abweichende Kommentare achten. Keine Übernahme allein anhand von Metadaten. Für die ADA gilt Kapitel 5 der Ausgabe 2027. Die Fundstellen 5.19 und 5.23 wurden am 23.12.2026 beim Verlag geprüft.
+
+[Prüfung vom 25. Dezember 2026](Quellen-und-Zielkonflikte-028.md) · Die deutsche Langfassung zu Schwangerschaftsdiabetes ist verfügbar. Bei einer Aktualisierung die Empfehlungen 8-5 bis 8-7, 8-12 bis 8-14 und Tabelle 15 zusammen mit der amerikanischen Tabelle 15.2 prüfen. Der Volltext zu Typ 2 ist davon unabhängig weiterhin offen.
 
 ## Erstabgleich und weitere Pflege
 

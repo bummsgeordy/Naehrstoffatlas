@@ -1879,16 +1879,24 @@
     },
     {
       "id": "ddgPreg",
-      "titel": "DDG · Schwangerschaftsdiabetes und Selbstkontrollen 2026",
-      "url": "https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten",
+      "titel": "Deutsche Leitlinie 2026 · Ernährung, Empfehlungen 8-5 bis 8-7",
+      "url": "https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=86",
       "zeilen": [
         "Kohlenhydrate"
       ]
     },
     {
       "id": "ddgTiming",
-      "titel": "DDG · Messzeitpunkte 2025",
-      "url": "https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8",
+      "titel": "Deutsche Leitlinie 2026 · Messzeiten, Empfehlungen 8-12 bis 8-14",
+      "url": "https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=90",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "ddgGoals",
+      "titel": "Deutsche Leitlinie 2026 · Blutzuckerziele, Tabelle 15",
+      "url": "https://register.awmf.org/assets/guidelines/057-008l_S3_Gestationsdiabetes-mellitus-GDM-Diagnostik-Therapie-Nachsorge_2026-12.pdf#page=93",
       "zeilen": [
         "Kohlenhydrate"
       ]

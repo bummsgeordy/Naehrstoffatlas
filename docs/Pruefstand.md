@@ -1,4 +1,8 @@
-# Prüfbuch · 0.28.1 · 25. Dezember 2026
+# Prüfbuch · 0.28.2 · 25. Dezember 2026
+
+## Prüfung von 0.28.2
+
+[Protein individuell planen und Schwangerschaftsdiabetes](Quellen-und-Zielkonflikte-028.md) abgenommen. 203 Regel-IDs, 61 Testgruppen, 509 Quellenschlüssel. Abgleich mit Foodie bestanden. Chromium und WebKit mit 320, 390 und 1.280 Pixeln, einschließlich Blutzuckertabelle und Schutzfunktion. Kein Test auf einem physischen iPhone. SHA-256 index.html f9954bd43eb2f358ab63b9a2494b96eb54dbed61b85c834f62d5e1f35b704e03.
 
 ## Prüfung von 0.28.1
 

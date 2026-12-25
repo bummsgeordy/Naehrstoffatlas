@@ -1,6 +1,6 @@
 
 const priority=[4,7,28,31,36]
-const titles={4:'Protein',7:'Ballaststoffe',28:'Kochsalz',31:'Vitamin D',36:'Eisen',0:'Zielkonflikt'}
+const titles={4:'Protein',7:'Ballaststoffe',28:'Kochsalz',31:'Vitamin D',36:'Eisen',0:'Protein individuell planen'}
 const findings={
  b12:['DGE/ÖGE · Vitamin B12, Erwachsene','Wie viel Vitamin B12 nahmen Erwachsene auf, die in Studien gut versorgt waren? Daraus leiten DGE und ÖGE den Schätzwert ab.','Die Daten erlauben keine genaue Berechnung des individuellen Bedarfs. Die Tabelle nennt keinen eigenen Evidenzgrad.','Schätzwert für die angemessene Zufuhr gesunder Erwachsener. Es gibt keinen gesonderten klinischen Empfehlungsgrad.','4 µg pro Tag sind eine Orientierung für die längerfristige Ernährung. Bei veganer Kost empfiehlt die DGE ein dauerhaft und zuverlässig eingenommenes B12-Präparat.'],
  efB12:['EFSA · Cobalamin, 2015','Die EFSA wertete Beobachtungs- und Interventionsstudien aus und berücksichtigte die übliche Zufuhr in Europa.','Die Daten reichen für einen belastbaren mittleren Bedarf und seine Streuung nicht aus. Ein gesonderter Evidenzgrad ist für die Zahl nicht angegeben.','Angemessene Zufuhr (AI) für Erwachsene ohne klinischen Empfehlungsgrad.','DGE/ÖGE und EFSA nennen denselben Wert. Wie viel eine einzelne Person aufnimmt und verwertet, kann abweichen.'],
@@ -46,14 +46,14 @@ function evidence(o,i){
 }
 const clash=()=>p.kidney&&p.sarc
 function proteinWarning(){
- return `<div class="clinical"><strong>⚠ Möglicher Zielkonflikt bei Protein</strong><p>Bei einer chronischen Nierenkrankheit und gleichzeitigem Muskelabbau können unterschiedliche Ziele wichtig sein. Hier bleibt die persönliche Zielmenge offen.</p><p>Bitte besprich die Empfehlungen mit deiner Ärztin oder deinem Arzt und plane die passende Zufuhr gemeinsam.</p></div>`
+ return `<div class="clinical"><strong>Protein individuell planen</strong><p>Bei Nierenkrankheit und Muskelabbau hängt dein Eiweißbedarf unter anderem davon ab, wie gut deine Nieren arbeiten, ob du eine Dialyse brauchst und ob du ausreichend essen kannst. Bitte plane die Proteinmenge mit deiner Ärztin oder deinem Arzt.</p></div>`
 }
 function clinical(){
  return `${proteinWarning()}
  <h3 class="top">Was sagen die Leitlinien?</h3>
  <section class="rulecard"><strong>Nierenfunktion berücksichtigen</strong><p>KDIGO 2024 beschreibt für Erwachsene mit chronischer Nierenkrankheit in den Stadien G3–G5 ohne Dialyse eine Orientierung von 0,8 g/kg am Tag. Empfehlung 3.3.1.1 trägt den Grad 2C. Praxispunkt 3.3.1.5 nennt für ältere Menschen mit Gebrechlichkeit oder Sarkopenie ausdrücklich die Möglichkeit höherer Protein- und Energieziele.</p>${cite('ckd')}</section>
  <section class="rulecard"><strong>Muskelfunktion erhalten</strong><p>ESPEN 2022 nennt für ältere Menschen allgemein mindestens 1 g/kg am Tag und fordert die individuelle Anpassung an Erkrankung, Ernährungszustand, Aktivität und Verträglichkeit. Empfehlung R2 hat Grad B und starken Konsens.</p>${cite('senior')}</section>
- <div class="info"><strong>Was bleibt zu klären?</strong><p>Die Leitlinien lassen Spielraum. Stadium, Dialyse, Ernährungszustand und Behandlungsziel sind entscheidend. Die Zahlen oben beschreiben die jeweiligen Gruppen. Daraus berechne ich keinen persönlichen Mittelwert.</p></div>`
+ <div class="info"><strong>Was bleibt zu klären?</strong><p>Die 0,8 g/kg sind keine feste Obergrenze. ${p.age<65?`Die Empfehlung der ESPEN für ältere Menschen lässt sich auf dein Alter nicht direkt übertragen.`:`Bei Muskelabbau kann der Erhalt von Kraft und Selbstständigkeit besonders wichtig sein.`} Welche Ziele Vorrang haben, klärst du mit deinem Behandlungsteam.</p></div>`
 }
 function isRelevant(i,o,main,states){
  if(!main||o===main)return 'Hauptquelle für diese Fragestellung.'

@@ -64,7 +64,7 @@ const kind={adjusted:'Atlas-Modell mit korrigiertem Gewicht',interval:'Schätzbe
 let allSources=false, hiddenSources=new Set()
 const refs=(i,cal=sum().t[3])=>p.stage?phaseRules(i,p):tagged(i,cal,p)
 function scope(i){
- if(i===4&&p.kidney&&p.sarc)return 'Möglicher Zielkonflikt'
+ if(i===4&&clash())return 'Protein individuell planen'
  if(p.lowIntake)return 'Ziele ausgesetzt'
  if(p.stage)return phaseAllowed(p)?'':phaseReason(i,p)
  if(unavailable())return 'Klinische Einordnung offen'
@@ -102,6 +102,6 @@ const fmtRef=(o,i)=>o.t==='adjusted'?'≈ '+fmt(o.x,0)+' g':o.t==='interval'?o.
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
-const refstr=(i,cal)=>i===4&&p.kidney&&p.sarc?'Möglicher Zielkonflikt · KDIGO 2024 und ESPEN 2022 · Bitte ärztlich planen':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
+const refstr=(i,cal)=>i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
 const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`
