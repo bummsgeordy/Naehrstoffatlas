@@ -1,4 +1,8 @@
-# Prüfbuch · 0.30.1 · 25. Dezember 2026
+# Prüfbuch · 0.31.0 · 25. Dezember 2026
+
+## Prüfung von 0.31.0
+
+[Analyse mit Quellenzeile](Standardansicht.md) · T-ANSICHT und T-SKALA prüfen die Aufteilung in beiden Ansichten, identische Mengen und den Zugang zu zusätzlichen Referenzen. In Chromium und WebKit wurden mit synthetischen Beispielen die Breiten von 320 bis 1.920 Pixeln, doppelte Schriftgröße, Tastatur, Dialoge, Vorschau, Krafttraining, Zielkonflikt und unvollständige Tage geprüft. Ein Test dieser Version auf dem iPhone steht aus.
 
 ## Prüfung von 0.30.1
 

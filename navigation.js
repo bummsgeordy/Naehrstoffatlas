@@ -67,7 +67,7 @@ function canExpand(){
 }
 function toggleAnalysis(){
  const expand=canExpand()
- allSources=expand
+ allSources=expert&&expand
  moreRows.clear()
  if(expand)hiddenSources.clear()
  redraw()

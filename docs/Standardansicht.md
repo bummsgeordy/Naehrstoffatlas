@@ -1,0 +1,20 @@
+# Verständlichkeit im Nährstoffatlas
+
+## 0.31.0 · Analyse mit Quellenzeile
+
+Die Standardansicht soll drei Fragen schnell beantworten. Was habe ich gegessen? Wie passt die Menge zur Empfehlung? Was würde sich beim Austausch eines Lebensmittels ändern?
+
+- Die Menge erscheint rechts neben dem Nährstoff. Ein kurzer Text in der Legende erklärt Balken, Vergleichswerte und Farben.
+- Die Standardansicht zeigt die primäre Orientierung und relevante Abweichungen. Ein Tipp auf die Zahl öffnet die Quelle in Kurzform. Meine Einschätzungen haben weiterhin einen Daumen.
+- Energie, Eiweiß, Kohlenhydrate, Fett und Ballaststoffe lassen sich direkt in Bestandteile aufteilen. „Alle öffnen“ zeigt die Details gemeinsam. Die einzelnen Lebensmittellisten öffnen sich nur auf Wunsch.
+- In der Fachansicht stehen die passenden Empfehlungen direkt unter dem jeweiligen Balken. Dort sind Rechenwege, zusätzliche Empfehlungen, Quellen, internationaler Vergleich und die wissenschaftliche Einordnung erreichbar. Beim Wechsel zurück zur Standardansicht werden zusätzliche Marker wieder ausgeblendet.
+- Medizinische Ausnahmen, Sicherheitsgrenzen, fehlende Werte und unvollständige Tage sind in beiden Ansichten wichtig. Die zugrunde liegenden Daten bleiben gleich.
+
+## Nächste Schritte
+
+1. **Analyse mit Erstbesuchern prüfen.** Lässt sich eine Menge ablesen, die Funktion der Linie erklären und ein unvollständiges Protokoll erkennen? Kann jemand eine Änderung ausprobieren und rückgängig machen? Kann er den zugehörigen Beleg finden?
+2. **Erfassung vereinfachen.** Beispiel und eigenes Protokoll klar unterscheiden. Profileingaben auf ihren Zweck prüfen. Die Frage nach Krafttraining und die Angabe zum Trainingsumfang gemeinsam auf Verständlichkeit testen.
+3. **Einstieg und Fragen überarbeiten.** Ein kurzer Weg zum ersten Beispiel. Fachbegriffe beim ersten Auftreten erklären. Die wenigen für die persönliche Sicherheit entscheidenden Hinweise sichtbar halten.
+4. **Schrift und Bedienung prüfen.** Lange Wörter, Texte in vergrößerter Schrift, Kontraste, Touchflächen, Tastatur und Rückkehr nach einem Sprung überprüfen. Eine Probe auf einem echten iPhone und mit Menschen ohne Vorwissen steht noch aus.
+
+Die neue Aufteilung ist zunächst auf die Analyse begrenzt. Die Energiebeiträge sind Näherungen nach [EU 1169/2011, Anhang XIV](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011R1169). Der Energiegehalt der Lebensmittel bleibt der Ausgangswert. Die Summe der vier Beiträge kann davon abweichen.

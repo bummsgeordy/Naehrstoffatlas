@@ -62,7 +62,8 @@ const safetyNote={
 function limitContext(i){
  const topic=knowledgeTopics[atlasRows[i]]
  if(!usable()||!topic||![4,11,29,38,41,42,43,47,51,53,55,60].includes(i))return ''
- return `<p class="small safetyContext"><b>Einordnung hoher Mengen</b> · ${topic.limit}${safetyNote[i]?' '+safetyNote[i]:''} ${knowledgeLink(atlasRows[i],'Geltungsbereich und Quellen')}</p>`
+ if(!expert&&i===4)return '<p class="small safetyContext"><b>Gut zu wissen</b> · Für Eiweiß ist keine feste Obergrenze bekannt. Das bedeutet nicht, dass jede Menge unbedenklich ist.</p>'
+ return `<p class="small safetyContext"><b>Einordnung hoher Mengen</b> · ${topic.limit}${safetyNote[i]?' '+safetyNote[i]:''} ${expert?knowledgeLink(atlasRows[i],'Geltungsbereich und Quellen'):''}</p>`
 }
 function limitDistance(i,high,s=currentTotals()){
  const v=s.t[i],max=niceEnd(1.1*Math.max(high,v)),diff=Math.abs(v-high)

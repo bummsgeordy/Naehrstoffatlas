@@ -208,3 +208,21 @@ main :is(.article,.atlasMap) :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto}
  .goalPair{font-size:.84rem;gap:.32rem}
  .goalOption{padding:.34rem .4rem;overflow-wrap:anywhere}
 }
+
+#bars .basicLegend{display:flex;align-items:center;flex-wrap:wrap;font-size:.88rem;gap:.22rem .74rem;padding:.24rem .55rem}
+.basicLegend button{margin-left:auto;min-height:32px}
+#bars .everyday #paneButton{padding:.32rem .72rem}
+#bars:has(.everyday) .goalButtons .switch button{font-size:.94rem}
+#bars:has(.everyday) .row .nm{font-size:1.04rem}
+#bars:has(.everyday) .row .goal button.refline{font-size:.96rem}
+#bars:has(.everyday) .row .goal button.refline>span{font-size:.86rem}
+#bars:has(.everyday) .row .amt{font-variant-numeric:tabular-nums}
+#bars:has(.everyday) .row .rowFact{font-size:1rem;line-height:1.47}
+@container bars (max-width:39rem){
+ #bars .everyday.sourceTools{gap:.15rem .35rem;padding-block:0 .2rem}
+ #bars .everyday #allRows{margin-left:auto;font-size:.87rem}
+ #bars .everyday #paneButton{min-height:36px;font-size:.94rem}
+ #bars:has(.everyday) .sectionLinks{justify-content:space-between;gap:.1rem .25rem}
+ #bars:has(.everyday) .sectionLinks .none{font-size:.86rem;min-height:32px}
+ #bars:has(.everyday) .row>summary{padding-block:.42rem}
+}

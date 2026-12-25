@@ -35,7 +35,10 @@ document.addEventListener('click',event=>{
   showDialog(`<h2>Omega-3 im Alltag</h2>${omegaVoice()}<p>Der Daumen markiert dieselbe Menge wie DGE/ÖGE und EFSA. Die drei Marker liegen auf einer Linie.</p>${jump('omega-3','Fisch, Pflanzen und Präparate vergleichen','btn')}`)
  }
  if(d.opinion==='strength'&&strengthGuide()){event.preventDefault();showDialog(strengthInfo())}
- if(d.opinion==='1'){event.preventDefault();showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
+ if(d.opinion==='1'){
+  event.preventDefault()
+  if(!expert)showDialog(`<h2>Meine Einschätzung zu Eiweiß</h2><p>Ich orientiere mich bei gesunden Erwachsenen unter 65 Jahren mit Normalgewicht an rund 1,2 g pro Kilogramm Körpergewicht. Bei ${fmt(p.kg)} kg sind das etwa ${fmt(1.2*p.kg,0)} g am Tag.</p><p>Welche Menge für dich optimal ist, lässt sich daraus allein nicht sagen.</p><button class="btn" data-expert-ref="4" data-ref="protein">Fachansicht mit Quellen öffnen</button>`)
+  else showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
  if(d.extra){event.preventDefault();extraDialog(+d.extra,d.ref)}
  if(d.more){
   event.preventDefault()
@@ -61,16 +64,16 @@ document.addEventListener('click',event=>{
   event.preventDefault()
   const i=+d.evidence
   const o=!expert&&b.classList.contains('refline')&&refs(i,currentTotals().t[3]).find(r=>r.k===d.ref)
-  if(o&&o.t!=='ul')showDialog(`<h2>${name(i)} · ${fmtRef(o,i)}</h2><p>${badge(o.a,o.agency)} · ${kind[o.t]}</p>${smallBasis(i,o)}<p>${o.note||why(i)||''}</p><button class="btn little" data-expert-ref="${i}" data-ref="${o.k}">Fachansicht mit Quellen öffnen</button>`)
+  if(o&&o.t!=='ul')showDialog(`<h2>${name(i)} · ${fmtRef(o,i)}</h2><p>${badge(o.a,o.agency)} · ${kind[o.t]}</p><p>${why(i)||o.note||''}</p><button class="btn little" data-expert-ref="${i}" data-ref="${o.k}">Fachansicht mit Quellen öffnen</button>`)
   else openEvidence(i,d.ref)
  }
  if(d.expertRef){
   const i=+d.expertRef
-  expert=true;redraw()
+  expert=true;allSources=true;moreRows.clear();redraw()
   openEvidence(i,d.ref)
   $('overlay').addEventListener('close',()=>document.querySelector('#nut'+i+' .refline')?.focus({preventScroll:true}),{once:true})
  }
- if('reading' in d){expert=d.reading==='1';redraw();document.querySelector('[data-reading="'+d.reading+'"]').focus({preventScroll:true})}
+ if('reading' in d){expert=d.reading==='1';allSources=expert;hiddenSources.clear();moreRows.clear();redraw();document.querySelector('#bars [data-reading]').focus({preventScroll:true})}
  if(d.clinical)showDialog(clinical())
  if(d.modeSources){allSources=!allSources;moreRows.clear();hiddenSources.clear();redraw();document.querySelector('[data-mode-sources]').focus({preventScroll:true})}
  if(d.method)explain(d.method)
@@ -201,3 +204,10 @@ function setupQuickHelp(){
  window.addEventListener('hashchange',close)
 }
 setupQuickHelp()
+
+document.addEventListener('click',event=>{
+ const summary=event.target.closest('.row > summary')
+ if(!summary||event.target.closest('button,a'))return
+ infoRow=+summary.parentElement.id.slice(3)
+ updateRowInfo()
+})

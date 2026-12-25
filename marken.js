@@ -1,7 +1,7 @@
 // Internationale Werte sind Vergleichsmarker. Der persönliche Rechenweg bleibt in Materia.
 const extraNames={R:['NNR','✚','#7650a1'],N:['DRI','■','#206d68'],F:['ANSES','▲','#a45321'],U:['AU/NZ','▼','#216786'],Y:['USA · Planung','◆','#7e5d37'],J:['Meine Empfehlung','','#20674e']}
 const thumb=`<svg class="thumb" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10c3.4-2.6 4.5-5.3 5.3-7.5 3.4-.2 3.3 3.4 2.1 6.2h4.5c2.2 0 2.6 1.4 2 3.4l-2 6.3a3 3 0 0 1-3 2.1h-5.3c-1.6 0-2.2-.8-3.6-1.2M3 9.5h4.5v11H3z" fill="currentColor" fill-opacity=".09"/></svg>`
-const moreOpen=i=>allSources!==moreRows.has(i)
+const moreOpen=i=>expert&&(allSources!==moreRows.has(i))
 function comparisonExtras(i,rs){
  if(!rs.length||unavailable()||!valid()||rs[0].t==='adjusted')return []
  if(!wider[i]&&!rs.some(o=>o.a==='D'))return []
@@ -58,13 +58,14 @@ function extraDialog(i,key){
  <p>${o.noMark?'Die Bezugsgröße unterscheidet sich. Deshalb steht dieser Wert getrennt neben der Skala.':'Dieser zusätzliche Marker dient dem Vergleich. Die Hauptquelle der Auswertung bleibt unverändert.'}</p>
  <p>${cellSource(r)}${i===9&&r.a==='N'?' · '+cite('b2Iom'):[39,54].includes(i)&&r.a==='N'?' · '+cite('iomElements'):''}</p>${atlasRows[i]?jump('vergleich-'+atlasRows[i],'Sechs Referenzwerke im Detail →','btn'):''}`)
 }
-function compactGoal(i,o,old){
+function compactGoal(i,o,old,short=false){
  const [label,,color]=colorKey(o)
  const agency=o.k==='strength'?'Meine Einschätzung · unsicher':o.k==='opinionEPA'?'Meine Einschätzung':label
  const own=o.a==='J',context=o.t==='group'?' · Gruppe':o.t==='equiv'?' · Äquivalent':o.t==='context'?' · bis PAL 1,7':o.k==='iomFe'&&o.basis.iron===1?' · bedingt':o.noMark?' · separat':''
  const shown=o.k==='strength'?strengthAmount():i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,i):markText(o,i)
  const action=own?`data-opinion="${o.k==='strength'?'strength':i===4?1:i}"`:o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
  const details=o.k==='opinionEPA'?'Meine Einschätzung zur Gesamtzufuhr':own?'Meine persönliche Empfehlung':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
+ if(short)return `<button type="button" class="refline mainGoal" ${action} title="${safe(agency+context+' · '+details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}">${o.a==='D'?'':label+' · '}${shown}${context}</button>`
  return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${o.t==='group'?`<span class="groupContext">${context}</span>`:context})</span></button>`
 }
 // Markierungen derselben Zahl teilen sich eine Linie. Bereiche haben eigene Spuren.

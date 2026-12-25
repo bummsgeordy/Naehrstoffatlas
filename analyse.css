@@ -1,0 +1,139 @@
+/* Analyse A. Die Breite der Tabelle richtet sich auch nach der offenen Vorschau. */
+#page .atlasA{width:min(96%,112rem);display:block;margin:auto;padding-top:.45rem}
+.atlasA .headline{display:flex;align-items:baseline;gap:.12rem .9rem;flex-wrap:wrap;padding:0}
+.atlasA .headline h1{order:-1;font-size:1.42rem}
+.atlasA .headline :is(.flag,.context,.termJump){font-size:.87rem;letter-spacing:normal;text-transform:none;line-height:1.32}
+.atlasA .headline p.hint{width:100%;margin:.3rem 0}
+.atlasA #layout{margin-top:0}
+#bars .analysisTools,#bars .analysisLinks{display:flex;align-items:center;justify-content:space-between;gap:.1rem .7rem;flex-wrap:wrap}
+#bars .analysisTools :is(.goalChooser,.sourceTools,.goalButtons,.switch,.viewChoices),#bars .analysisLinks :is(.legend,.sectionLinks){padding:0;margin:0;background:none;border:0;gap:.08rem .5rem;min-width:0}
+#bars .analysisTools .goalChooser{flex:1 1 24rem}
+#bars .analysisTools .switch{gap:0;background:#f1f7f4;padding:2px}
+#bars .analysisTools .switch button,#bars .analysisTools #paneButton,#bars .analysisTools #allRows,#bars .analysisTools .goalButtons button{font-size:.86rem;line-height:1.2;padding:.3rem .44rem;min-height:34px;margin:0}
+#bars .analysisTools #paneButton{color:var(--green);border:1px solid #aac8bd;background:white}
+#bars .analysisLinks :is(.legend,.sectionLinks button,.legend button){line-height:1.23;font-size:.81rem;min-height:30px}
+#bars .analysisLinks{margin-bottom:.28rem}
+#bars .analysisGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(244px,23%,330px);gap:2%;align-items:start}
+#rowInfo{position:sticky;top:6rem;max-height:calc(100vh - 7rem);overflow:auto;background:#f2f8f5;border-top:3px solid #31785e;padding:1rem;border-radius:3px 3px 10px 10px;font-size:.93rem;line-height:1.44;overflow-wrap:anywhere}
+#rowInfo h2{color:#115a48;font-size:1.24rem}
+#rowInfo h3{margin:.8rem 0 .25rem;font-size:1rem}
+#rowInfo div{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;border-top:1px solid var(--line);font-size:.86rem;padding:.38rem 0}
+#rowInfo div b{white-space:nowrap}#rowInfo p{margin-block:.5rem}#rowInfo a,#rowInfo button{display:block;color:var(--green);margin:.42rem 0;font:inherit;font-weight:600;text-align:left;text-decoration:underline}
+#bars .nutrients{container-type:inline-size;container-name:values;min-width:0;font-variant-numeric:tabular-nums}
+#bars .nutrients .group:first-child{margin:0}
+#bars .nutrients .group:first-child:is(#group0)>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+#bars .nutrients :is(.rowhead,.row>summary){display:grid;grid-template-columns:.73rem minmax(0,1.35fr) minmax(0,.92fr) minmax(0,2.44fr) minmax(0,1fr) minmax(0,.7fr);grid-template-areas:'arrow nm amt track target extra';column-gap:.6rem;row-gap:0;align-items:center;padding:.18rem .3rem;line-height:1.25;min-height:3.3rem;overflow-wrap:anywhere}
+#bars .nutrients .rowhead{min-height:2rem;color:#425d60;font-size:.81rem;font-weight:630}
+#bars .rowhead span:nth-child(n+5),#bars .orientation,#bars .supplement{text-align:right}
+#bars .nutrients .row>summary:before{grid-area:arrow}
+#bars .nutrients .nm{grid-area:nm;hyphens:auto}
+#bars .nutrients .nm .alias{display:none}
+#bars .nutrients :is(#nut61,#nut62) .nm .alias{display:block}
+#bars .nutrients .amt{grid-area:amt;font-weight:650;color:#255c87}
+#bars .nutrients .orientation{grid-area:target}
+#bars .nutrients .supplement{grid-area:extra}
+#bars .nutrients .row .goal{grid-column:2/-1;grid-row:auto;gap:0 .82rem;display:flex}
+#bars .nutrients .row .goal .refline,#bars .nutrients .row .goal .expandRefs{font-size:.85rem;min-height:32px}
+#bars .nutrients .row .goal .refline span{font-size:inherit;border:0}
+#bars .nutrients .row .goal .refline:hover{text-decoration:underline}
+#bars .nutrients :is(.orientation,.supplement) button{font-size:.91rem;line-height:1.25;padding:0;min-height:36px;border:0;text-align:right;white-space:normal;overflow-wrap:anywhere;display:inline;color:#254743;font-weight:530;text-decoration:none}
+#bars .nutrients .supplement button{color:#15634c;font-weight:660}
+#bars .nutrients .supplement button span{display:none}
+#bars .nutrients :is(.orientation,.supplement) button:hover{text-decoration:underline}
+#bars .nutrients .row>summary>.tracks{grid-area:track;margin:.52rem 0 .27rem;gap:.8rem}
+#bars .nutrients .tracks>.scale{position:static;margin:.34rem 0 0;font-size:.73rem}
+#bars .nutrients .tracks{display:block}
+#bars .nutrients .tracks .chartline+.chartline{margin-top:.93rem}
+#bars .chartline :is(.rmark,.refArea) b{display:none}
+#bars .chartline .rmark{height:1.13rem;top:50%;transform:translateY(-50%);border-left-width:2px}
+#bars .nutrients .rowbody{padding:.2rem .4rem .6rem 1.65rem;overflow-wrap:anywhere}
+#bars .pieces{background:#f7fbf9;padding:.35rem .5rem;margin-bottom:.3rem}
+#bars .pieces .aaHead{align-items:center;font-size:.83rem;color:#425d60}
+#bars .pieces h3{font-size:1rem;color:#164b40}
+#bars .pieces p,.piece>div{font-size:.86rem;color:#425d60;line-height:1.38;padding:.28rem 0}
+#bars .piece{margin:0;border-top:1px solid var(--line);border-bottom:0}
+#bars .piece>summary{display:grid;grid-template-columns:.7rem minmax(0,1.7fr) minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);align-items:center;gap:.1rem .55rem;min-height:39px;font-size:.92rem;padding:.23rem 0;line-height:1.27;font-weight:500;hyphens:auto}
+#bars .piece>summary:before{margin:0;width:.42rem;height:.42rem}
+#bars .piece summary b{text-align:right;color:#255c87}
+#bars .piece summary span:last-child{text-align:right;color:#425d60;font-size:.85rem}
+#bars .piece .miniTrack{display:block;position:relative;background:#dfece7;height:7px;border-radius:7px}
+#bars .miniTrack .bar{position:absolute;inset:0 auto 0 0;background-color:#548a9e;border-radius:7px}
+.goalTick{position:absolute;top:-3px;height:13px;border-left:2px solid #1c4663}
+#sourceDock .floating{position:static;transform:none;width:auto;max-width:100%;flex-wrap:wrap;margin:0}
+@container bars (max-width:65rem){
+ #bars .analysisGrid{display:block}#rowInfo{display:none}
+}
+@container values (max-width:45rem){
+ #bars .nutrients :is(.rowhead,.row>summary){grid-template-columns:.63rem minmax(0,1.29fr) minmax(0,1fr) minmax(0,.95fr);grid-template-areas:'arrow nm amt target' '. track track track';column-gap:.34rem;padding-inline:.1rem}
+ #bars .nutrients .rowhead span:nth-child(4),#bars .nutrients .rowhead span:nth-child(6){display:none}
+ #bars .nutrients .row .supplement{grid-area:auto;grid-column:2/-1}
+ #bars .nutrients .supplement button{min-height:30px;font-size:.88rem}
+ #bars .nutrients .supplement button span{display:inline;font-size:.8rem;font-weight:500}
+ #bars .nutrients .row .goal{gap:0 .65rem}
+ #bars .nutrients .row>summary>.tracks{margin:.15rem 0 .1rem}
+ #bars .nutrients .row .nm,#bars .nutrients .row .amt{font-size:.94rem}
+ #bars .nutrients .rowbody{padding:.1rem .1rem .45rem}
+ #bars .pieces{padding:.2rem}
+ #bars .piece>summary{grid-template-columns:.6rem minmax(0,1fr) minmax(0,16%) minmax(0,26%);column-gap:.34rem;min-height:46px}
+ #bars .piece .miniTrack{grid-area:2/2/3/4}
+ #bars .piece summary span:last-child{grid-area:2/4/3/5}
+ #bars .piece summary b{grid-area:1/3/2/5}
+ #bars .piece summary span:first-of-type{grid-area:1/2/2/3}
+}
+@media(max-width:760px){
+ #page .atlasA{width:96%;padding-top:.18rem}
+ .atlasA .headline{gap:.1rem .52rem}.atlasA .headline h1{font-size:1.1rem}
+ .atlasA .headline :is(.context,.flag,.termJump){font-size:.78rem}
+ #bars .analysisTools .goalButtons strong,#bars .analysisLinks .key{display:none}
+ #bars .analysisTools .goalButtons,#bars .analysisTools .sourceTools{width:100%;justify-content:space-between;gap:.1rem}
+ #bars .analysisTools .goalButtons button,#bars .analysisTools .sourceTools button:not(.helpTrigger),#bars .analysisTools #paneButton{font-size:.8rem;padding:.24rem;min-height:34px}
+ #bars .analysisLinks .sectionLinks{gap:.4rem}#bars .analysisLinks .sectionLinks button{font-size:.78rem}
+ #bars .analysisLinks .legend{min-height:0}#bars .analysisLinks .legend .swatch{display:none}
+}
+
+/* Die Legende und die Aktionen bleiben im ersten Bildschirm kompakt. */
+#bars .analysisTools .sourceTools{width:auto;display:flex;flex-flow:row wrap;align-items:center}
+#bars .analysisTools .readMode{background:#edf6f1;color:#145641;font-size:.88rem;line-height:1.2;padding:.34rem .5rem;border-radius:.42rem}
+#bars .analysisTools .readMode[aria-pressed=true]{color:white;background:#15634c}
+#bars .analysisTools .goalButtons .switch{order:0;width:auto}
+#bars .analysisTools .goalButtons .switch button{flex:auto}
+#bars .analysisTools .goalButtons .none{margin-left:0}
+#bars .analysisTools #paneButton{width:auto}
+#bars .analysisLinks .legend .key,#bars .analysisLinks .legend>b{display:none}
+#bars .nutrients .rowhead.rowhead{min-height:1.85rem;grid-template-rows:auto;padding-block:.14rem}
+#bars .nutrients .row>summary>.tracks:has(.rmark.second){margin-bottom:.27rem}
+#bars .nutrients .tracks:has(.rmark.second)>.scale{margin-top:.34rem}
+#bars .nutrients .row summary .tracks:empty{margin:0}
+#bars .nutrients .chartline:has(.refArea:nth-of-type(3)) .bar{position:absolute}
+#bars .analysisTools .goalButtons .switch button{font-size:.87rem}
+
+@media(max-width:760px){
+ #bars .analysisTools .sourceTools{width:100%;justify-content:space-between}
+ #bars .analysisTools .goalButtons .switch button{font-size:.8rem}
+ #bars .analysisLinks{margin:0}
+ #bars .analysisLinks .legend{justify-content:space-between}
+ #bars .analysisLinks .legend .legendActions{margin:0}
+ #bars .analysisTools .viewChoices{gap:.15rem}
+ .atlasA .headline .flag{order:0}
+}
+
+
+#bars .analysisLinks #viewGuide{font-size:.86rem}
+#bars .analysisLinks .sectionLinks{margin-right:auto}
+#bars .analysisLinks .legend{margin-inline:0}
+#bars .analysisLinks .termJump{min-height:30px}
+#bars .analysisLinks{justify-content:flex-start}
+#bars .chartline .rmark{border-left-style:solid}
+#bars .chartline .rmark:is(.est,.group,.equiv,.ai){border-left-style:dashed}
+#bars .chartline .rmark.advice{border-left-style:dotted}
+#bars .chartline .rmark.opinion{border-left-style:solid}
+#bars .row .rowbody .aaHead{gap:0 .4rem}
+#bars .nutrients .pieces .aaHead span{font-size:.76rem}
+#bars .nutrients .rowbody .piece summary{overflow-wrap:anywhere}
+#bars .miniTrack .bar.missing{background:repeating-linear-gradient(130deg,#6593a5 0 3px,transparent 3px 6px)}
+@media(max-width:760px){
+ #bars .analysisLinks .legend{margin:0}
+ #bars .analysisLinks #viewGuide{margin-left:auto}
+ #bars .analysisLinks .sectionLinks{flex:1 0 100%;max-width:100%;justify-content:space-between}
+ #bars .analysisLinks .legend .legendActions{gap:.65rem}
+}

@@ -627,7 +627,10 @@
     const comparison=compareSet(i,day,day)
     assert.deepEqual(comparison.now.filter(o=>o.t!=='ul').map(o=>o.a),wider[i]?[...wider[i][6]]:['D','E'])
     const row=nutrient(i,day,day)
-    if(!wider[i]||comparisonExtras(i,refs(i)).length)assert.match(row,/aria-expanded="false" aria-controls="more/)
+    assert.doesNotMatch(row,/data-more=|data-extra=/)
+    expert=true
+    if(!wider[i]||comparisonExtras(i,refs(i)).length)assert.match(nutrient(i,day,day),/aria-expanded="false" aria-controls="more/)
+    expert=false
     assert.doesNotMatch(row,/undefined|NaN|Infinity/)
    }
    expert=true
@@ -941,6 +944,7 @@
    }
  })
  check('T-MARKER',()=>{
+   expert=true
    const base=sum(),html=i=>nutrient(i,base,base)
    assert.match(html(4),/data-opinion="1"/)
    assert.match(html(4),/data-marks="jan"/)
@@ -1102,10 +1106,10 @@
    assert.match(comparisonRead('b2',0,true),/IOM/)
    const row=()=>nutrient(9,sum(),sum())
    assert.doesNotMatch(row(),/data-ref="int_N"/)
-   moreRows.add(9)
+   expert=true;moreRows.add(9)
    assert.equal(row().match(/data-ref="int_N"/g).length,1)
    assert.match(row(),/\(IOM\)/)
-   moreRows.clear()
+   moreRows.clear();expert=false
    assert.deepEqual(csvRows(),original)
    for(let j=0;j<3;j++){
     const {start,end}=weeklyAmounts(9,j,1,40,0)
@@ -1348,6 +1352,7 @@
    p={...defaults(),training:1,age:66}
    assert.equal(preference(4),null)
    const open=allSources
+   expert=true
    allSources=false
    moreRows.clear()
    const count=comparisonExtras(4,refs(4)).length+1
@@ -1470,6 +1475,8 @@
     for(const id of ids)assert.equal(map.split('href="#'+path+'-'+id+'"').length,2)
    }
    assert.match(map,/Zufuhr – Deine Analyse für Kochsalz.*Vergleich – Internationale Referenzwerte für Kochsalz.*Wissen – Fragen und Antworten für Kochsalz/s)
+   assert.match(charts(),/sourceTools.*sectionLinks.*basicLegend.*Erfasst.*id="group0".*id="nut3"/s)
+   expert=true
    assert.match(charts(),/sourceTools.*sectionLinks.*<b>Legende<\/b>.*Marker erklären.*id="group0".*id="nut3"/s)
  })
  check('T-MINERAL',()=>{
@@ -1531,12 +1538,21 @@
    for(const i of [4,5,6,10,11]){
     expert=false
     const base=nutrient(i,s,s)
+    if(i===4){
+     assert.match(base,/aaHead.*Methionin.*Cystein.*keine feste Obergrenze/s)
+     assert.doesNotMatch(base,/Doppelten des PRI/)
+    }
     assert.doesNotMatch(base,/Herleitung und Quellen|Internationaler Vergleich · 40 Jahre|Evidenz &amp; Quellen|Nutzen und Risiken/)
     expert=true
     const pro=nutrient(i,s,s)
+    if(i===4)assert.match(pro,/aaHead.*Doppelten des PRI/s)
     assert.match(pro,/Herleitung und Quellen/)
     assert.match(pro,/Internationaler Vergleich · 40 Jahre/)
-    assert.equal(pro.split('</summary>')[0],base.split('</summary>')[0])
+    assert.doesNotMatch(base,/data-more=/)
+    const intake=html=>html.split('<span class="amt">')[1].split('<span class="tracks">')[0]
+    assert.equal(intake(pro),intake(base))
+    assert.ok(pro.includes('class="goal"><button'))
+    assert.equal(pro.split('class="orientation">')[1].split('</span>')[0],base.split('class="orientation">')[1].split('</span>')[0])
    }
    for(const id of Object.keys(materiaIndex.rows)){
     const full=comparisonPage(id)
@@ -1810,7 +1826,11 @@
    assert.match(subDetails(7,s),/lösliche Fasern.*Unlösliche Fasern/s)
    assert.match(shortFacts[28],/^Kochsalz beeinflusst den Blutdruck/)
    assert.match(profile(),/help-profile.*atlasHeightCm.*help-bmi.*pflanzliches Eisen/s)
-   assert.match(charts(),/Fachansicht.*help-reading.*Alles ausklappen.*Änderung von Nahrungsmitteln und ihr Einfluss.*Legende.*Marker erklären.*Alle Quellen/s)
+   assert.match(charts(),/Fachansicht.*Alle öffnen.*Essen ändern.*Legende/s)
+   assert.doesNotMatch(charts(),/data-more=|data-mode-sources|Herleitung und Quellen/)
+   assert.match(charts(),/data-method="simple"/)
+   expert=true
+   assert.match(charts(),/Fachansicht.*help-reading.*Alle öffnen.*Änderung von Nahrungsmitteln und ihr Einfluss.*Legende.*Marker erklären.*Alle Quellen/s)
    manual=true
    assert.ok(!charts().includes('id="paneButton"'))
    p.kidney=true
@@ -2425,8 +2445,15 @@
     assert.doesNotMatch(html(i),/Kein Marker|NaN|Infinity|undefined/)
    }
    assert.match(html(31),/körpereigene Produktion variabel/)
+   assert.match(html(4),/≈ 81 g.*56 g.*84 g.*aaHead/s)
+   assert.doesNotMatch(html(4),/≈ 58 g/)
+   assert.equal((html(4).match(/class="piece"/g)||[]).length,9)
+   assert.match(html(3),/Woher kommt die Energie.*4 kcal je Gramm.*9 kcal je Gramm.*2 kcal je Gramm/s)
+   assert.match(html(5),/Stärke.*Teilsumme.*Zucker/s)
+   expert=true
    assert.match(html(4),/≈ 81 g.*≈ 58 g.*Protein im Nährstoffatlas.*Foodie · Zwei Lebensmittel/s)
-   assert.match(html(6),/100 E%.*≈ 77 g/s)
+   expert=false
+   assert.match(html(6),/100 E%.*≈ 77\s+g/s)
    assert.match(html(36),/Eisenreferenz/)
    assert.match(html(39),/Phytatstufe/)
    assert.deepEqual(fullLimits,{10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8})

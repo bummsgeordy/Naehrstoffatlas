@@ -89,6 +89,10 @@ function pageGuide(path,hash){
 }
 function placeGuide(path,hash,target){
  if(path==='start')return
+ if(path==='analyse'&&$('bars')){
+  if(target&&$(target))jumpWithin(target)
+  return
+ }
  const page=$('page')
  const point=target&&$(target)
  const head=point||page.firstElementChild
