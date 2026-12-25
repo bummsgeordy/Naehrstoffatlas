@@ -12,7 +12,7 @@ function fileRow([id,grams,meal,portion,added]){
 }
 function fileSnapshot(){
  return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,
-  profile:{...p},profileChanged,expert,grouped,
+  profile:{...p},profileChanged,expert,grouped,completeOnly:onlyComplete(),partial:manual?[partialAt(0)]:dayList().map((_,n)=>partialAt(n)),
   entry:manual?{mode:'values',period:manualPeriod,iu:manualIU,values:Object.fromEntries(Object.entries(manualDraft).filter(([k])=>phaseIds(p).includes(+k)))}:
    {mode:'food',sample:example?diet:null,edited:edited.has(customKey()),day,days:dayList().map(list=>list.map(fileRow))}}
 }
@@ -35,7 +35,7 @@ function checkFileRow(row){
  }
 }
 function checkFile(x){
- fileKeys(x,['format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry'])
+ fileCheck(x&&typeof x==='object')
  fileCheck(x.format===fileFormat&&typeof x.atlas==='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(x.atlas),'Diese Dateiversion kann der Atlas nicht öffnen.')
  const parts=x.atlas.split('.').map(Number),currentVersion=atlasVersion.split('.').map(Number)
  const differing=parts.findIndex((v,j)=>v!==currentVersion[j])
@@ -43,6 +43,13 @@ function checkFile(x){
  fileCheck(x.bls===BLS.version&&x.materia===Materia.version&&x.references===materiaIndex.version,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
  fileCheck([x.profileChanged,x.grouped,x.expert].every(b=>typeof b==='boolean'))
  const a=x.profile,base=defaults(),entry=x.entry
+ const len=entry?.mode==='values'?1:entry?.days?.length
+ fileCheck(len===1||len===7)
+ if(parts[0]===0&&parts[1]<29&&!Object.hasOwn(x,'partial'))x.partial=Array(len).fill(false)
+ if(parts[0]===0&&(parts[1]<29||parts[1]===29&&parts[2]===0)&&!Object.hasOwn(x,'completeOnly'))x.completeOnly=false
+ fileCheck(typeof x.completeOnly==='boolean'&&(!x.completeOnly||len===7))
+ fileKeys(x,['format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry','partial','completeOnly'])
+ fileCheck(Array.isArray(x.partial)&&x.partial.length===len&&x.partial.every(b=>typeof b==='boolean'))
  // Bis 0.26 gab es keine Unterteilung der Lebensphase. Keine Zusatzannahmen.
  if(parts[0]===0&&parts[1]<27&&a&&typeof a==='object'&&['trimester','exclusive','gdm'].every(k=>!Object.hasOwn(a,k)))
   Object.assign(a,{trimester:0,exclusive:false,gdm:false})
@@ -86,6 +93,8 @@ function restoreFile(x){
  manual=e.mode==='values';manualDraft=manual?{...e.values}:{};manualIU=manual&&e.iu;manualPeriod=manual?e.period:0
  example=!manual&&e.sample!==null;diet=example?e.sample:1;day=manual?0:e.day;week=!manual&&e.days.length===7
  menus={};edited=new Set()
+ completeRequested=x.completeOnly
+ partlyRecorded.clear();x.partial.forEach((value,n)=>{if(value)partlyRecorded.add(partialKey(n))})
  if(!manual){
   menus[customKey()]=days.map((_,n)=>e.days[n]?.map(r=>{
    const row=[catalog.codes[r.code],r.grams,r.meal,r.portion,r.added]
@@ -100,7 +109,7 @@ function filePreview(x){
  const e=x.entry,a=x.profile
  const what=e.mode==='values'?`${e.period?'Tagesmittel':'Ein Tag'} · ${Object.values(e.values).filter(v=>v.trim()).length} manuelle Nährwerte`:
   `${e.days.length===7?'Eine Woche':'Ein Tag'} · ${e.days.flat().length} Einträge · ${e.sample===null?'Eigene Tabelle':diets[e.sample]}`
- return `<p><b>${what}</b></p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
+ return `<p><b>${what}</b>${x.completeOnly?' · Auswertung nur für vollständige Tage':x.partial.some(Boolean)?' · unvollständig erfasst':''}</p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
  ${a.lowIntake?'<p class="intakeAlert">Ungewollter Gewichtsverlust oder längere Nahrungspause ausgewählt. Persönliche Ziele bleiben ausgesetzt.</p>':''}
  <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Referenzen ${x.references}</p>
  ${x.atlas!==atlasVersion?'<p class="hint">Andere Atlas-Version. Die Analyse wird mit der aktuellen App neu berechnet.</p>':''}`

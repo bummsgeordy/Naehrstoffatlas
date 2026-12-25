@@ -65,7 +65,7 @@ function isRelevant(i,o,main,states){
  if(i===4&&main.t==='est')return 'Die DGE wechselt ab 65 Jahren zum Schätzwert. Die EFSA verwendet weiterhin ihren Referenzwert für Erwachsene.'
  if(i===28&&o.a==='W')return 'Die WHO empfiehlt eine strengere Begrenzung als die DGE. Beide beziehen sich auf die tägliche Gesamtmenge.'
  if(i===8&&o.a==='N')return 'Die US-RDA und der deutsche Schätzwert beruhen auf unterschiedlichen Ableitungen.'
- if(i===4&&states.some(s=>!s.gaps[i].size&&s.t[i]>Math.min(main.x,o.x)+.05&&s.t[i]<Math.max(main.x,o.x)-.05))return 'Die Zufuhr liegt zwischen beiden Planungswerten. Daraus folgt keine Mangeldiagnose.'
+ if(i===4&&!incompleteLog()&&states.some(s=>!s.gaps[i].size&&s.t[i]>Math.min(main.x,o.x)+.05&&s.t[i]<Math.max(main.x,o.x)-.05))return 'Die Zufuhr liegt zwischen beiden Planungswerten. Daraus folgt keine Mangeldiagnose.'
  return ''
 }
 function visibleReference(o,j,expanded){
@@ -94,6 +94,7 @@ function sourceBlock(i,o,reason,shown){
  return `<section class="rulecard"><h3>${badge(o.a,o.agency)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(o.t!=='context'?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p><p class="small"><b>Originalgrad</b> · ${evidenceGrade(o)}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8&&!o.phase?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}</section>`
 }
 function openEvidence(i,selected){
+ if(conflictFor(i))return showDialog(conflictEvidence(i))
  const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])
  const notice=i===4&&proteinWeight(p)?'Atlas-Modell · korrigiertes Gewicht für Protein':why(i)||scope(i)
  const extra=p.stage?jump('faq-schwangerschaft','Zur Einordnung von Gesamtzufuhr und Präparaten'):i===4&&proteinWeight(p)?modelExplanation(p):i===31&&selected==='efUL'&&rs.some(o=>o.t==='ul')?'<h3>Abstand zur Obergrenze für D₂/D₃</h3>'+limitDistance(i,rs.find(o=>o.t==='ul').x,s)+vitDLink():i===37?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}${cite('iodEF')}${cite('iodFAQ')}</div>`:i===54?`<div class="detailLinks">${seleniumLink()}${cite('seEF')}${cite('seNIH')}</div>`:i===39?`<div class="detailLinks">${zincLink()}${cite('znFAQ')}</div>`:i===9?'<p>'+cite('b2Pri')+' · '+jump('beispiel-b2','Wochenplan ausprobieren')+'</p>':i===29?`<div class="detailLinks">${cite('folPri')}${jump('beispiel-folat','Folat und Folsäure vergleichen')}${jump(...folPregnancyRoute)}</div>`:i===31?vitDLink():i===36&&!unavailable()?ironReading():i===4&&authorApplies()?proteinVoice():''

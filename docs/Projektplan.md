@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**25. Dezember 2026 · [Atlas 0.28.2](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**25. Dezember 2026 · [Atlas 0.29.1](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -29,14 +29,16 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 ## 29 ursprüngliche Abnahmefälle
 
+Abgenommen mit 0.29.1 · [Zielkonflikte und unterschiedliche Mindestmengen](Quellen-und-Zielkonflikte-028.md) sowie der [Umgang mit Lücken und der zusätzliche Tagesdurchschnitt](Protokoll.md).
+
 | Einschätzung | Anzahl | Bedeutung |
 |---|---:|---|
-| Im Kern umgesetzt | **18** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
+| Im Kern umgesetzt | **19** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
 | Teilweise | **5** | Es gibt eine konkrete Teilfunktion oder ein Lehrbeispiel. Mindestens ein wichtiger Schritt fehlt. |
-| Offen | **3** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
+| Offen | **2** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
 | Geändert | **3** | Spätere Entscheidungen haben die Vorgaben ersetzt. |
 
-**Einordnung des Abstands.** 18 der 29 Situationen lassen sich im Kern durchspielen. 8 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
+**Einordnung des Abstands.** 19 der 29 Situationen lassen sich im Kern durchspielen. 7 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
 
 | Nr. | Prüfsituation | Stand | Beleg oder verbleibender Schritt |
 |---:|---|---|---|
@@ -64,9 +66,9 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 22 | Zweite von zwei Änderungen zurücknehmen | Im Kern umgesetzt | Der erste Vergleich lässt sich wiederherstellen. Bis zur Übernahme bleibt die Erfassung erhalten. T-PLAN und T-SIM |
 | 23 | Lebensmittel außerhalb der Vorauswahl | Im Kern umgesetzt | Code-Suche, Datenansicht mit Komponenten und Herkunft, Übernahme erst bei Auswahl. T-BLS und T-PLAN |
 | 24 | Ähnliche Quellen automatisch ausblenden | Geändert | Auf Wunsch werden DGE/ÖGE und EFSA bei passendem Profil gemeinsam gezeigt. Weitere Quellen lassen sich einblenden. T-REF |
-| 25 | Fiktive Mindestwerte 25 und 35, Zufuhr 30 | Offen | Das Diagramm kann zwei Marker zeigen. Die Beurteilung einer Differenz anhand der Unsicherheit der Zufuhr ist noch zu entwickeln. |
+| 25 | Fiktive Mindestwerte 25 und 35, Zufuhr 30 | Teilweise | Der Atlas erklärt die rechnerische Differenz bei bekannten Werten. Ohne belegte Messgenauigkeit bleibt die persönliche Deckung offen. |
 | 26 | Identische Marker nach Umrechnung | Im Kern umgesetzt | Die berechneten 35 g bei 2.500 kcal teilen sich eine Position mit beiden Quellenzeichen. Herleitung pro Quelle. T-FASER |
-| 27 | Unvereinbare klinische Unter- und Obergrenze | Teilweise | Die individuelle Abwägung bei Protein ist abgesichert und getrennt zu prüfen. Der allgemeine Test für mindestens 35 und höchstens 25 über alle Filter, Ansichten und Ausgaben steht aus. |
+| 27 | Unvereinbare klinische Unter- und Obergrenze | Im Kern umgesetzt | Die individuelle Abwägung bei Protein ist abgesichert. Der allgemeine Test ist für mindestens 35 und höchstens 25 mit fiktiven Vorgaben umgesetzt. |
 | 28 | Kein Evidenzgrad im Original | Teilweise | Bei der Herleitung sind Tabellenwerte, Modellannahmen und offene Prüfungen gekennzeichnet. Für jede einzelne Regel noch Prüfung und fachlich verantwortliche Freigabe dokumentieren. |
 | 29 | Quellenwechsel und Simulation | Im Kern umgesetzt | Die Quellenauswahl ändert die Zufuhr nicht. Ausgangs- und Vergleichsspur verwenden dieselbe Auswahl. T-REF und T-PLAN |
 
@@ -91,7 +93,7 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 **Vorschlag für die Umsetzung von Stufe 2.** Zuerst zwei Ziele nebeneinander erproben. Mit demselben Testtag sollen Erstbesuchende erkennen, was sich beim Zielwechsel ändert, welche Angaben fehlen und wie sich ein Tausch auf mehrere Nährstoffe auswirkt. Bei einer klinischen Sperre führt der nächste Schritt zur Erklärung. Ohne eigene Evidenz bleibt der Zahlenwert gleich oder offen. Kosten, Rezepte und Wochenplanung bleiben bei Foodie.
 
-## Roadmap ab 0.28.2
+## Roadmap ab 0.29.1
 
 **Neu** · [Schwangerschaft und Stillzeit](Lebensphasen.md) sind in den Fragen und Antworten sowie in Profil, Analyse, Vorschau, Protokoll und Export eingebunden. Die Vereinbarung zur Veröffentlichung erfasst beide Bereiche.
 

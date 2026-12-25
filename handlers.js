@@ -16,6 +16,12 @@ document.addEventListener('click',event=>{
  if('bSave'in d)b12Commit(+d.bSave)
  if(b.id==='compareExpand')updateComparison(true)
  if(d.catalog)jumpWithin('compareIndex')
+ if(d.average&&!sim){
+  completeRequested=d.average==='full'
+  redraw(true)
+  document.querySelector('.overview .flag').textContent=headline()
+  document.querySelector('[data-average="'+d.average+'"]')?.focus({preventScroll:true})
+ }
  if(d.jumpGroup)jumpWithin(d.jumpGroup)
  if(b.id==='allRows')toggleAnalysis()
  if(d.opinion==='60'){

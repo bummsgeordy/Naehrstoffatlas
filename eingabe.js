@@ -33,6 +33,7 @@ function manualPanel(){
  return `<h2>Nährwerte aus einer App</h2>
  <p class="small">Übertrage nur, was du kennst. Leere Felder bleiben offen. Eine eingegebene 0 zählt als Wert. Deine Lebensmittelliste bleibt separat erhalten.</p>
  ${pick('Angaben für','manualPeriod',['Einen Tag','Tagesmittel mehrerer Tage'],manualPeriod)}
+ ${partialChoice()}
  <p class="small">Bitte die angezeigte Einheit beachten und Zahlen ohne Tausendertrennzeichen eintragen. Folat als Äquivalente eintragen. Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) beschreiben dieselbe Vitamin-A-Zufuhr. Ich addiere sie ebenso wenig wie Vitamin K und K1 oder Salz und Natrium.</p>
  ${p.stage?'<p class="small">DHA (Docosahexaensäure) nur einzeln angeben, wenn du den Wert kennst. Die Summe aus EPA und DHA reicht dafür nicht aus. Koffein zählt aus allen Quellen.</p>':''}
  ${pick('Einheit für Vitamin D (D₂/D₃)','vitaminUnit',['µg','I.E.'],+manualIU)}<p class="small">Beim Wechsel wird die eingetragene Menge umgerechnet.</p>

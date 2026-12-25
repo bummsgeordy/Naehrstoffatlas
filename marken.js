@@ -33,6 +33,7 @@ function comparisonExtras(i,rs){
  return extra
 }
 function preference(i){
+ if(conflictFor(i))return null
  if(i===4&&authorApplies())return {a:'J',t:'opinion',x:1.2*p.kg,k:'jan'}
  if(i===60&&usable()&&refs(60).some(o=>o.a==='D'&&o.x===omegaOpinionMg))
   return {a:'J',t:'opinion',x:omegaOpinionMg,k:'opinionEPA'}

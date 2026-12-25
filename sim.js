@@ -37,23 +37,25 @@ const description=()=>descriptions().join(' · ')
 // Bei einem Tausch bleiben Mahlzeit und Verteilung der ursprünglichen Portionen erhalten.
 function draftPlan(actions=steps()){
  let list=dayList().map(d=>d.map(r=>r.slice()))
+ const active=includedDays(),n=active.filter(Boolean).length
+ if(!n)return null
  for(const {from,to,g} of actions){
   if(!food[to]||!Number.isFinite(g)||g<0||g>(isSalt(to)?100:5000)||!from&&!g)return null
   if(!from){
-   list.forEach(d=>d.push([to,g,3,null,true]))
+   list.forEach((d,j)=>active[j]&&d.push([to,g,3,null,true]))
    continue
   }
-  const total=list.flat().reduce((n,[k,w])=>n+(k===from?w:0),0)
+  const total=list.filter((_,j)=>active[j]).flat().reduce((n,[k,w])=>n+(k===from?w:0),0)
   if(!total)return null
-  list=list.map(d=>d.filter(([k,w])=>k!==from||w===0||g>0).map(row=>{
+  list=list.map((d,j)=>!active[j]?d:d.filter(([k,w])=>k!==from||w===0||g>0).map(row=>{
    if(row[0]!==from||!row[1])return row
-   const next=Number((row[1]*(g*list.length/total)).toPrecision(14))
+   const next=Number((row[1]*(g*n/total)).toPrecision(14))
    if(to!==from)return [to,next,row[2],null,true]
    row[1]=next
    return row
   }))
  }
- return list.every(d=>d.some(r=>r[1]>0)&&d.every(([k,g])=>g<=(isSalt(k)?100:5000)))?list:null
+ return list.every((d,j)=>(!active[j]||hasFood(d))&&d.every(([k,g])=>g<=(isSalt(k)?100:5000)))?list:null
 }
 function commitPlan(){
  if(manual||!steps().length)return false
@@ -81,7 +83,7 @@ const originalList=()=>totals().map(([id,g])=>{
  ${removeFoodButton(id,null,!found)}</div>`
 }).join('')
 function proposals(){
- if(special())return '<p class="hint note little">Nur Rechenbeispiele. Bei deinen Angaben gibt es hier keine persönlichen Vorschläge.</p>'
+ if(special()||clinicalPairs.some(pair=>incompatible(pair,p)))return '<p class="hint note little">Nur Rechenbeispiele. Bei deinen Angaben gibt es hier keine persönlichen Vorschläge.</p>'
  const list=altered(),base=sum(list,1)
  return `<div class="ideas">${scenarios(list).map((a,i)=>`<button data-idea="${i}">${a.title}<small>${changeText(sum(runOne(list,a),1),base,a.n)} ${name(a.n)}</small></button>`).join('')}</div>`
 }
@@ -93,7 +95,7 @@ function changeText(s,b,i){
 function side(){
  const edit=sim&&sim.g>0,salt=edit&&isSalt(sim.to)
  return `<div class="spread"><h2>Was wäre, wenn …?</h2><button aria-label="Seitenbereich schließen" class="none" data-act="pane">${icon('close')}</button></div>
- <p class="small little">Kombiniere beliebig viele Lebensmittel. Erst „Übernehmen“ ändert deine Erfassung. Wenn du zur Erfassung wechselst, endet die Vorschau. ${week?'Mengen im Tagesmittel. Neue Lebensmittel kommen an jedem der sieben Tage hinzu. Tauschen oder Entfernen betrifft alle Vorkommen.':'Alle Mengen gelten für diesen Tag.'}</p>
+ <p class="small little">Kombiniere beliebig viele Lebensmittel. Erst „Übernehmen“ ändert deine Erfassung. Wenn du zur Erfassung wechselst, endet die Vorschau. ${week?(onlyComplete()?'Deine Änderungen gelten nur für die vollständig erfassten Tage.':'Deine Änderungen gelten für alle Tage mit Einträgen.')+' Mengen pro Tag.':'Alle Mengen gelten für diesen Tag.'}</p>
  <div id="proposals">${proposals()}</div>
  <label for="simSearch" class="label">+ Lebensmittel suchen</label>
  <input id="simSearch" type="search" autocomplete="off" placeholder="Name oder BLS-Code" aria-controls="simHits">
@@ -126,7 +128,7 @@ function tryAction(action,swap=false){
  if(!action||!validPreview())return
  const before=swap?stack:steps()
  if(!draftPlan([...before,action])){
-  $('response').textContent='Bitte prüfe die Menge. Jeder Tag braucht mindestens ein Lebensmittel mit einer positiven Menge.'
+  $('response').textContent='Bitte prüfe die Menge. An jedem erfassten Tag muss mindestens ein Lebensmittel übrig bleiben.'
   $('response').scrollIntoView({block:'nearest'})
   return
  }

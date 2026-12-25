@@ -1,6 +1,6 @@
 # Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 25.12.2026 · Atlas 0.28.2 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 25.12.2026 · Atlas 0.29.1 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -461,3 +461,6 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M38 | [Europäischer Konsens zur Nährstoffaufnahme](https://pmc.ncbi.nlm.nih.gov/articles/PMC12188380/) | Gestörte Verdauung und verminderte Aufnahme erklären. Kein pauschaler Abschlag von der Zufuhr. T-AUFNAHME |
 | M39 | [Nachsorge](https://bomss.org/wp-content/uploads/2023/03/BOMSS-post-bariatric-surgery-nutritional-guidance-for-GPs-final-24.1.23.pdf) · [Magenentfernung](https://www.krebsinformationsdienst.de/magenkrebs/gewicht-und-ernaehrung) | Nachsorge, Vitamin B1 und B12, Warnzeichen nach Operationen. Die Schutzregel gilt auch für Vorschau und Export. T-AUFNAHME |
 | M40 | [Kriterien für Mangelernährung](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-GLIM.pdf) · [Kostaufbau, Abschnitt 1.4](https://www.ncbi.nlm.nih.gov/sites/books/NBK553310/?report=reader) | Freiwillige Profilangabe bei ungewolltem Gewichtsverlust oder länger sehr geringer Zufuhr. Aussetzen der Ziele ist eine Schutzfunktion des Atlas. Kein Diagnosekriterium. T-SCHUTZ |
+| M41 | [Zielkonflikte](Quellen-und-Zielkonflikte-028.md) | Zwei fiktive Grenzen, keine neue medizinische Regel. T-KONFLIKT |
+| M42 | [Protokoll](Protokoll.md) | Tage mit Einträgen, Teilmengen, manuelle Werte und Vergleich zweier Mindestmengen. T-LUECKEN |
+| M43 | [Wochendurchschnitt](Protokoll.md) | Auswahl, Einträge, Erhaltung ausgelassener Tage, Speichern, Vorschau und Export. T-MITTEL |

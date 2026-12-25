@@ -41,4 +41,10 @@ Die Fälle 25 und 27 im [Projektplan](Projektplan.md) bleiben eigenständig. Zue
 | Mindestens 25 und mindestens 35, Zufuhr 30 | Bei ausreichend gesicherter Zufuhr liegt der Wert zwischen den beiden Marken. Ohne belastbare Unsicherheit keine Aussage über persönliche Deckung. |
 | Mindestens 35 und höchstens 25, beide anwendbar, keine Auflösung | Sichtbare Warnung auch eingeklappt. Beide Quellen und ihre Grenzen in den Details erhalten. Für den betroffenen Stoff kein persönlicher Zielwert, keine Ampel oder Empfehlung. Unabhängige Ziele bleiben sichtbar. Quellenfilter, Simulation und Export dürfen die Warnung nicht entfernen. |
 
-Die allgemeine Prüfung solcher Grenzen über alle Ansichten steht aus. Die Abwägung bei Protein wird getrennt getestet.
+## Abgenommen mit 0.29.1
+
+T-KONFLIKT vergleicht eine Unter- und eine Obergrenze für dieselbe Frage in gleicher Einheit, für denselben Zeitraum und mit gleicher Bezugsgröße. Gleichheit ist nur möglich, wenn beide Grenzen den Randwert zulassen. Die fachliche Prüfung der Zielgruppe und möglicher Ausnahmen bleibt Voraussetzung. Nur geprüfte, ungelöste Paare dürfen dafür im Programm hinterlegt werden. Eine Quellenwahl verändert diese Entscheidung nicht.
+
+Die Zahlen 25 und 35 sind ausschließlich Rechenbeispiele. Aktuell ist kein reales Leitlinienpaar als unauflösbarer Widerspruch hinterlegt. Bei Nierenkrankheit mit Muskelabbau gilt weiterhin „Protein individuell planen“. Der Test prüft die geschlossene Zeile, Quellenhinweise, die beiden Ansichten, Filter, Vorschau, Export und das Fortbestehen unabhängiger Empfehlungen. Die Testquellen werden nicht mit der App ausgeliefert.
+
+T-LUECKEN unterscheidet den rein rechnerischen Vergleich von der persönlichen Versorgung. Bei einer Teilsumme oder als unvollständig markierten Mahlzeiten unterbleibt die Einordnung zwischen zwei Mindestwerten. Aus der Zahl der Lebensmittel mit bekannten Werten lässt sich kein verlässliches Fehlerintervall ableiten. Siehe auch [Deutsche Gesellschaft für Ernährung, Fragen 4 und 6](https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/).

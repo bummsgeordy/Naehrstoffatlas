@@ -24,7 +24,7 @@ const caCalculatorLink=()=>`<p>Um deine eigene Tageszufuhr grob zu schätzen, nu
 const mineralDrinks=[null,...['C660000','H841400','M111300','N128000'].map(code=>catalog.codes[code])]
 function mineralValues(i,plan,selected,grams){
  const personal=plan===3&&hasData()&&usable()
- const n=personal?(week?7:1):7
+ const n=personal?dayDivisor():7
  const rows=personal?entries():days.flatMap((_,j)=>menu(j,plan===3?1:plan))
  const original=i===10?mineralDrinks[1]:catalog.codes.H210100
  const base=sum(rows.filter(([k])=>b12Base(k)!==original),n)

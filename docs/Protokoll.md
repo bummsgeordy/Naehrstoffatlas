@@ -9,6 +9,15 @@ Unter [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) findest
 
 Die Ergebnistabelle (CSV, Tabelle mit Trennzeichen) dient der Auswertung. Zum Weiterbearbeiten benötigst du die separate Protokolldatei (JSON, JavaScript Object Notation). „Alles zurücksetzen“ verändert keine heruntergeladenen Dateien. Zum Löschen musst du auch den Speicherort und mögliche Sicherungskopien berücksichtigen.
 
+## Wenn etwas fehlt · ab 0.29.1
+
+- **Leerer Tag** · Ohne Lebensmittel mit positiver Menge bleibt der Tag aus der Rechnung. Sind Dienstag und Freitag die einzigen Tage mit Einträgen, teile ich ihre Summe durch zwei. Wenn alle Tage leer sind, bitte ich zuerst um eine Eingabe.
+- **Unvollständiger Tag** · Fehlt etwa das Abendessen, kannst du das für diesen Tag ankreuzen. In der Voreinstellung zählt er mit dem eingetragenen Essen. Ich rechne keine weiteren Mahlzeiten hinzu. Die Schraffur zeigt an, dass noch etwas fehlt. Die grüne Bestätigung entfällt. Bei einer Woche gilt die Kennzeichnung für den Durchschnitt, sobald einer der gezählten Tage unvollständig ist. Für manuell eingegebene Tageswerte gilt die Auswahl separat.
+- **Fehlender Nährstoffgehalt** · Die anderen Nährstoffe desselben Lebensmittels bleiben nutzbar. Eine Teilsumme enthält nur die bekannten Mengen. Sind alle Beiträge unbekannt, bleibt die Menge offen. Eine eingegebene Null bleibt eine Null.
+- **Nur vollständige** · Wenn sich die beiden Durchschnitte unterscheiden können, hast du die Wahl zwischen allen erfassten Tagen und den Tagen ohne Häkchen. Die Zahl in Klammern gibt an, wie viele Tage zählen. Ein Tag ohne Häkchen kann trotzdem unvollständig sein. Prüfe bitte selbst, ob du alles eingetragen hast. Fehlende Angaben zu einzelnen Nährstoffen werden weiter ausgewiesen.
+- **Vorschau** · Neue Lebensmittel werden nur den gezählten Tagen hinzugefügt. Dasselbe gilt für Tauschen und Entfernen. Beende die Vorschau, bevor du den Durchschnitt wechselst. Tausche ich ein Lebensmittel aus, bleibt seine Verteilung über die Tage erhalten. Der letzte Eintrag eines Tages kann in der Erfassung entfernt werden.
+- **Dateien** · Die Auswahl und alle Tage bleiben erhalten. Die Kennzeichnung wird für jeden Tag in der Protokolldatei gespeichert. Ältere Dateien lassen sich ohne gesetztes Häkchen öffnen. Alte App-Versionen öffnen keine neueren Dateien. Beim Ausprobieren die Originaldatei behalten.
+
 ## Lebensphase ab 0.27.0
 
 Das Profil enthält auch Schwangerschaftsdrittel, aktuellen Schwangerschaftsdiabetes und die Angabe zum ausschließlichen Stillen. Bei älteren Dateien fehlen diese Angaben. Bitte prüfe nach dem Öffnen das Profil, insbesondere die gesundheitlichen Besonderheiten. Fehlende Angaben zum Drittel oder Stillumfang lösen keine davon abhängigen Referenzen aus. Ein Protokoll aus 0.26.0 kann jetzt erstmals Gruppenwerte zeigen. In der manuellen Eingabe bleiben DHA (Docosahexaensäure) und Koffein ohne Angabe offen.

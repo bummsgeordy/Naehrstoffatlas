@@ -9,7 +9,7 @@
  function check(id, run) {
    assert.ok(!tested.has(id), id)
    p=defaults(); menus={}; diet=1; example=true; day=0; week=false
-   edited.clear(); profileChanged=false; sim=null; stack=[]
+   completeRequested=false;partlyRecorded.clear();edited.clear(); profileChanged=false; sim=null; stack=[]
    hiddenSources.clear(); allSources=false; expert=false
    manual=false; manualPeriod=0; manualIU=false; manualDraft={}; moreRows.clear()
    try { run() } catch (error) { console.error('Fehler in '+id); throw error }
@@ -173,6 +173,123 @@
    manual=false;example=false
    current()[0]=[[foodId('F110100'),150,0],[foodId('N630000'),100,0]]
    assert.equal(rowFor(4)[3],'Teilsumme · Ärztlich klären')
+ })
+ check('T-KONFLIKT',()=>{
+   const base={question:'Testmenge',unit:'Einheiten',period:'am Tag',basis:'Gesamt',location:'Beispiel'}
+   const lower={...base,population:'Gruppe A',source:'Fiktiv A',url:'https://example.org/a',op:'min',value:35}
+   const upper={...base,population:'Gruppe B',source:'Fiktiv B',url:'https://example.org/b',op:'max',value:25}
+   const pair={i:4,applies:x=>x.age===40,review:'unresolved',lower,upper}
+   for(const change of [{op:'min'},{unit:'mg'},{basis:'nur Präparate'},{period:'je Woche'},{value:35},{value:40},{location:''},{question:'andere Frage'}])
+    assert.equal(!!incompatible({...pair,upper:{...upper,...change}},p),false)
+   assert.ok(incompatible({...pair,upper:{...upper,value:35,op:'lt'}},p))
+   assert.ok(!incompatible({...pair,review:'resolved'},p))
+   assert.ok(!incompatible(pair,{...p,age:72}))
+   clinicalPairs.push(pair)
+   try{
+    for(expert of [false,true])for(allSources of [false,true])for(const simulate of [false,true]){
+     hiddenSources=new Set(['D','E','G'])
+     sim=simulate?{from:0,to:41008,g:100}:null
+     const html=nutrient(4,currentTotals(),sum())
+     assert.match(html.split('</summary>')[0],/⚠ Zielkonflikt.*Beide Empfehlungen/)
+     assert.match(html,/mindestens 35.*Fiktiv A.*höchstens 25.*Fiktiv B/s)
+     assert.doesNotMatch(html,/data-ref=|data-opinion|class="rmark|class="bar reach|data-limit/)
+     assert.ok(!proposals().includes('data-idea='))
+     assert.equal(ref(4),null);assert.ok(ref(3)>0)
+     assert.match(calc(),/Zielkonflikt/)
+     assert.equal(compare(40),'')
+     openEvidence(4);assert.match(modal,/Fiktiv A.*Fiktiv B/s)
+     const row=rowFor(4)
+     assert.match(row[1],/80,7/)
+     for(const k of simulate?[2,6]:[2])assert.match(row[k],/Zielkonflikt.*Fiktiv A.*Fiktiv B/)
+     if(simulate)assert.notEqual(row[1],row[4])
+    }
+   }finally{clinicalPairs.pop()}
+   assert.equal(ref(4),56)
+   p={...defaults(),kidney:true,sarc:true}
+   assert.doesNotMatch(analysis(),/Zielkonflikt/)
+ })
+ check('T-MITTEL',()=>{
+   example=false;week=true
+   const apple=foodId('F110100'),tea=foodId('N630000')
+   current()[0]=[[apple,100,0],[tea,50,0]]
+   current()[2]=[[apple,400,0]]
+   current()[5]=[[apple,200,0]]
+   partlyRecorded.add(partialKey(2))
+   const original=JSON.stringify(dayList())
+   assert.equal(dayDivisor(),3)
+   assert.match(analysis(),/Alle erfassten \(3\).*Nur vollständige \(2\)/s)
+   completeRequested=true
+   assert.equal(dayDivisor(),2)
+   assert.equal(incompleteLog(),false)
+   assert.deepEqual(includedDays(),[true,false,false,false,false,true,false])
+   assert.equal(JSON.stringify(dayList()),original)
+   close(sum().t[3],sum([...current()[0],...current()[5]],2).t[3])
+   assert.equal(rowFor(4)[3],'Teilsumme')
+   assert.match(csvRows()[0][1],/2 vollständig erfassten Tagen.*einbezogen/)
+   assert.match(contributions(3),/150 g pro Tag/)
+   const snapshot=fileSnapshot()
+   assert.equal(snapshot.entry.days[2][0].grams,400)
+   completeRequested=false;restoreFile(parseFile(JSON.stringify(snapshot)))
+   assert.ok(onlyComplete())
+   assert.throws(()=>checkFile({...snapshot,completeOnly:'true'}))
+   const old={...snapshot,atlas:'0.29.0'};delete old.completeOnly
+   assert.equal(checkFile(old).completeOnly,false)
+   stack=[{from:apple,to:apple,g:75}];sim={from:0,to:41008,g:20}
+   const prediction=currentTotals()
+   assert.match(coverageHint(),/disabled/)
+   assert.ok(commitPlan());close(sum().t[3],prediction.t[3])
+   assert.deepEqual(fileSnapshot().entry.days[2],snapshot.entry.days[2])
+   assert.equal(current()[5][0][1],100)
+   assert.equal(current()[0][0][1],50)
+   partlyRecorded.add(partialKey(5))
+   assert.equal(dayDivisor(),1)
+   partlyRecorded.add(partialKey(0))
+   assert.equal(onlyComplete(),false)
+   assert.equal(dayDivisor(),3)
+   assert.match(coverageHint(),/Noch kein Tag/)
+   assert.doesNotMatch(coverageHint(),/data-average/)
+   partlyRecorded.clear();assert.doesNotMatch(coverageHint(),/data-average/)
+   manual=true;assert.equal(onlyComplete(),false)
+ })
+ check('T-LUECKEN',()=>{
+   example=false;week=true
+   assert.match(analysis(),/mindestens ein Lebensmittel/)
+   const apple=foodId('F110100')
+   current()[1]=[[apple,100,0]];current()[4]=[[apple,200,0]];current()[6]=[[apple,0,1]]
+   assert.equal(dayDivisor(),2);close(sum().t[3],87)
+   assert.match(analysis(),/Durchschnitt aus 2 von 7 Tagen/)
+   assert.match(csvRows()[0][1],/2 von 7 Tagen/)
+   assert.match(contributions(3),/150 g pro Tag/)
+   partlyRecorded.add(partialKey(4))
+   assert.match(charts(),/Mahlzeiten oder Getränke/)
+   assert.doesNotMatch(charts(),/class="bar reach|Referenz erreicht/)
+   const saved=fileSnapshot()
+   restoreFile(parseFile(JSON.stringify(saved)));assert.ok(incompleteLog())
+   assert.throws(()=>checkFile({...saved,partial:['ja']}))
+   const old={...saved,atlas:'0.28.2'};delete old.partial
+   assert.ok(!checkFile(old).partial.some(Boolean))
+   sim={from:apple,to:apple,g:75};stack=[{from:0,to:41008,g:30}]
+   const preview=currentTotals()
+   assert.ok(commitPlan());close(sum().t[3],preview.t[3])
+   assert.deepEqual(dayList().map(hasFood),[false,true,false,false,true,false,false])
+   assert.equal(current()[1][0][1],50);assert.equal(current()[4][0][1],100)
+   assert.ok(incompleteLog())
+   manual=true;manualDraft={3:'2000',7:'30',4:'0'}
+   const bounds=[{t:'min',x:25},{t:'min',x:35}]
+   assert.match(betweenMinimums(bounds,sum(),7),/niedrigere Empfehlung/)
+   assert.equal(rowFor(4)[1],'0 g');assert.equal(rowFor(10)[1],'Keine Angabe')
+   partlyRecorded.add(partialKey(0))
+   assert.equal(betweenMinimums(bounds,sum(),7),'')
+   p.diabetes=true
+   assert.equal(refs(7).some(o=>o.k==='ada'),false)
+   assert.match(nutrient(7,sum(),sum()),/Umrechnung auf den Tag offen/)
+   assert.match(csvRows()[0][1],/Mahlzeiten oder Getränke fehlen/)
+   p.diabetes=false
+   restoreFile(parseFile(JSON.stringify(fileSnapshot())));assert.ok(incompleteLog())
+   manual=false;week=false;example=false
+   current()[0]=[[apple,100,0],[foodId('N630000'),100,0]]
+   assert.match(gapInfo(4,sum()),/bekannten Mengen/)
+   assert.equal(betweenMinimums(bounds,sum(),4),'')
  })
  check('T-FASER', () => {
    assert.deepEqual(rulesFor(7,2000),[['fiber','min',30],['efFiber','ai',25]])
@@ -769,7 +886,7 @@
    assert.equal(rowFor(8)[4],'0 µg')
    assert.doesNotMatch(rowFor(8)[5],/Etikett/)
    sim=null;week=true
-   close(sum().t[8],1/7)
+   close(sum().t[8],1/2)
    assert.equal(rowFor(8)[3].startsWith('Teilsumme'),true)
    week=false
    assert.equal(standard,b12Demo())

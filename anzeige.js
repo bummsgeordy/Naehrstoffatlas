@@ -66,15 +66,15 @@ function limitContext(i){
 }
 function limitDistance(i,high,s=currentTotals()){
  const v=s.t[i],max=niceEnd(1.1*Math.max(high,v)),diff=Math.abs(v-high)
- return amount(s,i).status?'<p>Die Gesamtmenge ist offen. Deshalb fehlt die Abstandsangabe.</p>':
+ return incompleteLog()||amount(s,i).status?'<p>Die Gesamtmenge ist offen. Deshalb fehlt die Abstandsangabe.</p>':
  `<p>${sim?'Vorschau':'Erfasst'} · ${shownAmount(s,i)} · ${diff<1e-8?'auf der Linie':estimate(diff,i)+(v<high?' darunter':' darüber' )}</p>${bar(v,max,high,false,'',unit(i))}`
 }
 const limitTitle=i=>[36,56].includes(i)?'Sichere Aufnahme · keine Obergrenze':'Obergrenze'
 function limitView(i,s,ul){
- if(!ul&&!usable())return ''
+ if(conflictFor(i)||!ul&&!usable())return ''
  const high=ul?.x??fullLimits[i]
  if(!high)return ''
- const missing=amount(s,i).status
+ const missing=incompleteLog()||amount(s,i).status
  const rate=100*s.t[i]/high
  const reading=missing?'Anteil offen':(rate===0?'0':rate<1?'< 1':rate>99&&rate<100?'< 100':rate>100&&rate<101?'> 100':'≈ '+fmt(rate,0))+' %'
  const source=ul?'data-evidence="31" data-ref="'+ul.k+'"':'data-limit="'+i+'"'

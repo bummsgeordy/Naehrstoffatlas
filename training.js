@@ -46,7 +46,7 @@ function trainingResult(){
  const energy=v.open?'Alltag ohne Training':'Geschätzter Verbrauch'
  const calculation=`≈ ${fmt(v.rest,0)} kcal in Ruhe × PAL ${fmt(v.pal)}${v.bonus?' + ≈ '+fmt(v.bonus,0)+' kcal Training pro Tag':''}`
  const weight=proteinWeight(p),target=refs(4,0)[0]
- const protein=weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:
+ const protein=conflictFor(4)?'<p>⚠ Zielkonflikt bei Protein. Bitte kläre die Menge mit deinem Behandlungsteam.</p>':weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:
   target?.k==='sport'?`<p><b>Sport · ${fmtRef(target,4)} Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('athlete')}</p>`:
   target?`<p><b>Protein · ${fmtRef(target,4)} pro Tag</b> (DGE/ÖGE)</p>`:'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>'
  return `<div class="materia-output"><div>${energy}<b>≈ ${fmt(v.kcal??v.baseKcal,0)} kcal/Tag</b></div><div>BMI ${helpButton('bmi')}<b>≈ ${fmt(v.bmi,1)} kg/m²</b></div></div>

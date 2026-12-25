@@ -62,8 +62,9 @@ const moreRows=new Set()
 const unavailable=()=>!!p.stage||clinicalHold(p)
 const kind={adjusted:'Atlas-Modell mit korrigiertem Gewicht',interval:'Schätzbereich',gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
-const refs=(i,cal=sum().t[3])=>p.stage?phaseRules(i,p):tagged(i,cal,p)
+const refs=(i,cal=sum().t[3])=>conflictFor(i)?[]:p.stage?phaseRules(i,p):tagged(i,i===7&&incompleteLog()?0:cal,p)
 function scope(i){
+ if(conflictFor(i))return '⚠ Zielkonflikt'
  if(i===4&&clash())return 'Protein individuell planen'
  if(p.lowIntake)return 'Ziele ausgesetzt'
  if(p.stage)return phaseAllowed(p)?'':phaseReason(i,p)
@@ -83,6 +84,7 @@ function scope(i){
  return ''
 }
 function why(i){
+ if(conflictFor(i))return ''
  if(i===4&&p.kidney&&p.sarc)return 'Eine persönliche Zielmenge lässt sich hier nicht ableiten.'
  if(p.lowIntake)return i===3?'Versuche nach längerer Zeit mit kaum Nahrung nicht, fehlende Kalorien auf einmal nachzuholen. Lass den Kostaufbau ärztlich begleiten.':''
  if(p.stage)return phaseAllowed(p)?phaseNote(i,p):''
@@ -102,6 +104,6 @@ const fmtRef=(o,i)=>o.t==='adjusted'?'≈ '+fmt(o.x,0)+' g':o.t==='interval'?o.
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
-const refstr=(i,cal)=>i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
+const refstr=(i,cal)=>conflictFor(i)?conflictEvidence(i,true):i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
 const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`

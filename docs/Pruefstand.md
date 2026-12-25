@@ -1,4 +1,12 @@
-# Prüfbuch · 0.28.2 · 25. Dezember 2026
+# Prüfbuch · 0.29.1 · 25. Dezember 2026
+
+## Prüfung von 0.29.1
+
+Abgenommen. 206 Regel-IDs und 64 Testgruppen, einschließlich T-MITTEL. Tage ohne Menge, Tage mit fehlenden Mahlzeiten, fehlende Nährstoffgehalte, Dateiübernahme, CSV, Tausch und Hinzufügen mit beiden Durchschnitten geprüft. Tastaturwechsel und Rückwechsel in Chromium und WebKit, 320, 390 und 1.280 Pixel. Kein physisches iPhone. Foodie-Gegenprobe bestanden.
+
+## Lokale Prüfung von 0.29.0
+
+205 Regel-IDs und 63 Testgruppen, einschließlich T-KONFLIKT und T-LUECKEN. Abgleich mit Foodie bestanden. Chromium und WebKit mit 320, 390 und 1.280 Pixeln. Geprüft wurden beide neuen Fragen, der Wechsel des freiwilligen Häkchens pro Tag per Tastatur, zwei von sieben erfassten Tagen und ein rein fiktiver Konflikt einschließlich Tastaturaufruf des Dialogs und doppelter Grundschrift. Kein Test auf einem physischen iPhone. Die veröffentlichte Version bleibt [0.28.2](https://github.com/bummsgeordy/Naehrstoffatlas/actions/runs/51769392282), alle sieben Dateien mit dem lokalen Veröffentlichungspaket abgeglichen.
 
 ## Prüfung von 0.28.2
 

@@ -181,3 +181,9 @@ main :is(.article,.atlasMap) :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto}
  .nvs small{line-height:1.35}
 }
 @media(min-width:1000px){.profile:has(#targetChoices){position:static}}
+
+.averagePicker{display:flex;align-items:center;flex-wrap:wrap;gap:.22rem .7rem;font-size:.92rem;margin:.3rem 0}
+.averagePicker .switch{gap:.15rem;max-width:100%;padding:.17rem}
+.averagePicker .switch button{flex:1 1 auto;padding:.32rem .55rem;text-align:center;min-height:34px}
+.averagePicker .switch button:disabled{cursor:default}
+@media(max-width:34rem){.averagePicker .switch{width:100%;font-size:.87rem}.averagePicker .switch button{padding-inline:.25rem}}
