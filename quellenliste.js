@@ -79,6 +79,7 @@ for(const [key,{label:titel,url}] of Object.entries(knowledgeSources)){
   entry={id,titel,url,zeilen:[]}
   register.set(id,entry)
  }
+ if(+key===219)entry.zeilen.push('Magenoperationen')
  if(+key===5)entry.zeilen.push(...Object.keys(fullLimits).map(i=>name(+i)+' · Einordnung der Gesamtzufuhr'))
  const areas=Object.values(knowledgeTopics).filter(t=>t.refs.includes(+key)||t.answers.some(a=>a.refs.includes(+key))).map(t=>t.title)
  const label=+key>=209&&+key<=217?'Aminosäuren':+key>=218?'FAQ · Nährstoffversorgung':'Evidenz und Risiken'

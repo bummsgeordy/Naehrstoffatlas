@@ -1,7 +1,7 @@
 // Erläuterungen und feste Vergleichsportionen. Keine zusätzlichen Profilregeln.
 const contextSources={
  digestion:['Verdauung · US-Institut für Verdauungs- und Nierenkrankheiten','https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works'],
- restartFood:['NICE · Ernährungsaufbau, Abschnitt 1.4','https://www.nice.org.uk/guidance/cg32/chapter/Recommendations'],
+ restartFood:['Britische Leitlinie zum Ernährungsaufbau · Abschnitt 1.4','https://www.ncbi.nlm.nih.gov/sites/books/NBK553310/?report=reader'],
  drinkDge:['DGE · Pflanzliche Milchalternativen','https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/'],
  plantFat:['EFSA · Linolsäure und Alpha-Linolensäure','https://doi.org/10.2903/j.efsa.2010.1461'],
  plantMarkers:['Linolsäure · Auswertung kontrollierter Studien','https://pubmed.ncbi.nlm.nih.gov/28752873/'],

@@ -37,7 +37,7 @@ const phaseSources={
 for(const [id] of Object.values(phaseD))phaseSources['D'+id]=['DGE/ÖGE · '+(id==='fat'?'Fett und essenzielle Fettsäuren':name(+Object.keys(phaseD).find(k=>phaseD[k][0]===id))),materiaIndex.urls['D_'+id]]
 for(const [key,pair] of Object.entries(phaseSources))src['phase_'+key]=pair
 const phaseLabel=x=>x.stage===1?'Schwangerschaft'+(x.trimester?' · '+x.trimester+'. Drittel':''):x.stage===2?'Stillzeit'+(x.exclusive?' · ausschließlich, erste 4–6 Monate':''):''
-const phaseAllowed=x=>[1,2].includes(x.stage)&&x.sex===0&&Materia.valid(x)&&!x.diabetes&&!x.sarc&&!x.kidney&&!x.absorb&&!x.gdm
+const phaseAllowed=x=>[1,2].includes(x.stage)&&x.sex===0&&Materia.valid(x)&&!x.diabetes&&!clinicalHold(x)&&!x.gdm
 const phaseIds=x=>x.stage?[...mainIds,61,62]:mainIds
 const phaseGroup=ids=>p.stage&&ids.includes(60)?ids.flatMap(i=>i===60?[60,61]:i===59?[59,62]:[i]):ids
 function stageFields(){

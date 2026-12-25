@@ -1502,7 +1502,7 @@
  })
  check('T-EINSTIEG',()=>{
    assert.match(start(),/Makronährstoffe.*Mikronährstoffe.*Ernährung erfassen.*Zur Analyse.*Foodie.*Materia/s)
-   assert.match(profile(),/Magenverkleinerung, Magenbypass-Operation oder Aufnahmestörung des Darms/)
+   assert.match(profile(),/Magenverkleinerung, Magenbypass, Magenentfernung oder Aufnahmestörung des Darms/)
    assert.match(profile(),/Niedrig · ≈ 330 mg.*Mittel · ≈ 660 mg.*Hoch · ≈ 990 mg/s)
    assert.match(knowledgeIndex(),/fünf Fragen.*225.*GRADE/s)
    assert.ok(!pages.mako)
@@ -1695,6 +1695,74 @@
    assert.match(pages.mangan(),/8 mg.*Obergrenze.*Lebererkrankungen/s)
    assert.match(ddgPage(),/Nachdrucke.*01472-9.*01471-w/s)
    assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-SCHUTZ',()=>{
+   const base=sum().t.slice()
+   assert.equal(p.lowIntake,false)
+   assert.ok(refs(4).length)
+   for(const opts of [{},{training:1,splitSport:true,netWeek:2100},{kg:112},{diabetes:true},{stage:1,trimester:2},{stage:2,exclusive:true},{kidney:true,sarc:true},{absorb:true}]){
+    p={...defaults(),...opts,lowIntake:true}
+    assert.deepEqual(sum().t,base)
+    assert.equal(modelEligible(p),false)
+    assert.equal(phaseAllowed(p),false)
+    assert.match(calc(),/ausgesetzt/)
+    assert.equal(sourceDock(),'')
+    assert.doesNotMatch(charts(),/Referenz erreicht|data-mode-sources/)
+    assert.ok(profile().includes('id="lowIntake" checked'))
+    assert.match(analysis(),/Nur die Zufuhr.*faq-gewicht/s)
+    for(const i of phaseIds(p)){
+     assert.deepEqual(refs(i,2000),[])
+     assert.equal(preference(i),null)
+    }
+    for(expert of [false,true]){
+     allSources=expert
+     sim={from:0,to:foodId('F110100'),g:150}
+     assert.doesNotMatch(charts(),/data-ref=|data-opinion=|data-limit=|10 mg\/kg pro Tag/)
+     const [header,...exportRows]=csvRows()
+     assert.match(header[2],/Ziele ausgesetzt/)
+     for(const row of exportRows)assert.doesNotMatch(row[2]+row[6],/https:|DGE\/ÖGE|EFSA|\d[\s ]*(?:kcal|g|µg|mg)/)
+     assert.notEqual(rowFor(3)[1],rowFor(3)[4])
+     sim=null
+    }
+    const raw=JSON.stringify(fileSnapshot())
+    p=defaults();restoreFile(parseFile(raw))
+    assert.ok(p.lowIntake&&filePreview(fileSnapshot()).includes('Ziele bleiben ausgesetzt'))
+    assert.deepEqual(refs(4),[])
+   }
+   p={...defaults(),lowIntake:true};manual=true;manualDraft={3:'420',4:'12'}
+   assert.match(rowFor(4)[1],/12/);assert.deepEqual(refs(4),[])
+   const x=fileSnapshot()
+   delete x.profile.lowIntake
+   assert.throws(()=>parseFile(JSON.stringify(x)))
+   x.atlas='0.27.0'
+   assert.equal(parseFile(JSON.stringify(x)).profile.lowIntake,false)
+   p.lowIntake=false;assert.ok(refs(4).length)
+   assert.equal(manualDraft[3],'420')
+ })
+ check('T-AUFNAHME',()=>{
+   for(const [route,id] of [['faq-gewicht','faqWeight'],['faq-aufnahme','faqDigestion'],['faq-magenoperation','faqStomach']]){
+    assert.equal(faq().split('id="'+id+'"').length,2)
+    assert.ok(faq().includes('href="#'+route+'"')&&sitemap().includes('href="#'+route+'"'))
+    assert.equal(faqOrigins[id][0],route)
+   }
+   assert.match(weightFAQ(),/80 kg.*75 kg.*mehr als 5 %.*Warnzeichen.*mehr als fünf Tage.*Refeeding-Syndrom/s)
+   assert.ok(weightFAQ().includes('Haferbrei mit Vollmilch'))
+   assert.match(absorptionFAQ(),/Bauchspeicheldrüse.*Zöliakie.*bevor du glutenfrei isst/s)
+   assert.match(stomachFAQ(),/noch heute.*Vitamin-B1-Mangel.*sofort Notfallhilfe.*lebenslang Vitamin B12/s)
+   assert.ok(pages.protein().includes('href="#faq-magenoperation"'))
+   const original=sum().t.slice()
+   for(const opts of [{},{diabetes:true},{stage:1,trimester:3},{stage:2},{kidney:true,sarc:true}]){
+    p={...defaults(),absorb:true,...opts}
+    assert.deepEqual(sum().t,original)
+    for(const i of phaseIds(p))assert.deepEqual(refs(i,2000),[])
+    for(expert of [false,true]){
+     assert.match(analysis(),/href="#faq-aufnahme".*href="#faq-magenoperation"/s)
+     sim={from:0,to:foodId('F110100'),g:150}
+     assert.doesNotMatch(charts(),/data-opinion=|data-ref=/)
+     for(const i of [3,4,8,36])assert.doesNotMatch([rowFor(i)[2],rowFor(i)[6]].join(' '),/https:|DGE\/ÖGE|EFSA/)
+     sim=null
+    }
+   }
  })
  check('T-PHASEN',()=>{
    const rules=i=>refs(i,2000)

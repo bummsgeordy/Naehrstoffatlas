@@ -20,7 +20,7 @@ function faq(topic='',proteinDetail=''){
  const activeTopic=Object.hasOwn(knowledgeTopics,topic)
  const article=activeTopic?knowledgePage(topic):''
  return `<article class="read article kPage faqPage"><h1>Fragen &amp; Antworten</h1>${faqSections()}
- <section id="faqBasics" class="faqBasics">${faqHeading(0)}<div class="detailLinks" role="navigation" aria-label="Alltag und Gesundheit">${inlineLinks(['faqDaily','faqDensity','faqDigestion','faqGut','faqWeight','faqAllergy','faqPregnancy','faqCalcium','faqMagnesium'].map(id=>faqOrigins[id]))}</div>${basicAnswers(proteinDetail,detail,false)}</section>
+ <section id="faqBasics" class="faqBasics">${faqHeading(0)}<div class="detailLinks" role="navigation" aria-label="Alltag und Gesundheit">${inlineLinks(['faqDaily','faqDensity','faqDigestion','faqGut','faqWeight','faqStomach','faqAllergy','faqPregnancy','faqCalcium','faqMagnesium'].map(id=>faqOrigins[id]))}</div>${basicAnswers(proteinDetail,detail,false)}</section>
  <section id="faqProtein" class="faqBasics">${faqHeading(1)}${basicAnswers(proteinDetail,detail,true)}</section>
  <section id="proteinBausteine">${faqHeading(2)}${knowledgeAminoPage()}</section>
  <section class="faqArea" id="faqKnowledge">${faqHeading(3)}
@@ -46,7 +46,7 @@ function sitemap(){
  <div class="mapBranches">
  ${branch('Erfassen und auswerten',[['erfassen','Ernährung erfassen'],['naehrwerte','Nährwerte aus einer App eingeben'],['kalium-liste','Kalium und Phosphor · Lebensmittel nach Portion'],['deutschland','Deutschland im Vergleich'],['analyse','Nährstoffanalyse'],['protein','Proteingrundlagen im Atlas'],weightRoute,['qualitaet','Proteinqualität']])}
  ${branch('Lehrbeispiele',lessonLinks())}
- ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['faq-alltag','Lebensmittelauswahl'],['faq-dichte','Nährstoffdichte'],['faq-darm','Darmbakterien'],['faq-gewicht','Ungewollter Gewichtsverlust'],['faq-allergie','Allergie und Unverträglichkeit'],['faq-aufnahme','Verdauung und Aufnahme'],['faq-schwangerschaft','Schwangerschaft und Stillzeit'],['protein-aminosaeuren','Protein und Aminosäuren'],['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Hast du einen Fehler gefunden oder fehlt eine Frage?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
+ ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['faq-alltag','Lebensmittelauswahl'],['faq-dichte','Nährstoffdichte'],['faq-darm','Darmbakterien'],['faq-gewicht','Mangelernährung'],['faq-magenoperation','Magenoperationen'],['faq-allergie','Allergie und Unverträglichkeit'],['faq-aufnahme','Verdauung und Aufnahmestörungen'],['faq-schwangerschaft','Schwangerschaft und Stillzeit'],['protein-aminosaeuren','Protein und Aminosäuren'],['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Hast du einen Fehler gefunden oder fehlt eine Frage?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
  ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Nährstoffatlas und Datenschutz']])}
  </div>
  ${topicMap()}</div>`
@@ -90,9 +90,9 @@ const faqOrigins={
  faqDaily:['faq-alltag','Lebensmittelauswahl'],
  faqDensity:['faq-dichte','Nährstoffdichte'],
  faqGut:['faq-darm','Darmbakterien'],
- faqWeight:['faq-gewicht','Ungewollter Gewichtsverlust'],
+ faqWeight:['faq-gewicht','Mangelernährung'],faqStomach:['faq-magenoperation','Magenoperationen'],
  faqAllergy:['faq-allergie','Allergie und Unverträglichkeit'],
- faqDigestion:['faq-aufnahme','Verdauung und Aufnahme'],faqPregnancy:['faq-schwangerschaft','Schwangerschaft und Stillzeit'],
+ faqDigestion:['faq-aufnahme','Verdauung und Aufnahmestörungen'],faqPregnancy:['faq-schwangerschaft','Schwangerschaft und Stillzeit'],
  faqB12:['faq-b12','Vitamin B12'],faqCalcium:['faq-calcium','Calcium'],faqMagnesium:['faq-magnesium','Magnesium'],
  faqProteinDetail:['protein','Proteinbedarf'],faqKnowledge:['wissen','Wissensübersicht'],faqSupplements:['wissen-praeparate','Präparate und Wechselwirkungen']
 }
@@ -104,7 +104,7 @@ function connectFAQ(topic){
  for(const a of article.querySelectorAll('a[href^="#"]')){
   const to=a.hash.slice(1)
   if(!lessonsHere.has(to)&&![folPregnancyRoute[0],iodinePregnancyRoute[0]].includes(to)&&!/^(?:beispiel-|vergleich-|evidenz-|vitamin-(?:a|d|e|k|c|b1|b3|b5|b6|b7)$|usa$|cholin$|calcium$|magnesium$|kalium(?:-liste)?$|phosphor(?:-liste)?$|natrium$|wasser$|iom$|materia$)/.test(to))continue
-  const area=a.closest('#faqTopic,#faqDaily,#faqDensity,#faqGut,#faqWeight,#faqAllergy,#faqDigestion,#faqPregnancy,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
+  const area=a.closest('#faqTopic,#faqDaily,#faqDensity,#faqGut,#faqWeight,#faqStomach,#faqAllergy,#faqDigestion,#faqPregnancy,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
   const origin=area?.id==='faqTopic'&&knowledgeTopics[topic]?['wissen-'+topic,knowledgeTopics[topic].title]:faqOrigins[area?.id]
   if(!origin)continue
   if(!a.closest('.evLine')&&!a.textContent.startsWith('Quellen'))a.prepend('Quellen › ')

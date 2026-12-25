@@ -46,6 +46,8 @@ function checkFile(x){
  // Bis 0.26 gab es keine Unterteilung der Lebensphase. Keine Zusatzannahmen.
  if(parts[0]===0&&parts[1]<27&&a&&typeof a==='object'&&['trimester','exclusive','gdm'].every(k=>!Object.hasOwn(a,k)))
   Object.assign(a,{trimester:0,exclusive:false,gdm:false})
+ // Dieses freiwillige Feld gab es bis einschließlich des lokalen Entwurfs 0.28.0 nicht.
+ if(parts[0]===0&&(parts[1]<28||parts[1]===28&&parts[2]===0)&&a&&typeof a==='object'&&!Object.hasOwn(a,'lowIntake'))a.lowIntake=false
  fileKeys(a,Object.keys(base))
  for(const key of Object.keys(base))if(typeof base[key]==='boolean')fileCheck(typeof a[key]==='boolean')
  for(const [key,max] of Object.entries({iron:4,phytate:3,sex:1,activity:3,training:1,stage:2,trimester:3}))fileCheck(Number.isInteger(a[key])&&a[key]>=0&&a[key]<=max)
@@ -99,6 +101,7 @@ function filePreview(x){
  const what=e.mode==='values'?`${e.period?'Tagesmittel':'Ein Tag'} · ${Object.values(e.values).filter(v=>v.trim()).length} manuelle Nährwerte`:
   `${e.days.length===7?'Eine Woche':'Ein Tag'} · ${e.days.flat().length} Einträge · ${e.sample===null?'Eigene Tabelle':diets[e.sample]}`
  return `<p><b>${what}</b></p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
+ ${a.lowIntake?'<p class="intakeAlert">Ungewollter Gewichtsverlust oder längere Nahrungspause ausgewählt. Persönliche Ziele bleiben ausgesetzt.</p>':''}
  <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Referenzen ${x.references}</p>
  ${x.atlas!==atlasVersion?'<p class="hint">Andere Atlas-Version. Die Analyse wird mit der aktuellen App neu berechnet.</p>':''}`
 }

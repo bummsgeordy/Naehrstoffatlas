@@ -84,7 +84,7 @@ const guidance={
 }
 function pageGuide(path,hash){
  if(path==='start')return ''
- const message=Object.hasOwn(guidance,hash)?guidance[hash]:guidance[path]
+ const message=path==='analyse'&&p.lowIntake?'2 · Sieh dir die erfassten Mengen ohne Zielwerte an.':Object.hasOwn(guidance,hash)?guidance[hash]:guidance[path]
  return `<aside id="viewGuide" class="guideLine" aria-label="Orientierung">${icon('book')}<span>${message}</span></aside>`
 }
 function placeGuide(path,hash,target){

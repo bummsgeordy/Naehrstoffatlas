@@ -77,7 +77,7 @@ for(const [i,[title,id,,,,,systems]] of Object.entries(wider)){
 const waterSplit=age=>[[1470,890],[1410,860],[1230,740],[1310,680]][age<25?0:age<51?1:age<65?2:3]
 function additionalRules(i,person){
  const model=trainingModel(person)
- if(!model||person.stage||person.absorb||person.kidney||person.sarc)return []
+ if(!model||person.stage||clinicalHold(person))return []
  const {age,sex}=person
  const [title,id,,,,,systems]=wider[i]
  const band=age<25?0:age<51?1:age<65?2:3

@@ -1,8 +1,14 @@
 # Wie weit ist der Nährstoffatlas?
 
-**25. Dezember 2026 · [Atlas 0.27.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**25. Dezember 2026 · [Atlas 0.28.1](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
+
+## Vereinbart · Stufe 2
+
+Der Atlas erklärt Referenzen, kennzeichnet Unsicherheit und hilft dir, einzelne sinnvolle Änderungen zu prüfen. Die automatische Optimierung, Preisvergleiche, Rezepte und Wochenplanung gehören zu Foodie.
+
+**Abgenommen mit 0.28.1** · [Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen](Ernaehrung-und-Aufnahme.md). Die Schutzfunktion setzt alle persönlichen Zielwerte bei gewähltem Warnhinweis aus.
 
 ## Vier Fragen aus dem ursprünglichen Auftrag
 
@@ -11,7 +17,7 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, in [Schwangerschaft und Stillzeit](Lebensphasen.md) 40 Zeilen mit bis zu 33 passenden Markern, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
 | Wie gut ist das begründet? | [37 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [Lokale Protokolldatei](Protokoll.md) für Tag, Woche oder manuelle Werte. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, Import aus Fremdformaten prüfen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
-| Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
+| Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Ziele und nachvollziehbare Prioritäten. Produktoptimierung bleibt bei Foodie. |
 
 Die 40 Zeilen der persönlichen Analyse in Schwangerschaft und Stillzeit und die 40 internationalen Vergleiche für ein festes Beispiel mit 40 Jahren haben unterschiedliche Bezugsgruppen. Die 45 Wissensthemen gehen über beide Ansichten hinaus.
 
@@ -25,10 +31,10 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 |---|---:|---|
 | Im Kern umgesetzt | **18** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
 | Teilweise | **5** | Es gibt eine konkrete Teilfunktion oder ein Lehrbeispiel. Mindestens ein wichtiger Schritt fehlt. |
-| Offen | **4** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
-| Geändert | **2** | Spätere Entscheidungen haben die Vorgaben ersetzt. |
+| Offen | **3** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
+| Geändert | **3** | Spätere Entscheidungen haben die Vorgaben ersetzt. |
 
-**Einordnung des Abstands.** 18 der 29 Situationen lassen sich im Kern durchspielen. 9 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
+**Einordnung des Abstands.** 18 der 29 Situationen lassen sich im Kern durchspielen. 8 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
 
 | Nr. | Prüfsituation | Stand | Beleg oder verbleibender Schritt |
 |---:|---|---|---|
@@ -45,7 +51,7 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 | 11 | Ernährungsform und zwei Lebensmittel | Teilweise | Modellwoche und eigene Erfassung sind getrennt. Einen ergänzten Schätztag mit nachvollziehbarem Modellanteil gibt es noch nicht. |
 | 12 | Portion an fünf statt drei Wochentagen | Geändert | Die Wochenplanung gehört nach Entscheidung vom 23.12.2026 zu Foodie. Der Atlas kann eine erfasste Woche auswerten, sichern und wieder öffnen. |
 | 13 | Bedarfsdeckung und Muskelaufbau | Offen | Die Trainingsspanne ist umgesetzt. Hauptziel und Vergleichsziel lassen sich noch nicht umschalten. |
-| 14 | Ähnlicher Nutzen bei fehlendem Preis | Offen | Preis und Aufwand als optionale Sortierkriterien einbauen. Unbekannte Preise bleiben offen. |
+| 14 | Ähnlicher Nutzen bei fehlendem Preis | Geändert | Die Optimierung nach Preis und Aufwand ist mit Stufe 2 Foodie zugeordnet. |
 | 15 | Fehler an einer Quelle melden | Teilweise | Fußbereich und FAQ ermöglichen E-Mail-Entwürfe ohne angefügtes Profil. Direkter Bezug zu Quelle und Fassung mit Vorschau fehlt. |
 | 16 | Mahlzeiten und Liste wechseln | Im Kern umgesetzt | Zuordnung und Summen bleiben erhalten. T-PLAN |
 | 17 | Salz oberhalb der Orientierung | Im Kern umgesetzt | [Salzbeispiel](https://naehrstoffatlas.engert.me/#beispiel-salz) zeigt die Richtung und unterscheidet offene Beiträge. T-SALZ |
@@ -68,7 +74,7 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 **Der größte Fortschritt liegt beim Verstehen.** Im gleichen Modelltag für eine 40-jährige Person der weiblichen Referenzgruppe zeigt der Atlas rund 372 µg Folat. Beim Wechsel von der Grundauswahl zur Schwangerschaft und dann zur Stillzeit bleiben die Lebensmittel gleich. Die Marker der DGE/ÖGE wechseln von 300 auf 550 und auf 450 µg, die der EFSA von 330 auf 600 und auf 500 µg. [Quellen und Bezugsgrößen](Lebensphasen.md). Die Analyse kann also erklären, warum derselbe Tag unterschiedlich eingeordnet wird. Bei Jod war im selben Test eine Teilsumme sichtbar. Daraus lässt sich keine sichere Lücke berechnen.
 
-**Zu wenig Orientierung nach der Analyse.** Wer bereits eine konkrete Änderung im Sinn hat, kann sie testen. Wer bei den vielen Balken zunächst wissen möchte, wo sich ein zweiter Blick lohnt, muss die Reihenfolge selbst finden. Mehr Einzeltexte lösen diese Aufgabe nur bedingt. Die 29 Fälle bleiben deshalb bei 18 im Kern umgesetzten, fünf teilweise umgesetzten, vier offenen und zwei geänderten Fällen. Der Vergleich von Lebensphasen ersetzt weder einen Verlauf eigener Protokolle noch einen Vergleich historischer Leitlinien.
+**Zu wenig Orientierung nach der Analyse.** Wer bereits eine konkrete Änderung im Sinn hat, kann sie testen. Wer bei den vielen Balken zunächst wissen möchte, wo sich ein zweiter Blick lohnt, muss die Reihenfolge selbst finden. Mehr Einzeltexte lösen diese Aufgabe nur bedingt. Die 29 Fälle bleiben deshalb bei 18 im Kern umgesetzten, fünf teilweise umgesetzten, drei offenen und drei geänderten Fällen. Fall 14 ist mit der Entscheidung für Stufe 2 an Foodie übergegangen. Der Vergleich von Lebensphasen ersetzt weder einen Verlauf eigener Protokolle noch einen Vergleich historischer Leitlinien.
 
 **Ursprüngliche Ziele und Stand**
 
@@ -81,9 +87,9 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 | Sport und Muskelaufbau | Berechnung für hohe Aktivität | Direkt zwischen Bedarfsdeckung und Trainingsziel wechseln, bei unverändertem Protokoll. |
 | Behandlung unterstützen | Einzelne Diabetesregeln, Warnungen und gesperrte Vergleiche | Zielkonflikte über alle Ansichten und Ausgaben einheitlich behandeln. Medizinische Planung bleibt beim Behandlungsteam. |
 
-**Empfehlung für die nächste Produktentscheidung.** Zuerst zwei Ziele nebeneinander erproben. Mit demselben Testtag sollen Erstbesuchende erkennen, was sich beim Zielwechsel ändert, welche Angaben fehlen und wie sich ein Tausch auf mehrere Nährstoffe auswirkt. Bei einer klinischen Sperre führt der nächste Schritt zur Erklärung. Ohne eigene Evidenz bleibt der Zahlenwert gleich oder offen. Kosten, Rezepte und Wochenplanung bleiben bei Foodie. Für die spätere Sortierung nach Preis und Aufwand in Fall 14 zuerst die Zuständigkeit festlegen.
+**Vorschlag für die Umsetzung von Stufe 2.** Zuerst zwei Ziele nebeneinander erproben. Mit demselben Testtag sollen Erstbesuchende erkennen, was sich beim Zielwechsel ändert, welche Angaben fehlen und wie sich ein Tausch auf mehrere Nährstoffe auswirkt. Bei einer klinischen Sperre führt der nächste Schritt zur Erklärung. Ohne eigene Evidenz bleibt der Zahlenwert gleich oder offen. Kosten, Rezepte und Wochenplanung bleiben bei Foodie.
 
-## Roadmap ab 0.27.0
+## Roadmap ab 0.28.1
 
 **Neu** · [Schwangerschaft und Stillzeit](Lebensphasen.md) sind in den Fragen und Antworten sowie in Profil, Analyse, Vorschau, Protokoll und Export eingebunden. Die Vereinbarung zur Veröffentlichung erfasst beide Bereiche.
 
@@ -97,7 +103,7 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 
 ### Was hat sich bei den 29 Fällen geändert?
 
-[Vitamin K und Cholin](Vitamin-K-und-Cholin.md), [Kupfer und Mangan](Kupfer-und-Mangan.md), [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) sowie [Kohlenhydrate und Fett](Kohlenhydrate-und-Fett.md) sind fachlich abgenommen. Fall 12 wurde Foodie zugeordnet. Die Fälle 8 und 9 bleiben im Kern umgesetzt. Das neue Dateiformat wurde mit einem synthetischen Protokoll aus 0.19.0 geprüft. Der allgemeine iPhone-Test ist bestätigt, der Dateiablauf auf dem Gerät bleibt offen.
+[Vitamin K und Cholin](Vitamin-K-und-Cholin.md), [Kupfer und Mangan](Kupfer-und-Mangan.md), [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) sowie [Kohlenhydrate und Fett](Kohlenhydrate-und-Fett.md) sind fachlich abgenommen. Die Fälle 12 und 14 wurden Foodie zugeordnet. Die Fälle 8 und 9 bleiben im Kern umgesetzt. Das neue Dateiformat wurde mit einem synthetischen Protokoll aus 0.19.0 geprüft. Der allgemeine iPhone-Test ist bestätigt, der Dateiablauf auf dem Gerät bleibt offen.
 
 Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10.0 ist dokumentiert. Die Freigabe zur Veröffentlichung ist vom fachlichen Nachweis der Einzelregeln getrennt. Das [Prüfbuch](Pruefstand.md) hält diese Grenzen fest.
 
@@ -107,12 +113,12 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizin und Quellen** | [Geprüfte Sonderfälle und Belege](Quellenpruefung-019.md). Die Tests zu Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure und Riboflavin sind abgeschlossen. Die 43 unklaren Salzbeiträge bleiben als Datenlücken sichtbar. | Fachliche Freigabe der Ergänzungen dokumentieren. Sobald der Volltext der Deutschen Diabetes Gesellschaft 2026 vorliegt, die 35 Kästen mit 2025 abgleichen und Änderungen einschließlich Inkretintherapie belegen und testen. |
 | **P0 · Neuer Dateiablauf auf dem iPhone** | In der [installierten App](PWA.md) eine Testwoche lokal sichern, App schließen, offline starten und Datei wieder öffnen. | Profil, Tage, leere Werte, Warnung bei einem Proteinkonflikt und Mengen bleiben erhalten. Abbruch verändert nichts. Bei einem Update die Dateikompatibilität prüfen. |
-| **P1 · Ernährung im Alltag** | Zuerst Mangelernährung, danach Aufnahmestörungen einzeln fachlich besprechen. Warnzeichen und Grenzen der Selbsthilfe vor weiteren Rechenregeln prüfen. | Die Zielgruppe, die Datenquelle und die Grenze der Selbstbeurteilung sind erkennbar. |
-| **P1 · Datenlücken und Zielkonflikte** | Angaben für unvollständige Tagesprotokolle sowie konkurrierende Empfehlungen prüfen. Fälle 11, 25 und 27. | Ein fehlender Gehalt ist von null unterscheidbar. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
-| **P2 · Von Foodie zum Atlas** | Nach dem lokalen Wiederöffnen eine gemeinsam lesbare Lebensmittelliste erproben. Fälle 8, 9 und 14. | Eine freiwillig ausgewählte Datei enthält BLS-Version, Codes, essbare Mengen und Herkunft. Vor dem Übernehmen sind unbekannte Zutaten sichtbar. Kein Profil und keine stille Übertragung. |
-| **P2 · Nächste Lehrbeispiele** | Den Ölvergleich im Lehrbeispiel zu Fettsäuren prüfen. | Linolsäure und α-Linolensäure sowie die langkettigen Omega-3-Fettsäuren werden getrennt eingeordnet. |
 | **P1 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Fall 13. | Ein Zielwechsel lässt die Zufuhr unverändert und erklärt die neue Referenz. |
-| **P3 · Zeit, Quellen und Auswahl** | Eigener Verlauf, Lebensphasen und historische Leitlinien getrennt anzeigen. Meldung direkt an einer Quelle mit sichtbarer Vorschau. Reihenfolge nach Nutzen, Kosten oder Aufwand. Fälle 7, 14 und 15. | Bei identischem Essen bleibt die Ursache einer Änderung erkennbar. Öffentliche Quellendaten lassen sich ohne Profil teilen. Fehlender Preis gilt als unbekannt. |
+| **P1 · Orientierung** | Kurze Zusammenfassung mit wenigen begründeten Hinweisen und einem selbst wählbaren Tausch. | Unvollständige Angaben bleiben offen. Bei medizinischen Sperren führt der nächste Schritt zur Erklärung. Ein Tausch zeigt die Folgen für mehrere Nährstoffe. |
+| **P1 · Datenlücken und Zielkonflikte** | Angaben für unvollständige Tagesprotokolle sowie konkurrierende Empfehlungen prüfen. Fälle 11, 25 und 27. | Ein fehlender Gehalt ist von null unterscheidbar. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
+| **P2 · Von Foodie zum Atlas** | Nach dem lokalen Wiederöffnen eine gemeinsam lesbare Lebensmittelliste erproben. Fälle 8 und 9. | Eine freiwillig ausgewählte Datei enthält BLS-Version, Codes, essbare Mengen und Herkunft. Vor dem Übernehmen sind unbekannte Zutaten sichtbar. Kein Profil und keine stille Übertragung. |
+| **P2 · Nächste Lehrbeispiele** | Den Ölvergleich im Lehrbeispiel zu Fettsäuren prüfen. | Linolsäure und α-Linolensäure sowie die langkettigen Omega-3-Fettsäuren werden getrennt eingeordnet. |
+| **P3 · Zeit, Quellen und Auswahl** | Eigener Verlauf, Lebensphasen und historische Leitlinien getrennt anzeigen. Meldung direkt an einer Quelle mit sichtbarer Vorschau. Fälle 7 und 15. | Bei identischem Essen bleibt die Ursache einer Änderung erkennbar. Öffentliche Quellendaten lassen sich ohne Profil teilen. |
 
 ### Wie sich der Fortschritt prüfen lässt
 

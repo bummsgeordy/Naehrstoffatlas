@@ -28,7 +28,7 @@ function nutrient(i,s,base){
  const note=i===61?'Docosahexaensäure':i===62?'Nur manuelle Angabe':(wider[i]?.[3].join(' + ')||({4:'Aminosäuren',5:'Zucker und Stärke',6:'Fettsäuren',7:'Löslich und unlöslich',29:'Folatäquivalente',31:'aus Lebensmitteln',37:'als Iodid'})[i])||''
  const goals=selection.now.filter(o=>o.t!=='ul').map(o=>compactGoal(i,o,oldrefs.find(r=>r.k===o.k))).join('')
  const problem=(!s.manual||s.provided.has(i))&&all.some(o=>o.t==='lt'?v>=o.x:['max','ul'].includes(o.t)&&v>o.x)
- const status=scope(i)||(i===31?'körpereigene Produktion variabel':'')
+ const status=p.lowIntake&&!(i===4&&clash())?'':scope(i)||(i===31?'körpereigene Produktion variabel':'')
  const moreLabel=expandedRefs?'Weniger Empfehlungen':'Weitere Empfehlungen ('+extrasCount+')'
  const extraControls=extrasCount?`<button type="button" class="expandRefs" data-more="${i}" aria-expanded="${expandedRefs}" aria-controls="more${i}" aria-label="${moreLabel}"><span>${expandedRefs?'Weniger':'Weitere'}<span class="moreTerm"> Empfehlungen</span>${expandedRefs?'':' ('+extrasCount+')'}</span></button>`:''
  const goalLinks=`<span class="goal">${goals||(reason?'<small>'+reason+'</small>':'Offen')}${personal?compactGoal(i,personal):''}<span id="more${i}" class="moreTargets" ${expandedRefs?'':'hidden'}>${expandedRefs?extras.map(o=>compactGoal(i,o)).join(''):''}</span>

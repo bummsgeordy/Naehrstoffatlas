@@ -39,6 +39,7 @@ function syncTraining(){
 }
 const trainingRange=kg=>[1.2*kg,2*kg]
 function trainingResult(){
+ if(p.lowIntake)return '<p class="small">Energie- und Nährstoffziele sind ausgesetzt. Bitte plane den Kostaufbau ärztlich begleitet.</p>'
  if(p.stage)return `<p class="small">${stageMessage(p)}</p>`
  const v=trainingModel(p)
  if(!v||unavailable())return Materia.result(p,unavailable())
@@ -92,6 +93,7 @@ function proteinSituations(){
  <div class="detailLinks">${jump('erfassen','Sport im Rechner angeben')}${link('https://foodie.engert.me/grundlagen-eiweiss.html','Zum Eiweißrechner bei Foodie')}</div>
  <h3 id="surgeryProtein">Nach einer Magenverkleinerung oder Magenbypass-Operation</h3>
  <p>Bei kleinen Essensmengen ist es oft schwer, genug Protein aufzunehmen. Nach Schlauchmagen oder Roux-en-Y-Magenbypass nennt eine Übersicht von 2026 als Orientierung <b>mindestens 60 g täglich</b> und für die Planung <b>1,2–1,5 g pro kg Idealgewicht am Tag</b>. Maßgeblich sind OP-Verfahren, Kostaufbau, Verträglichkeit und das Nachsorgeteam. Bei stärker eingeschränkter Aufnahme kann der Bedarf abweichen. ${cite('opReview')} · ${cite('eras')}</p>
+ <p>${jump('faq-magenoperation','Nachsorge und Warnzeichen nach einer Magenoperation')}</p>
  <h3 id="incretinProtein">Beim Abnehmen mit Inkretinen</h3>
  <p>Unter GLP-1- oder GIP/GLP-1-Medikamenten wie Semaglutid oder Tirzepatid sinkt oft der Appetit. Proteinreiche kleine Mahlzeiten und angepasstes Krafttraining helfen, die Muskulatur zu erhalten. EASO und ESPEN nennen 2026 als Orientierung <b>1,0–1,5 g pro kg angepasstem Körpergewicht am Tag</b>, mindestens 60 g täglich. ${cite('omm')}</p>
  <p class="small">Beim angepassten Gewicht wird zum Gewicht bei einem BMI von 25 ein Viertel des darüberliegenden Gewichts addiert. Das ist eine andere Rechengröße als das Idealgewicht nach einer Operation.</p>

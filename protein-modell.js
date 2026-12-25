@@ -8,7 +8,7 @@ const modelSources={
 }
 Object.assign(src,modelSources)
 const weightRoute=['protein-bezugsgewicht','Protein ab BMI 30 · Rechenweg']
-const modelEligible=x=>Materia.valid(x)&&!x.stage&&!x.absorb&&!x.kidney&&!x.sarc&&!x.diabetes&&x.kg*10000>=30*x.cm*x.cm-1e-8
+const modelEligible=x=>Materia.valid(x)&&!x.stage&&!clinicalHold(x)&&!x.diabetes&&x.kg*10000>=30*x.cm*x.cm-1e-8
 const modelExcluded='Bei überwiegend muskelbedingtem Mehrgewicht oder unter Adipositasmedikation passt dieses Modell nicht. Bitte plane die Proteinmenge individuell.'
 const modelOption=()=>`<div id="weightChoice" ${modelEligible(p)?'':'hidden'}>${check('skipModel','Das Mehrgewicht beruht vor allem auf Muskulatur oder ich nehme Medikamente zur Gewichtsabnahme.')}</div>`
 function proteinWeight(person){

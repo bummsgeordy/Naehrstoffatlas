@@ -1,4 +1,13 @@
-# Prüfbuch · 0.27.0 · 25. Dezember 2026
+# Prüfbuch · 0.28.1 · 25. Dezember 2026
+
+## Prüfung von 0.28.1
+
+- [Drei Themen abgenommen](Ernaehrung-und-Aufnahme.md). Schutzfunktion und Veröffentlichung freigegeben.
+- `python3 build.py --test --quellen` hat 203 Regel-IDs, 61 Testgruppen und 508 Quellenschlüssel geprüft. T-AUFNAHME erfasst die drei Sprungziele, Quellenzugang über die Erklärungen, Behandlungshinweise und Schutzregeln bei fünf Profilkombinationen. Keine persönliche Referenz in Vorschau und Export. `node abgleich-foodie.cjs` bestanden.
+- Lokale Browsertests mit Chromium und WebKit, 320, 390 und 1.280 Pixel. Die drei Abschnitte, Profil und Analyse blieben ohne horizontalen Seitenüberlauf. Quellen geöffnet und zusätzlich bei doppelter Grundschrift überprüft. Wechsel zur Eiweißerklärung und zurück, Tastatursprung aus der Analyse und Wiederherstellung der Marker nach Abwahl geprüft. Kein Test auf einem physischen iPhone.
+
+- T-SCHUTZ prüft die unveränderte Zufuhr und ausgesetzte Zielwerte bei acht Profilen in beiden Ansichten, Vorschau, Export, manueller Erfassung und lokalen Dateien. In beiden Browsern auch den Wechsel in der Schwangerschaft, den Link zur Warnung mit der Tastatur und die Wiederherstellung der passenden Werte nach Abwahl geprüft.
+- SHA-256 für `index.html` ist `e6ee9205db878ce0a43694dc23ed02925fb6abaf5cb704369787d3a33a28c090` und für `docs/quellen.json` `cbac0f837a9599032626cd81cabce0f378c6e705116b54db4087d800f7d666c2`.
 
 ## Prüfung von 0.27.0
 

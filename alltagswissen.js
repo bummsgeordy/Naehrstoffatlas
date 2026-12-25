@@ -1,5 +1,13 @@
 // Fachquellen und Rechenbeispiele für die Wissensseiten, unabhängig vom persönlichen Profil.
 const kitchenSources={
+ weightSigns:['Kriterien für Mangelernährung · Fachgesellschaft für klinische Ernährung','https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-GLIM.pdf','Mangelernährung'],
+ absorptionGuide:['Europäischer Konsens zur Nährstoffaufnahme · Teil 2','https://pmc.ncbi.nlm.nih.gov/articles/PMC12188380/','Verdauung'],
+ celiacFood:['US-Institut für Verdauungs- und Nierenkrankheiten · Zöliakie','https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/diagnosis','Verdauung'],
+ fatStool:['US-Institut für Verdauungs- und Nierenkrankheiten · Fettverdauung','https://www.niddk.nih.gov/health-information/digestive-diseases/exocrine-pancreatic-insufficiency/symptoms-causes','Verdauung'],
+ surgeryAftercare:['Britische Fachgesellschaft für Adipositaschirurgie · Nachsorge, Seiten 1–3','https://bomss.org/wp-content/uploads/2023/03/BOMSS-post-bariatric-surgery-nutritional-guidance-for-GPs-final-24.1.23.pdf','Magenoperationen'],
+ surgeryUrgent:['Britischer Gesundheitsdienst · Warnzeichen nach der Operation','https://www.nhs.uk/tests-and-treatments/weight-loss-surgery/complications/','Magenoperationen'],
+ stomachCare:['Krebsinformationsdienst · Ernährung nach Magenentfernung','https://www.krebsinformationsdienst.de/magenkrebs/gewicht-und-ernaehrung','Magenoperationen'],
+ smallMeals:['Britischer Gesundheitsdienst · Essen bei wenig Appetit','https://cios.icb.nhs.uk/health/nutrition/small-appetite/','Mangelernährung'],
  energyDrugs:['Europäische Arzneimittel-Agentur · Dapagliflozin, Abschnitt 5.1','https://www.ema.europa.eu/de/documents/product-information/forxiga-epar-product-information_de.pdf','Energie'],
  nitrogenValue:['Welternährungsorganisation · Biologische Wertigkeit','https://www.fao.org/4/m2835e/m2835e00.htm','Protein'],
  gutTolerance:['Britische Leitlinie · Reizdarm','https://www.nice.org.uk/guidance/cg61/resources/irritablebowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=14','Ballaststoffe'],
@@ -135,12 +143,21 @@ function dailyFAQ(){
  <p><b>In der Woche</b> mindestens einmal Hülsenfrüchte, ein- bis zweimal Fisch und höchstens 300 g Fleisch und Wurst zusammen. Für deine Gesundheit verzichtest du am besten auf Alkohol.</p>
  <p>Zur Krebsvorbeugung empfiehlt der Weltkrebsforschungsfonds, den Bedarf über Lebensmittel zu decken. Gezielte Ergänzungen aus medizinischen Gründen sind eine eigene Frage. ${cite('cancerPrevention')}</p>`
 }
+function nutritionReferences(...keys){
+ return `<details class="kCites"><summary>Quellen und Empfehlungen</summary><div class="kRefs">${keys.map(k=>typeof k==='number'?link(knowledgeSources[k].url,knowledgeSources[k].label):cite(k)).join('')}</div></details>`
+}
 function absorptionFAQ(){
- return `<p><b>Mund und Magen.</b> Beim Kauen beginnt die Verdauung der Stärke, im Magen die des Eiweißes.</p>
- <p><b>Dünndarm.</b> Galle verteilt Fett in feine Tröpfchen, Enzyme spalten es. Hier nimmt dein Körper die meisten Nährstoffe auf. Für Vitamin B12 braucht er normalerweise ein Eiweiß aus dem Magen und das letzte Stück des Dünndarms. Operationen dort können die Aufnahme verringern. ${cite('usb12')}</p>
- <p><b>Dickdarm.</b> Bakterien verwerten einen Teil der Ballaststoffe. ${cite('digestion')} · ${jump('faq-darm','Was Darmbakterien nutzen')}</p>
- <p>Bei chronischer Entzündung der Bauchspeicheldrüse können Verdauungsenzyme fehlen. Dann kann auch die Aufnahme der fettlöslichen Vitamine A, D, E und K leiden. Lass dich zu Enzymen und Ernährung beraten, bevor du Fett einschränkst. ${cite('pancreas')}</p>
- <div class="detailLinks">${jump('beispiel-zink','Zink und Phytat')}${jump('beispiel-b12','Vitamin B12')}</div>`
+ return `<p><b>Die Balken zeigen, was du isst.</b> Wie viel davon dein Körper verwerten kann, lässt sich aus einem Protokoll allein nicht berechnen.</p>
+ <p><b>Mund und Magen.</b> Beim Kauen beginnt die Verdauung der Stärke, im Magen die des Eiweißes.</p>
+ <p><b>Dünndarm.</b> Galle verteilt Fett in feine Tröpfchen, Enzyme spalten es. Hier nimmt dein Körper die meisten Nährstoffe auf. Für Vitamin B12 braucht er normalerweise ein Eiweiß aus dem Magen und das letzte Stück des Dünndarms. Operationen dort können die Aufnahme verringern.</p>
+ <p><b>Dickdarm.</b> Bakterien verwerten einen Teil der Ballaststoffe. ${jump('faq-darm','Was Darmbakterien nutzen')}</p>
+ <h4>Was kann die Aufnahme stören?</h4>
+ <p><b>Die Verdauung ist gestört.</b> Bildet die Bauchspeicheldrüse zu wenig Enzyme, wird Fett schlechter gespalten. Auch die Vitamine A, D, E und K können dann fehlen. Lass dich zu Enzymen und Ernährung beraten, bevor du Fett einschränkst.</p>
+ <p><b>Der Darm nimmt weniger auf.</b> Bei unbehandelter Zöliakie kann die geschädigte Dünndarmschleimhaut zum Beispiel weniger Eisen aufnehmen. Ein Eisenmangel ist auch ohne Durchfall möglich. Lass den Verdacht abklären, bevor du glutenfrei isst. Sonst können Untersuchungen unauffällig ausfallen.</p>
+ <p>Hast du länger Durchfall, auffällig fettigen Stuhl oder verlierst du ungewollt Gewicht? Lass das ärztlich abklären. Notiere, wann die Beschwerden auftreten und was du verträgst.</p>
+ <div class="detailLinks">${jump('faq-gewicht','Mangelernährung erkennen')}${jump('faq-magenoperation','Nach einer Magenoperation')}</div>
+ <div class="detailLinks">${jump('beispiel-zink','Zink und Phytat')}${jump('beispiel-b12','Vitamin B12')}</div>
+ ${nutritionReferences('digestion','pancreas','fatStool','usb12','absorptionGuide','celiacFood')}`
 }
 function gutFAQ(){
  return `<p>Ein <b>Präbiotikum</b> ist ein Stoff, den bestimmte Mikroorganismen nutzen und der dir dadurch nachweislich gesundheitlich nützt. Das trifft nur auf einen Teil der Ballaststoffe zu.</p>
@@ -148,8 +165,23 @@ function gutFAQ(){
  <p class="small">Internationale Konsensberichte · ${cite('gutPre')} · ${cite('gutPro')} · ${cite('gutSyn')}</p>`
 }
 function weightFAQ(){
- return `<p>Wenn du ungewollt abnimmst, Muskelkraft verlierst oder länger kaum essen kannst, lass die Ursache abklären. Auch bei höherem Körpergewicht ist Mangelernährung möglich. Ein einzelner Blutwert wie Albumin reicht zur Beurteilung nicht aus. ${cite('loss')} · ${cite('albuminRole')}</p>
- <p class="hint">Nach längerer Zeit mit sehr wenig Nahrung kann ein rascher Kostaufbau gefährlich sein. Dabei können Phosphat, Kalium und Magnesium im Blut abfallen und der Bedarf an Vitamin B1 steigen. Lass den Wiedereinstieg dann ärztlich begleiten. Die Tagesziele im Atlas sind dafür ungeeignet. ${cite('restartFood')} · ${cite('refeeding')}</p>`
+ return `<p><b>Ja.</b> Auch bei höherem Körpergewicht kannst du Muskelmasse verlieren. Wenn du ungewollt abnimmst, deutlich schwächer wirst oder länger wenig essen kannst, lass die Ursache frühzeitig abklären.</p>
+ <p><b>Ein Beispiel.</b> Dein Gewicht ist innerhalb von sechs Monaten ungewollt von 80 kg auf 75 kg gesunken. Das sind mehr als 5 % deines Ausgangsgewichts. Das ist ein Warnzeichen. Du musst mit der Abklärung nicht warten, bis diese Grenze erreicht ist.</p>
+ <p>Zur Beurteilung gehören körperliche Veränderungen wie Gewichts- oder Muskelverlust <b>und</b> eine mögliche Ursache wie zu wenig Nahrung, eine gestörte Aufnahme oder eine entzündliche Erkrankung. Ein einzelner Tageswert oder der Blutwert Albumin allein reicht dafür nicht.</p>
+ <aside class="nutritionAlert"><h4>Kaum gegessen? Vorsicht beim Wiedereinstieg</h4>
+ <p>Wenn du mehr als fünf Tage fast nichts gegessen hast, hol dir zeitnah ärztliche Hilfe. Versuche nicht, die Tagesziele im Atlas plötzlich nachzuholen. Beim erneuten Essen können Phosphat, Kalium und Magnesium im Blut stark abfallen. Auch Vitamin B1 kann knapp werden. Diese gefährliche Stoffwechselstörung heißt Refeeding-Syndrom.</p></aside>
+ <p><b>Wenig Appetit, aber du isst regelmäßig?</b> Wenn du gut schlucken kannst und keine besondere Kost brauchst, kannst du zum Beispiel Haferbrei mit Vollmilch statt Wasser zubereiten. So liefert eine kleine Portion mehr Energie und Eiweiß.</p>
+ <p>Für das Gespräch helfen dein Gewichtsverlauf, die Dauer der Beschwerden und ein Protokoll deiner tatsächlichen Mahlzeiten. ${jump('erfassen','Ernährung erfassen')} · ${jump('faq-aufnahme','Verdauung und Aufnahme')}</p>
+ ${nutritionReferences('weightSigns','loss','albuminRole','restartFood','refeeding','smallMeals')}`
+}
+function stomachFAQ(){
+ return `<p>Nach einer Magenoperation entscheidet das Behandlungsteam mit dir, wann welche Kost passt. Kleine Portionen, langsames Essen und gründliches Kauen helfen oft. Plane auch zwischen den Mahlzeiten genug Zeit zum Trinken ein.</p>
+ <aside class="nutritionAlert"><h4>Wann brauche ich rasch Hilfe?</h4>
+ <p>Wenn du nach Schlauchmagen oder Magenbypass wiederholt erbrichst oder schlecht schlucken kannst, kontaktiere noch heute dein Operationszentrum oder den ärztlichen Bereitschaftsdienst. Bei längerem Erbrechen kann rasch ein gefährlicher Vitamin-B1-Mangel entstehen. Bei starken Bauchschmerzen oder blutigem Erbrechen brauchst du sofort Notfallhilfe.</p></aside>
+ <p><b>Schlauchmagen und Magenbypass.</b> Die Portionen sind kleiner. Beim Bypass wird zudem ein Teil des Dünndarms umgangen. Achte beim Kostaufbau auf gut verträgliche Eiweißquellen. Zur lebenslangen Nachsorge gehören passende Präparate und regelmäßige Kontrollen, unter anderem für Eisen, Vitamin B12, Calcium und Vitamin D. ${jump('protein-operation','Wie viel Eiweiß nach der Operation?')}</p>
+ <p><b>Wenn der Magen teilweise oder ganz entfernt wurde,</b> kann Nahrung sehr schnell in den Darm gelangen. Kreislaufbeschwerden kurz nach dem Essen oder eine spätere Unterzuckerung können auf ein sogenanntes Dumping-Syndrom hinweisen. Besprich das mit deinem Team. Nach vollständiger Magenentfernung brauchst du lebenslang Vitamin B12, meist als Spritze. Bei einer Teilentfernung hängt das vom Einzelfall ab.</p>
+ <p><b>Im Atlas</b> kannst du deine Mahlzeiten dokumentieren. Wähle unter „Gesundheitliche Besonderheiten“ die Angabe zur Magenoperation. Dann zeige ich dir die Zufuhr ohne pauschale Zielwerte. ${jump('erfassen','Zum Profil')} · ${jump('faq-aufnahme','Wie funktioniert die Aufnahme?')}</p>
+ ${nutritionReferences('surgeryUrgent','surgeryAftercare','stomachCare',219)}`
 }
 function allergyFAQ(){
  return `<p>Bei einer <b>Milchzuckerunverträglichkeit</b> reicht das Enzym Laktase im Darm für die gegessene Menge Milchzucker nicht aus. ${cite('lactase')}</p>

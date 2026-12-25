@@ -1,4 +1,6 @@
-# Ernährung im Alltag · Stand 0.26.0
+# Ernährung im Alltag · Stand 0.28.1
+
+[Drei fachlich abgenommene Abschnitte](Ernaehrung-und-Aufnahme.md) ergänzen die Abschnitte zu Mangelernährung und Verdauung um konkrete Beispiele sowie einen eigenen Abschnitt zur Ernährung nach Magenoperationen.
 
 ## Wie lese ich die Beispiele?
 

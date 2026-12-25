@@ -86,6 +86,7 @@ function currentRefs(){
  return phaseIds(p).flatMap(i=>refs(i,t).map(o=>({...o,i})))
 }
 function sourceDock(){
+ if(p.lowIntake)return ''
  const activeSources=[...new Set(currentRefs().map(o=>o.a))]
  return `<div class="floating" aria-label="Quellen und Datenqualität"><button data-method="all" aria-label="Quellen und Leseschlüssel">Quellen</button>${activeSources.map(a=>`<button data-method="${a}" class="${hiddenSources.has(a)?'dim':''}" aria-label="${agencies[a][0]} · Einordnung">${badge(a)}</button>`).join('')}${clash()?'<button data-clinical="1">KDIGO · ESPEN</button>':''}</div>`
 }

@@ -13,6 +13,10 @@ Die Ergebnistabelle (CSV, Tabelle mit Trennzeichen) dient der Auswertung. Zum We
 
 Das Profil enthält auch Schwangerschaftsdrittel, aktuellen Schwangerschaftsdiabetes und die Angabe zum ausschließlichen Stillen. Bei älteren Dateien fehlen diese Angaben. Bitte prüfe nach dem Öffnen das Profil, insbesondere die gesundheitlichen Besonderheiten. Fehlende Angaben zum Drittel oder Stillumfang lösen keine davon abhängigen Referenzen aus. Ein Protokoll aus 0.26.0 kann jetzt erstmals Gruppenwerte zeigen. In der manuellen Eingabe bleiben DHA (Docosahexaensäure) und Koffein ohne Angabe offen.
 
+## Schutzfunktion ab 0.28.1
+
+Die freiwillige Angabe zu deutlichem ungewolltem Gewichtsverlust oder längerer Zeit mit kaum Nahrung gehört zum Profil. In der Vorschau siehst du die aktive Schutzfunktion. Beim Wiederöffnen bleiben deine Zielmarker ausgesetzt. In älteren Dateien ohne dieses Feld ist die Auswahl zunächst aus. Prüfe deshalb bitte deine Angaben nach dem Öffnen.
+
 ## Kompatibilität und Schutz
 
 - Format `Naehrstoffatlas/1`. Die Datei enthält die Versionen von Atlas, Materia, Referenztabelle und Bundeslebensmittelschlüssel. Für den Import müssen Format, Rechenkern, Referenzstand und Lebensmittelbasis passen. Neuere App-Versionen werden abgewiesen. Bei älteren kompatiblen Atlas-Dateien erscheint ein Hinweis auf die Neuberechnung.

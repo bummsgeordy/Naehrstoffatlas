@@ -59,12 +59,13 @@ const agencies={
  A:['ADA','▼','#864368','American Diabetes Association · 2027','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.23) und Natrium (5.19) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
 }
 const moreRows=new Set()
-const unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
+const unavailable=()=>!!p.stage||clinicalHold(p)
 const kind={adjusted:'Atlas-Modell mit korrigiertem Gewicht',interval:'Schätzbereich',gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
 const refs=(i,cal=sum().t[3])=>p.stage?phaseRules(i,p):tagged(i,cal,p)
 function scope(i){
  if(i===4&&p.kidney&&p.sarc)return 'Möglicher Zielkonflikt'
+ if(p.lowIntake)return 'Ziele ausgesetzt'
  if(p.stage)return phaseAllowed(p)?'':phaseReason(i,p)
  if(unavailable())return 'Klinische Einordnung offen'
  if(i===3&&trainingModel(p)?.open)return 'Gesamtverbrauch offen'
@@ -83,6 +84,7 @@ function scope(i){
 }
 function why(i){
  if(i===4&&p.kidney&&p.sarc)return 'Eine persönliche Zielmenge lässt sich hier nicht ableiten.'
+ if(p.lowIntake)return i===3?'Versuche nach längerer Zeit mit kaum Nahrung nicht, fehlende Kalorien auf einmal nachzuholen. Lass den Kostaufbau ärztlich begleiten.':''
  if(p.stage)return phaseAllowed(p)?phaseNote(i,p):''
  if(unavailable())return 'Für diese Kombination ist noch keine Regel freigegeben. Deshalb erscheint nur die Zufuhr.'
  if(p.training===1&&trainingModel(p)?.open){

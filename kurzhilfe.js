@@ -4,7 +4,7 @@ const quickNotes={
  reading:['Was zeigt die Fachansicht?','Im Alltag siehst du die gängigen Empfehlungen im Überblick. Die Fachansicht ergänzt Rechenwege, Quellen, die Studienlage und internationale Vergleiche. Beide Ansichten rechnen gleich.']
 }
 const helpButton=key=>`<span class="quickHelp"><button type="button" class="helpTrigger" data-help="${key}" aria-label="${quickNotes[key][0]}" aria-controls="help-${key}" aria-describedby="help-${key}" aria-expanded="false">?</button><span class="helpText" id="help-${key}" role="tooltip" hidden>${quickNotes[key][1]}</span></span>`
-const bulkCaption=expand=>expand?'Alles ausklappen <span>(Details &amp; Empfehlungen)</span>':'Alles einklappen (Übersicht)'
+const bulkCaption=expand=>expand&&p.lowIntake?'Alles ausklappen (Details)':expand?'Alles ausklappen <span>(Details &amp; Empfehlungen)</span>':'Alles einklappen (Übersicht)'
 const paneLabel='Änderung von Nahrungsmitteln und ihr Einfluss'
 function viewControls(){
  return `<div class="sourceTools ${expert?'specialist':'everyday'}">

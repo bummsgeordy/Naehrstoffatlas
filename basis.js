@@ -4,6 +4,7 @@ src.efsa=['Protein · EFSA Journal 2012, 2557','https://doi.org/10.2903/j.efsa.2
 src.eisenInfo=['Eisenpräparate · BfR','https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/']
 let expert=false
 function tagged(i,cal,person,rules=materiaRules){
+ if(person.lowIntake)return []
  const {age,kg,activity,sex,iron,phytate}=person
  const items=wider[i]&&rules===materiaRules?additionalRules(i,person):rules(i,cal,person)
  const weight=i===4&&rules===materiaRules?proteinWeight(person):null
