@@ -1196,6 +1196,270 @@
       ]
     },
     {
+      "id": "energyDrugs",
+      "titel": "Europäische Arzneimittel-Agentur · Dapagliflozin, Abschnitt 5.1",
+      "url": "https://www.ema.europa.eu/de/documents/product-information/forxiga-epar-product-information_de.pdf",
+      "zeilen": [
+        "Energie"
+      ]
+    },
+    {
+      "id": "nitrogenValue",
+      "titel": "Welternährungsorganisation · Biologische Wertigkeit",
+      "url": "https://www.fao.org/4/m2835e/m2835e00.htm",
+      "zeilen": [
+        "Protein"
+      ]
+    },
+    {
+      "id": "gutTolerance",
+      "titel": "Britische Leitlinie · Reizdarm",
+      "url": "https://www.nice.org.uk/guidance/cg61/resources/irritablebowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=14",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "refeeding",
+      "titel": "Konsens zum Kostaufbau",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32115791/",
+      "zeilen": [
+        "Gesundheitliche Besonderheiten"
+      ]
+    },
+    {
+      "id": "dailyDge",
+      "titel": "DGE · Essen und Trinken",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/",
+      "zeilen": [
+        "Lebensmittelauswahl"
+      ]
+    },
+    {
+      "id": "densityStudy",
+      "titel": "Drewnowski · Nährstoffdichte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16210699/",
+      "zeilen": [
+        "Energie"
+      ]
+    },
+    {
+      "id": "loadExample",
+      "titel": "Universität Sydney · Glykämische Last",
+      "url": "https://glycemicindex.com/faqs/",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "gutPre",
+      "titel": "Präbiotika",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28611480/",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "gutPro",
+      "titel": "Probiotika",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24912386/",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "gutSyn",
+      "titel": "Synbiotika",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32826966/",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "oatEvidence",
+      "titel": "Hafer und Cholesterin · Studienübersicht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25411276/",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "pancreas",
+      "titel": "Europäische Gesellschaft für klinische Ernährung · Bauchspeicheldrüse",
+      "url": "https://espen.org/files/ESPEN-Guidelines/ESPEN_guideline_on_Clinical_Nutrition_in_acute_and_chronic_pancreatitis.pdf#page=11",
+      "zeilen": [
+        "Verdauung"
+      ]
+    },
+    {
+      "id": "loss",
+      "titel": "Internationaler Konsens zur Mangelernährung",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40222089/",
+      "zeilen": [
+        "Gesundheitliche Besonderheiten"
+      ]
+    },
+    {
+      "id": "activeCarbs",
+      "titel": "DGE · Sport und Kohlenhydrate",
+      "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/kohlenhydrate-in-der-sporternaehrung/",
+      "zeilen": [
+        "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "allergyGuide",
+      "titel": "Europäische Allergieleitlinie",
+      "url": "https://eaaci.org/guidelines-position-papers/eaaci-guidelines-on-the-diagnosis-of-ige-mediated-food-allergy/",
+      "zeilen": [
+        "Verdauung"
+      ]
+    },
+    {
+      "id": "celiac",
+      "titel": "Deutsche Zöliakie-Gesellschaft",
+      "url": "https://dzg-online.de/faq/was-ist-zoeliakie",
+      "zeilen": [
+        "Verdauung"
+      ]
+    },
+    {
+      "id": "pregHygiene",
+      "titel": "Gesund ins Leben · Infektionsschutz",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/schutz-vor-infektionen-durch-lebensmittel-in-der-schwangerschaft/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
+      "id": "lactase",
+      "titel": "US-Institut für Verdauungs- und Nierenkrankheiten · Milchzucker",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/symptoms-causes",
+      "zeilen": [
+        "Verdauung"
+      ]
+    },
+    {
+      "id": "albuminRole",
+      "titel": "Amerikanische Gesellschaft für klinische Ernährung · Albumin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33125793/",
+      "zeilen": [
+        "Gesundheitliche Besonderheiten"
+      ]
+    },
+    {
+      "id": "cancerPrevention",
+      "titel": "Weltkrebsforschungsfonds · Präparate",
+      "url": "https://www.wcrf.org/research-policy/evidence-for-our-recommendations/supplements/",
+      "zeilen": [
+        "Lebensmittelauswahl"
+      ]
+    },
+    {
+      "id": "qualityMeasure",
+      "titel": "Welternährungsorganisation · Proteinqualität",
+      "url": "https://www.fao.org/ag/humannutrition/35978-02317b979a686a57aa4593304ffc17f06.pdf#page=32",
+      "zeilen": [
+        "Protein"
+      ]
+    },
+    {
+      "id": "digestion",
+      "titel": "Verdauung · US-Institut für Verdauungs- und Nierenkrankheiten",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
+      "zeilen": [
+        "Verdauung"
+      ]
+    },
+    {
+      "id": "restartFood",
+      "titel": "NICE · Ernährungsaufbau, Abschnitt 1.4",
+      "url": "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations",
+      "zeilen": [
+        "Gesundheitliche Besonderheiten"
+      ]
+    },
+    {
+      "id": "drinkDge",
+      "titel": "DGE · Pflanzliche Milchalternativen",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/",
+      "zeilen": [
+        "Calcium"
+      ]
+    },
+    {
+      "id": "plantFat",
+      "titel": "EFSA · Linolsäure und Alpha-Linolensäure",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1461",
+      "zeilen": [
+        "Fettsäuren"
+      ]
+    },
+    {
+      "id": "plantMarkers",
+      "titel": "Linolsäure · Auswertung kontrollierter Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28752873/",
+      "zeilen": [
+        "Fettsäuren"
+      ]
+    },
+    {
+      "id": "labelEnergy",
+      "titel": "EU · Brennwerte, Anhang XIV",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/deu",
+      "zeilen": [
+        "Ballaststoffe"
+      ]
+    },
+    {
+      "id": "pregKcal",
+      "titel": "DGE · Energiebedarf",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
+      "id": "pregCoffee",
+      "titel": "Gesund ins Leben · Koffein",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/weitere-gesundheitsaspekte/koffein-in-der-schwangerschaft/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
+      "id": "pregIron",
+      "titel": "Gesund ins Leben · Eisenpräparate",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-eisen/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
+      "id": "pregIronDge",
+      "titel": "DGE · Eisen",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
+      "id": "pregJodDge",
+      "titel": "DGE · Jod",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/jod/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
+      "id": "pregFolDge",
+      "titel": "DGE · Folat",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/folat/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit"
+      ]
+    },
+    {
       "id": "dgeSugar",
       "titel": "DGE, DAG und DDG · Freie Zucker",
       "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/",
@@ -1301,6 +1565,54 @@
       "url": "https://doi.org/10.2337/dc27-S015",
       "zeilen": [
         "Kohlenhydrate"
+      ]
+    },
+    {
+      "id": "omegaConversion",
+      "titel": "Umwandlung von ALA beim Menschen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16188209/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaFlax",
+      "titel": "Leinöl · kontrollierte Studie",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16365063/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaBio",
+      "titel": "Algen- und Fischöl · Aufnahme im Vergleich",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41096614/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaTg",
+      "titel": "Studie bei sehr hohen Triglyceriden",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37301827/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaBleed",
+      "titel": "Studienübersicht · Blutungen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38742535/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaPreg",
+      "titel": "Gesund ins Leben · DHA in der Schwangerschaft",
+      "url": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-dha/",
+      "zeilen": [
+        "Omega-3"
       ]
     },
     {

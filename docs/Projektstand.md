@@ -1,13 +1,20 @@
 # Projektstand am 25. Dezember 2026
 
-**Atlas 0.25.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker und Fettsäuren sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.26.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 195 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 198 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.26.0
+
+- [Omega-3](Omega-3.md) mit 100 oder 125 g Fisch, wahlweise einer oder zwei Portionen je Woche. Zusätzliche Angaben zu Algenöl, Fischöl, Arzneimitteln und Sicherheit. Fachlich abgenommen. Der Daumen markiert die persönliche Einschätzung zur Gesamtzufuhr für gesunde Erwachsene.
+- [Alle 45 Wissensthemen](Alltagswissen.md) mit 38 Materia-Portionen und sieben weiteren Einordnungen. Neue Vergleiche bei gleicher Energie, Proteinqualität, Sport, Verträglichkeit und Bedeutung der Referenzwerte.
+- Vergleich von vier Ölen je 10 g im Fettsäurebeispiel und fünf Getränken je 200 g in der Calciumfrage. Die Beispiele verwenden Materia und beeinflussen keine Protokolle.
+- Neue Fragen zur Verdauung und zur Schwangerschaft mit Stillzeit. Sicherheitshinweis nach stark eingeschränkter Nahrungsaufnahme. Unveränderte medizinische Sperren und Referenzwerte.
 
 ## Version 0.25.0
 
 - [Diabetesergänzungen](Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) sind am 25.12.2026 abgenommen.
-- [Omega-3](Omega-3.md) liegt zur Prüfung vor. Zwei interaktive Vergleiche trennen den täglichen ALA-Beitrag von EPA und DHA im Wochenmittel. Ein Etikettbeispiel erklärt den Gehalt einer Fischölkapsel.
+- [Omega-3](Omega-3.md) · „Was liefern Pflanzen und Fisch?“ am 25.12.2026 fachlich abgenommen. Die ergänzende Prüfung der Präparate und Sicherheitsangaben folgte in 0.26.0. Zwei interaktive Vergleiche trennen den täglichen ALA-Beitrag von EPA und DHA im Wochenmittel. Ein Etikettbeispiel erklärt den Gehalt einer Fischölkapsel.
 - 195 Regel-IDs, 57 Testgruppen und 430 Quellenschlüssel. Foodie-Abgleich mit 31da22f bestanden.
 
 ## Version 0.24.0

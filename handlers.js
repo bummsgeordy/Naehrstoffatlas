@@ -18,7 +18,11 @@ document.addEventListener('click',event=>{
  if(d.catalog)jumpWithin('compareIndex')
  if(d.jumpGroup)jumpWithin(d.jumpGroup)
  if(b.id==='allRows')toggleAnalysis()
- if(d.opinion){event.preventDefault();showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
+ if(d.opinion==='60'){
+  event.preventDefault()
+  showDialog(`<h2>Omega-3 im Alltag</h2>${omegaVoice()}<p>Der Daumen markiert dieselbe Menge wie DGE/ÖGE und EFSA. Die drei Marker liegen auf einer Linie.</p>${jump('omega-3','Fisch, Pflanzen und Präparate vergleichen','btn')}`)
+ }
+ if(d.opinion==='1'){event.preventDefault();showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
  if(d.extra){event.preventDefault();extraDialog(+d.extra,d.ref)}
  if(d.more){
   event.preventDefault()
@@ -93,7 +97,11 @@ document.addEventListener('change',e=>{
  if(['minPlan','minSex','minAge','minDrink','minGrams','minDose'].includes(k))updateMinerals()
  if(['renalUnit','renalGroup'].includes(k))updateRenal()
  if(k==='omegaPlant'||k==='omegaEnergy')$('plantOutput').innerHTML=plantReading(+choice('omegaPlant'),+choice('omegaEnergy'))
- if(k==='omegaFish'||k==='omegaTimes')$('fishOutput').innerHTML=fishReading(+choice('omegaFish'),+choice('omegaTimes'))
+ if(['omegaFish','omegaTimes','fishGrams'].includes(k)){
+  const fish=+choice('omegaFish'),grams=+choice('fishGrams')
+  $('fishOutput').innerHTML=fishReading(fish,+choice('omegaTimes'),grams)
+  if(k!=='omegaTimes')$('fishComparison').innerHTML=fishTable(fish,grams)
+ }
  if(k==='sugarFruit'||k==='sugarAdded'||k==='sugarEnergy')$('sugarOutput').innerHTML=sugarReading(+choice('sugarFruit'),+choice('sugarAdded'),+choice('sugarEnergy'))
  if(k==='fatSwap'||k==='butterGrams'||k==='fatEnergy')$('fatOutput').innerHTML=fattyReading(+choice('fatSwap'),+choice('butterGrams'),+choice('fatEnergy'))
  if(k==='macroCal'||k==='macroPct')$('macroDay').innerHTML=macroDay(+$('macroDay').dataset.focus,+choice('macroCal'),+choice('macroPct'))

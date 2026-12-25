@@ -62,6 +62,7 @@ function knowledgeCases(id){
 function knowledgeSupplementPage(heading=true){
  return `${heading?'<h1>'+faqTopics[4][1]+'</h1>':''}
  <p>Wer mehrere Präparate kombiniert, kann denselben Stoff unbemerkt mehrfach einnehmen. Entscheidend sind Menge, Form und Dauer. Auch Erkrankungen und Arzneimittel spielen eine Rolle.</p>
+ <p><b>Omega-3</b> · Bei Fischöl und Algenöl zählen die Mengen der einzelnen Fettsäuren pro Tagesportion. ${jump('omega-3','Etikett, Nutzen und Risiken')}</p>
  <div class="tryPair">${supplementExample('b6')}${supplementExample('magnesium')}</div>
  ${knowledgeLimits()}${knowledgeCases()}`
 }
@@ -78,13 +79,14 @@ function knowledgeDetail(id){
  const compare=Object.hasOwn(materiaIndex.rows,id)?jump('vergleich-'+id,'Quellen · Internationaler Vergleich'):''
  return `<h1>${t.title}</h1>
  <p class="small">${knowledgeScope}</p>
+ ${dailyKnowledge(id)}
  ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):id==='sodium'||id==='sodiumPrevent'?fluidLink(40):id==='water'?fluidLink(59):id==='vitc'?vitaminLink(38):id==='b1'?vitaminLink(46):id==='b6'?vitaminLink(49):id==='b3'?vitaminLink(47):id==='b5'?vitaminLink(48):id==='biotin'?vitaminLink(50):id==='vita'?vitaminLink(41):id==='vite'?vitaminLink(43):id==='vitk'?kcLink(44):id==='choline'?kcLink(51):id==='copper'?traceLink(55):id==='manganese'?traceLink(56):macroTopicLinks(id)||elementTopicLink(id)}
  ${id==='biotin'?biotinNote():''}
  ${id==='iodine'?iodineCaution()+jump(...iodinePregnancyRoute):''}
  ${id==='folate'?`<p>Für die Vorbeugung von Neuralrohrdefekten gibt es eine eigene Empfehlung. ${jump(...folPregnancyRoute)}</p>`:''}
  <section class="kSafety"><h2>Worauf bei höheren Mengen achten?</h2>
  <p>${t.risk}</p>
- <div class="kLimits"><div><b>Einordnung pro Tag</b><p>${t.limit}</p></div>${product}</div>
+ ${id==='epa'?omegaLimits():`<div class="kLimits"><div><b>Einordnung pro Tag</b><p>${t.limit}</p></div>${product}</div>`}
  ${knowledgeReading([...new Set([...t.refs,...(product?[11,10]:[])])],'Belege und Bezugsgrößen')}</section>
  ${knowledgeLimits()}
  ${Object.hasOwn(supplementExamples,id)?supplementExample(id):''}

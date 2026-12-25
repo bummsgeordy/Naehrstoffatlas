@@ -108,7 +108,7 @@ function carbGuide(){
  <p><strong>Was ist im Alltag günstig?</strong> Wähle oft Vollkorn, Hülsenfrüchte, Gemüse und ganzes Obst. Sie liefern Ballaststoffe. Trinke lieber Wasser als Limonade oder Saft. Auch ohne Zuckerzusatz zählt der Zucker im Saft zu den freien Zuckern.</p>
  <h3>Warum kann auch Weißbrot den Blutzucker rasch erhöhen?</h3>
  <p>Deine Verdauung kann die langen Stärkeketten in fein gemahlenem Brot schnell zerlegen. Die Kettenlänge allein sagt deshalb wenig aus. Auch die Struktur des Lebensmittels, die Portion und die übrige Mahlzeit spielen eine Rolle.</p>
- <p>Der <strong>glykämische Index</strong> vergleicht die Blutzuckerwirkung bei gleicher Menge verwertbarer Kohlenhydrate. Die <strong>glykämische Last</strong> berücksichtigt zusätzlich die Portion. Zwei gleich große Scheiben desselben Brotes haben zusammen die doppelte Last einer Scheibe. Wie stark dein Blutzucker nach dem Frühstück steigt, lässt sich daraus nicht vorhersagen.</p>
+ <p>Der <strong>glykämische Index</strong> vergleicht die Blutzuckerwirkung bei gleicher Menge verwertbarer Kohlenhydrate. Die <strong>glykämische Last</strong> berücksichtigt zusätzlich die Portion. Bei einem angenommenen Index von 60 und 20 g verwertbaren Kohlenhydraten pro Scheibe beträgt die Last 60 × 20 ÷ 100 = 12. Zwei Scheiben ergeben 24. ${cite('loadExample')} Wie stark dein Blutzucker nach dem Frühstück steigt, lässt sich daraus nicht vorhersagen.</p>
  ${kpRefs('carbTypes','carbLoad')}
  <h2 id="carbType2">Welche Kohlenhydrate passen bei Typ-2-Diabetes?</h2>
  <p>Welcher Anteil für dich passt, hängt von deinen Gewohnheiten, Medikamenten und Behandlungszielen ab. Die Energieanteile im Beispiel oben sind allgemeine Orientierungswerte.</p>

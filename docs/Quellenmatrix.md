@@ -1,6 +1,6 @@
 # Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 25.12.2026 · Atlas 0.25.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker und Fettsäuren sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 25.12.2026 · Atlas 0.26.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -448,3 +448,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M30 | [DGE/ÖGE · Fettsäuren](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123) · [EFSA · Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) | Gesunde Erwachsene. ALA 0,5 Energieprozent, EPA und DHA zusammen 250 mg täglich. Zwei getrennte Bezugsgrößen. T-OMEGA |
 | M31 | [BLS 4.0](https://blsdb.de/download) · [Fisch](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/) · [DGE zu Mikroalgenöl](https://www.dge.de/presse/meldungen/2025/faq-vegane-ernaehrung/) | Drei pflanzliche Tagesportionen und drei Fischarten in je einer oder zwei Wochenportionen. Fehlende Werte bleiben offen. T-OMEGA |
 | M32 | [Packungsbeispiel](https://ods.od.nih.gov/factsheets/omega3fattyacids-healthprofessional/) · [Studien und Sicherheitsbelege](Omega-3.md) | Ölmenge und Wirkstoffgehalt unterscheiden. Primärprävention, ärztliche Behandlung bei hohem Risiko und Vorhofflimmern getrennt. T-OMEGA |
+
+## Ernährung im Alltag und persönliche Einordnung in 0.26.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M33 | [Omega-3](Omega-3.md) · [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635) | Persönliche Orientierung für gesunde Erwachsene an 250 mg EPA und DHA zusammen im Tagesmittel. Gleiche Position wie beide Fachmarker. Keine Addition, keine Dosisregel. T-OMEGA |
+| M34 | [Bundeslebensmittelschlüssel](https://blsdb.de/download) · [Nährstoffdichte](https://pubmed.ncbi.nlm.nih.gov/16210699/) | 38 Portionen aus Materia, sieben Einordnungen mit anderer Bezugsgröße oder Datenlage. Mengen für 100 kcal vor der Rundung vergleichen. T-ALLTAG |
+| M35 | [DGE](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/) · [Fachquellen](Alltagswissen.md) | Lebensmittelwahl, Aufnahme, besondere Lebenssituationen und Sicherheitsfragen bleiben vom persönlichen Rechner getrennt. T-ALLTAG, T-OMEGA |

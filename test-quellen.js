@@ -1699,10 +1699,23 @@
  check('T-OMEGA',()=>{
    const before=JSON.stringify([p,entries()])
    const page=pages['omega-3']()
+   assert.match(page,/Meine Einschätzung.*durchschnittlich 250 mg EPA und DHA zusammen pro Tag/s)
+   assert.ok(comparisonRead('epa',0,true).includes(omegaVoice()))
+   const normal=nutrient(60,sum(),sum())
+   assert.match(normal,/data-opinion="60"[^>]+250 mg/)
+   assert.match(normal,/data-marks="atlas_60_D atlas_60_E opinionEPA"[^>]*>.*class="thumb"/s)
+   const savedProfile=p
+   try{
+    for(const key of ['stage','kidney','sarc','absorb','diabetes']){
+     p={...defaults(),[key]:key==='stage'?1:true}
+     assert.equal(preference(60),null)
+     assert.ok(!nutrient(60,sum(),sum()).includes('data-opinion="60"'))
+    }
+   }finally{p=savedProfile}
    for(const html of [sources(),sitemap(),macroLesson(6),fattyLesson(),nutrient(6,sum(),sum()),nutrient(60,sum(),sum()),knowledgeDetail('ala'),knowledgeDetail('epa'),comparisonRead('ala',0,true),comparisonRead('epa',0,true)])
     assert.ok(html.includes('href="#omega-3"'))
    for(const k of [...Object.keys(omegaSources),'efAcids','blsdoc'])assert.ok(page.includes(src[k][1]),k)
-   for(const key of [33,35,121])assert.ok(page.includes(knowledgeSources[key].url))
+   for(const key of [33,34,35,121])assert.ok(page.includes(knowledgeSources[key].url))
    assert.match(page,/180 mg EPA und 120 mg DHA.*300 mg EPA und DHA/s)
    assert.match(page,/VITAL.*Icosapent-Ethyl.*Vorhofflimmern/s)
    assert.doesNotMatch(page,/NaN|undefined|Infinity|<select/)
@@ -1723,12 +1736,46 @@
      const html=fishReading(i,times)
      assert.ok(html.includes(fmt(mg*times/7,0)+' mg'))
      assert.ok(html.includes('250 mg pro Tag')&&mg*times/7<800)
-     assert.ok(html.includes(['2.400','2.720','460'][i]+' mg EPA'))
+     assert.ok(html.includes(['2.401','2.715','461'][i]+' mg EPA'))
+     const small=fishReading(i,times,100)
+     assert.ok(small.includes(fmt(mg*.8*times/7,0)+' mg'))
+     assert.ok(small.includes('100 g '+omegaFoods.fish[i][1]))
     }
    }
+   assert.match(fishTable(1,125),/2.401.*aria-current="true".*Hering.*1.056.*1.659.*2.715.*72,5.*21,3.*Kabeljau.*461.*328,8.*>0<.td>/s)
+   assert.match(fishTable(0,100),/739.*1.182.*1.921.*3,9.*2.172.*369.*263/s)
+   assert.match(page,/1,5 g EPA und DHA.*1 g zusätzliches DHA.*unter 0,3/s)
+   assert.ok(knowledgeDetail('epa').includes(omegaLimits()))
+   assert.match(oilExample(),/Rapsöl.*1,88.*0,85.*Leinöl.*5,28.*Sonnenblumenöl.*0,01/s)
+   assert.match(drinkExample(),/Soja.*unter Nachweisgrenze.*Hafer.*>0<.td>.*Hafer \+.*240.*45/s)
+   assert.match(faq(),/faqDigestion.*faqPregnancy.*550 µg.*27 mg.*200 mg Docosahexaensäure/s)
+   assert.ok(profile().includes('faq-schwangerschaft'))
    assert.equal(omegaPortion(omegaFoods.plants[0],60).amount,0)
    assert.equal(omegaPortion(omegaFoods.plants[2],60).amount,null)
    assert.doesNotMatch(omegaBar(null,250,800,'mg','EPA + DHA',false),/width:|≈ 0/)
+   assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-ALLTAG',()=>{
+   const before=JSON.stringify([p,entries()])
+   const topics=Object.keys(knowledgeTopics)
+   assert.equal(topics.length,45)
+   assert.equal(Object.keys(servingExamples).length,38)
+   for(const id of topics){
+    const sample=dailyKnowledge(id)
+    assert.ok(knowledgeDetail(id).includes(sample),id)
+    assert.doesNotMatch(sample,/undefined|NaN|Infinity|Gehalt unbekannt/)
+    if(servingExamples[id]){
+     const [i,code,g]=servingExamples[id]
+     assert.ok(sample.includes(estimate(ensureFood(catalog.codes[code])[i]*g/100,i)),id)
+    }
+   }
+   assert.match(densityFAQ(),/132 g.*505.*49 g.*235.*84 g.*7,6.*6,1/s)
+   for(const [code] of densityFoods){
+    const {grams}=macroPortion(code,100,[4,7,30,36])
+    close(grams*ensureFood(catalog.codes[code])[3]/100,100)
+   }
+   const answers=faq()
+   for(const id of ['Daily','Density','Digestion','Gut','Weight','Allergy','Pregnancy'])assert.ok(answers.includes('faq'+id))
    assert.equal(JSON.stringify([p,entries()]),before)
  })
  check('T-ZUCKER',()=>{

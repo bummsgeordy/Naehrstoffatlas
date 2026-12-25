@@ -5,7 +5,7 @@ const qualityExamples={
 }
 function macroTopicLinks(id){
  if(id==='ala'||id==='epa')return `<div class="detailLinks">${jump(...omegaRoute)}</div>`
- const i=({carb:5,sugar:5,fat:6,sat:6,trans:6})[id]
+ const i=({carb:5,sugar:5,fat:6,sat:6,trans:6,la:6})[id]
  if(!i)return ''
  return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}${id==='fat'?jump(...omegaRoute):''}</div>`
 }
@@ -111,6 +111,7 @@ function fattyLesson(){
  ${pick('Stattdessen','fatSwap',fatChoices.map(x=>x[1]),0)}
  ${exampleEnergy('fatEnergy')}
  <div id="fatOutput" aria-live="polite">${fattyReading(0,20,2000)}</div></section>
+ ${oilExample()}
  <h2>Wo stecken Transfettsäuren?</h2>
  <p>Sie kommen natürlich in Milch und Fleisch von Wiederkäuern vor und können bei der industriellen Teilhärtung von Fetten entstehen. Die WHO rät, industrielle Transfette zu vermeiden. Achte bei verpackten Produkten auf den Hinweis „teilweise gehärtet“ in der Zutatenliste.</p>
  <p><b>Der Gesamtgehalt an Transfettsäuren bleibt offen.</b> Die Datenbasis des Atlas enthält dafür keinen Summenwert. Auch aus den übrigen Fettsäuren lässt er sich nicht berechnen.</p>

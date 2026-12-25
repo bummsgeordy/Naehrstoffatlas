@@ -2,6 +2,7 @@
 const words={
  AU:'Australien',NZ:'Neuseeland','Std.':'Stunden', 'z. B.':'zum Beispiel','bzw.':'beziehungsweise','ca.':'circa · ungefähr','ggf.':'gegebenenfalls','et al.':'und weitere Mitwirkende',
  '2C':'Leitliniengrad bei KDIGO · bedingte Empfehlung bei geringer Evidenzsicherheit',R2:'Empfehlung 2',SGLT2:'Natrium-Glukose-Cotransporter 2',
+ LDL:'Lipoprotein geringer Dichte · transportiert unter anderem Cholesterin im Blut.',
  RAE:'Retinolaktivitätsäquivalent · Maß für Vitamin A, das pflanzliche Vorstufen anders gewichtet als das Retinoläquivalent.',
  RE:'Retinoläquivalent · Maß für Vitamin A einschließlich seiner Vorstufen.',
  'TÄ':'Tocopheroläquivalent · ältere Bezugsgröße für Vitamin E',NE:'Niacinäquivalent', 'FÄ':'Folatäquivalent',DFE:'Dietary Folate Equivalents · Nahrungsfolatäquivalente',

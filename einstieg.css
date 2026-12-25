@@ -332,3 +332,34 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
  #page .omegaPair fieldset label span{padding-inline:.4rem;font-size:.88rem}
  #page .omegaPair .choices>div{gap:.24rem}
 }
+
+/* Kleine Vergleiche mit gleicher Bezugsmenge */
+.fishControls{display:flex;flex-wrap:wrap;gap:0 1rem}
+#page .foodGrid{border-collapse:collapse;width:100%;margin:.62rem 0;font-size:.95rem;font-variant-numeric:tabular-nums;line-height:1.28}
+.foodGrid caption{text-align:left;font-weight:650;margin-bottom:.3rem;color:var(--dark)}
+.foodGrid :is(td,th){border-bottom:1px solid var(--line);text-align:right;padding:.36rem .45rem}
+.foodGrid thead th{font-weight:550;font-size:.89em;color:var(--muted);vertical-align:bottom;background:var(--fog)}
+.foodGrid th:first-child{text-align:left}
+.foodGrid td{max-width:9rem}
+.foodGrid [aria-current=true]{background:#e2f3eb;color:#174e3c}
+#page .omegaLimits{margin:.5rem 0;gap:.45rem 1rem}
+#page .omegaLimits p{margin:.18rem 0}
+#page .omegaLesson p a,#page .qualityLesson p a{font-size:.92em}
+@media(max-width:600px){
+ #page .foodGrid{font-size:clamp(.76rem,3.55vw,.9rem)}
+ .foodGrid :is(td,th){padding:.34rem .15rem;hyphens:auto}
+ .foodGrid td{max-width:5rem;overflow-wrap:anywhere}
+ .foodGrid th:first-child{max-width:7rem}
+ #page .omegaLesson .fishControls{gap:0 .55rem}
+ #page .omegaLesson .fishControls fieldset label span{padding-inline:.32rem;font-size:.84rem}
+}
+
+.dailyExample{background:var(--fog);border-inline-start:3px solid var(--green);padding:.55rem .8rem;margin:.5rem 0 .75rem;line-height:1.42}
+.dailyExample>small{display:inline-block;margin-inline-start:.35em}
+.dailyExample>div{margin-top:.18rem}
+.densityGrid th:first-child{width:34%}
+@media(max-width:480px){
+ .dailyExample{padding:.45rem .6rem}
+ .dailyExample>small{display:block;margin:0}
+ .densityGrid th:first-child{width:30%;overflow-wrap:anywhere}
+}

@@ -12,7 +12,7 @@ const start=()=>`<div class="wrap welcome">
  ${foodieIntro()}
  <section class="learnMore"><h2>Wie sicher sind die Empfehlungen?</h2>
  <p>Ich erkläre dir, für wen die Werte gelten und wie gut sie belegt sind. Die geschätzte Zufuhr allein zeigt dir nicht, ob dir ein Nährstoff fehlt.</p>
- <div class="detailLinks">${jump('fragen','Fragen & Antworten')}${jump('quellen','Quellen und Rechenwege')}${jump('sitemap','Seitenübersicht')}</div></section></div>`
+ <div class="detailLinks">${jump('faq-alltag','Empfehlungen im Alltag')}${jump('faq-dichte','100 kcal im Vergleich')}${jump('fragen','Fragen & Antworten')}${jump('quellen','Quellen und Rechenwege')}${jump('sitemap','Seitenübersicht')}</div></section></div>`
 const foodieIntro=()=>`<section class="together" aria-labelledby="foodieTitle">
  <h2 id="foodieTitle">Vom Nährstoff zum Rezept</h2>
  <div class="pairIntro">

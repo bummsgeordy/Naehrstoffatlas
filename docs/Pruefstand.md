@@ -1,4 +1,4 @@
-# Prüfbuch · 0.25.0 · 25. Dezember 2026
+# Prüfbuch · 0.26.0 · 25. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -23,9 +23,16 @@
 
 - Die [Diabetesergänzungen](Kohlenhydrate-und-Diabetes.md) aus 0.24.0 und [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) aus 0.23.0 sind am 25.12.2026 fachlich abgenommen.
 
+## Prüfung von 0.26.0
+
+- [Omega-3](Omega-3.md) einschließlich Präparaten, Sicherheit und Daumen fachlich abgenommen. Veröffentlichung einschließlich [Ernährung im Alltag](Alltagswissen.md) freigegeben. Die ergänzenden Sicherheitstexte sind keine eigenständig abgenommenen Therapieregeln.
+- `python3 build.py --test --quellen` mit 198 Regel-IDs, 58 Testgruppen und 469 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie 31da22f bestanden. T-OMEGA prüft beide Mengen, drei Fischarten, zwei Häufigkeiten, die Öle, Getränke, Nachweisgrenze, Wissensabschnitt und Rückwirkungen auf die Erfassung. Der Daumen teilt die Linie bei 250 mg und entfällt bei fünf Sonderfällen. T-ALLTAG prüft alle 45 Themen und die drei Portionen mit je 100 kcal.
+- Chromium und WebKit mit 320, 390 und 1.280 Pixeln, Omega-3 zusätzlich mit doppelter Grundschrift bei 1.280 Pixeln. Keine horizontale Überbreite. Daumendialog, Nährstoffdichte, Portionswechsel, Tastatur, Studiendetails, Rückwege zur Schwangerschaftsfrage aus Omega-3 und Folsäure geprüft. Keine Prüfung auf einem echten iPhone in diesem Durchgang.
+- Web-App `c01d3d9cb133cfe0a022`. SHA-256 für index.html `d273aa87f1527026dfb40d0913a777c29769c6f76eacd3911bf19dd302b66447` und für docs/quellen.json `3e5e4e482fcf0b531a9cf45c151d487865b76e6bb33d357f81704ac31bf64d15`.
+
 ## Prüfung von 0.25.0
 
-- [Omega-3](Omega-3.md) liegt zur fachlichen Abnahme vor. T-OMEGA prüft neun Kombinationen aus Pflanzenquelle und Tagesenergie und sechs aus Fischart und Häufigkeit, ferner Rundung, Nullwerte und Datenlücken.
+- [Omega-3](Omega-3.md) · „Was liefern Pflanzen und Fisch?“ am 25.12.2026 fachlich abgenommen. Die ergänzende Prüfung der Präparate und Sicherheitsangaben folgte in 0.26.0. T-OMEGA prüft neun Kombinationen aus Pflanzenquelle und Tagesenergie und sechs aus Fischart und Häufigkeit, ferner Rundung, Nullwerte und Datenlücken.
 - `python3 build.py --test --quellen` mit 195 Regel-IDs, 57 Testgruppen und 430 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie 31da22f und 97 × 138 Komponenten bestanden.
 - Desktop mit 1.264 Pixeln, 768, 390 und 320 Pixel sowie 640 und 320 Pixel mit doppelter Schrift ohne horizontales Überlaufen. Tastatur, Abkürzungsdialog, Lebensmitteldetails und Rückweg zur Analyse geprüft. Kein physisches iPhone.
 - Web-App `a965693a3c2049a7375b`. SHA-256 für index.html `b3c58b00ab8e326155d99ceeeef9007b39668e6a67cb19a210ab9e14bc525ad9` und für docs/quellen.json `4002aeb6ad0d920b9d7a3b13807244bf2aea41a6bd9663be1551f940e7702c9d`.

@@ -32,7 +32,12 @@ function comparisonExtras(i,rs){
  if(i===4&&suitable())extra.push({a:'Y',k:'usa',extra:true,t:'interval',x:proteinUS.map(f=>f*p.kg)})
  return extra
 }
-const preference=i=>i===4&&authorApplies()?{a:'J',t:'opinion',x:1.2*p.kg,k:'jan'}:null
+function preference(i){
+ if(i===4&&authorApplies())return {a:'J',t:'opinion',x:1.2*p.kg,k:'jan'}
+ if(i===60&&usable()&&refs(60).some(o=>o.a==='D'&&o.x===omegaOpinionMg))
+  return {a:'J',t:'opinion',x:omegaOpinionMg,k:'opinionEPA'}
+ return null
+}
 function colorKey(o){
  if(o.k==='int_N'&&o.r?.id==='protein')return ['USA/Kanada · RDA',...extraNames.N.slice(1)]
  if(o.agency)return [o.agency,...agencies[o.a].slice(1)]
@@ -52,11 +57,12 @@ function extraDialog(i,key){
  <p>${cellSource(r)}${i===9&&r.a==='N'?' · '+cite('b2Iom'):[39,54].includes(i)&&r.a==='N'?' · '+cite('iomElements'):''}</p>${atlasRows[i]?jump('vergleich-'+atlasRows[i],'Sechs Referenzwerke im Detail →','btn'):''}`)
 }
 function compactGoal(i,o,old){
- const [agency,,color]=colorKey(o)
+ const [label,,color]=colorKey(o)
+ const agency=o.k==='opinionEPA'?'Meine Einschätzung':label
  const own=o.a==='J',context=o.t==='group'?' · Gruppe':o.t==='equiv'?' · Äquivalent':o.t==='context'?' · bis PAL 1,7':o.k==='iomFe'&&o.basis.iron===1?' · bedingt':o.noMark?' · separat':''
- const shown=i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,4):markText(o,i)
- const action=own?'data-opinion="1"':o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
- const details=own?'Meine persönliche Empfehlung':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
+ const shown=i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,i):markText(o,i)
+ const action=own?`data-opinion="${i===4?1:i}"`:o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
+ const details=o.k==='opinionEPA'?'Meine Einschätzung zur Gesamtzufuhr':own?'Meine persönliche Empfehlung':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
  return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${o.t==='group'?`<span class="groupContext">${context}</span>`:context})</span></button>`
 }
 // Markierungen derselben Zahl teilen sich eine Linie. Bereiche haben eigene Spuren.
@@ -73,8 +79,8 @@ function plotGuides(marks,max){
   return `<i class="refArea" data-marks="${items.map(v=>v.k).join(' ')}" style="--j:${j};--rows:${areas.size};color:${colorKey(o)[2]};left:${pct(100*lo/max)};width:${pct(100*(hi-lo)/max)}"><b>${colors(items)}</b></i>`
  }).join('')
  const lines=[...single.values()].sort((a,b)=>a[0].x-b[0].x).map((items,j)=>{
-  const own=items.some(o=>o.a==='J'),o=items[0],types=[...new Set(items.map(o=>o.t))].join(' ')
-  return `<i class="rmark ${types} ${j%2?'second':''}" data-marks="${items.map(v=>v.k).join(' ')}" style="color:${colorKey(o)[2]};left:${pct(100*o.x/max)}"><b>${own?thumb:colors(items)}</b></i>`
+  const o=items[0],types=[...new Set(items.map(o=>o.t))].join(' ')
+  return `<i class="rmark ${types} ${j%2?'second':''}" data-marks="${items.map(v=>v.k).join(' ')}" style="color:${colorKey(o)[2]};left:${pct(100*o.x/max)}"><b>${colors(items)}</b></i>`
  }).join('')
  return bands+lines
 }

@@ -1,8 +1,8 @@
 # Omega-3 aus Pflanzen, Fisch und Präparaten
 
-[Lehrbeispiel öffnen](https://naehrstoffatlas.engert.me/#omega-3) · 25.12.2026 · Atlas 0.25.0 · zur fachlichen Abnahme
+[Lehrbeispiel öffnen](https://naehrstoffatlas.engert.me/#omega-3) · 25.12.2026 · Atlas 0.26.0 · einschließlich Fischvergleich, Präparaten, Sicherheitsangaben und persönlicher Einschätzung fachlich abgenommen.
 
-## Was zeigen die beiden Marker?
+## Was zeigen die Marker?
 
 Für gesunde Erwachsene nennen [DGE und ÖGE](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123) und die [Europäische Behörde für Lebensmittelsicherheit, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) die folgenden Werte.
 
@@ -23,7 +23,7 @@ Jeweils essbarer Anteil im [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/d
 | Hering aus dem Ofen | T102162 | 125 g | 2.715 mg EPA und DHA |
 | Kabeljau aus dem Ofen | T204162 | 125 g | 461,25 mg EPA und DHA |
 
-Für Fisch wird der Beitrag je Portion mit der Anzahl pro Woche multipliziert und durch sieben geteilt. Die Anzeige rundet die Portion auf zehn Milligramm, das Tagesmittel auf ganze Milligramm. Die Zubereitung erfolgt im Beispiel ohne zusätzliches Fett. Die Datenfelder sind F18:3CN3 für ALA sowie F20:5CN3 und F22:6CN3 für EPA und DHA. Bei fehlendem Einzelwert bleibt die Summe offen. Beide Beispiele zeigen nur den ausgewählten Beitrag und greifen weder auf das Profil noch auf das Ernährungsprotokoll zu.
+Für Fisch wird der Beitrag je Portion mit der Anzahl pro Woche multipliziert und durch sieben geteilt. Der Wechsel zwischen 125 g und 100 g betrifft die Tabelle und den Wochenbalken gemeinsam. Die Anzeige rundet Portion und Tagesmittel unabhängig voneinander auf ganze Milligramm. Die Zubereitung erfolgt im Beispiel ohne zusätzliches Fett. Die Datenfelder sind F18:3CN3 für ALA sowie F20:5CN3 und F22:6CN3 für EPA und DHA. Bei fehlendem Einzelwert bleibt die Summe offen. Beide Beispiele zeigen nur den ausgewählten Beitrag und greifen weder auf das Profil noch auf das Ernährungsprotokoll zu.
 
 ## Wann lässt sich eine Wirkung von Kapseln belegen?
 
@@ -39,6 +39,16 @@ Unterschiede in Population, Präparat und Kontrolle erlauben keinen direkten Wir
 
 Das [Etikettbeispiel der US-Gesundheitsinstitute](https://ods.od.nih.gov/factsheets/omega3fattyacids-healthprofessional/) erläutert den Unterschied zwischen 1.000 mg Fischöl und 180 mg EPA plus 120 mg DHA. Es ergibt sich keine allgemeine Kapselzahl. Die App errechnet keine Behandlung und keine Zielwerte für Schwangerschaft oder Stillzeit aus diesem Beispiel.
 
+## Ergänzungen vom 25.12.2026
+
+- Die Fischarten verwenden dieselbe Zubereitung. EPA und DHA werden aus den Einzelfeldern von Gramm in Milligramm umgerechnet. Die Summe entstammt der bestehenden Materia-Projektion. ID und VITD sind in Mikrogramm angegeben. Die ausgewiesene Null für Vitamin D im Kabeljau gilt für diesen berechneten Datensatz. Schon vor der Rundung wird auf fehlende Werte geprüft.
+- [Studien zur Umwandlung](https://pubmed.ncbi.nlm.nih.gov/16188209/) und eine [kontrollierte Studie mit Leinöl](https://pubmed.ncbi.nlm.nih.gov/16365063/) stützen die Unterscheidung zwischen ALA und direkter Zufuhr. In der Leinölstudie mit 56 chronisch kranken Erwachsenen stieg der EPA-Spiegel, der DHA-Spiegel blieb unverändert. Kein pauschaler Umrechnungsfaktor für Walnüsse.
+- Beim [Vergleich von Algen- und Fischöl](https://pubmed.ncbi.nlm.nih.gov/41096614/) wurde die Aufnahme über Plasmawerte bei 74 Erwachsenen untersucht. Die Studie mit Industriebeteiligung erlaubt keine Gleichsetzung langfristiger klinischer Wirkungen. Die Zusammensetzung des konkreten Präparats zählt.
+- [Studie zu stark erhöhten Triglyceriden](https://pubmed.ncbi.nlm.nih.gov/37301827/) über zwölf Wochen. Die Wirkung auf Blutwerte und die Wirkung auf Herz-Kreislauf-Ereignisse getrennt darstellen. Im Versuch mit Icosapent-Ethyl lagen Krankenhauseinweisungen wegen Vorhofflimmerns oder -flatterns bei 3,1 gegenüber 2,1 Prozent. Die Studienendpunkte überschneiden sich potenziell und dürfen nicht gegeneinander aufgerechnet werden.
+- Die [Auswertung zu Blutungen](https://pubmed.ncbi.nlm.nih.gov/38742535/) fand insgesamt keinen eindeutigen Unterschied. Unter hoch dosiertem gereinigtem EPA nahm das absolute Risiko um 0,6 Prozentpunkte zu. Die Empfehlung zur Rücksprache bei Gerinnungshemmern orientiert sich auch an den [Hinweisen der US-Gesundheitsinstitute](https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/).
+- Die vorsorglichen 1,5 g des BfR beziehen sich auf die tägliche Gesamtmenge von EPA und DHA. Die [EFSA-Bewertung von 2026](https://doi.org/10.2903/j.efsa.2026.9858) nennt 1 g zusätzliches DHA pro Tag als sicher bewertete Menge für ein Verhältnis von EPA zu DHA unter 0,3. Keine feste Obergrenze und kein Dosierungsziel. Die Werte werden im Lehrbeispiel und im Wissensabschnitt gemeinsam erläutert. Keine Warnung allein wegen einer Fischportion und keine Freigabe hoch dosierter Präparate durch Mittelung über sieben Tage.
+- In der Schwangerschaft sind durchschnittlich 200 mg DHA pro Tag gemeint. Bei Verzicht auf fettreichen Meeresfisch empfiehlt das [Netzwerk Gesund ins Leben](https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/supplemente/supplement-dha/) eine Ergänzung. Kein automatischer Zuschlag im Profil.
+
 ## Fachliche Prüfpunkte
 
-Sind die unterschiedlichen Bezugszeiträume sowie die Abgrenzung von Zufuhr und Supplementwirkung klar? Bei Änderungen an Materia, den Referenzwerten oder der Arzneimittelsicherheit erneut prüfen. T-OMEGA prüft die Werte, die Quellen, die Verknüpfungen und die Trennung von belegter Null und fehlenden Daten.
+In der [Analyse](https://naehrstoffatlas.engert.me/#analyse-60) markiere ich meine persönliche Orientierung mit dem Daumen bei 250 mg EPA und DHA zusammen im Tagesmittel aus allen Quellen. Bei üblichem Verzehr von fettreichem Fisch kann die Zufuhr bereits ausreichen. Die drei Symbole teilen sich eine Linie. Der Daumen bleibt bei medizinischen Sonderfällen ausgeblendet. Bei Änderungen an Materia, den Referenzwerten oder der Arzneimittelsicherheit erneut prüfen. T-OMEGA prüft die Werte, die Quellen, die Verknüpfungen und die Trennung von belegter Null und fehlenden Daten.

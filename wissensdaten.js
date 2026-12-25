@@ -126,9 +126,9 @@ const knowledgeTopics={
    {"grade":"Entfällt","text":"Für gesunde Erwachsene fehlt eine definierte Mangelschwelle für EPA und DHA.","refs":[31,28]},
    {"grade":"Gering","text":"Die EFSA nennt 250 mg täglich für die Summe. Der Wert orientiert sich an der Vorbeugung.","refs":[2,120]},
    {"grade":"Moderat","text":"In VITAL verringerte Fischöl den primären kombinierten Herz-Kreislauf-Endpunkt bei Erwachsenen ab dem mittleren Lebensalter nicht eindeutig.","refs":[28,121]},
-   {"grade":"Moderat","text":"Höhere Mengen beeinflussen den Fettstoffwechsel. Daraus folgt kein allgemeines Ziel für Gesunde.","refs":[28,122]},
-   {"grade":"Moderat","text":"In Studien mit höher dosierten Präparaten trat häufiger Vorhofflimmern auf.","refs":[34,35,123]}],
-  "limit":"BfR · vorsorglich bis 1,5 g EPA und DHA zusammen aus allen Quellen · EFSA separat 1 g zusätzliches DHA aus Präparaten mit reinem oder überwiegendem DHA (Verhältnis EPA/DHA unter 0,3) als sicher bewertet.","bfr":"–","risk":"Fisch als Lebensmittel und konzentrierte Öle unterscheiden. Bei Herz-Kreislauf-Erkrankungen die Einnahme ärztlich besprechen.","refs":[33,34,35,123]},
+   {"grade":"Moderat","text":"Hoch dosierte Arzneimittel können erhöhte Triglyceride senken. Daraus folgt kein allgemeines Ziel für Gesunde.","refs":[28,122]},
+   {"grade":"Moderat","text":"In Studien mit höher dosierten Präparaten trat häufiger Vorhofflimmern auf.","refs":[33,35]}],
+  "limit":"Das BfR nennt vorsorglich bis 1,5 g EPA und DHA zusammen pro Tag aus allen Quellen. Die Menge einer einzelnen Fischmahlzeit ist anders einzuordnen als dauerhaft hoch dosierte Präparate.","bfr":"–","risk":"Fisch als Lebensmittel und konzentrierte Öle unterscheiden. Bei Herz-Kreislauf-Erkrankungen die Einnahme ärztlich besprechen.","refs":[33,34,35,123]},
  "water":{"title":"Wasser","group":2,
   "answers":[
    {"grade":"Entfällt","text":"Hitze, Bewegung und die Zusammensetzung der Kost beeinflussen die Wasserverluste.","refs":[36]},

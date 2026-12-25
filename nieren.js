@@ -85,7 +85,7 @@ const renalGuidance=()=>`<section class="clinicalNote" id="renalGuide"><h2>Was g
  ${kpRefs('kpKKidney','kpPKidney','renalDgfn','renalEra','renalCooking','renalNkf')}</section>`
 function renalPage(order){
  return `<article class="read article renalPage"><h1>Kalium und Phosphor</h1>
- <p class="small">Phosphat als <strong>Phosphor (P)</strong> in mg. <button class="none" data-renav="renalGuide">Bei Nierenkrankheit ↓</button></p>
+ <p class="small">Die Tabelle zeigt Kalium und den Phosphatgehalt als Phosphor (P) in mg. Ob du etwas begrenzen solltest, hängt von deiner Nierenfunktion und Behandlung ab. ${cite('kpKKidney')} <button class="none" data-renav="renalGuide">Bei Nierenkrankheit ↓</button></p>
  <section class="renalTools" id="renalTools">
  <input id="renalQuery" type="search" aria-label="Lebensmittel suchen" autocomplete="off" placeholder="${renalFoods.length} Lebensmittel durchsuchen …">
  ${pick('Lebensmittelgruppe','renalGroup',renalGroups,0,true)}
