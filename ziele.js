@@ -16,8 +16,8 @@ const canCompareProtein=()=>suitable()&&!conflictFor(4)&&refs(4,0).some(o=>o.k==
 const strengthGuide=()=>muscleFocus()&&regularStrength&&canCompareProtein()
 const strengthFactor=1.6
 const strengthAmount=()=>`≈ ${fmt(p.kg*strengthFactor,0)} g`
-function strengthInfo(){
- return `<h2>Eiweiß beim Krafttraining</h2>
+function strengthInfo(inRow=false){
+ return `${inRow?'<h3>Eiweiß beim Krafttraining</h3>':'<h2>Eiweiß beim Krafttraining</h2>'}
  <p>${thumb} <strong>Meine Einschätzung</strong> · Bei regelmäßigem Krafttraining orientiere ich mich an etwa 1,6 g Eiweiß je Kilogramm Körpergewicht am Tag.</p>
  <p>${fmt(p.kg,3)} kg × 1,6 g/kg <strong>${strengthAmount()} pro Tag</strong>. Dazu zählt das gesamte Eiweiß aus Essen und Getränken.</p>
  <p>Wie viel dir persönlich am meisten bringt, ist unklar. Du musst diese Menge nicht genau treffen. Sie ist auch keine Obergrenze.</p>

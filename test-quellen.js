@@ -1296,6 +1296,11 @@
     assert.equal(preference(4),null)
     regularStrength=true
     assert.equal(preference(4).x,112)
+    expert=true
+    const details=nutrient(4,sum(),sum())
+    assert.match(details,/Eiweiß beim Krafttraining.*112.*Morton/s)
+    assert.doesNotMatch(details,/Mindestmaß/)
+    expert=false
     assert.match(charts(),/data-marks="strength"/)
     assert.match(goalControls(),/112\s*g.*unsicher/)
     assert.match(csvRows()[0][1],/1,6 g\/kg/)

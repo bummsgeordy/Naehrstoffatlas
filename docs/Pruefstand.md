@@ -1,4 +1,8 @@
-# Prüfbuch · 0.30.0 · 25. Dezember 2026
+# Prüfbuch · 0.30.1 · 25. Dezember 2026
+
+## Prüfung von 0.30.1
+
+Bei Muskelaufbau und bestätigtem Krafttraining erläutert „Herleitung und Quellen“ die zum Daumen passende Einschätzung von rund 1,6 g/kg. T-ZIELE prüft beide Trainingsumfänge und schließt die versehentliche Anzeige des allgemeinen Texts zum Mindestmaß aus.
 
 ## Prüfung von 0.30.0
 
