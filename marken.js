@@ -34,6 +34,7 @@ function comparisonExtras(i,rs){
 }
 function preference(i){
  if(conflictFor(i))return null
+ if(i===4&&muscleFocus())return strengthGuide()?{a:'J',t:'opinion',x:strengthFactor*p.kg,k:'strength'}:null
  if(i===4&&authorApplies())return {a:'J',t:'opinion',x:1.2*p.kg,k:'jan'}
  if(i===60&&usable()&&refs(60).some(o=>o.a==='D'&&o.x===omegaOpinionMg))
   return {a:'J',t:'opinion',x:omegaOpinionMg,k:'opinionEPA'}
@@ -59,10 +60,10 @@ function extraDialog(i,key){
 }
 function compactGoal(i,o,old){
  const [label,,color]=colorKey(o)
- const agency=o.k==='opinionEPA'?'Meine Einschätzung':label
+ const agency=o.k==='strength'?'Meine Einschätzung · unsicher':o.k==='opinionEPA'?'Meine Einschätzung':label
  const own=o.a==='J',context=o.t==='group'?' · Gruppe':o.t==='equiv'?' · Äquivalent':o.t==='context'?' · bis PAL 1,7':o.k==='iomFe'&&o.basis.iron===1?' · bedingt':o.noMark?' · separat':''
- const shown=i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,i):markText(o,i)
- const action=own?`data-opinion="${i===4?1:i}"`:o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
+ const shown=o.k==='strength'?strengthAmount():i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,i):markText(o,i)
+ const action=own?`data-opinion="${o.k==='strength'?'strength':i===4?1:i}"`:o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
  const details=o.k==='opinionEPA'?'Meine Einschätzung zur Gesamtzufuhr':own?'Meine persönliche Empfehlung':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
  return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${o.t==='group'?`<span class="groupContext">${context}</span>`:context})</span></button>`
 }

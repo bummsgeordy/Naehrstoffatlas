@@ -464,3 +464,4 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M41 | [Zielkonflikte](Quellen-und-Zielkonflikte-028.md) | Zwei fiktive Grenzen, keine neue medizinische Regel. T-KONFLIKT |
 | M42 | [Protokoll](Protokoll.md) | Tage mit Einträgen, Teilmengen, manuelle Werte und Vergleich zweier Mindestmengen. T-LUECKEN |
 | M43 | [Wochendurchschnitt](Protokoll.md) | Auswahl, Einträge, Erhaltung ausgelassener Tage, Speichern, Vorschau und Export. T-MITTEL |
+| M44 | [Zielvergleich](Persoenliche-Ziele.md) · [DGE](https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf) · [Morton et al.](https://doi.org/10.1136/bjsports-2017-097608) | 25.12.2026 · Bedarf decken und Muskelaufbau, gleiche Zufuhr und unveränderter Energieverbrauch. Regelmäßiges Krafttraining separat bestätigt, persönliche Orientierung ≈ 1,6 g/kg täglich aus allen Quellen, unsichere Schätzung laut Abbildung 5 bei Morton. T-ZIELE |

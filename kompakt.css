@@ -187,3 +187,24 @@ main :is(.article,.atlasMap) :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto}
 .averagePicker .switch button{flex:1 1 auto;padding:.32rem .55rem;text-align:center;min-height:34px}
 .averagePicker .switch button:disabled{cursor:default}
 @media(max-width:34rem){.averagePicker .switch{width:100%;font-size:.87rem}.averagePicker .switch button{padding-inline:.25rem}}
+
+.goalChooser{margin:.28rem 0 .4rem;border-bottom:1px solid var(--line);padding-bottom:.35rem}
+.goalButtons{display:flex;align-items:center;gap:.22rem .7rem;flex-wrap:wrap;font-size:.92rem}
+.goalButtons .switch{gap:.15rem;max-width:100%;padding:.17rem}
+.goalButtons .switch button{min-height:34px;padding:.32rem .62rem;text-align:center;flex:1}
+.goalButtons .none{margin-left:auto;min-height:32px}
+#bars .goalChooser p{font-size:.89rem;line-height:1.35;margin:.35rem 0 0}
+.strengthChoice{display:flex;align-items:center;gap:.45rem;width:fit-content;cursor:pointer;font-size:.93rem;min-height:36px;font-weight:600}
+.strengthChoice input{width:1.15rem;height:1.15rem;flex:none;margin:0;accent-color:var(--green)}
+.strengthHint{color:var(--dark);padding:.35rem .5rem;background:#e5f3ed;border-left:3px solid var(--green)}
+.goalPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.38rem;font-size:.9rem;line-height:1.35}
+.goalOption{padding:.44rem .64rem;border-left:3px solid #aebfba;background:#f3f6f5}
+.goalOption strong{display:block;color:var(--dark)}
+.primaryGoal{border-color:var(--green);background:#e5f3ed}
+@media(max-width:39rem){
+ .goalButtons{gap:.16rem .4rem;font-size:.85rem}
+ .goalButtons .switch{order:3;width:100%}
+ .goalButtons .none{min-height:26px}
+ .goalPair{font-size:.84rem;gap:.32rem}
+ .goalOption{padding:.34rem .4rem;overflow-wrap:anywhere}
+}

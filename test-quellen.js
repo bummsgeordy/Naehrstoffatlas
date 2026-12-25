@@ -9,7 +9,7 @@
  function check(id, run) {
    assert.ok(!tested.has(id), id)
    p=defaults(); menus={}; diet=1; example=true; day=0; week=false
-   completeRequested=false;partlyRecorded.clear();edited.clear(); profileChanged=false; sim=null; stack=[]
+   focusGoal='bedarf';compareGoals=false;completeRequested=false;partlyRecorded.clear();edited.clear(); profileChanged=false; sim=null; stack=[]
    hiddenSources.clear(); allSources=false; expert=false
    manual=false; manualPeriod=0; manualIU=false; manualDraft={}; moreRows.clear()
    try { run() } catch (error) { console.error('Fehler in '+id); throw error }
@@ -1265,6 +1265,65 @@
    }
    for(const block of [zincDemo(),sitemap(),sources(),faq('selenium'),comparisonRead('selenium',0,false),nutrient(54,sum(),sum())])assert.ok(block.includes('#beispiel-selen'),block.slice(0,55))
    assert.deepEqual(csvRows(),saved)
+ })
+ check('T-ZIELE',()=>{
+   assert.match(pages.protein(),/49 Studien.*1,6 g.*fettfreien Masse.*Morton/s)
+   for(const training of [0,1])for(const age of [40,66]){
+    p={...defaults(),age,training}
+    const snapshot=JSON.stringify(fileSnapshot()),intake=sum().t,energyBefore=energy()
+    const base=age===40?56:70
+    for(const mode of ['muskel','bedarf'])for(expert of [false,true])for(compareGoals of [false,true]){
+     focusGoal=mode
+     const chart=charts(),rs=compareSet(4,sum(),sum()).now
+     assert.equal(chart.indexOf('id="nut4"')<chart.indexOf('id="nut3"'),mode==='muskel')
+     assert.deepEqual(rs[0].x,training&&mode==='muskel'?[84,140]:base)
+     if(compareGoals&&training){
+      assert.ok(rs.some(o=>o.k==='sport')&&rs.some(o=>o.k==='protein'))
+      assert.match(goalControls(),/84–140\s*g/)
+     }
+     if(!training)assert.doesNotMatch(goalControls(),/84–140/)
+     assert.equal(energy(),energyBefore);assert.deepEqual(sum().t,intake)
+     assert.ok(csvRows()[0][1].includes(goalNames[mode]))
+    }
+    expert=false;compareGoals=false
+    assert.equal(JSON.stringify(fileSnapshot()),snapshot)
+   }
+   focusGoal='muskel';compareGoals=true
+   for(const training of [0,1]){
+    p={...defaults(),training}
+    const before=JSON.stringify(fileSnapshot()),kcal=energy()
+    regularStrength=false
+    assert.equal(preference(4),null)
+    regularStrength=true
+    assert.equal(preference(4).x,112)
+    assert.match(charts(),/data-marks="strength"/)
+    assert.match(goalControls(),/112\s*g.*unsicher/)
+    assert.match(csvRows()[0][1],/1,6 g\/kg/)
+    assert.equal(energy(),kcal)
+    assert.equal(JSON.stringify(fileSnapshot()),before)
+    focusGoal='bedarf'
+    assert.equal(preference(4)?.x,training?undefined:84)
+    focusGoal='muskel'
+   }
+   for(const opts of [{kidney:true},{sarc:true},{absorb:true},{stage:1,trimester:2},{stage:2},{lowIntake:true},{diabetes:true},{kg:112},{kg:45}]){
+    p={...defaults(),training:1,...opts}
+    assert.doesNotMatch(goalControls(),/84–140|DGE · Sport|goalPair/)
+    assert.equal(preference(4),null)
+    assert.doesNotMatch(goalControls(),/regularStrength|1,6 g/)
+    assert.deepEqual(goalOrder([3,4]),[3,4])
+    assert.equal(goalSources(4,0).some(o=>o.k==='sport'),false)
+   }
+   p={...defaults(),training:1};manual=true;manualDraft={3:'2000'}
+   assert.equal(rowFor(4)[1],'Keine Angabe')
+   manual=false;week=true;partlyRecorded.add(partialKey(0));completeRequested=true
+   sim={from:0,to:41008,g:100}
+   const draft=currentTotals().t.slice()
+   for(focusGoal of ['muskel','bedarf']){
+    assert.ok(onlyComplete());assert.equal(countedDays(),6)
+    assert.deepEqual(currentTotals().t,draft)
+    assert.ok(charts().includes('Vorläufig'))
+   }
+   regularStrength=false
  })
  check('T-SPORT',()=>{
    assert.doesNotMatch(trainingProfile(),/4–5 ×|Bis 5 Std|Sport bereits enthalten/)

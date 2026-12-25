@@ -76,7 +76,7 @@ function scope(i){
   if([5,6].includes(i))return 'Individuelle Verteilung'
   return 'Allgemeiner Vergleich'
  }
- if(i===4&&p.training===1&&normal())return 'Sport · über 5 Std./Woche'
+ if(i===4&&p.training===1&&normal())return muscleFocus()?'Sport · über 5 Std./Woche':'Bedarf · allgemeiner Vergleich'
  if(i===4&&proteinWeight(p))return 'Korrigiert · ≈ '+fmt(proteinWeight(p).adjusted,1)+' kg'
  if(i===4&&!normal())return 'Bezugsgewicht offen'
  if(i===36&&!refs(36,0).length)return p.iron===4?'Nach Geburt · Zeitraum offen':p.iron===2?'Gruppe offen':'Angabe fehlt'
@@ -104,6 +104,6 @@ const fmtRef=(o,i)=>o.t==='adjusted'?'≈ '+fmt(o.x,0)+' g':o.t==='interval'?o.
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
-const refstr=(i,cal)=>conflictFor(i)?conflictEvidence(i,true):i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':refs(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
+const refstr=(i,cal)=>conflictFor(i)?conflictEvidence(i,true):i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':goalSources(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
 const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`

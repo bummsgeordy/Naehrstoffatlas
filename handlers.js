@@ -16,6 +16,12 @@ document.addEventListener('click',event=>{
  if('bSave'in d)b12Commit(+d.bSave)
  if(b.id==='compareExpand')updateComparison(true)
  if(d.catalog)jumpWithin('compareIndex')
+ if(d.focusGoal||d.goalCompare){
+  if(d.focusGoal)focusGoal=d.focusGoal
+  else compareGoals=!compareGoals
+  redraw()
+  document.querySelector(d.focusGoal?'[data-focus-goal="'+focusGoal+'"]':'[data-goal-compare]')?.focus({preventScroll:true})
+ }
  if(d.average&&!sim){
   completeRequested=d.average==='full'
   redraw(true)
@@ -28,6 +34,7 @@ document.addEventListener('click',event=>{
   event.preventDefault()
   showDialog(`<h2>Omega-3 im Alltag</h2>${omegaVoice()}<p>Der Daumen markiert dieselbe Menge wie DGE/ÖGE und EFSA. Die drei Marker liegen auf einer Linie.</p>${jump('omega-3','Fisch, Pflanzen und Präparate vergleichen','btn')}`)
  }
+ if(d.opinion==='strength'&&strengthGuide()){event.preventDefault();showDialog(strengthInfo())}
  if(d.opinion==='1'){event.preventDefault();showDialog(`<h2>Meine Proteinempfehlung</h2><p>${fmt(p.kg,3)} kg × 1,2 g/kg = <strong>${show(1.2*p.kg,4)} am Tag</strong></p>${proteinVoice()}${jump('protein','Zum Proteinvergleich →','btn')}`)}
  if(d.extra){event.preventDefault();extraDialog(+d.extra,d.ref)}
  if(d.more){

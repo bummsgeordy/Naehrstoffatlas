@@ -1,4 +1,10 @@
-# Prüfbuch · 0.29.1 · 25. Dezember 2026
+# Prüfbuch · 0.30.0 · 25. Dezember 2026
+
+## Prüfung von 0.30.0
+
+[Persönliche Ziele](Persoenliche-Ziele.md) abgenommen. Daumen bei bestätigtem Krafttraining mit und ohne mehr als fünf Stunden Sport, Abwahl, Quelle, medizinische Sperren und unveränderte Zufuhr geprüft. 207 Regel-IDs und 65 Testgruppen einschließlich T-ZIELE. Geprüft sind gleiche Eingaben bei Zielwechsel, allgemeine und sportbezogene Werte, medizinische Ausnahmen, Wochenansicht, fehlendes Eiweiß bei manueller Eingabe, Export und Foodie-Abgleich. Chromium und WebKit mit 320, 390 und 1.280 Pixeln, Tastaturwechsel und Quellenfenster. Konfliktdialog zusätzlich mit verdoppelter Schriftgröße. Kein physisches iPhone.
+
+Vorherige Veröffentlichung [0.29.1 auf GitHub Pages](https://github.com/bummsgeordy/Naehrstoffatlas/actions/runs/51771325741). Alle sieben veröffentlichten Dateien stimmen mit dem geprüften Stand überein.
 
 ## Prüfung von 0.29.1
 
@@ -104,7 +110,7 @@ Abgenommen. 206 Regel-IDs und 64 Testgruppen, einschließlich T-MITTEL. Tage ohn
 
 ## Prüfung von 0.19.0
 
-- Vitamin A und E sind abgenommen. Die bisherige App wurde auf einem iPhone erfolgreich verwendet. [K und Cholin](Vitamin-K-und-Cholin.md) bleiben zur Abnahme. [Prüfumfang Medizin](Quellenpruefung-019.md).
+- Vitamin A und E sind abgenommen. Die bisherige App wurde auf einem iPhone erfolgreich verwendet. [K und Cholin](Vitamin-K-und-Cholin.md) bleiben abgenommen. Daumen bei bestätigtem Krafttraining mit und ohne mehr als fünf Stunden Sport, Abwahl, Quelle, medizinische Sperren und unveränderte Zufuhr geprüft. [Prüfumfang Medizin](Quellenpruefung-019.md).
 - `python3 build.py --test --quellen` mit 176 Regel-IDs und 50 Testgruppen. 405 Quellenschlüssel. Erneuter lokaler Abgleich mit Foodie 4b1c2b6 für 97 gemeinsame Lebensmittel. Zusätzliche Tests im simulierten Dokument mit 204 Sprungzielen, Vorschau, Import, Zurücksetzen, manueller Eingabe und Kontrolle der Netz- und Webspeicheraufrufe.
 - Browser bei 390 Pixeln mit synthetischem Wochenprotokoll, 84 Einträgen, Kontrollmenge 121 g und Konflikt bei Protein. Dateiauswahl, Übernahme, Download, Abkürzungsdialog und Schließen mit Escape geprüft. Bei 320 Pixeln Wechsel von Spinat zu Ei, Altersgrenze und zwei Cholinportionen. Bei 740 Pixeln und doppelter Schrift keine horizontale Überbreite bei Erfassung, K und Cholin. Desktop bei 1.240 Pixeln. Kein physischer iPhone-Test des neuen Dateidialogs.
 - SHA-256 der Offline-Datei `4fc45699669e7d086ff1713452d4dadd02529ecc49ba5a233da298f9e72cc8b1`. Quellenexport `ab3c3a686d7dc60c4f7474b8680aed55a759f377bc8a8068e7b58676ea93553b`.

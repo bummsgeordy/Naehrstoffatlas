@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**25. Dezember 2026 · [Atlas 0.29.1](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**25. Dezember 2026 · [Atlas 0.30.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -33,12 +33,12 @@ Abgenommen mit 0.29.1 · [Zielkonflikte und unterschiedliche Mindestmengen](Quel
 
 | Einschätzung | Anzahl | Bedeutung |
 |---|---:|---|
-| Im Kern umgesetzt | **19** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
+| Im Kern umgesetzt | **20** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
 | Teilweise | **5** | Es gibt eine konkrete Teilfunktion oder ein Lehrbeispiel. Mindestens ein wichtiger Schritt fehlt. |
-| Offen | **2** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
+| Offen | **1** | Der verlangte Ablauf oder die zugehörige Entscheidungslogik fehlt. |
 | Geändert | **3** | Spätere Entscheidungen haben die Vorgaben ersetzt. |
 
-**Einordnung des Abstands.** 19 der 29 Situationen lassen sich im Kern durchspielen. 7 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
+**Einordnung des Abstands.** 20 der 29 Situationen lassen sich im Kern durchspielen. 6 erfordern noch Ausbau oder weitere Prüfung. Das ist keine Schätzung des erledigten Arbeitsaufwands. Ein vollständiger Verlauf, die Quellenhistorie und klinische Kombinationen sind wesentlich aufwendiger als ein einzelner Anzeigetest. Weitere Ziele wie die Ausweitung auf Kinder und die Einbindung in Foodie haben außerdem eigene Abnahmekriterien.
 
 | Nr. | Prüfsituation | Stand | Beleg oder verbleibender Schritt |
 |---:|---|---|---|
@@ -54,7 +54,7 @@ Abgenommen mit 0.29.1 · [Zielkonflikte und unterschiedliche Mindestmengen](Quel
 | 10 | Früherer Gestationsdiabetes | Im Kern umgesetzt | Die Vorgeschichte ändert die Referenzen nicht. Keine Laborfelder. T-PLAN |
 | 11 | Ernährungsform und zwei Lebensmittel | Teilweise | Modellwoche und eigene Erfassung sind getrennt. Einen ergänzten Schätztag mit nachvollziehbarem Modellanteil gibt es noch nicht. |
 | 12 | Portion an fünf statt drei Wochentagen | Geändert | Die Wochenplanung gehört nach Entscheidung vom 23.12.2026 zu Foodie. Der Atlas kann eine erfasste Woche auswerten, sichern und wieder öffnen. |
-| 13 | Bedarfsdeckung und Muskelaufbau | Offen | Die Trainingsspanne ist umgesetzt. Hauptziel und Vergleichsziel lassen sich noch nicht umschalten. |
+| 13 | Bedarfsdeckung und Muskelaufbau | Im Kern umgesetzt | [Zielvergleich](Persoenliche-Ziele.md) mit gesonderter Orientierung für regelmäßiges Krafttraining. |
 | 14 | Ähnlicher Nutzen bei fehlendem Preis | Geändert | Die Optimierung nach Preis und Aufwand ist mit Stufe 2 Foodie zugeordnet. |
 | 15 | Fehler an einer Quelle melden | Teilweise | Fußbereich und FAQ ermöglichen E-Mail-Entwürfe ohne angefügtes Profil. Direkter Bezug zu Quelle und Fassung mit Vorschau fehlt. |
 | 16 | Mahlzeiten und Liste wechseln | Im Kern umgesetzt | Zuordnung und Summen bleiben erhalten. T-PLAN |
@@ -117,7 +117,7 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizin und Quellen** | [Geprüfte Sonderfälle und Belege](Quellenpruefung-019.md). Die Tests zu Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure und Riboflavin sind abgeschlossen. Die 43 unklaren Salzbeiträge bleiben als Datenlücken sichtbar. | Fachliche Freigabe der Ergänzungen dokumentieren. Sobald der Volltext der Deutschen Diabetes Gesellschaft 2026 vorliegt, die 35 Kästen mit 2025 abgleichen und Änderungen einschließlich Inkretintherapie belegen und testen. |
 | **P0 · Neuer Dateiablauf auf dem iPhone** | In der [installierten App](PWA.md) eine Testwoche lokal sichern, App schließen, offline starten und Datei wieder öffnen. | Profil, Tage, leere Werte, Warnung bei einem Proteinkonflikt und Mengen bleiben erhalten. Abbruch verändert nichts. Bei einem Update die Dateikompatibilität prüfen. |
-| **P1 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Fall 13. | Ein Zielwechsel lässt die Zufuhr unverändert und erklärt die neue Referenz. |
+| **Aktueller Schwerpunkt · Verständlichkeit** | Standardansicht für Erstbesucher, Fachansicht für Rechenwege und Belege. Zuerst die Analyse, anschließend Erfassung, Einstieg und Fragen. | Auf schmalen Geräten sind die ersten Ergebnisse früh sichtbar. Warnungen, Unsicherheit und Datenlücken bleiben in beiden Ansichten erkennbar. |
 | **P1 · Orientierung** | Kurze Zusammenfassung mit wenigen begründeten Hinweisen und einem selbst wählbaren Tausch. | Unvollständige Angaben bleiben offen. Bei medizinischen Sperren führt der nächste Schritt zur Erklärung. Ein Tausch zeigt die Folgen für mehrere Nährstoffe. |
 | **P1 · Datenlücken und Zielkonflikte** | Angaben für unvollständige Tagesprotokolle sowie konkurrierende Empfehlungen prüfen. Fälle 11, 25 und 27. | Ein fehlender Gehalt ist von null unterscheidbar. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
 | **P2 · Von Foodie zum Atlas** | Nach dem lokalen Wiederöffnen eine gemeinsam lesbare Lebensmittelliste erproben. Fälle 8 und 9. | Eine freiwillig ausgewählte Datei enthält BLS-Version, Codes, essbare Mengen und Herkunft. Vor dem Übernehmen sind unbekannte Zutaten sichtbar. Kein Profil und keine stille Übertragung. |

@@ -61,6 +61,7 @@ function isRelevant(i,o,main,states){
  if(o.k==='efVitD')return 'Bei Vitamin D lassen sich zwei Annahmen zur körpereigenen Bildung vergleichen.'
  if(i===7&&o.k==='ddg')return 'Die DDG gibt eine Orientierung für die Beratung. Dieser Marker bewertet die Zufuhr nicht als ausreichend oder unzureichend.'
  if(i===7&&o.a==='A')return 'Die ADA bezieht die Empfehlung auf die Energie der Mahlzeiten. Bei einer Änderung verschiebt sich der Marker.'
+ if(i===4&&o.k==='sport')return 'Der Sportbereich gilt bei mehr als fünf Stunden Training pro Woche.'
  if(i===4&&main.k==='sport')return 'Diese allgemeine Referenz dient dem Vergleich mit dem Sportbereich.'
  if(i===4&&main.t==='est')return 'Die DGE wechselt ab 65 Jahren zum Schätzwert. Die EFSA verwendet weiterhin ihren Referenzwert für Erwachsene.'
  if(i===28&&o.a==='W')return 'Die WHO empfiehlt eine strengere Begrenzung als die DGE. Beide beziehen sich auf die tägliche Gesamtmenge.'
@@ -72,12 +73,12 @@ function visibleReference(o,j,expanded){
  return !j||o.t==='ul'||(!hiddenSources.has(o.a)&&(expanded||['E','G','A','B'].includes(o.a)))
 }
 function compareSet(i,s,b){
- const pickFor=u=>refs(i,u.t[3])
+ const pickFor=u=>goalSources(i,u.t[3])
  const now=pickFor(s),was=pickFor(b)
  let reasons={}
  const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.k]=isRelevant(i,o,rs[0],[s,b])||reasons[o.k]||''})
  test(was);test(now)
- const keep=(o,j)=>visibleReference(o,j,moreOpen(i))
+ const keep=(o,j)=>showGoalSource(i,o,j)
  return {now:now.filter(keep),was:was.filter(keep),reasons}
 }
 const currentTotals=()=>sim?sum(altered(),1):sum()

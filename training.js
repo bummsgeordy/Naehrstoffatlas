@@ -89,6 +89,7 @@ function proteinSituations(){
  return `<section class="caseProtein"><h2>Wann kann mehr Protein sinnvoll sein?</h2>
  <h3 id="sportProtein">Sport und Muskelaufbau</h3>
  <p>Bis fünf Stunden Sport pro Woche gilt für gesunde Erwachsene die übliche altersabhängige Empfehlung. Bei <b>mehr als fünf Stunden Training</b> nennt die DGE <b>1,2–2,0 g pro kg Körpergewicht am Tag</b>. Entscheidend sind Belastung, Trainingsphase und Ziel. Mehr ist nicht automatisch besser. ${cite('athlete')}</p>
+ ${muscleDetails()}
  <p>Bei langen, intensiven Einheiten spielen auch Kohlenhydrate eine Rolle. Die passende Menge hängt von Dauer, Belastung und Erholung bis zum nächsten Training ab. Eine Menge pro Trainingsstunde ist kein Tagesziel. ${cite('activeCarbs')}</p>
  <div class="detailLinks">${jump('erfassen','Sport im Rechner angeben')}${link('https://foodie.engert.me/grundlagen-eiweiss.html','Zum Eiweißrechner bei Foodie')}</div>
  <h3 id="surgeryProtein">Nach einer Magenverkleinerung oder Magenbypass-Operation</h3>

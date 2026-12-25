@@ -93,6 +93,7 @@ function restoreFile(x){
  manual=e.mode==='values';manualDraft=manual?{...e.values}:{};manualIU=manual&&e.iu;manualPeriod=manual?e.period:0
  example=!manual&&e.sample!==null;diet=example?e.sample:1;day=manual?0:e.day;week=!manual&&e.days.length===7
  menus={};edited=new Set()
+ focusGoal='bedarf';compareGoals=false;regularStrength=false
  completeRequested=x.completeOnly
  partlyRecorded.clear();x.partial.forEach((value,n)=>{if(value)partlyRecorded.add(partialKey(n))})
  if(!manual){
