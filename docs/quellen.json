@@ -1196,6 +1196,276 @@
       ]
     },
     {
+      "id": "phase_E23",
+      "titel": "EFSA · Tabelle 2, Fett und Wasser",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Fett",
+        "Schwangerschaft und Stillzeit · Wasser insgesamt"
+      ]
+    },
+    {
+      "id": "phase_E47",
+      "titel": "EFSA · Tabelle 7, Mineralstoffe",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=47",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Calcium",
+        "Schwangerschaft und Stillzeit · Magnesium",
+        "Schwangerschaft und Stillzeit · Kalium",
+        "Schwangerschaft und Stillzeit · Eisen",
+        "Schwangerschaft und Stillzeit · Jod",
+        "Schwangerschaft und Stillzeit · Phosphor",
+        "Schwangerschaft und Stillzeit · Selen",
+        "Schwangerschaft und Stillzeit · Kupfer",
+        "Schwangerschaft und Stillzeit · Mangan",
+        "Schwangerschaft und Stillzeit · Molybdän"
+      ]
+    },
+    {
+      "id": "phase_E74",
+      "titel": "EFSA · Tabelle 11, Vitamine und Cholin",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=74",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin B12",
+        "Schwangerschaft und Stillzeit · Vitamin B2",
+        "Schwangerschaft und Stillzeit · Folat",
+        "Schwangerschaft und Stillzeit · Vitamin D",
+        "Schwangerschaft und Stillzeit · Vitamin C",
+        "Schwangerschaft und Stillzeit · Vitamin A · RE",
+        "Schwangerschaft und Stillzeit · Vitamin E",
+        "Schwangerschaft und Stillzeit · Vitamin K1",
+        "Schwangerschaft und Stillzeit · Pantothensäure · B5",
+        "Schwangerschaft und Stillzeit · Vitamin B6",
+        "Schwangerschaft und Stillzeit · Biotin · B7",
+        "Schwangerschaft und Stillzeit · Cholin"
+      ]
+    },
+    {
+      "id": "phase_Esodium",
+      "titel": "EFSA · Natrium 2019",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5778",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Natrium"
+      ]
+    },
+    {
+      "id": "phase_Echloride",
+      "titel": "EFSA · Chlorid 2019",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Chlorid"
+      ]
+    },
+    {
+      "id": "phase_Ecaffeine",
+      "titel": "EFSA · Koffein",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4102",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Koffein"
+      ]
+    },
+    {
+      "id": "phase_Dfat",
+      "titel": "DGE/ÖGE · Fett und essenzielle Fettsäuren",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Fett",
+        "Schwangerschaft und Stillzeit · DHA"
+      ]
+    },
+    {
+      "id": "phase_Db12",
+      "titel": "DGE/ÖGE · Vitamin B12",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin B12"
+      ]
+    },
+    {
+      "id": "phase_Db2",
+      "titel": "DGE/ÖGE · Vitamin B2",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/riboflavin/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin B2"
+      ]
+    },
+    {
+      "id": "phase_Dcalcium",
+      "titel": "DGE/ÖGE · Calcium",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/calcium/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Calcium"
+      ]
+    },
+    {
+      "id": "phase_Dmagnesium",
+      "titel": "DGE/ÖGE · Magnesium",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/magnesium/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Magnesium"
+      ]
+    },
+    {
+      "id": "phase_Dfolate",
+      "titel": "DGE/ÖGE · Folat",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/folat/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Folat"
+      ]
+    },
+    {
+      "id": "phase_Dpotassium",
+      "titel": "DGE/ÖGE · Kalium",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/kalium/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Kalium"
+      ]
+    },
+    {
+      "id": "phase_Dvitd",
+      "titel": "DGE/ÖGE · Vitamin D",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin D"
+      ]
+    },
+    {
+      "id": "phase_Diron",
+      "titel": "DGE/ÖGE · Eisen",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Eisen"
+      ]
+    },
+    {
+      "id": "phase_Diodine",
+      "titel": "DGE/ÖGE · Jod",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/jod/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Jod"
+      ]
+    },
+    {
+      "id": "phase_Dvitc",
+      "titel": "DGE/ÖGE · Vitamin C",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-c/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin C"
+      ]
+    },
+    {
+      "id": "phase_Dzinc",
+      "titel": "DGE/ÖGE · Zink",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/zink/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Zink"
+      ]
+    },
+    {
+      "id": "phase_Dsodium",
+      "titel": "DGE/ÖGE · Natrium",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/natrium/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Natrium"
+      ]
+    },
+    {
+      "id": "phase_Dvita",
+      "titel": "DGE/ÖGE · Vitamin A · RAE",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-a/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin A · RAE"
+      ]
+    },
+    {
+      "id": "phase_Dvite",
+      "titel": "DGE/ÖGE · Vitamin E",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin E"
+      ]
+    },
+    {
+      "id": "phase_Dvitk",
+      "titel": "DGE/ÖGE · Vitamin K",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin K"
+      ]
+    },
+    {
+      "id": "phase_Db1",
+      "titel": "DGE/ÖGE · Vitamin B1",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/thiamin/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin B1"
+      ]
+    },
+    {
+      "id": "phase_Db3",
+      "titel": "DGE/ÖGE · Niacin · B3",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/niacin/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Niacin · B3"
+      ]
+    },
+    {
+      "id": "phase_Db5",
+      "titel": "DGE/ÖGE · Pantothensäure · B5",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/pantothensaeure/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Pantothensäure · B5"
+      ]
+    },
+    {
+      "id": "phase_Db6",
+      "titel": "DGE/ÖGE · Vitamin B6",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Vitamin B6"
+      ]
+    },
+    {
+      "id": "phase_Dbiotin",
+      "titel": "DGE/ÖGE · Biotin · B7",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/biotin/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Biotin · B7"
+      ]
+    },
+    {
+      "id": "phase_Dchloride",
+      "titel": "DGE/ÖGE · Chlorid",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/chlorid/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Chlorid"
+      ]
+    },
+    {
+      "id": "phase_Dphosphorus",
+      "titel": "DGE/ÖGE · Phosphor",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/phosphor/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Phosphor"
+      ]
+    },
+    {
+      "id": "phase_Dselenium",
+      "titel": "DGE/ÖGE · Selen",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/selen/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Selen"
+      ]
+    },
+    {
+      "id": "phase_Dwater",
+      "titel": "DGE/ÖGE · Wasser insgesamt",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/wasser/",
+      "zeilen": [
+        "Schwangerschaft und Stillzeit · Wasser insgesamt"
+      ]
+    },
+    {
       "id": "energyDrugs",
       "titel": "Europäische Arzneimittel-Agentur · Dapagliflozin, Abschnitt 5.1",
       "url": "https://www.ema.europa.eu/de/documents/product-information/forxiga-epar-product-information_de.pdf",

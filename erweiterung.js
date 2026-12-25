@@ -20,7 +20,9 @@ const wider={
  57:['Molybdän','molybdenum','µg',['MO'],'µg',1,'DE'],
  58:['Chrom','chromium','µg',['CR'],'µg',1,'D'],
  59:['Wasser insgesamt','water','l',['WATER'],'g',.001,'DE'],
- 60:['EPA und DHA','epa','mg',['F20:5CN3','F22:6CN3'],'g',1000,'DE']
+ 60:['EPA und DHA','epa','mg',['F20:5CN3','F22:6CN3'],'g',1000,'DE'],
+ 61:['DHA','epa','mg',['F22:6CN3'],'g',1000,''],
+ 62:['Koffein',null,'mg',[],'mg',1,'']
 }
 const fieldCount=1+Math.max(...Object.keys(wider).map(Number))
 const atlasRows={...materiaRows,...Object.fromEntries(Object.entries(wider).map(([i,x])=>[i,x[1]]))}

@@ -39,6 +39,7 @@ function syncTraining(){
 }
 const trainingRange=kg=>[1.2*kg,2*kg]
 function trainingResult(){
+ if(p.stage)return `<p class="small">${stageMessage(p)}</p>`
  const v=trainingModel(p)
  if(!v||unavailable())return Materia.result(p,unavailable())
  const energy=v.open?'Alltag ohne Training':'Geschätzter Verbrauch'

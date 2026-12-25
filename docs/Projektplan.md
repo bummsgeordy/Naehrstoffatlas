@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**25. Dezember 2026 · [Atlas 0.26.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**25. Dezember 2026 · [Atlas 0.27.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -8,12 +8,12 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
-| Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
+| Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, in [Schwangerschaft und Stillzeit](Lebensphasen.md) 40 Zeilen mit bis zu 33 passenden Markern, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
 | Wie gut ist das begründet? | [37 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [Lokale Protokolldatei](Protokoll.md) für Tag, Woche oder manuelle Werte. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, Import aus Fremdformaten prüfen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
 | Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
-Die drei Zahlen 38, 40 und 45 beschreiben verschiedene Funktionen. Sie lassen sich weder addieren noch als einheitliche Abdeckungsquote lesen.
+Die 40 Zeilen der persönlichen Analyse in Schwangerschaft und Stillzeit und die 40 internationalen Vergleiche für ein festes Beispiel mit 40 Jahren haben unterschiedliche Bezugsgruppen. Die 45 Wissensthemen gehen über beide Ansichten hinaus.
 
 **Materia-Abgleich** · [Beide Formulare und 97 gemeinsame Lebensmittel](Materia-Abgleich.md) wurden mit derselben Materia-Fassung geprüft. Der Abgleich mit dem lokalen Foodie-Stand 4b1c2b6 bestätigt die gemeinsamen Werte. Der Austausch einer selbst zusammengestellten Mahlzeit ist noch offen. Die fachliche Freigabe bleibt eigenständig.
 
@@ -64,7 +64,28 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## Roadmap ab 0.26.0
+## Zielabgleich am 25. Dezember 2026
+
+**Der größte Fortschritt liegt beim Verstehen.** Im gleichen Modelltag für eine 40-jährige Person der weiblichen Referenzgruppe zeigt der Atlas rund 372 µg Folat. Beim Wechsel von der Grundauswahl zur Schwangerschaft und dann zur Stillzeit bleiben die Lebensmittel gleich. Die Marker der DGE/ÖGE wechseln von 300 auf 550 und auf 450 µg, die der EFSA von 330 auf 600 und auf 500 µg. [Quellen und Bezugsgrößen](Lebensphasen.md). Die Analyse kann also erklären, warum derselbe Tag unterschiedlich eingeordnet wird. Bei Jod war im selben Test eine Teilsumme sichtbar. Daraus lässt sich keine sichere Lücke berechnen.
+
+**Zu wenig Orientierung nach der Analyse.** Wer bereits eine konkrete Änderung im Sinn hat, kann sie testen. Wer bei den vielen Balken zunächst wissen möchte, wo sich ein zweiter Blick lohnt, muss die Reihenfolge selbst finden. Mehr Einzeltexte lösen diese Aufgabe nur bedingt. Die 29 Fälle bleiben deshalb bei 18 im Kern umgesetzten, fünf teilweise umgesetzten, vier offenen und zwei geänderten Fällen. Der Vergleich von Lebensphasen ersetzt weder einen Verlauf eigener Protokolle noch einen Vergleich historischer Leitlinien.
+
+**Ursprüngliche Ziele und Stand**
+
+| Ziel | Was heute hilft | Was noch fehlt |
+|---|---|---|
+| Mangel vermeiden | Datenlücken und Hinweise zur Aufnahme | Unvollständige Einträge vor möglichen Abweichungen kenntlich machen. Keine Diagnose aus einem Tag. |
+| Bedarf decken | Persönliche Referenzen, Tages- und Wochenmittel, Lebensphasen | Wenige gut begründete Hinweise auf den nächsten sinnvollen Vergleich. |
+| Erkrankungen vorbeugen | Evidenzfragen und einzelne Präventionsmarker | Langfristige Endpunkte durchgängig von Bedarfswerten trennen. |
+| Gesund altern | Alterswechsel bei Protein und Hinweise zu Muskelschwund | Bedeutung für Kraft und Funktion erklären, auch wenn ein eigener Zahlenwert fehlt. |
+| Sport und Muskelaufbau | Berechnung für hohe Aktivität | Direkt zwischen Bedarfsdeckung und Trainingsziel wechseln, bei unverändertem Protokoll. |
+| Behandlung unterstützen | Einzelne Diabetesregeln, Warnungen und gesperrte Vergleiche | Zielkonflikte über alle Ansichten und Ausgaben einheitlich behandeln. Medizinische Planung bleibt beim Behandlungsteam. |
+
+**Empfehlung für die nächste Produktentscheidung.** Zuerst zwei Ziele nebeneinander erproben. Mit demselben Testtag sollen Erstbesuchende erkennen, was sich beim Zielwechsel ändert, welche Angaben fehlen und wie sich ein Tausch auf mehrere Nährstoffe auswirkt. Bei einer klinischen Sperre führt der nächste Schritt zur Erklärung. Ohne eigene Evidenz bleibt der Zahlenwert gleich oder offen. Kosten, Rezepte und Wochenplanung bleiben bei Foodie. Für die spätere Sortierung nach Preis und Aufwand in Fall 14 zuerst die Zuständigkeit festlegen.
+
+## Roadmap ab 0.27.0
+
+**Neu** · [Schwangerschaft und Stillzeit](Lebensphasen.md) sind in den Fragen und Antworten sowie in Profil, Analyse, Vorschau, Protokoll und Export eingebunden. Die Vereinbarung zur Veröffentlichung erfasst beide Bereiche.
 
 **Abgenommen am 25.12.2026** · [Diabetesergänzungen](Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md). Der Volltextabgleich der deutschen Leitlinie bleibt ein eigener Punkt der Quellenpflege.
 
@@ -86,11 +107,11 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizin und Quellen** | [Geprüfte Sonderfälle und Belege](Quellenpruefung-019.md). Die Tests zu Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure und Riboflavin sind abgeschlossen. Die 43 unklaren Salzbeiträge bleiben als Datenlücken sichtbar. | Fachliche Freigabe der Ergänzungen dokumentieren. Sobald der Volltext der Deutschen Diabetes Gesellschaft 2026 vorliegt, die 35 Kästen mit 2025 abgleichen und Änderungen einschließlich Inkretintherapie belegen und testen. |
 | **P0 · Neuer Dateiablauf auf dem iPhone** | In der [installierten App](PWA.md) eine Testwoche lokal sichern, App schließen, offline starten und Datei wieder öffnen. | Profil, Tage, leere Werte, Warnung bei einem Proteinkonflikt und Mengen bleiben erhalten. Abbruch verändert nichts. Bei einem Update die Dateikompatibilität prüfen. |
-| **P1 · Ernährung im Alltag** | Die neuen Sicherheitstexte zu Schwangerschaft, Verdauung und Gewichtsverlust redaktionell nachprüfen. | Die Zielgruppe, die Datenquelle und die Grenze der Selbstbeurteilung sind erkennbar. |
+| **P1 · Ernährung im Alltag** | Zuerst Mangelernährung, danach Aufnahmestörungen einzeln fachlich besprechen. Warnzeichen und Grenzen der Selbsthilfe vor weiteren Rechenregeln prüfen. | Die Zielgruppe, die Datenquelle und die Grenze der Selbstbeurteilung sind erkennbar. |
 | **P1 · Datenlücken und Zielkonflikte** | Angaben für unvollständige Tagesprotokolle sowie konkurrierende Empfehlungen prüfen. Fälle 11, 25 und 27. | Ein fehlender Gehalt ist von null unterscheidbar. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
 | **P2 · Von Foodie zum Atlas** | Nach dem lokalen Wiederöffnen eine gemeinsam lesbare Lebensmittelliste erproben. Fälle 8, 9 und 14. | Eine freiwillig ausgewählte Datei enthält BLS-Version, Codes, essbare Mengen und Herkunft. Vor dem Übernehmen sind unbekannte Zutaten sichtbar. Kein Profil und keine stille Übertragung. |
 | **P2 · Nächste Lehrbeispiele** | Den Ölvergleich im Lehrbeispiel zu Fettsäuren prüfen. | Linolsäure und α-Linolensäure sowie die langkettigen Omega-3-Fettsäuren werden getrennt eingeordnet. |
-| **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Fall 13. | Ein Zielwechsel lässt die Zufuhr unverändert und erklärt die neue Referenz. |
+| **P1 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Fall 13. | Ein Zielwechsel lässt die Zufuhr unverändert und erklärt die neue Referenz. |
 | **P3 · Zeit, Quellen und Auswahl** | Eigener Verlauf, Lebensphasen und historische Leitlinien getrennt anzeigen. Meldung direkt an einer Quelle mit sichtbarer Vorschau. Reihenfolge nach Nutzen, Kosten oder Aufwand. Fälle 7, 14 und 15. | Bei identischem Essen bleibt die Ursache einer Änderung erkennbar. Öffentliche Quellendaten lassen sich ohne Profil teilen. Fehlender Preis gilt als unbekannt. |
 
 ### Wie sich der Fortschritt prüfen lässt
@@ -104,4 +125,4 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 - **Materia und Foodie** · Die gemeinsame Basis ist [erneut geprüft](Materia-Abgleich.md). Beim nächsten Versionswechsel FOL und RIBF im Foodie-Auszug prüfen. Die Gewichtsannahme bleibt vorerst im Atlas. Gemeinsame Faktoren werden in Materia gepflegt.
 - **Quellen** · Bei jeder neuen Lebensmitteldatenbank die 43 unklaren Salzbeiträge erneut prüfen. Priorität haben fehlende Originalbelege und Aussagen mit konkreten Konsequenzen für die Gesundheit.
 - **Abkürzungen** · Bei neuen Seiten und Dialogen alle neu auftretenden Kurzformen im [Wörterbuch](../begriffe.js) ergänzen und direkt am Einsatzort prüfen.
-- **Zielgruppen** · Für gesunde Erwachsene zuerst die Grundlagen vervollständigen. Dann pflanzliche Ernährung, Sport und Gewichtsreduktion vertiefen. Klinische Konstellationen benötigen eigene Regeln. Schwangerschaft, Stillzeit, Minderjährige und Resorptionsstörungen bleiben gesonderte Aufgaben.
+- **Zielgruppen** · Für gesunde Erwachsene zuerst die Grundlagen vervollständigen. Dann pflanzliche Ernährung, Sport und Gewichtsreduktion vertiefen. Klinische Konstellationen benötigen eigene Regeln. Für Schwangerschaft und Stillzeit gelten die dokumentierten Grenzen. Minderjährige und Aufnahmestörungen bleiben gesonderte Aufgaben.

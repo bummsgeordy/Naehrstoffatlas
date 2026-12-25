@@ -19,24 +19,25 @@ function chooseVitaminUnit(iu){
  }
  manualIU=iu
 }
-const invalidManual=()=>mainIds.filter(i=>Number.isNaN(parsedManual(i)))
+const invalidManual=()=>phaseIds(p).filter(i=>Number.isNaN(parsedManual(i)))
 function manualTotals(){
  const t=Array(fieldCount).fill(0),gaps=t.map(()=>new Set()),provided=new Set()
- for(const i of mainIds){
+ for(const i of phaseIds(p)){
   const n=parsedManual(i)
   if(Number.isFinite(n)){provided.add(i);t[i]=n}
  }
  return {manual:true,provided,t,gaps,items:[],daysCount:1}
 }
-const manualSummary=()=>invalidManual().length?'Bitte prüfe die Zahlen und Einheiten für '+invalidManual().map(name).join(', ')+'.':manualTotals().provided.size+' von '+mainIds.length+' Werten eingetragen'
+const manualSummary=()=>invalidManual().length?'Bitte prüfe die Zahlen und Einheiten für '+invalidManual().map(name).join(', ')+'.':manualTotals().provided.size+' von '+phaseIds(p).length+' Werten eingetragen'
 function manualPanel(){
  return `<h2>Nährwerte aus einer App</h2>
  <p class="small">Übertrage nur, was du kennst. Leere Felder bleiben offen. Eine eingegebene 0 zählt als Wert. Deine Lebensmittelliste bleibt separat erhalten.</p>
  ${pick('Angaben für','manualPeriod',['Einen Tag','Tagesmittel mehrerer Tage'],manualPeriod)}
  <p class="small">Bitte die angezeigte Einheit beachten und Zahlen ohne Tausendertrennzeichen eintragen. Folat als Äquivalente eintragen. Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) beschreiben dieselbe Vitamin-A-Zufuhr. Ich addiere sie ebenso wenig wie Vitamin K und K1 oder Salz und Natrium.</p>
+ ${p.stage?'<p class="small">DHA (Docosahexaensäure) nur einzeln angeben, wenn du den Wert kennst. Die Summe aus EPA und DHA reicht dafür nicht aus. Koffein zählt aus allen Quellen.</p>':''}
  ${pick('Einheit für Vitamin D (D₂/D₃)','vitaminUnit',['µg','I.E.'],+manualIU)}<p class="small">Beim Wechsel wird die eingetragene Menge umgerechnet.</p>
  <div class="spread manualBrief"><span id="manualCount" role="status">${manualSummary()}</span>${jump('analyse','Zur Analyse','btn main')}</div>
- ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend><div class="manualGrid">${ids.map(i=>`<label><span>${manualTitle(i)}</span><span class="manualVal"><input type="text" inputmode="decimal" maxlength="28" autocomplete="off" data-manual="${i}" aria-invalid="${Number.isNaN(parsedManual(i))}" value="${safe(String(manualDraft[i]??'')).replaceAll('"','&quot;')}" placeholder="–"><small>${i===31&&manualIU?'I.E.':unit(i)}</small></span></label>`).join('')}</div></fieldset>`).join('')}`
+ ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend><div class="manualGrid">${phaseGroup(ids).map(i=>`<label><span>${manualTitle(i)}</span><span class="manualVal"><input type="text" inputmode="decimal" maxlength="28" autocomplete="off" data-manual="${i}" aria-invalid="${Number.isNaN(parsedManual(i))}" value="${safe(String(manualDraft[i]??'')).replaceAll('"','&quot;')}" placeholder="–"><small>${i===31&&manualIU?'I.E.':unit(i)}</small></span></label>`).join('')}</div></fieldset>`).join('')}`
 }
 function table(){
  const activeMode=manual?'values':example?'sample':'food'
@@ -89,6 +90,7 @@ const phytateLevels=()=>`<p>Wie isst du an einem typischen Tag? Phytat bindet Zi
  <p>Das sind Beispielmengen für Phytat pro Tag. Die Übergänge sind fließend. Bei hoher Zufuhr kann dein Darm auch weniger pflanzliches Eisen aufnehmen. Durch Einweichen oder Sauerteig kann der Phytatgehalt sinken. Vitamin C zum Essen hilft dir, pflanzliches Eisen aufzunehmen. ${cite('zinc')} · ${cite('znFAQ')}</p>`
 const phytateChoice=()=>pick('Phytatzufuhr','phytate',phytateOptions,p.phytate)+`<div class="small">${phytateLevels()}</div>`
 function targetChoices(){
+ if(phaseAllowed(p))return `<section class="health"><h3>Zink</h3>${phytateChoice()}</section>`
  if(unavailable()||!valid())return ''
  return `<section class="health"><h3>${!p.sex&&p.age<65?'Eisen und Zink':'Zink'}</h3><p class="small">Wenn du die Bezugsgruppe oder die Phytatzufuhr nicht kennst, lass die jeweilige Auswahl offen. Dann zeigt der Atlas für diese Zeile kein persönliches Ziel.</p>${!p.sex&&p.age<65?ironChoice():''}${phytateChoice()}</section>`
 }

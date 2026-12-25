@@ -116,7 +116,7 @@
    }
  })
  check('T-KLIN', () => {
-   for (const flag of ['sarc','kidney','stage','absorb']) {
+   for (const flag of ['sarc','kidney','absorb']) {
      p={...defaults(),[flag]:1}
      blockedProtein()
      for(const i of [...priority,40]) assert.deepEqual(refs(i),[])
@@ -419,7 +419,7 @@
    assert.equal(difference(sum(),sum(altered(),1),31),'−8 µg · −320 I.E.')
    assert.equal(row().match(/class="rmark /g).length,4)
    assert.doesNotMatch(row(),/rmark ul|bar reach/)
-   for(const flag of ['kidney','sarc','stage','absorb']){
+   for(const flag of ['kidney','sarc','absorb']){
     p={...defaults(),[flag]:1}
     assert.deepEqual(refs(31),[])
     assert.doesNotMatch(row(),/vitLimit|efVitD|efUL|rmark /)
@@ -444,7 +444,7 @@
    }
    for(const stage of [1,2]) {
      p={...defaults(),stage,iron:4}
-     assert.deepEqual(refs(36),[])
+     assert.equal(ref(36),stage===1?27:16)
    }
    for(const [x,expected] of [[1,[16,16,18]],[2,[14,11,8]],[3,[11]]]){
     const initial=lessonData(36,x)
@@ -683,7 +683,7 @@
      assert.match(b12Graphic(d,choice,grams,true),/IOM · 2,4 µg/)
     }
    }
-   for(const flag of ['kidney','sarc','stage','absorb']){
+   for(const flag of ['kidney','sarc','absorb']){
     p={...defaults(),[flag]:1}
     assert.deepEqual(refs(8,2000),[])
     assert.equal(b12Demo(),all)
@@ -789,7 +789,7 @@
     p={...defaults(),age,sex:1}
     assert.deepEqual([41,44,46,47,59].map(i=>ref(i)),[a,k,b1,b3,water])
    }
-   for(const k of ['kidney','sarc','stage','absorb']){
+   for(const k of ['kidney','sarc','absorb']){
     p={...defaults(),[k]:1}
     for(const i of Object.keys(wider).map(Number))assert.deepEqual(refs(i),[])
    }
@@ -899,7 +899,7 @@
    const before=folateDemo()
    p.stage=1
    assert.equal(before,folateDemo())
-   assert.deepEqual(refs(29),[])
+   assert.equal(ref(29),550)
    p=defaults()
    assert.deepEqual(csvRows(),original)
    manual=true;manualDraft={29:'300'}
@@ -925,9 +925,9 @@
      const original=csvRows()
      assert.equal(folateDemo(),page)
      for(const i of [9,29]){
-      assert.deepEqual(refs(i),[])
-      assert.doesNotMatch(nutrient(i,sum(),sum()),/data-ref=|data-limit=|400\sµg Folsäure|800\sµg Folsäure/)
-      assert.doesNotMatch(rowFor(i).join(' '),/400\sµg Folsäure|800\sµg Folsäure|DGE\/ÖGE|EFSA/)
+      assert.ok(refs(i).length&&refs(i).every(o=>o.phase))
+      assert.doesNotMatch(nutrient(i,sum(),sum()),/data-limit=|400\sµg Folsäure|800\sµg Folsäure/)
+      assert.doesNotMatch(rowFor(i).join(' '),/400\sµg Folsäure|800\sµg Folsäure/)
      }
      assert.deepEqual(csvRows(),original)
     }
@@ -1026,7 +1026,7 @@
     p={...defaults(),stage}
     manual=true;manualDraft={37:'150'}
     const saved=csvRows()
-    assert.deepEqual(refs(37),[])
+    assert.equal(ref(37),stage===1?220:230)
     assert.equal(iodineDemo(),page)
     assert.deepEqual(csvRows(),saved)
    }
@@ -1048,7 +1048,7 @@
     p={...defaults(),stage}
     manual=true;manualDraft={37:'220'}
     const saved=csvRows()
-    assert.deepEqual(refs(37),[])
+    assert.equal(ref(37),stage===1?220:230)
     assert.equal(iodinePregnancy(),page)
     assert.deepEqual(csvRows(),saved)
    }
@@ -1094,7 +1094,7 @@
     p={...defaults(),phytate:2,...context}
     manual=true;manualDraft={39:'9'}
     const before=csvRows()
-    assert.deepEqual(refs(39),[])
+    assert.deepEqual(refs(39).map(o=>o.x),p.stage===2?[13]:[])
     assert.equal(zincContext(2000),'')
     assert.equal(zincDemo(),page)
     assert.deepEqual(csvRows(),before)
@@ -1695,6 +1695,67 @@
    assert.match(pages.mangan(),/8 mg.*Obergrenze.*Lebererkrankungen/s)
    assert.match(ddgPage(),/Nachdrucke.*01472-9.*01471-w/s)
    assert.equal(JSON.stringify([p,entries()]),before)
+ })
+ check('T-PHASEN',()=>{
+   const rules=i=>refs(i,2000)
+   const values=i=>rules(i).map(r=>r.x)
+   for(const stage of [1,2]){
+    p={...defaults(),stage,trimester:stage===1?2:0,exclusive:stage===2,phytate:2}
+    assert.deepEqual(values(29),stage===1?[550,600]:[450,500])
+    assert.equal(rules(29)[1].t,stage===1?'ai':'pri')
+    assert.deepEqual(values(36),stage===1?[27,16]:[16,16])
+    assert.deepEqual(values(37),stage===1?[220,200]:[230,200])
+    assert.deepEqual(values(8),stage===1?[4.5,4.5]:[5.5,5])
+    assert.deepEqual(values(61),[200]);assert.equal(rules(61)[0].t,'min')
+    assert.deepEqual(values(62),[200]);assert.equal(rules(62)[0].t,'max')
+    for(const i of [3,4,60])assert.deepEqual(values(i),[])
+    const ids=phaseIds(p)
+    assert.equal(new Set(ids).size,40)
+    assert.equal(ids.filter(i=>rules(i).length).length,33)
+    for(const r of ids.flatMap(rules)){
+     assert.ok(r.phase&&src[r.k][1].startsWith('https://')&&r.at.includes(phaseLabel(p)))
+    }
+    assert.match(rowFor(36)[2],/referenzwerte\/eisen/)
+    assert.equal(rowFor(62)[1],'offen')
+    const html=charts()
+    assert.doesNotMatch(html,/10 mg\/kg pro Tag|data-opinion=/)
+    assert.ok(html.indexOf('id="nut29"')<html.indexOf('id="nut3"'))
+    for(const i of ids)assert.equal(html.split('id="nut'+i+'"').length,2)
+    const snapshot=fileSnapshot()
+    p=defaults();restoreFile(parseFile(JSON.stringify(snapshot)))
+    assert.deepEqual(fileSnapshot(),snapshot)
+    const saved={...p}
+    for(const error of [{sex:1},{age:18},{kidney:true},{sarc:true},{diabetes:true},{absorb:true},...(stage===1?[{gdm:true}]:[])]){
+     p={...saved,...error}
+     assert.deepEqual(ids.flatMap(rules),[])
+     assert.doesNotMatch(rowFor(36)[2],/27\s*mg|16\s*mg/)
+    }
+    p=saved
+   }
+   p.exclusive=false;assert.deepEqual(values(46),[]);assert.deepEqual(values(9),[2])
+   p={...defaults(),stage:1,previous:true}
+   assert.deepEqual(values(39),[]);assert.deepEqual(values(49),[1.8])
+   assert.deepEqual(values(36),[27,16])
+   for(const trimester of [1,2,3])for(const phytate of [1,2,3]){
+    Object.assign(p,{trimester,phytate})
+    assert.deepEqual(values(39),[(trimester===1?5:7)+2*phytate])
+    assert.deepEqual(values(49),[trimester===1?1.5:1.8,1.8])
+   }
+   p.age=24;assert.deepEqual(values(10),[1000,1000])
+   p.age=25;assert.deepEqual(values(10),[1000,950])
+   const old=fileSnapshot()
+   old.profile.trimester=4
+   assert.throws(()=>parseFile(JSON.stringify(old)))
+   old.atlas='0.26.0'
+   for(const k of ['trimester','exclusive','gdm'])delete old.profile[k]
+   restoreFile(parseFile(JSON.stringify(old)))
+   assert.equal(p.trimester,0);assert.equal(p.exclusive,false);assert.equal(p.gdm,false)
+   close(sum([[foodId('T102162'),125]],1).t[61],1658.75)
+   manual=true;manualDraft={60:'800',62:'201'}
+   assert.equal(rowFor(61)[1],'Keine Angabe')
+   assert.match(rowFor(62)[1],/201/)
+   assert.match(charts(),/Grenze beachten/)
+   assert.deepEqual(parseFile(JSON.stringify(fileSnapshot())).profile,p)
  })
  check('T-OMEGA',()=>{
    const before=JSON.stringify([p,entries()])

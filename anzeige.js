@@ -38,6 +38,7 @@ function movement(s,b,i){
 }
 function missingGuide(i,refs){
  if(refs.length)return ''
+ if(p.stage&&phaseAllowed(p))return phaseReason(i,p)
  if(unavailable())return clash()&&i===4?'Nierenkrankheit und Muskelabbau erfordern individuelle Ziele.':'Keine freigegebene Referenz für diese Situation.'
  if(i===36)return p.iron===4?'Nach Geburt ist der Zeitraum offen.':p.iron===2?'Für diese Altersgruppe ohne Menstruation fehlt ein passender Wert.':'Für die Eisenreferenz fehlt die Angabe zur Menstruation.'
  if(i===3&&trainingModel(p)?.open)return 'Trainingsenergie fehlt.'

@@ -363,3 +363,12 @@ footer .atlasFoot a:is(:hover,:focus-visible){text-decoration:underline;text-und
  .dailyExample>small{display:block;margin:0}
  .densityGrid th:first-child{width:30%;overflow-wrap:anywhere}
 }
+
+.dailyExample h4{margin:0;font-size:1.04em}
+.stageTable td{white-space:nowrap}
+#pregnancyFields,#lactationFields{margin:.5rem 0}
+#page .lifeStage [hidden]{display:none}
+@media(max-width:450px){
+ #page .stageTable th:first-child{max-width:5.7rem;overflow-wrap:anywhere}
+ #page .stageTable td{max-width:none}
+}

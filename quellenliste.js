@@ -33,6 +33,12 @@ for(const id of ['energy','macroWHO','whoDiet']){
  item.zeilen.push(name(5),name(6))
  register.set(id,item)
 }
+for(const [suffix,[titel,url]] of Object.entries(phaseSources)){
+ const id='phase_'+suffix
+ const rows=suffix.startsWith('D')?phaseD:phaseE
+ const zeilen=Object.keys(rows).filter(i=>String(rows[i][0])===suffix.slice(1)).map(i=>'Schwangerschaft und Stillzeit · '+name(+i))
+ register.set(id,{id,titel,url,zeilen})
+}
 for(const [id,[titel,url,topic]] of Object.entries(kitchenSources))register.set(id,{id,titel,url,zeilen:[topic]})
 for(const [id,[titel,url]] of Object.entries(contextSources)){
  const topic=id.startsWith('preg')?'Schwangerschaft und Stillzeit':id.startsWith('plant')?'Fettsäuren':({digestion:'Verdauung',restartFood:'Gesundheitliche Besonderheiten',drinkDge:'Calcium',labelEnergy:'Ballaststoffe'})[id]

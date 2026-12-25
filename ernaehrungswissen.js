@@ -40,13 +40,23 @@ function drinkExample(){
  ${exampleTable('Näherungswerte je 200 g Getränk','Getränk',drinkExamples,200,[['Eiweiß<br>g','PROT625',1],['Calcium<br>mg','CA',0],['Jod<br>µg','ID',1],['B12<br>µg','VITB12',2]])}
  <p class="small">Der Strich bedeutet „unter der Nachweisgrenze“. Eine Null steht für eine im Datensatz ausgewiesene Null.</p>`
 }
+
 function pregnancyFAQ(){
- return `<p>Schon früh brauchst du mehr von einigen Nährstoffen. Alle Angaben gelten pro Tag. Ich zeige hier die Gesamtzufuhr, aus der sich keine Tablettendosis ableiten lässt.</p>
- <p><b>Folat und Jod.</b> In der Schwangerschaft sind es 550 µg Folatäquivalente und 220 µg Jod, in der Stillzeit 450 µg und 230 µg. Für Präparate gelten eigene Empfehlungen. ${cite('pregFolDge')} · ${cite('pregJodDge')}</p>
- <div class="detailLinks">${jump(...folPregnancyRoute)}${jump(...iodinePregnancyRoute)}</div>
- <p><b>Eisen.</b> In der Schwangerschaft werden 27 mg empfohlen. Eine Ergänzung bitte nur bei ärztlich festgestelltem Bedarf. ${cite('pregIronDge')} · ${cite('pregIron')}</p>
- <p><b>Omega-3.</b> In der Schwangerschaft zählen im Mittel 200 mg Docosahexaensäure (DHA). Wenn du keinen fettreichen Meeresfisch isst, wird ein DHA-Präparat empfohlen. ${cite('omegaPreg')} · ${jump(...omegaRoute)}</p>
- <p><b>Infektionsschutz.</b> Verzichte in der Schwangerschaft auf rohe tierische Lebensmittel und wasche Obst und Gemüse gründlich. ${cite('pregHygiene')}</p>
- <p><b>Koffein.</b> In der Schwangerschaft höchstens 200 mg aus allen Quellen zusammen, einschließlich Tee und Schokolade. ${cite('pregCoffee')}</p>
- <p><b>Energie.</b> Bei normalem Ausgangsgewicht, passender Gewichtsentwicklung und unveränderter Aktivität gelten gegenüber vorher rund 250 kcal zusätzlich im zweiten und 500 kcal im dritten Schwangerschaftsdrittel. Bei ausschließlichem Stillen in den ersten vier bis sechs Monaten sind es rund 500 kcal mehr als vor der Schwangerschaft. ${cite('pregKcal')}</p>`
+ const amountAt=(i,phase)=>fmt(phaseD[i][phase],1)+' '+unit(i)
+ const row=(i,label)=>`<tr><th scope="row">${link(src['phase_D'+phaseD[i][0]][1],label)}</th>${[2,3].map(phase=>`<td>${i===61?'≥ ':''}${amountAt(i,phase)}</td>`).join('')}</tr>`
+ return `<p>Schon früh brauchst du mehr von einigen Nährstoffen. Der Energiebedarf steigt meist erst später und vergleichsweise wenig. Deshalb lohnt sich ein Blick auf die ${jump('faq-dichte','Nährstoffdichte')}.</p>
+ <table class="foodGrid stageTable"><caption>Gesamtzufuhr pro Tag · DGE/ÖGE</caption>
+ <thead><tr><th scope="col">Nährstoff</th><th scope="col">Schwanger</th><th scope="col">Stillend</th></tr></thead>
+ <tbody>${row(29,'Folatäquivalente')}${row(37,'Jod')}${row(36,'Eisen')}${row(61,'DHA')}</tbody></table>
+ <p class="small">DHA steht für Docosahexaensäure. Die 16 mg Eisen nach der Geburt gelten auch, wenn du nicht stillst. Die Zahlen in der Tabelle sind keine Tablettendosen.</p>
+ <aside class="dailyExample"><h4>Welche Präparate sind sinnvoll?</h4>
+ <p><b>Folsäure.</b> Ab Kinderwunsch zusätzlich 400 µg täglich, möglichst mindestens vier Wochen vor der Empfängnis beginnen. Bei späterem Beginn in der Frühschwangerschaft oder weniger als vier Wochen vor der Empfängnis stattdessen 800 µg täglich. Beides gilt bis zum Ende der 12. Schwangerschaftswoche. ${cite('folStart')} · ${jump(...folPregnancyRoute)}</p>
+ <p><b>Jod.</b> Zusätzlich zu einer ausgewogenen Ernährung mit Jodsalz in der Schwangerschaft täglich 100–150 µg, in der Stillzeit 100 µg. Prüfe, ob dein Präparat schon Jod enthält. Bei Schilddrüsenerkrankungen vorher ärztlich besprechen. ${cite('pregJodDge')} · ${jump(...iodinePregnancyRoute)}</p>
+ <p><b>Omega-3.</b> In beiden Phasen zählen im Mittel mindestens 200 mg Docosahexaensäure (DHA) pro Tag. Wenn du nicht regelmäßig fettreichen Seefisch isst, wird ein DHA-Präparat empfohlen. ${cite('phase_Dfat')} · ${jump(...omegaRoute)}</p>
+ <p><b>Eisen</b> gezielt bei ärztlich festgestelltem Mangel ergänzen. <b>Vitamin D</b> hängt auch von der Bildung in deiner Haut ab. Eine zusätzliche Dosis lässt sich aus deiner Ernährung allein nicht ableiten. ${cite('pregIron')} · ${cite('phase_Dvitd')}</p>
+ <p><b>Bei veganer Ernährung</b> brauchst du zuverlässig ein Vitamin-B12-Präparat. Lass dich fachkundig beraten und deine Versorgung ärztlich überprüfen. ${cite('folPreg')}</p></aside>
+ <p><b>Energie.</b> Im ersten Drittel gibt es keinen pauschalen Zuschlag. Bei normalem Ausgangsgewicht, passender Gewichtsentwicklung und unveränderter Aktivität sind es im zweiten Drittel rund 250 kcal und im dritten rund 500 kcal mehr pro Tag als vor der Schwangerschaft. Bei ausschließlichem Stillen in den ersten vier bis sechs Monaten sind es rund 500 kcal mehr als vor der Schwangerschaft. ${cite('pregKcal')}</p>
+ <p><b>Koffein und Alkohol.</b> In beiden Phasen höchstens 200 mg Koffein am Tag aus allen Quellen zusammen, einschließlich Tee und Schokolade. Verzichte auf Alkohol. ${cite('phase_Ecaffeine')} · ${cite('folPreg')}</p>
+ <p><b>Lebensmittelhygiene.</b> Verzichte in der Schwangerschaft auf rohe tierische Lebensmittel und wasche Obst und Gemüse gründlich. ${cite('pregHygiene')}</p>
+ <div class="detailLinks">${jump('erfassen','Lebensphase auswählen')}${jump('analyse','Meine Zufuhr vergleichen')}</div>`
 }

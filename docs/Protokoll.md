@@ -9,6 +9,10 @@ Unter [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) findest
 
 Die Ergebnistabelle (CSV, Tabelle mit Trennzeichen) dient der Auswertung. Zum Weiterbearbeiten benötigst du die separate Protokolldatei (JSON, JavaScript Object Notation). „Alles zurücksetzen“ verändert keine heruntergeladenen Dateien. Zum Löschen musst du auch den Speicherort und mögliche Sicherungskopien berücksichtigen.
 
+## Lebensphase ab 0.27.0
+
+Das Profil enthält auch Schwangerschaftsdrittel, aktuellen Schwangerschaftsdiabetes und die Angabe zum ausschließlichen Stillen. Bei älteren Dateien fehlen diese Angaben. Bitte prüfe nach dem Öffnen das Profil, insbesondere die gesundheitlichen Besonderheiten. Fehlende Angaben zum Drittel oder Stillumfang lösen keine davon abhängigen Referenzen aus. Ein Protokoll aus 0.26.0 kann jetzt erstmals Gruppenwerte zeigen. In der manuellen Eingabe bleiben DHA (Docosahexaensäure) und Koffein ohne Angabe offen.
+
 ## Kompatibilität und Schutz
 
 - Format `Naehrstoffatlas/1`. Die Datei enthält die Versionen von Atlas, Materia, Referenztabelle und Bundeslebensmittelschlüssel. Für den Import müssen Format, Rechenkern, Referenzstand und Lebensmittelbasis passen. Neuere App-Versionen werden abgewiesen. Bei älteren kompatiblen Atlas-Dateien erscheint ein Hinweis auf die Neuberechnung.

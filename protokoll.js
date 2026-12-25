@@ -13,7 +13,7 @@ function fileRow([id,grams,meal,portion,added]){
 function fileSnapshot(){
  return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,
   profile:{...p},profileChanged,expert,grouped,
-  entry:manual?{mode:'values',period:manualPeriod,iu:manualIU,values:{...manualDraft}}:
+  entry:manual?{mode:'values',period:manualPeriod,iu:manualIU,values:Object.fromEntries(Object.entries(manualDraft).filter(([k])=>phaseIds(p).includes(+k)))}:
    {mode:'food',sample:example?diet:null,edited:edited.has(customKey()),day,days:dayList().map(list=>list.map(fileRow))}}
 }
 function checkFileRow(row){
@@ -43,16 +43,20 @@ function checkFile(x){
  fileCheck(x.bls===BLS.version&&x.materia===Materia.version&&x.references===materiaIndex.version,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
  fileCheck([x.profileChanged,x.grouped,x.expert].every(b=>typeof b==='boolean'))
  const a=x.profile,base=defaults(),entry=x.entry
+ // Bis 0.26 gab es keine Unterteilung der Lebensphase. Keine Zusatzannahmen.
+ if(parts[0]===0&&parts[1]<27&&a&&typeof a==='object'&&['trimester','exclusive','gdm'].every(k=>!Object.hasOwn(a,k)))
+  Object.assign(a,{trimester:0,exclusive:false,gdm:false})
  fileKeys(a,Object.keys(base))
  for(const key of Object.keys(base))if(typeof base[key]==='boolean')fileCheck(typeof a[key]==='boolean')
- for(const [key,max] of Object.entries({iron:4,phytate:3,sex:1,activity:3,training:1,stage:2}))fileCheck(Number.isInteger(a[key])&&a[key]>=0&&a[key]<=max)
+ for(const [key,max] of Object.entries({iron:4,phytate:3,sex:1,activity:3,training:1,stage:2,trimester:3}))fileCheck(Number.isInteger(a[key])&&a[key]>=0&&a[key]<=max)
+ fileCheck((a.stage===1||!a.trimester&&!a.gdm)&&(a.stage===2||!a.exclusive),'Die Angaben zur Schwangerschaft oder Stillzeit passen nicht zusammen.')
  fileCheck(Materia.valid(a),'Bitte prüfe Alter, Körpergröße und Gewicht. Für das Protokoll brauche ich vollständige Angaben im gültigen Bereich.')
  fileCheck((!a.splitSport||highTraining(a))&&(separateEnergy(a)?a.netWeek===null||Number.isSafeInteger(a.netWeek)&&a.netWeek>0:a.netWeek===null),'Bitte prüfe die Trainingsangaben.')
  if(entry?.mode==='values'){
   fileKeys(entry,['mode','period','iu','values'])
   fileCheck([0,1].includes(entry.period)&&typeof entry.iu==='boolean'&&entry.values&&typeof entry.values==='object'&&!Array.isArray(entry.values))
   for(const [k,v] of Object.entries(entry.values)){
-   fileCheck(mainIds.some(i=>String(i)===k)&&typeof v==='string'&&v.length<=40&&!Number.isNaN(parseAmount(v,+k,entry.iu)),'Bitte prüfe die manuellen Nährstoffangaben.')
+   fileCheck(phaseIds(a).some(i=>String(i)===k)&&typeof v==='string'&&v.length<=40&&!Number.isNaN(parseAmount(v,+k,entry.iu)),'Bitte prüfe die manuellen Nährstoffangaben.')
   }
  }else{
   fileKeys(entry,['mode','sample','edited','day','days'])
@@ -94,7 +98,7 @@ function filePreview(x){
  const e=x.entry,a=x.profile
  const what=e.mode==='values'?`${e.period?'Tagesmittel':'Ein Tag'} · ${Object.values(e.values).filter(v=>v.trim()).length} manuelle Nährwerte`:
   `${e.days.length===7?'Eine Woche':'Ein Tag'} · ${e.days.flat().length} Einträge · ${e.sample===null?'Eigene Tabelle':diets[e.sample]}`
- return `<p><b>${what}</b></p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]} · ${x.expert?'Fachansicht':'Alltag'}</p>
+ return `<p><b>${what}</b></p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
  <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Referenzen ${x.references}</p>
  ${x.atlas!==atlasVersion?'<p class="hint">Andere Atlas-Version. Die Analyse wird mit der aktuellen App neu berechnet.</p>':''}`
 }

@@ -1,6 +1,6 @@
 # Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 25.12.2026 · Atlas 0.26.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 25.12.2026 · Atlas 0.27.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -13,7 +13,7 @@ Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **R
 - Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M17** aktualisiert P14 und M12 und ergänzt M13 und V01–V02. M15–M16 ergänzen M05–M12. M14 ergänzt M01–M04, L14–L15 und W07. M13 ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md), der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md), des [Jodvergleichs](Jod.md) und des [Zinkvergleichs](Zink.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
 - Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
-- Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Bei ungültigem Grundprofil, Schwangerschaft, Stillzeit, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marker. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
+- Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Für Schwangerschaft und Stillzeit ersetzt M36 den Standardvergleich. Bei zusätzlichem Diabetes, einschließlich aktuellem Schwangerschaftsdiabetes, bleiben die Phasenmarker aus. Bei ungültigem Grundprofil, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marker. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
 ## Protein
@@ -165,8 +165,8 @@ Die [Leseansicht](../vitamin-d.js) ist unabhängig von Profil und Simulation. T-
 | E13 | w, 51 bis unter 65, Postmenopause | 14 | `iron=2` · T-FE |
 | E14 | w, ab 65 | 14 | Eigene Alterszeile, Zusatzfeld entfällt · T-FE |
 | E15 | Nach Geburt, nicht stillend | 16 | `iron=4` unter 65, Fußnote e. Kein persönlicher Marker. Zeitfenster ungeklärt · T-FE |
-| E16 | Nach Geburt, stillend | 16 | Fußnote e. Persönlicher Marker gesperrt · T-FE |
-| E17 | Schwangerschaft | 27 | Eigene Zeile, persönlicher Marker gesperrt · T-FE |
+| E16 | Nach Geburt, stillend | 16 | Fußnote e. Stillzeit nach M36 · T-PHASEN |
+| E17 | Schwangerschaft | 27 | Eigene Zeile nach M36 · T-PHASEN |
 | E18 | w, unter 65, unbekannte Gruppe | Keine Zuordnung möglich | `iron=0` bleibt offen · T-FE |
 | E19 | [EFSA 12.06.2024, 8819](https://doi.org/10.2903/j.efsa.2024.8819), Abstract, Erwachsene | 40 als „safe level of intake“ für die Gesamtzufuhr | Keine Obergrenze. Getrennt erläutert, ohne Marker · T-FE |
 | E20 | [EFSA 2015, 4254](https://doi.org/10.2903/j.efsa.2015.4254), Abstract | PRI 11 für Männer und nach der Menopause, 16 vor der Menopause mit Menstruation | `efFe`. Bei ausbleibender Menstruation vor der Menopause hier offen · T-FE |
@@ -455,4 +455,5 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 |---|---|---|
 | M33 | [Omega-3](Omega-3.md) · [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635) | Persönliche Orientierung für gesunde Erwachsene an 250 mg EPA und DHA zusammen im Tagesmittel. Gleiche Position wie beide Fachmarker. Keine Addition, keine Dosisregel. T-OMEGA |
 | M34 | [Bundeslebensmittelschlüssel](https://blsdb.de/download) · [Nährstoffdichte](https://pubmed.ncbi.nlm.nih.gov/16210699/) | 38 Portionen aus Materia, sieben Einordnungen mit anderer Bezugsgröße oder Datenlage. Mengen für 100 kcal vor der Rundung vergleichen. T-ALLTAG |
-| M35 | [DGE](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/) · [Fachquellen](Alltagswissen.md) | Lebensmittelwahl, Aufnahme, besondere Lebenssituationen und Sicherheitsfragen bleiben vom persönlichen Rechner getrennt. T-ALLTAG, T-OMEGA |
+| M35 | [DGE](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/) · [Fachquellen](Alltagswissen.md) | Lebensmittelwahl, Aufnahme und Sicherheitsfragen werden erklärt. Geprüfte Phasenwerte siehe M36. T-ALLTAG, T-OMEGA |
+| M36 | [Schwangerschaft und Stillzeit](Lebensphasen.md) · [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/) · [EFSA](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf) | Geprüfte Gruppenwerte ab 19 Jahren. Drittel, Stillumfang, Phytat, DHA und Koffein getrennt prüfen. Medizinische Kombinationen sperren, Protokolle und Export testen. T-PHASEN |

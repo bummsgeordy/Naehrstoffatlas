@@ -88,7 +88,7 @@ function sourceLink(i,o){
  // Text fragments contain only published table labels. All links work without fragment support.
  const fragment=o.k==='protein'?ageLine(o.basis.age):o.k==='fiber'?'Wie hoch ist der Richtwert für die Zufuhr von Ballaststoffen':o.k==='salt'?'Gibt es einen Orientierungswert für die Speisesalzzufuhr':''
  const target=o.k==='efZn'&&o.basis.sex===0?url.replace('#page=45','#page=47'):fragment?url+'#:~:text='+encodeURIComponent(fragment):url
- return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich am 23.12.2026</small></div>`
+ return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich am ${o.phase?'25.12.2026':'23.12.2026'}</small></div>`
 }
 function modelNotice(){
  if(!example||manual)return ''

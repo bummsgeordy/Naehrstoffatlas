@@ -1,4 +1,12 @@
-# Prüfbuch · 0.26.0 · 25. Dezember 2026
+# Prüfbuch · 0.27.0 · 25. Dezember 2026
+
+## Prüfung von 0.27.0
+
+- [Schwangerschaft und Stillzeit](Lebensphasen.md) für die FAQ und die persönliche Analyse zur Veröffentlichung nach den Tests freigegeben. Eine unabhängige fachliche Gesamtprüfung steht aus.
+- `python3 build.py --test --quellen` mit 199 Regel-IDs, 59 Testgruppen und 500 Quellenschlüsseln. T-PHASEN prüft beide Phasen, Drittel, Phytat, Stillumfang, die Altersgrenze bei Calcium, DHA im Fisch, Koffein als Obergrenze, fehlende Werte, Sperren, Export und das Wiederöffnen einschließlich 0.26.0. Bei identischem Protokoll bleiben die Mengen erhalten.
+- `node abgleich-foodie.cjs` mit Foodie `31da22f`. Acht Grundprofile, 16 Kombinationen mit und ohne Sport, 97 Lebensmittel mit je 138 Komponenten und die weiteren Vergleichsfälle bestanden. Die Phasenmarker sind eine Erweiterung des Atlas. Für Foodie wurde keine Phasenberechnung vorausgesetzt.
+- Lokale Browsertests mit synthetischen Daten in Chromium und WebKit, 320, 390 und 1.280 Pixel. Eingabe, sechs vorgezogene Zeilen, keine doppelten Zeilen, Quellenfenster und Escape, alle Details öffnen, FAQ zusätzlich mit doppelter Grundschrift, aktueller Schwangerschaftsdiabetes, Stillzeit, manueller Koffeinwert und Rückkehr zum Grundprofil. Kein horizontaler Seitenüberlauf in diesen Ansichten. Ein physisches iPhone wurde für diese Fassung nicht getestet.
+- SHA-256 für `index.html` ist `79c14af31b1c5c458b5c955edbbb35107b946bbb9dceacbc583f2dc0276f1853` und für `docs/quellen.json` `47f44432a120e5c44a5398b80f023167b204b0980e6ba5f608d6faaf004bc49e`.
 
 ## Fachlicher Stand und Freigabeumfang
 
