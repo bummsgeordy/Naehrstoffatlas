@@ -1,6 +1,6 @@
-# Quellenmatrix für die 36 Lehrfälle
+# Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 24.12.2026 · Atlas 0.24.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 25.12.2026 · Atlas 0.25.0 · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker und Fettsäuren sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -440,3 +440,11 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M27 | [Gesundheitsportal Österreich](https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html) · [DGE](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/glykaemischer-index-und-glykaemische-last/) | Zucker und Stärke, Verarbeitung, glykämische Last je Portion, keine individuelle Glukoseprognose. T-KHDIABETES |
 | M28 | [DDG 2025, S261 und S265](https://doi.org/10.1055/a-2592-8207) · [ADA 2027, 5.14, 5.20 und 5.23](https://doi.org/10.2337/dc27-S005) | Erwachsene mit Typ-2-Diabetes. Unterschiedliche Bezugsgrößen für Ballaststoffe. T-KHDIABETES |
 | M29 | [DDG 2026](https://www.ddg.info/presse/2026/was-schwangere-ueber-gestationsdiabetes-wissen-sollten) · [DDG 2025, Messzeiten](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Gestationsdiabetes_2025.pdf#page=8) · [ADA 2027, 15.8 und Tabelle 15.2](https://doi.org/10.2337/dc27-S015) | Schwangerschaft und Gestationsdiabetes ohne Insulin. Selbstmessung, beide Einheiten, alternative Zeitpunkte. Keine Diagnose- oder Rechenregel. T-KHDIABETES |
+
+## Omega-3 in 0.25.0
+
+| ID | Quelle | Anwendung und Test |
+|---|---|---|
+| M30 | [DGE/ÖGE · Fettsäuren](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123) · [EFSA · Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) | Gesunde Erwachsene. ALA 0,5 Energieprozent, EPA und DHA zusammen 250 mg täglich. Zwei getrennte Bezugsgrößen. T-OMEGA |
+| M31 | [BLS 4.0](https://blsdb.de/download) · [Fisch](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/) · [DGE zu Mikroalgenöl](https://www.dge.de/presse/meldungen/2025/faq-vegane-ernaehrung/) | Drei pflanzliche Tagesportionen und drei Fischarten in je einer oder zwei Wochenportionen. Fehlende Werte bleiben offen. T-OMEGA |
+| M32 | [Packungsbeispiel](https://ods.od.nih.gov/factsheets/omega3fattyacids-healthprofessional/) · [Studien und Sicherheitsbelege](Omega-3.md) | Ölmenge und Wirkstoffgehalt unterscheiden. Primärprävention, ärztliche Behandlung bei hohem Risiko und Vorhofflimmern getrennt. T-OMEGA |

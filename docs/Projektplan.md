@@ -1,6 +1,6 @@
 # Wie weit ist der Nährstoffatlas?
 
-**24. Dezember 2026 · [Atlas 0.24.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**25. Dezember 2026 · [Atlas 0.25.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker und Fettsäuren sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte unterscheiden und was der Austausch eines Lebensmittels verändert. Der größte Abstand zum Ziel liegt bei der zuverlässigen Auswertung eines eigenen Protokolls über längere Zeit, bei unterschiedlichen persönlichen Zielen und bei mehreren gleichzeitig geltenden Empfehlungen.
 
@@ -9,7 +9,7 @@ Der Atlas kann für Erwachsene bereits zeigen, wie sich Zufuhr und Referenzwerte
 | Frage | Heute ausprobierbar | Wesentliche Lücke |
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
-| Wie gut ist das begründet? | [36 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
+| Wie gut ist das begründet? | [37 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) einschließlich [Folat und Vitamin B2](Folat-und-B2.md), [Jod](Jod.md), [Zink](Zink.md) und [Selen](Selen.md), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [45 Wissensthemen](https://naehrstoffatlas.engert.me/#wissen), [35 DDG-Kästen](https://naehrstoffatlas.engert.me/#ddg) aus der Ausgabe 2025 | Die Mengen, die Sicherheit einzelner Endpunkte und die Übertragbarkeit brauchen eine dokumentierte fachliche Freigabe. 229 von 240 Vergleichsfeldern haben Belege, darunter auch qualitative Aussagen. Elf bleiben offen. |
 | Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [Lokale Protokolldatei](Protokoll.md) für Tag, Woche oder manuelle Werte. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten und 34 Schnelleinträgen | Produktkorrekturen über B12 bei Pflanzendrinks hinaus ausbauen, unvollständige Tage erklären, Import aus Fremdformaten prüfen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
 | Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Ziele, begründete Reihenfolge, verfügbare Produkte, Kosten und Aufwand. |
 
@@ -64,13 +64,13 @@ Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtb
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
 
-## Roadmap ab 0.24.0
+## Roadmap ab 0.25.0
 
-**Neue Ergänzung** · [Kohlenhydrate und Diabetes](Kohlenhydrate-und-Diabetes.md). Sind Kettenlänge und Lebensmittelqualität sowie die Messzeitpunkte und der Geltungsbereich ohne Insulin klar? Den deutschen Volltext bei Verfügbarkeit gegenprüfen.
+**Abgenommen am 25.12.2026** · [Diabetesergänzungen](Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md). Der Volltextabgleich der deutschen Leitlinie bleibt ein eigener Punkt der Quellenpflege.
 
-**Nächste Abnahme** · [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md). Sind zugesetzte und freie Zucker klar getrennt? Wird beim Wechsel des Energieträgers die Bedeutung der Alternative deutlich?
+**Nächste Abnahme** · [Omega-3](Omega-3.md). Sind Tagesportion, Wochenmittel und die Grenzen der Aussagen über Präparate klar?
 
-**Was der Ausbau bringt** · 36 Lehrbeispiele helfen beim Lesen der 38 Analysezeilen. Die 45 Wissensthemen enthalten jeweils fünf redaktionelle Fragen. Davon sind 108 bewertet, 82 offen und 35 entfallen. Die offenen Fragen zuerst nach möglichem Schaden und Relevanz für Entscheidungen im Alltag ordnen. Eine unbeantwortbare Frage darf offen bleiben. [Details der Einordnung](https://naehrstoffatlas.engert.me/#evidenz).
+**Was der Ausbau bringt** · 37 Lehrbeispiele helfen beim Lesen der 38 Analysezeilen. Die 45 Wissensthemen enthalten jeweils fünf redaktionelle Fragen. Davon sind 108 bewertet, 82 offen und 35 entfallen. Die offenen Fragen zuerst nach möglichem Schaden und Relevanz für Entscheidungen im Alltag ordnen. Eine unbeantwortbare Frage darf offen bleiben. [Details der Einordnung](https://naehrstoffatlas.engert.me/#evidenz).
 
 **Aufgabenteilung** · Die Wochenplanung gehört zu Foodie. Im Atlas bleiben die Erfassung des tatsächlichen Verzehrs und der Vergleich mit Referenzwerten. Vor einem optionalen Dateiaustausch die Kennzeichnung von Datenlücken und klinischen Zielkonflikten in beiden Ansichten prüfen.
 
@@ -86,10 +86,10 @@ Die Übernahme von Selen, IOM bei Zink, Sport, US-Vergleich und Web-App aus 0.10
 |---|---|---|
 | **P0 · Medizin und Quellen** | [Geprüfte Sonderfälle und Belege](Quellenpruefung-019.md). Die Tests zu Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure und Riboflavin sind abgeschlossen. Die 43 unklaren Salzbeiträge bleiben als Datenlücken sichtbar. | Fachliche Freigabe der Ergänzungen dokumentieren. Sobald der Volltext der Deutschen Diabetes Gesellschaft 2026 vorliegt, die 35 Kästen mit 2025 abgleichen und Änderungen einschließlich Inkretintherapie belegen und testen. |
 | **P0 · Neuer Dateiablauf auf dem iPhone** | In der [installierten App](PWA.md) eine Testwoche lokal sichern, App schließen, offline starten und Datei wieder öffnen. | Profil, Tage, leere Werte, Warnung bei einem Proteinkonflikt und Mengen bleiben erhalten. Abbruch verändert nichts. Bei einem Update die Dateikompatibilität prüfen. |
-| **P1 · Zucker und Fettsäuren** | [Die zwei Lehrbeispiele](Zucker-und-Fettsaeuren.md) fachlich abnehmen. | Die Bezugsgrößen und Grenzen der Auswertung sind verständlich. |
+| **P1 · Omega-3** | [Die beiden Vergleiche und die Einordnung von Präparaten](Omega-3.md) fachlich prüfen. | ALA und EPA plus DHA bleiben getrennt. Die Studie zum Arzneimittel wird der passenden Risikogruppe zugeordnet. |
 | **P1 · Datenlücken und Zielkonflikte** | Angaben für unvollständige Tagesprotokolle sowie konkurrierende Empfehlungen prüfen. Fälle 11, 25 und 27. | Ein fehlender Gehalt ist von null unterscheidbar. Bei unvereinbaren Unter- und Obergrenzen gibt es keine gemittelte Empfehlung. |
 | **P2 · Von Foodie zum Atlas** | Nach dem lokalen Wiederöffnen eine gemeinsam lesbare Lebensmittelliste erproben. Fälle 8, 9 und 14. | Eine freiwillig ausgewählte Datei enthält BLS-Version, Codes, essbare Mengen und Herkunft. Vor dem Übernehmen sind unbekannte Zutaten sichtbar. Kein Profil und keine stille Übertragung. |
-| **P2 · Nächste Lehrbeispiele** | Vorschlag für Omega-3- und Omega-6-Fettsäuren. | Linolsäure und α-Linolensäure sowie die langkettigen Omega-3-Fettsäuren werden getrennt eingeordnet. |
+| **P2 · Nächste Lehrbeispiele** | Vorschlag für Omega-6 und Linolsäure im Vergleich der Pflanzenöle. | Linolsäure und α-Linolensäure sowie die langkettigen Omega-3-Fettsäuren werden getrennt eingeordnet. |
 | **P2 · Ziele und Vergleich** | Bedarfsdeckung und Muskelaufbau als erste wählbare Ziele. Fall 13. | Ein Zielwechsel lässt die Zufuhr unverändert und erklärt die neue Referenz. |
 | **P3 · Zeit, Quellen und Auswahl** | Eigener Verlauf, Lebensphasen und historische Leitlinien getrennt anzeigen. Meldung direkt an einer Quelle mit sichtbarer Vorschau. Reihenfolge nach Nutzen, Kosten oder Aufwand. Fälle 7, 14 und 15. | Bei identischem Essen bleibt die Ursache einer Änderung erkennbar. Öffentliche Quellendaten lassen sich ohne Profil teilen. Fehlender Preis gilt als unbekannt. |
 

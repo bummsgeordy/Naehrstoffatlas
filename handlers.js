@@ -92,6 +92,8 @@ document.addEventListener('change',e=>{
  const k=e.target.dataset.choice||e.target.id
  if(['minPlan','minSex','minAge','minDrink','minGrams','minDose'].includes(k))updateMinerals()
  if(['renalUnit','renalGroup'].includes(k))updateRenal()
+ if(k==='omegaPlant'||k==='omegaEnergy')$('plantOutput').innerHTML=plantReading(+choice('omegaPlant'),+choice('omegaEnergy'))
+ if(k==='omegaFish'||k==='omegaTimes')$('fishOutput').innerHTML=fishReading(+choice('omegaFish'),+choice('omegaTimes'))
  if(k==='sugarFruit'||k==='sugarAdded'||k==='sugarEnergy')$('sugarOutput').innerHTML=sugarReading(+choice('sugarFruit'),+choice('sugarAdded'),+choice('sugarEnergy'))
  if(k==='fatSwap'||k==='butterGrams'||k==='fatEnergy')$('fatOutput').innerHTML=fattyReading(+choice('fatSwap'),+choice('butterGrams'),+choice('fatEnergy'))
  if(k==='macroCal'||k==='macroPct')$('macroDay').innerHTML=macroDay(+$('macroDay').dataset.focus,+choice('macroCal'),+choice('macroPct'))

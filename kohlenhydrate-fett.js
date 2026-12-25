@@ -93,7 +93,7 @@ function macroLesson(i){
  <p>Ersetze einen Teil der gesättigten Fettsäuren durch ungesättigte, etwa mit pflanzlichen Ölen, oder durch ballaststoffreiche Lebensmittel wie Vollkorn. Die Fettsäuren sind Teile des Gesamtfetts. Die aufgeführten Gruppen müssen sich nicht zum Gesamtfett addieren.</p>`}
  <div class="detailLinks small">${link(src.energy[1],'DGE · Energie je Gramm')}</div>
  ${kpRefs('dgeCarb','dgeFat','carb','fat','macroWHO',...(carbs?['whoDiet','blsdoc']:[]))}
- <div class="detailLinks">${jump(...qualityExamples[i])}${jump(...macroExamples[11-i])}${knowledgeLink(topic,'Fragen und Antworten · '+name(i))}${jump('vergleich-'+topic,'Internationaler Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div></article>`
+ <div class="detailLinks">${jump(...qualityExamples[i])}${carbs?'':jump(...omegaRoute)}${jump(...macroExamples[11-i])}${knowledgeLink(topic,'Fragen und Antworten · '+name(i))}${jump('vergleich-'+topic,'Internationaler Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div></article>`
 }
 
 function carbGuide(){

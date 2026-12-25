@@ -1,6 +1,8 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 424 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet 430 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+Bei [Omega-3](Omega-3.md) die beiden Referenzwerte, die BLS-Codes, die Daten zu Vorhofflimmern und die Übertragbarkeit der Ergebnisse von Arzneimittelstudien prüfen.
 
 Bei [Kohlenhydraten und Diabetes](Kohlenhydrate-und-Diabetes.md) die DDG-Langfassung 2026 zu Messzeiten und Mahlzeiten sowie die ADA-Tabelle 15.2 für Gestationsdiabetes ohne Insulin prüfen. Diagnose und Therapie getrennt halten.
 
@@ -49,7 +51,7 @@ Die [DDG-Ausgabe Dezember 2026](https://doi.org/10.1055/a-2874-4254) ist am 02.1
 
 ## Erstabgleich und weitere Pflege
 
-Die [Quellenmatrix](Quellenmatrix.md) umfasst die 36 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
+Die [Quellenmatrix](Quellenmatrix.md) umfasst die 37 Beispiele, den [internationalen Vergleich](Vergleich.md), den [Wissensbereich](Wissen.md) und ergänzende Stichproben zum [Projektplan](Projektplan.md). Bei weiteren Prüfungen bekommt jede Kombination aus Aussage, Quelle und Geltungsbereich eine eigene Zeile. Verwende getrennte Einträge für Altersgruppen, Krankheitssituationen und verschiedene Endpunkte innerhalb derselben Publikation.
 
 | Feldgruppe | Inhalt |
 |---|---|

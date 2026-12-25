@@ -1,8 +1,14 @@
-# Projektstand am 24. Dezember 2026
+# Projektstand am 25. Dezember 2026
 
-**Atlas 0.24.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate und Fett sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 36 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.25.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker und Fettsäuren sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
-[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 192 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+[Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 195 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.25.0
+
+- [Diabetesergänzungen](Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) sind am 25.12.2026 abgenommen.
+- [Omega-3](Omega-3.md) liegt zur Prüfung vor. Zwei interaktive Vergleiche trennen den täglichen ALA-Beitrag von EPA und DHA im Wochenmittel. Ein Etikettbeispiel erklärt den Gehalt einer Fischölkapsel.
+- 195 Regel-IDs, 57 Testgruppen und 430 Quellenschlüssel. Foodie-Abgleich mit 31da22f bestanden.
 
 ## Version 0.24.0
 
@@ -93,7 +99,7 @@
 - [Themenverzeichnis](https://naehrstoffatlas.engert.me/#themen) mit getrennten Zielen für Erfassung, internationale Vergleiche und Wissen. [Frage stellen](https://naehrstoffatlas.engert.me/#frage-stellen) bereitet den selbst eingegebenen Text im Mailprogramm vor. Die Person schickt die Nachricht dort selbst ab.
 - [Proteinmodell](Protein-bei-Adipositas.md) ab BMI 30 mit korrigiertem Gewicht und den bisherigen Faktoren. Energie und medizinische Sperren bleiben unverändert. Der [Abgleich mit Foodie](Materia-Abgleich.md) ist erneut bestanden.
 - Mobile [Analyse](https://naehrstoffatlas.engert.me/#analyse) ohne grünes Statusbanner. Die Legende steht direkt über Energie und Makronährstoffen. 146 Einträge in der Quellenmatrix, 32 Testgruppen, 360 Quellenschlüssel.
-- Selen, IOM bei Zink, die Sport- und US-Ergänzungen sowie die Web-App aus 0.10.0 sind übernommen. [Roadmap mit den 29 ursprünglichen Fällen](Projektplan.md#roadmap-ab-0110) und [Prüfgrenzen](Pruefstand.md).
+- Selen, IOM bei Zink, die Sport- und US-Ergänzungen sowie die Web-App aus 0.10.0 sind übernommen. [Roadmap mit den 29 ursprünglichen Fällen](Projektplan.md#roadmap-ab-0250) und [Prüfgrenzen](Pruefstand.md).
 
 ## Version 0.10.0
 
@@ -184,5 +190,5 @@ Alle drei Befunde aus 0.7.1 haben jetzt Tests, die den Build bei einem Rückfall
 
 - Den Unterschied zwischen einer Menge aus der Tabelle und einer vom Atlas berechneten Menge auch im Export kurz erläutern. Gleich große Marker aus zwei Quellen weiter getrennt benennen.
 - Beim vegetarischen, veganen und gemischten Menü die Modellannahmen pro Zutat dokumentieren. Eine belastbare Einordnung als übliche Kost in Deutschland steht aus.
-- Nach den 36 Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
+- Nach den 37 Lehrbeispielen die übrigen Referenzen für gesunde Erwachsene gemäß [Prüfreihenfolge](Vergleich.md) vertiefen, danach vegetarische und vegane Kost, Sport und Gewichtsreduktion. Klinische Gruppen, Schwangerschaft und Stillzeit, Minderjährige sowie Resorptionsstörungen folgen mit getrennten Freigaben.
 - Der Atlas pflegt den gemeinsamen Quellstand [Materia 0.8.0-local](../materia/README.md). Foodie hat einen versionierten Auszug eingebunden. Beide Anwendungen teilen keine persönlichen Eingaben. Beim nächsten Versionswechsel verbleibende Doppelpflege prüfen. Vor einem regulären Betrieb bleiben Datenschutz, Impressum, Nutzungsrechte, Barrierefreiheit und die fachliche Freigabe zu prüfen. Kein laufender Quellencheck.

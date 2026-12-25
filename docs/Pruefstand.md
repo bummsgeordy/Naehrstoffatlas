@@ -1,4 +1,4 @@
-# Prüfbuch · 0.24.0 · 24. Dezember 2026
+# Prüfbuch · 0.25.0 · 25. Dezember 2026
 
 ## Fachlicher Stand und Freigabeumfang
 
@@ -20,6 +20,15 @@
 - [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) aus 0.21.0 sind am 23.12.2026 fachlich abgenommen.
 
 - [Kohlenhydrate und Fett](Kohlenhydrate-und-Fett.md) aus 0.22.0 sind am 24.12.2026 fachlich abgenommen.
+
+- Die [Diabetesergänzungen](Kohlenhydrate-und-Diabetes.md) aus 0.24.0 und [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) aus 0.23.0 sind am 25.12.2026 fachlich abgenommen.
+
+## Prüfung von 0.25.0
+
+- [Omega-3](Omega-3.md) liegt zur fachlichen Abnahme vor. T-OMEGA prüft neun Kombinationen aus Pflanzenquelle und Tagesenergie und sechs aus Fischart und Häufigkeit, ferner Rundung, Nullwerte und Datenlücken.
+- `python3 build.py --test --quellen` mit 195 Regel-IDs, 57 Testgruppen und 430 Quellenschlüsseln. `node abgleich-foodie.cjs` mit Foodie 31da22f und 97 × 138 Komponenten bestanden.
+- Desktop mit 1.264 Pixeln, 768, 390 und 320 Pixel sowie 640 und 320 Pixel mit doppelter Schrift ohne horizontales Überlaufen. Tastatur, Abkürzungsdialog, Lebensmitteldetails und Rückweg zur Analyse geprüft. Kein physisches iPhone.
+- Web-App `a965693a3c2049a7375b`. SHA-256 für index.html `b3c58b00ab8e326155d99ceeeef9007b39668e6a67cb19a210ab9e14bc525ad9` und für docs/quellen.json `4002aeb6ad0d920b9d7a3b13807244bf2aea41a6bd9663be1551f940e7702c9d`.
 
 ## Prüfung von 0.24.0
 
@@ -125,7 +134,7 @@ Am 23.12.2026 mit fiktiven Eingaben. Die lokalen Prüfungen und die in `python3 
 | Tastatur und Update | Wechsel der Ansicht und Aufruf des Quellenfensters per Eingabetaste. Escape bringt den Fokus zum Proteinmarker zurück. Lokales Update im Browser bis „Offline bereit“ geprüft. Ein physisches iPhone einschließlich Mail und Flugmodus steht noch aus. |
 | Ergänzende lokale Gegenproben | [Materia und Foodie](Materia-Abgleich.md) sowie 264 Bedienfolgen für Folat, B2, Jod, Zink und Selen. Profiländerung, medizinische Sperre, Statusfilter mit Suche und Verwerfen des Entwurfs zusätzlich im simulierten Dokument geprüft. |
 
-Die [Roadmap](Projektplan.md#roadmap-ab-0110) bewertet die ursprünglichen Prüfsituationen gesondert. Die Prüfung der Tabellenzuordnung ersetzt keine unabhängige Literaturprüfung aller 225 Aussagen.
+Die [Roadmap](Projektplan.md#roadmap-ab-0250) bewertet die ursprünglichen Prüfsituationen gesondert. Die Prüfung der Tabellenzuordnung ersetzt keine unabhängige Literaturprüfung aller 225 Aussagen.
 
 ## Selen, Protein und Web-App in 0.10.0
 

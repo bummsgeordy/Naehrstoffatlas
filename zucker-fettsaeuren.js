@@ -4,9 +4,10 @@ const qualityExamples={
  6:['fettsaeuren','Fettsäuren · Wodurch ersetzt du Butter?']
 }
 function macroTopicLinks(id){
+ if(id==='ala'||id==='epa')return `<div class="detailLinks">${jump(...omegaRoute)}</div>`
  const i=({carb:5,sugar:5,fat:6,sat:6,trans:6})[id]
  if(!i)return ''
- return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}</div>`
+ return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}${id==='fat'?jump(...omegaRoute):''}</div>`
 }
 Object.assign(src,{
  dgeTrans:['DGE · Transfettsäuren und Zutatenliste','https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/'],
@@ -25,7 +26,7 @@ const portionGrams=n=>n==null?'offen':n===0?'0 g':'≈ '+fmt(n,1)+' g'
 function qualityEnd(i){
  const sugar=i===5,keys=qualitySources[sugar?'Zucker':'Fettsäuren']
  return `<div class="detailLinks small">${keys.map(k=>k==='energy'?link(src.energy[1],'DGE · Energie je Gramm'):cite(k)).join('')}</div>
- <div class="detailLinks">${jump(...macroExamples[i])}${sugar?knowledgeLink('sugar','Fragen und Antworten · Freie Zucker'):knowledgeLink('sat','Fragen und Antworten · Gesättigte Fettsäuren')+knowledgeLink('trans','Fragen und Antworten · Transfettsäuren')+jump('vergleich-sat','Gesättigte Fettsäuren im internationalen Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div>`
+ <div class="detailLinks">${jump(...macroExamples[i])}${sugar?'':jump(...omegaRoute)}${sugar?knowledgeLink('sugar','Fragen und Antworten · Freie Zucker'):knowledgeLink('sat','Fragen und Antworten · Gesättigte Fettsäuren')+knowledgeLink('trans','Fragen und Antworten · Transfettsäuren')+jump('vergleich-sat','Gesättigte Fettsäuren im internationalen Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div>`
 }
 const sugarFruit=[['F110100','Apfel'],['F110600','Apfelsaft']]
 function breakfastSugar(fruit,grams){

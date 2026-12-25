@@ -1,6 +1,6 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.24.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.25.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 

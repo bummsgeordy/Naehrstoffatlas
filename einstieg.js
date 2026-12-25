@@ -59,6 +59,7 @@ const guidance={
  'vitamin-b6':'Vergleiche Portionen mit dem Tagesbedarf und erfahre, wann Präparate die Zufuhr stark erhöhen.',
  'vitamin-b5':'Vergleiche den Beitrag verschiedener Lebensmittel zum Schätzwert für Vitamin B5.',
  zucker:'Vergleiche Gesamtzucker, freie und zugesetzte Zucker an einem Frühstück mit Joghurt.',
+ 'omega-3':'Vergleiche pflanzliche Omega-3-Quellen mit dem Beitrag von Fisch und lerne, wie du die Angaben auf einer Kapselpackung liest.',
  fettsaeuren:'Tausche Butter gegen eine andere Energiequelle und vergleiche die Fettsäuren in beiden Portionen.',
  kohlenhydrate:'Vergleiche Portionen und erfahre, wie Zucker und Stärke den Blutzucker beeinflussen.',
  fett:'Tausche Fett und Kohlenhydrate bei gleicher Energie und vergleiche die Fettsäuren in Butter und Pflanzenölen.',

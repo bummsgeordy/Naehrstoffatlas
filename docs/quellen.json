@@ -1304,6 +1304,54 @@
       ]
     },
     {
+      "id": "omegaFish",
+      "titel": "DGE · Fisch jede Woche",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaAlgae",
+      "titel": "DGE · Omega-3 bei veganer Ernährung",
+      "url": "https://www.dge.de/presse/meldungen/2025/faq-vegane-ernaehrung/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaLabel",
+      "titel": "US-Gesundheitsinstitute · Angaben zum Ölgehalt",
+      "url": "https://ods.od.nih.gov/factsheets/omega3fattyacids-healthprofessional/",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaDrug",
+      "titel": "Europäische Arzneimittel-Agentur · Icosapent-Ethyl",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/vazkepa",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaBhatt",
+      "titel": "Bhatt und Team · Icosapent-Ethyl",
+      "url": "https://doi.org/10.1056/NEJMoa1812792",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
+      "id": "omegaNicholls",
+      "titel": "Nicholls und Team · Kombination aus EPA und DHA",
+      "url": "https://doi.org/10.1001/jama.2020.22258",
+      "zeilen": [
+        "Omega-3"
+      ]
+    },
+    {
       "id": "clBasics",
       "titel": "DGE · Wie wird der Schätzwert für Chlorid abgeleitet?",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/chlorid/",
