@@ -969,15 +969,29 @@
    assert.deepEqual(comparisonExtras(4,refs(4)),[])
  })
  check('T-EINGABE',()=>{
+   assert.equal(diet,startDiet)
+   assert.match(record(),/data-entry="sample" aria-pressed="true".*id="diet".*Omnivor.*Vegetarisch.*Vegan/s)
+   assert.equal((record().match(/href="#analyse"/g)||[]).length,2)
+   assert.match(entrySummary(),/Energie.*Eiweiß.*Kohlenhydrate.*Fett/s)
+   const breakfast=entrySummary()
+
    const k=current()[0].findIndex(x=>x[0]===38563)
    assert.equal(portionLabel(k),'1 Portion · 30 g')
    current()[0][k][1]=60
    assert.equal(portionLabel(k),'2 × 30 g')
+   assert.notEqual(entrySummary(),breakfast)
+   assert.ok(entrySummary().includes(shownAmount(sum(),3)))
+   example=false
+   assert.match(entrySummary(),/Noch keine Lebensmittel/)
+   assert.match(table(),/data-entry="food" aria-pressed="true"/)
+   example=true
    current()[0][k][3]=20
    assert.equal(portionLabel(k),'3 × 20 g')
    const before=JSON.stringify(entries())
    manual=true
    assert.equal(sum().provided.size,0)
+   assert.match(entrySummary(),/0 von 38 Werten/)
+   assert.match(table(),/data-entry="values" aria-pressed="true"/)
    assert.match(analysis(),/Keine Angabe/)
    assert.equal(csvRows().length,39)
    manualDraft={4:'0',49:'1,4',54:'60',31:'20'}

@@ -37,12 +37,11 @@ function manualPanel(){
  <p class="small">Bitte die angezeigte Einheit beachten und Zahlen ohne Tausendertrennzeichen eintragen. Folat als Äquivalente eintragen. Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) beschreiben dieselbe Vitamin-A-Zufuhr. Ich addiere sie ebenso wenig wie Vitamin K und K1 oder Salz und Natrium.</p>
  ${p.stage?'<p class="small">DHA (Docosahexaensäure) nur einzeln angeben, wenn du den Wert kennst. Die Summe aus EPA und DHA reicht dafür nicht aus. Koffein zählt aus allen Quellen.</p>':''}
  ${pick('Einheit für Vitamin D (D₂/D₃)','vitaminUnit',['µg','I.E.'],+manualIU)}<p class="small">Beim Wechsel wird die eingetragene Menge umgerechnet.</p>
- <div class="spread manualBrief"><span id="manualCount" role="status">${manualSummary()}</span>${jump('analyse','Zur Analyse','btn main')}</div>
  ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend><div class="manualGrid">${phaseGroup(ids).map(i=>`<label><span>${manualTitle(i)}</span><span class="manualVal"><input type="text" inputmode="decimal" maxlength="28" autocomplete="off" data-manual="${i}" aria-invalid="${Number.isNaN(parsedManual(i))}" value="${safe(String(manualDraft[i]??'')).replaceAll('"','&quot;')}" placeholder="–"><small>${i===31&&manualIU?'I.E.':unit(i)}</small></span></label>`).join('')}</div></fieldset>`).join('')}`
 }
 function table(){
  const activeMode=manual?'values':example?'sample':'food'
- return `<div class="entryTabs" role="group" aria-label="Art der Erfassung">${[['sample','Beispielpläne'],['food','Eigene Lebensmittel'],['values','Nährwerte eingeben']].map(([m,title])=>`<button type="button" class="pill" data-entry="${m}" aria-pressed="${m===activeMode}">${title}</button>`).join('')}</div>${manual?manualPanel():foodTable()}`
+ return `<div class="entryTabs" role="group" aria-label="Art der Erfassung">${[['sample','Beispiel'],['food','Eigenes Essen'],['values','Nährwerte']].map(([m,title])=>`<button type="button" class="pill" data-entry="${m}" aria-pressed="${m===activeMode}">${title}</button>`).join('')}</div>${manual?manualPanel():foodTable()}`
 }
 // MRI, NVS II. 35–50 Jahre. Mediane je Spalte, nicht addierbar zu einem Verzehrstag.
 const nvsRows=[
@@ -64,7 +63,9 @@ function germany(){
 }
 const entryEnd=()=>`<div class="entryNotes">${manual?'':'<p>Du kannst den B12-Gehalt von Pflanzendrinks vom Etikett übernehmen. Trage zusätzliches Salz bei Bedarf als „Speisesalz“ ein.</p>'}<h2>Zum Vergleich</h2><p>Wie hoch war die typische Zufuhr in Deutschland? ${jump('deutschland','22 Tageswerte aus der Nationalen Verzehrsstudie II ansehen →')}</p>${modelNotice()}</div>`
 function choices(t,k,choices,value,wide=false){
- return `<fieldset id="${k}" class="choices ${wide?'wide':''}"><legend>${t}</legend><div>${choices.map(([v,label])=>`<label><input type="radio" name="${k}" value="${v}" data-choice="${k}" autocomplete="off" ${String(value)===String(v)?'checked':''}><span>${label}</span></label>`).join('')}</div></fieldset>`
+ const buttons=`<div>${choices.map(([v,label])=>`<label><input type="radio" name="${k}" value="${v}" data-choice="${k}" autocomplete="off" ${String(value)===String(v)?'checked':''}><span>${label}</span></label>`).join('')}</div>`
+ if(k==='diet'||k==='period')return `<div class="choices entryChoice" id="${k}" role="radiogroup" aria-labelledby="${k}Label"><strong id="${k}Label">${t}</strong>${buttons}</div>`
+ return `<fieldset id="${k}" class="choices ${wide?'wide':''}"><legend>${t}</legend>${buttons}</fieldset>`
 }
 const choice=k=>$(k).querySelector('input:checked').value
 function refocusChoice(k){$(k)?.querySelector('input:checked')?.focus({preventScroll:true})}
@@ -94,4 +95,36 @@ function targetChoices(){
  if(phaseAllowed(p))return `<section class="health"><h3>Zink</h3>${phytateChoice()}</section>`
  if(unavailable()||!valid())return ''
  return `<section class="health"><h3>${!p.sex&&p.age<65?'Eisen und Zink':'Zink'}</h3><p class="small">Wenn du die Bezugsgruppe oder die Phytatzufuhr nicht kennst, lass die jeweilige Auswahl offen. Dann zeigt der Atlas für diese Zeile kein persönliches Ziel.</p>${!p.sex&&p.age<65?ironChoice():''}${phytateChoice()}</section>`
+}
+
+// In der Wochenansicht zeigt die Fußzeile den ausgewählten Tag. Die Analyse bildet das Mittel.
+function entrySummary(){
+ if(manual)return invalidManual().length?'Bitte Eingaben prüfen':manualSummary()
+ const items=current()[day]
+ const label=week?days[day]+' · ':''
+ if(items.some(([k,g])=>g==null||g<0||g>(isSalt(k)?100:5000)))return label+'Bitte Mengen prüfen'
+ if(!hasFood(items))return label+'Noch keine Lebensmittel'
+ const s=sum(items.filter(([,g])=>g>0),1)
+ return [3,4,5,6].map(i=>{
+  const partial=amount(s,i).status==='Teilsumme'
+  return `<span>${i===3?label+(partialAt(day)?'Bisher · ':''):''}${rowName(i)} <b>${shownAmount(s,i)}</b>${partial?' (Teilsumme)':''}</span>`
+ }).join('')
+}
+function updateEntrySummary(){
+ const guide=document.querySelector('#viewGuide > span')
+ if(guide)guide.textContent=guidance[manual?'naehrwerte':'erfassen']
+ $('context').textContent=headline()
+ $('entryTotal').innerHTML=entrySummary()
+}
+function record(){
+ const analyse=jump('analyse','Zur Analyse '+icon('go'),'btn main')
+ return `<div id="entryPage" class="wrap entryPage">
+ <div class="entryTitle"><h1>Ernährung erfassen</h1>${analyse}</div>
+ <div class="entryOrigin"><span id="context">${headline()}</span>${fileTools(true)}</div>
+ <p id="fileResult" class="small" role="status"></p>
+ <div class="entryGrid"><section id="meal" aria-label="Ernährungsprotokoll">${table()}</section>${profile()}</div>
+ <div class="entryBar"><div id="entryTotal" role="status" aria-atomic="true">${entrySummary()}</div>
+ <button class="none profileShortcut" data-profile-jump="dayProfile">Profil ↓</button>${analyse}</div>
+ <div class="spread little"><button class="none" data-act="reset">Alles zurücksetzen</button><button class="none" data-profile-jump="entryPage">Nach oben ↑</button></div>
+ <section id="entryEnd">${entryEnd()}</section></div>`
 }

@@ -1,6 +1,6 @@
 // Nur der ausgewählte Zeitraum wird exportiert. Keine DOM-Fragmente, Ergebniswerte oder internen Lebensmittel-IDs.
 const fileFormat='Naehrstoffatlas/1', maxFileBytes=2*1024*1024
-const fileTools=()=>`<div class="fileTools"><button class="none" data-file="save">${icon('download')} Protokoll speichern</button><button class="none" data-file="open">${icon('book')} Protokoll öffnen</button></div>`
+const fileTools=(short=false)=>`<div class="fileTools"><button class="none" data-file="save">${icon('download')} ${short?'Speichern':'Protokoll speichern'}</button><button class="none" data-file="open">${icon('book')} ${short?'Öffnen':'Protokoll öffnen'}</button></div>`
 const fileCheck=(ok,message='Die Datei enthält unzulässige oder fehlende Angaben.')=>{if(!ok)throw Error(message)}
 function fileKeys(value,keys){
  fileCheck(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k)))
@@ -152,7 +152,7 @@ function requestFileOpen(){
    <div class="flex top"><button class="btn main" id="fileApply">Protokoll übernehmen</button><button class="none" data-act="close">Abbrechen</button></div>`
    $('fileApply').onclick=()=>{
     restoreFile(x);$('overlay').close();$('dialogContent').replaceChildren()
-    history.replaceState(null,'',manual?'#naehrwerte':'#erfassen');active='';render()
+    history.replaceState(null,'','#erfassen');active='';render()
     $('fileResult').textContent='Protokoll geöffnet. Prüfe deine Angaben vor der Analyse.'
    }
   }catch(err){

@@ -34,7 +34,7 @@ const partlyRecorded=new Set()
 const partialKey=n=>manual?'manual':customKey()+'-'+n
 const partialAt=n=>partlyRecorded.has(partialKey(n))
 const incompleteLog=()=>manual?partialAt(0):!onlyComplete()&&dayList().some((d,n)=>partialAt(n)&&hasFood(d))
-const partialChoice=()=>check('partialLog',manual?'In den Werten fehlen noch Mahlzeiten oder Getränke.':'Für diesen Tag fehlen noch Mahlzeiten oder Getränke.',partialAt(day))
+const partialChoice=()=>check('partialLog',manual?'In den Werten fehlen noch Mahlzeiten oder Getränke.':'Tag noch unvollständig',partialAt(day))
 function periodLabel(){
  const n=manual?1:countedDays()
  if(onlyComplete())return n===1?'1 vollständig erfasster Tag':`Durchschnitt aus ${n} vollständig erfassten Tagen`

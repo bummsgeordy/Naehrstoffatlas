@@ -1,4 +1,8 @@
-# Prüfbuch · 0.31.0 · 25. Dezember 2026
+# Prüfbuch · 0.32.0 · 25. Dezember 2026
+
+## Prüfung von 0.32.0
+
+T-EINGABE prüft Beispielstart, Kostformen, Änderungen der Tagessumme, eine leere eigene Liste und manuelle Werte. Lokale Tests in Chromium und WebKit mit synthetischen Eingaben decken außerdem den Wechsel zwischen Tag und Woche, Tastatur, Lebensmittelsuche, Speichern und Wiederöffnen, Rückkehr aus der Analyse, Zurücksetzen und doppelte Schriftgröße ab. Der Praxistest dieser Erfassung auf einem echten iPhone steht aus.
 
 ## Prüfung von 0.31.0
 
