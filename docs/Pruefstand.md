@@ -1,4 +1,12 @@
-# Prüfbuch · 0.33.0 · 25. Dezember 2026
+# Prüfbuch · 0.34.0 · 25. Dezember 2026
+
+## Prüfung von 0.34.0
+
+- Quellen und Rechenwege, Beispiele, Leitlinien, Evidenz, Belege und Technik haben eigene Ziele. Tests prüfen die Erreichbarkeit der Lehrbeispiele, eindeutige Quellenadressen, die vollständige Zuordnung der Wissensbelege und die Verknüpfungen zu Menge und Inhalt der Analysezeilen. Keine Änderung der Berechnungen.
+- Nach `python3 build.py --test --quellen` lässt sich optional `node test-zugang.cjs` ausführen. Dafür werden Playwright mit Chromium und axe-core in der Testumgebung benötigt. `CHROMIUM_PATH` kann auf einen vorhandenen Browser zeigen. Die Prüfung verwendet nur Beispieldaten, blockiert externe Anfragen und verändert die Web-App nicht.
+- axe-core 4.12.1 meldete in Chromium bei 390 Pixeln in 34 und bei 1.280 Pixeln in 79 Prüfungen keine Regelverletzung. Die Prüffälle überschneiden sich. Geprüft wurden die hinterlegten Regeln der Stufen A und AA bis WCAG 2.2 und zusätzliche Empfehlungen. Die Desktopprüfung umfasst die 37 Lehrbeispiele und die vollständig geöffnete Fachansicht.
+- Weitere lokale Proben in Chromium und WebKit umfassten Tastaturbedienung, Schließen eines Dialogs mit Escape, Fokusrückgabe, Zurück mit Suchbegriff, Gesamtschalter und Schriftvergrößerung auf 200 % bei 320, 390, 768 und 1.280 Pixeln. In Chromium zusätzlich erzwungene Systemfarben und reduzierte Bewegung simuliert.
+- Die Proben belegen keine vollständige Konformität. Die Sprachausgabe auf realen Geräten, alternative Eingabegeräte und das Verständnis der Fachbegriffe brauchen eigene Tests.
 
 ## Prüfung von 0.33.0
 

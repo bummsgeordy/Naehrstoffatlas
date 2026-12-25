@@ -62,7 +62,7 @@ function glossarySetup(){
  // Am Ende der Seite und im jeweiligen Dialog. Die Sprungtaste bleibt auch per Tastatur erreichbar.
  const content=$('page'),dialog=$('dialogContent')
  const index=document.createElement('section')
- index.className='wrap atlasTerms';index.id='atlasTerms';index.tabIndex=-1
+ index.className='wrap atlasTerms';index.id='atlasTerms';index.setAttribute('aria-label','Abkürzungen und Einheiten');index.tabIndex=-1
  content.after(index)
  const modal=document.createElement('section')
  modal.className='atlasTerms'

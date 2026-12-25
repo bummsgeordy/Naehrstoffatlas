@@ -55,12 +55,12 @@ header .head{padding-block:.32rem}
 .overviewTools .filterToggle.none{display:none}
 .brief,.filterInfo{padding:.52rem .7rem;border-left:3px solid #368467;background:#eff7f2;margin:.36rem 0;font-size:.93rem}
 .brief p{margin:.22rem 0}
-#bars .nutrients .row>summary>button.tracks{background:none;color:inherit;font:inherit;border:0;border-radius:.34rem;padding:0;min-width:0;min-height:34px;width:100%;text-align:initial;overflow:visible}
+#bars .nutrients .row>.nutHead>button.tracks{background:none;color:inherit;font:inherit;border:0;border-radius:.34rem;padding:0;min-width:0;min-height:34px;width:100%;text-align:initial;overflow:visible}
 #bars .nutrients button.tracks:hover{box-shadow:0 0 0 3px #a4cdbb}
 #bars .nutrients button.tracks .scale{font-size:.74rem;line-height:1.15}
 #bars .rowbody button[data-trial]{display:inline-flex;align-items:center;gap:.32rem;min-height:36px}
 #bars .rowbody button[data-trial] .ico{width:1rem}
-body [hidden],#page [hidden],#bars .nutrients .row>summary>button[hidden]{display:none!important}
+body [hidden],#page [hidden],#bars .nutrients .row>.nutHead>button[hidden]{display:none!important}
 @media(max-width:1200px){
  header .head .brandbox{width:auto}
  header #nav{order:4;flex-basis:100%}
@@ -123,7 +123,7 @@ body [hidden],#page [hidden],#bars .nutrients .row>summary>button[hidden]{displa
 #page .entryFoot button.profileShortcut{min-height:36px}
 #page .proseBlock>h3{max-width:none;text-wrap:pretty}
 #page .piece b{hyphens:none}
-#bars .row>summary>.tracks:focus-visible{outline:2px solid #286577;outline-offset:3px}
+#bars .row>.nutHead>.tracks:focus-visible{outline:2px solid #286577;outline-offset:3px}
 #page .mapTopic b a{color:var(--ink);text-decoration-color:#8cb8a9}
 #page .hub .topicCard span{min-width:0}
 #page .hub .topicCard{hyphens:manual;overflow-wrap:anywhere}

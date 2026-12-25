@@ -28,11 +28,19 @@ Die FAQ beginnt mit sechs Kategorien und drei offenen Antworten. Die übrigen An
 
 In der Analyse erklärt ein Tipp auf den Balken den Abstand zum ersten passenden Marker. Bei Fett und Kohlenhydraten sind das Prozentpunkte. Ein Tipp auf den Namen öffnet weiterhin die Bestandteile. Der Kurzüberblick unterscheidet Unterschreitung, Überschreitung einer anwendbaren Obergrenze und fehlende Angaben. Energie und Vitamin D werden nicht als zu niedrig eingestuft. Die sichere Aufnahme bei Eisen und Mangan ist keine Obergrenze. Hinweise auf Grenzwerte und Konflikte bleiben auch bei einem Filter sichtbar. Die Vorschau verändert die Erfassung erst nach Übernahme.
 
+## 0.34.0 · Quellen und Barrierefreiheit
+
+Unter [Quellen](https://naehrstoffatlas.engert.me/#quellen) führen drei Fragen zum eigenen Rechenweg, zum internationalen Vergleich und zur Evidenz. Die Suche nach einem Nährstoff führt direkt zu seinen Belegen. Lehrbeispiele, Leitlinien, Originalquellen und Technik haben eigene Verzeichnisse. Mehrere Titel derselben Quellenadresse bleiben über die Suche auffindbar.
+
+Die fünf Fragen zur [Evidenz](https://naehrstoffatlas.engert.me/#evidenz) sind nach Thema und Einordnung aufgeschlüsselt. Jede Zahl führt zur Begründung. Ein Wechsel des Status erhält das Suchwort. Eine Bewertung kann auch einen fehlenden Nutzen betreffen.
+
+Tastaturbedienung beginnt mit „Zum Inhalt“. In der Analyse öffnet der Name die Bestandteile, der Balken erklärt den Abstand und die Referenzzahl führt zur Empfehlung. Einzeln geöffnete Lebensmittelbeiträge bleiben von „Alle öffnen“ unabhängig. Die [Testfälle und Grenzen](Pruefstand.md) stehen im Prüfbuch.
+
 ## Nächste Schritte
 
 1. **Analyse mit Erstbesuchern prüfen.** Lässt sich eine Menge ablesen, die Funktion der Linie erklären und ein unvollständiges Protokoll erkennen? Kann jemand eine Änderung ausprobieren und rückgängig machen? Kann er den zugehörigen Beleg finden?
 2. **Erfassung mit Erstbesuchern prüfen.** Werden Beispiel und eigenes Protokoll klar unterschieden? Profileingaben auf ihren Zweck prüfen. Die Frage nach Krafttraining und die Angabe zum Trainingsumfang gemeinsam auf Verständlichkeit testen.
-3. **Einstieg und Fragen überarbeiten.** Ein kurzer Weg zum ersten Beispiel. Fachbegriffe beim ersten Auftreten erklären. Die wenigen für die persönliche Sicherheit entscheidenden Hinweise sichtbar halten.
-4. **Schrift und Bedienung prüfen.** Lange Wörter, Texte in vergrößerter Schrift, Kontraste, Touchflächen, Tastatur und Rückkehr nach einem Sprung überprüfen. Eine Probe auf einem echten iPhone und mit Menschen ohne Vorwissen steht noch aus.
+3. **Quellen testen.** Finden Erstbesucher die Begründung für eine offene Frage und die dazugehörige Publikation? Können sie anschließend zum vorherigen Suchbegriff zurückkehren?
+4. **Sprachausgabe prüfen.** Mit VoiceOver auf dem iPhone die Zufuhr und Empfehlung für Eiweiß unterscheiden, die Bestandteile öffnen und nach einem Dialog zur auslösenden Schaltfläche zurückkehren.
 
 Die Energiebeiträge sind Näherungen nach [EU 1169/2011, Anhang XIV](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011R1169). Der Energiegehalt der Lebensmittel bleibt der Ausgangswert. Die Summe der vier Beiträge kann davon abweichen.

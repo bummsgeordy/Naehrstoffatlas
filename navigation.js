@@ -36,8 +36,7 @@ function faq(topic='',proteinDetail=''){
  ${questionBox()}
  <div class="shortcuts">${inlineLinks([['fragen','Zu den Fragen'],['wissen','Zum Themenverzeichnis'],['sitemap','Seitenübersicht']])}</div></article>`
 }
-const sourceIndex=()=>`<section class="directory"><h2>${lessonLinks().length} Beispiele zum Ausprobieren</h2><p>${renalLink()}</p><div class="topicLinks">${inlineLinks(lessonLinks())}</div>
- <h2>Empfehlungen und Leitlinien</h2><div class="topicLinks">${inlineLinks([['vergleich','Internationaler Vergleich'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','Typ-2-Diabetes · DDG'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['deutschland','Verzehr in Deutschland'],['evidenz','Evidenz · Wie viele Fragen lassen sich beantworten?']])}<button type="button" class="none" data-method="all">Marker und Datenqualität</button></div></section>`
+const sourceIndex=()=>`<section class="directory"><h2>Empfehlungen und Leitlinien</h2><div class="topicLinks">${inlineLinks([['vergleich','Internationaler Vergleich'],['beispiele','Beispiele zum Ausprobieren'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','Typ-2-Diabetes · DDG'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['deutschland','Verzehr in Deutschland'],['evidenz','Evidenz · Wie viele Fragen lassen sich beantworten?']])}<button type="button" class="none" data-method="all">Marker und Datenqualität</button></div></section>`
 function sitemap(){
  const branch=(title,links)=>`<section class="mapBranch"><h2>${title}</h2><div class="mapLinks">${inlineLinks(links)}</div></section>`
  return `<div class="wrap atlasMap"><h1>Seitenübersicht</h1>
@@ -47,7 +46,7 @@ function sitemap(){
  ${branch('Erfassen und auswerten',[['erfassen','Ernährung erfassen'],['naehrwerte','Nährwerte aus einer App eingeben'],['kalium-liste','Kalium und Phosphor · Lebensmittel nach Portion'],['deutschland','Deutschland im Vergleich'],['analyse','Nährstoffanalyse'],['protein','Proteingrundlagen im Atlas'],weightRoute,['qualitaet','Proteinqualität']])}
  ${branch('Lehrbeispiele',lessonLinks())}
  ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['faq-ziele','Unterschiedliche Empfehlungen'],['faq-luecken','Fehlende Angaben'],['faq-alltag','Lebensmittelauswahl'],['faq-dichte','Nährstoffdichte'],['faq-darm','Darmbakterien'],['faq-gewicht','Mangelernährung'],['faq-magenoperation','Magenoperationen'],['faq-allergie','Allergie und Unverträglichkeit'],['faq-aufnahme','Verdauung und Aufnahmestörungen'],['faq-schwangerschaft','Schwangerschaft und Stillzeit'],['protein-aminosaeuren','Protein und Aminosäuren'],['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Hast du einen Fehler gefunden oder fehlt eine Frage?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
- ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Nährstoffatlas und Datenschutz']])}
+ ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['herleitung','Wie entsteht mein Ziel?'],['leitlinien','Empfehlungen und Leitlinien'],['belege','Originalquellen'],['technik','Daten und Technik'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],['beispiele','Beispiele zum Ausprobieren'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Nährstoffatlas und Datenschutz']])}
  </div>
  ${topicMap()}</div>`
 }
@@ -62,8 +61,15 @@ function jumpWithin(id){
 }
 // Beiträge pro Lebensmittel öffnet ausschließlich die einzelne Auswahl.
 const bulkDetails='.overview details:not([id^="parts"]):not(#panel[hidden] details)'
+function setAnalysisRow(i,open){
+ const row=$('nut'+i)
+ if(!row)return
+ row.toggleAttribute('data-open',open)
+ row.querySelector('.nm').setAttribute('aria-expanded',String(open))
+ $('nutBody'+i).hidden=!open
+}
 function canExpand(){
- return !!document.querySelector(bulkDetails+':not([open]), #bars [data-more][aria-expanded="false"]')
+ return !!document.querySelector(bulkDetails+':not([open]), #bars .row:not([data-open]), #bars [data-more][aria-expanded="false"]')
 }
 function toggleAnalysis(){
  const expand=canExpand()
@@ -71,6 +77,7 @@ function toggleAnalysis(){
  moreRows.clear()
  if(expand)hiddenSources.clear()
  redraw()
+ for(const row of document.querySelectorAll('#bars .row'))setAnalysisRow(+row.id.slice(3),expand)
  document.querySelectorAll(expand?bulkDetails:'.overview details:not(#panel[hidden] details)').forEach(el=>el.open=expand)
  remember()
  updateBulkLabel()

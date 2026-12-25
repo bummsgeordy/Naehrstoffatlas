@@ -67,7 +67,7 @@ function evidenceList({j,s}){
  const options=[-1,0,1,2].map(n=>`<a href="#${evidenceHash(j,n)}" ${n===s?'aria-current="true"':''}>${stateTitles[n]||'Alle'} (${evidenceFor(j,n).length})</a>`).join('')
  return `<section class="evResult" id="evidenceResult">
  <a href="#evidenz" class="small">↑ Zur Übersicht der fünf Fragen</a>
- <h3>${title}</h3>
+ <h2>${title}</h2>
  <div class="evFilter" role="group" aria-label="Einordnung auswählen">${options}</div>
  ${intro?`<p><b>${intro}</b></p>`:''}
  ${rows.some(r=>r.state===0)?'<p class="small">Die Stufe zeigt, wie sicher die jeweilige Aussage ist. Auch ein fehlender Nutzen kann gut belegt sein. ★ kennzeichnet eine Bewertung aus der Originalquelle.</p>':''}
@@ -81,17 +81,17 @@ function evidenceList({j,s}){
 }
 function knowledgeIndex(selected=null){
  return `<h2><a href="#${evidenceHash(-1,-1)}">Wie viele Fragen lassen sich beantworten?</a></h2>
- <p>Für die ${jump('wissen','Wissensseiten')} stelle ich zu jedem der <b>${Object.keys(knowledgeTopics).length} Themen dieselben fünf Fragen</b>. So entstehen ${evidenceRows.length} einzelne Einordnungen. Die Grafik zählt diese Einordnungen. Leserfragen, persönliche Analysen und die separate Aminosäurengrafik bleiben außen vor.</p>
+ <p>Zu jedem der ${jump('wissen',Object.keys(knowledgeTopics).length+' Themen')} stelle ich dieselben fünf Fragen. Das ergibt ${evidenceRows.length} Einordnungen. Wähle eine Zahl, um die Gründe und Belege zu lesen.</p>
+ <p class="small"><b>Bewertet</b> · Aussage möglich &nbsp; <b>Offen</b> · Daten reichen nicht aus &nbsp; <b>Entfällt</b> · Frage passt nicht</p>
+ <div class="evSummary">${[-1,...knowledgeQuestions.keys()].map(j=>evidenceSummary(j,selected)).join('')}</div>
+ <h3>Welche Fragen prüfe ich?</h3>
  <ol class="evQuestions"><li>Welche Menge schützt vor einem Mangel?</li><li>Welche Zufuhr deckt den Bedarf der meisten Gesunden?</li><li>Kann eine bestimmte Menge Krankheiten vorbeugen?</li><li>Verbessert eine zusätzliche Menge eine Körperfunktion?</li><li>Ab welcher Menge können Schäden auftreten?</li></ol>
  <p>In der ${jump('analyse','Analyse')} vergleiche ich deine Zufuhr mit veröffentlichten ${jump('vergleich','Referenzwerten')}. Für die Einordnung von Nutzen und Risiken schaue ich zusätzlich auf Studien und Bewertungen der Fachgesellschaften. ${knowledgeScope}</p>
  <h3>Wie beurteile ich die Belege?</h3>
  <p><b>Bewertet</b> heißt, dass sich eine Aussage treffen lässt. Bei <b>hoher</b> Sicherheit halte ich das Ergebnis für recht verlässlich. Bei <b>moderater</b> gibt es Einschränkungen. Kleine Studien oder nur indirekt passende Daten können die Sicherheit auf <b>gering</b> oder <b>sehr gering</b> senken. Auch ein fehlender Zusatznutzen kann gut belegt sein.</p>
  <p><b>Offen</b> bleibt eine Frage, wenn die Daten für eine Aussage zur Menge nicht reichen. <b>Entfällt</b> bedeutet, dass die Frage sachlich nicht passt, etwa ein Mindestbedarf an freien Zuckern.</p>
  <p class="small">Ich stütze mich auf eine gezielte Literaturübersicht ohne eigene systematische GRADE-Bewertung. Ein ★ bezeichnet die Einstufung der Originalquelle für das jeweils untersuchte Ergebnis.</p>
- <h3>So findest du die Begründung</h3>
- <p>Wähle einen Balken oder eine Zahl. Die Tabelle zeigt dir zu jedem Thema die Begründung und unter „Belege“ die Quellen. Über den Themennamen kommst du zu allen fünf Antworten.</p>
  <p class="small">Beispiel ${knowledgeLink('b6','Vitamin B6')} · Ich kann den Tagesbedarf einer Gruppe einordnen. Ab welcher Zufuhr du persönlich einen Mangel entwickelst, bleibt offen.</p>
- <div class="evSummary">${[-1,...knowledgeQuestions.keys()].map(j=>evidenceSummary(j,selected)).join('')}</div>
  ${knowledgeReading([105,106],'Grundlagen der Referenzwerte')}${selected?evidenceList(selected):''}`
 }
 function filterEvidence(value){

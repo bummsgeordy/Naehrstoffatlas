@@ -5,6 +5,11 @@ const sizeHint={38147:['Apfel',150],38110:['Scheibe',60],38141:['Ei ohne Schale'
 function showDialog(html){
  let d=$('overlay')
  $('dialogContent').innerHTML=html
+ const heading=$('dialogContent').querySelector('h1,h2,h3')
+ if(heading){
+  if(!heading.id)heading.id='dialogTitle'
+  d.setAttribute('aria-labelledby',heading.id)
+ }else d.removeAttribute('aria-labelledby')
  if(!d.open)d.showModal()
  d.scrollTop=0
 }

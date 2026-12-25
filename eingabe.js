@@ -34,10 +34,12 @@ function manualPanel(){
  <p class="small">Übertrage nur, was du kennst. Leere Felder bleiben offen. Eine eingegebene 0 zählt als Wert. Deine Lebensmittelliste bleibt separat erhalten.</p>
  ${pick('Angaben für','manualPeriod',['Einen Tag','Tagesmittel mehrerer Tage'],manualPeriod)}
  ${partialChoice()}
- <p class="small">Bitte die angezeigte Einheit beachten und Zahlen ohne Tausendertrennzeichen eintragen. Folat als Äquivalente eintragen. Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) beschreiben dieselbe Vitamin-A-Zufuhr. Ich addiere sie ebenso wenig wie Vitamin K und K1 oder Salz und Natrium.</p>
+ <p class="small">Beachte die Einheit und gib Zahlen ohne Tausendertrennzeichen ein. Salz und Natrium zähle ich nicht doppelt.</p>
  ${p.stage?'<p class="small">DHA (Docosahexaensäure) nur einzeln angeben, wenn du den Wert kennst. Die Summe aus EPA und DHA reicht dafür nicht aus. Koffein zählt aus allen Quellen.</p>':''}
- ${pick('Einheit für Vitamin D (D₂/D₃)','vitaminUnit',['µg','I.E.'],+manualIU)}<p class="small">Beim Wechsel wird die eingetragene Menge umgerechnet.</p>
- ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend><div class="manualGrid">${phaseGroup(ids).map(i=>`<label><span>${manualTitle(i)}</span><span class="manualVal"><input type="text" inputmode="decimal" maxlength="28" autocomplete="off" data-manual="${i}" aria-invalid="${Number.isNaN(parsedManual(i))}" value="${safe(String(manualDraft[i]??'')).replaceAll('"','&quot;')}" placeholder="–"><small>${i===31&&manualIU?'I.E.':unit(i)}</small></span></label>`).join('')}</div></fieldset>`).join('')}`
+ ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend>
+ ${ids.includes(31)?`<p class="small">Gib Folat als Äquivalente an. Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) beschreiben dieselbe Vitamin-A-Zufuhr. Ich addiere sie ebenso wenig wie Vitamin K und K1.</p>
+ ${pick('Einheit für Vitamin D (D₂/D₃)','vitaminUnit',['µg','I.E.'],+manualIU)}<p class="small">Beim Wechsel wird die eingetragene Menge umgerechnet.</p>`:''}
+ <div class="manualGrid">${phaseGroup(ids).map(i=>`<label><span>${manualTitle(i)}</span><span class="manualVal"><input type="text" inputmode="decimal" maxlength="28" autocomplete="off" data-manual="${i}" aria-invalid="${Number.isNaN(parsedManual(i))}" value="${safe(String(manualDraft[i]??'')).replaceAll('"','&quot;')}" placeholder="–"><small>${i===31&&manualIU?'I.E.':unit(i)}</small></span></label>`).join('')}</div></fieldset>`).join('')}`
 }
 function table(){
  const activeMode=manual?'values':example?'sample':'food'

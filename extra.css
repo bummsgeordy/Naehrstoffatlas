@@ -11,7 +11,7 @@ body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}html{scroll-paddi
 .rmark.second b{bottom:auto;top:100%}.rmark.min:after,.rmark.max:after,.rmark.lt:after{content:'';position:absolute;top:50%;width:.65rem;border-top:3px solid;margin-top:-1px}
 .rmark.max:after,.rmark.lt:after{right:0}.midshape{margin-bottom:6px}
 .refline,.refline small,.rulecard small,.foundItem small{display:block}.refline+.refline{margin-top:.28rem}.refline{line-height:1.28;font-variant-numeric:tabular-nums}.refline small,.noRef,.amber{font-size:.8rem;color:var(--muted);font-weight:450}.status{color:#265d78}.amber{color:#925808}
-.row>summary>.tracks,.editing .row>summary>.tracks{margin:1rem .25rem}.paired .tracks{gap:2.4rem}
+.row>.nutHead>.tracks,.editing .row>.nutHead>.tracks{margin:1rem .25rem}.paired .tracks{gap:2.4rem}
 .sourcebuttons{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.3rem 0}.pill{border-radius:1rem;border:1px solid #b2c9c1;padding:.38rem .8rem;font-size:.92rem}.pill.chosen{background:#e2f0ea;border-color:var(--green)}
 #overlay{max-width:min(93vw,42rem);max-height:88dvh;width:100%;border:1px solid #b2c9c1;padding:0;border-radius:1rem;overscroll-behavior:contain;color:var(--text);margin:auto}
 #overlay::backdrop{background:#122d3e61}body:has(dialog[open]){overflow:hidden}.dlgClose{position:sticky;top:0;text-align:right;background:white;padding:.5rem 1rem;z-index:2}
@@ -23,7 +23,7 @@ body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}html{scroll-paddi
 .foodpick{display:flex;align-items:center;justify-content:space-between;gap:.35rem;text-align:left;width:100%;min-height:44px;background:white;border-radius:.5rem;border:1px solid #85a49c;padding:.45rem .6rem;line-height:1.3;overflow-wrap:anywhere}
 .foodpick:after{content:'⌕';font-size:1.35rem;color:var(--green)}.unitlink{font-size:.82rem;padding:.27rem;color:#235e50;text-decoration:underline;text-underline-offset:.2rem}
 @media(min-width:1091px){.panel{max-height:calc(100dvh - 11rem)}}
-@media(max-width:740px){.floating{right:auto;left:50%;transform:translateX(-50%);width:max-content;padding:.08rem .25rem;bottom:calc(.45rem + env(safe-area-inset-bottom))}.floating button{font-size:.77rem;padding:.25rem .33rem}.row .goal{display:flex;gap:.4rem .8rem;flex-wrap:wrap}.refline+.refline{margin-top:0}.row .goal .refline small{display:block;margin-left:0}.row>summary>.tracks,.editing .row>summary>.tracks{margin:1.22rem .32rem}.row .goal .refline{font-size:.91rem}.foodpick{font-size:.93rem}.panel{max-height:none}}
+@media(max-width:740px){.floating{right:auto;left:50%;transform:translateX(-50%);width:max-content;padding:.08rem .25rem;bottom:calc(.45rem + env(safe-area-inset-bottom))}.floating button{font-size:.77rem;padding:.25rem .33rem}.row .goal{display:flex;gap:.4rem .8rem;flex-wrap:wrap}.refline+.refline{margin-top:0}.row .goal .refline small{display:block;margin-left:0}.row>.nutHead>.tracks,.editing .row>.nutHead>.tracks{margin:1.22rem .32rem}.row .goal .refline{font-size:.91rem}.foodpick{font-size:.93rem}.panel{max-height:none}}
 @media(max-width:390px){.floating button{font-size:.71rem;padding:.2rem .24rem}.floating button:first-child{display:none}}
 
 @media(min-width:1091px){.overview:has(.editing) .floating{right:auto;left:1.15rem}}
@@ -39,11 +39,11 @@ body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))}html{scroll-paddi
  }
  @container atlas-bars (max-width:40rem){
   .rowhead{display:none}
-  .row>summary,.editing .row>summary{grid-template-columns:.8rem minmax(0,1fr) auto;grid-template-areas:'arrow nm amt' '. track track' '. goal goal';gap:.3rem .6rem}
-  .row>summary:before{grid-area:arrow}
+  .row>.nutHead,.editing .row>.nutHead{grid-template-columns:.8rem minmax(0,1fr) auto;grid-template-areas:'arrow nm amt' '. track track' '. goal goal';gap:.3rem .6rem}
+  .row>.nutHead:before{grid-area:arrow}
   .row .nm{grid-area:nm;overflow-wrap:anywhere}
   .row .amt{grid-area:amt}
-  .row>summary>.tracks,.editing .row>summary>.tracks{grid-area:track}
+  .row>.nutHead>.tracks,.editing .row>.nutHead>.tracks{grid-area:track}
   .row .goal{grid-area:goal;display:flex;flex-wrap:wrap;gap:.45rem 1rem}
  }
 }

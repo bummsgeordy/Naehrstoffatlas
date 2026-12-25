@@ -1,4 +1,21 @@
 function connectFinder(){
+ $('skipMain').onclick=()=>{$('page').focus({preventScroll:true});window.scrollTo(0,0)}
+ document.addEventListener('input',e=>{if(e.target.id==='directoryQuery')filterDirectory()})
+ document.addEventListener('click',e=>{
+  if(e.target.id==='clearDirectory'){$('directoryQuery').value='';filterDirectory();$('directoryQuery').focus()}
+ })
+ document.addEventListener('focusin',({target})=>{
+  if(!target.matches('a,button,input,textarea,select,summary'))return
+  requestAnimationFrame(()=>{
+   if(target!==document.activeElement||!target.matches(':focus-visible')||target.closest('dialog,header'))return
+   const rect=target.getBoundingClientRect()
+   const header=document.querySelector('header')
+   const top=getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0
+   const foot=document.querySelector('#entryPage .entryFoot')
+   const bottom=foot&&getComputedStyle(foot).position==='sticky'?foot.getBoundingClientRect().top:innerHeight-72
+   if(rect.top<top+6||rect.bottom>bottom-6)target.scrollIntoView({block:'center',inline:'nearest'})
+  })
+ })
  history.scrollRestoration='manual'
  document.addEventListener('click',event=>{
   const a=event.target.closest('a,button')
@@ -14,10 +31,10 @@ function connectFinder(){
    $('ranking').querySelector('[aria-pressed=true]').focus({preventScroll:true})
   }
  },true)
- document.addEventListener('input',e=>{if(['faqFind','atlasFind'].includes(e.target.id))showHits(e.target)})
+ document.addEventListener('input',e=>{if(['faqFind','atlasFind','sourceFind'].includes(e.target.id))showHits(e.target)})
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&e.target.id==='faqFind'){e.target.value='';showHits(e.target)}
-  if(e.key==='Enter'&&['faqFind','atlasFind'].includes(e.target.id))$(e.target.id+'Hits').querySelector('a')?.click()
+  if(e.key==='Enter'&&['faqFind','atlasFind','sourceFind'].includes(e.target.id))$(e.target.id+'Hits').querySelector('a')?.click()
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();openFinder()}
  })
 }

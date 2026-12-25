@@ -35,7 +35,7 @@ function applyRowFilter(){
  const s=currentTotals()
  let first=0
  for(const block of document.querySelectorAll('#bars .nutrients>.group')){
-  const rows=block.querySelectorAll(':scope>details.row')
+  const rows=block.querySelectorAll(':scope>.row')
   let shown=0
   for(const el of rows){
    const i=+el.id.slice(3),state=rowReading(i,s)
@@ -102,7 +102,7 @@ function overviewAction(b,event){
    $('simSearch').focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})
   }else{
    redraw()
-   $('nut'+i).open=true
+   setAnalysisRow(i,true)
    if($('parts'+i)&&!d.returnRow)$('parts'+i).open=true
    jumpWithin('nut'+i)
   }

@@ -107,7 +107,7 @@ function comparisonPage(first='protein'){
 }
 const proteinUS=[1.2,1.6]
 function usPlanning(){
- return `<aside class="usPlanning"><div class="spread"><strong>USA · Ernährungsleitlinie 2025–2030</strong><b>${proteinUS.map(x=>fmt(x,1)).join('–')} g/kg pro Tag</b></div>
+ return `<aside class="usPlanning" aria-label="Ernährungsleitlinie der USA"><div class="spread"><strong>USA · Ernährungsleitlinie 2025–2030</strong><b>${proteinUS.map(x=>fmt(x,1)).join('–')} g/kg pro Tag</b></div>
  <div class="usScale"><i></i><b></b></div><div class="spread small"><span>0</span><span>RDA 0,8</span><span>1,6 g/kg</span></div>
  <p>Für die Essensplanung ergeben sich bei 70 kg <b>84–112 g am Tag</b>, angepasst an den Energiebedarf. Die gemeinsame Referenz für die Bedarfsdeckung in den USA und Kanada (RDA) liegt bei 0,8 g/kg, also 56 g. Sie beantwortet eine andere Frage.</p>
  <div class="detailLinks">${cite('dgaProtein')}${link(materiaIndex.urls.N_protein,'USA/Kanada · RDA')}${jump(...usRoute)}</div></aside>`

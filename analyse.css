@@ -22,10 +22,10 @@
 #bars .nutrients{container-type:inline-size;container-name:values;min-width:0;font-variant-numeric:tabular-nums}
 #bars .nutrients .group:first-child{margin:0}
 #bars .nutrients .group:first-child:is(#group0)>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
-#bars .nutrients :is(.rowhead,.row>summary){display:grid;grid-template-columns:.73rem minmax(0,1.35fr) minmax(0,.92fr) minmax(0,2.44fr) minmax(0,1fr) minmax(0,.7fr);grid-template-areas:'arrow nm amt track target extra';column-gap:.6rem;row-gap:0;align-items:center;padding:.18rem .3rem;line-height:1.25;min-height:3.3rem;overflow-wrap:anywhere}
+#bars .nutrients :is(.rowhead,.row>.nutHead){display:grid;grid-template-columns:.73rem minmax(0,1.35fr) minmax(0,.92fr) minmax(0,2.44fr) minmax(0,1fr) minmax(0,.7fr);grid-template-areas:'arrow nm amt track target extra';column-gap:.6rem;row-gap:0;align-items:center;padding:.18rem .3rem;line-height:1.25;min-height:3.3rem;overflow-wrap:anywhere}
 #bars .nutrients .rowhead{min-height:2rem;color:#425d60;font-size:.81rem;font-weight:630}
 #bars .rowhead span:nth-child(n+5),#bars .orientation,#bars .supplement{text-align:right}
-#bars .nutrients .row>summary:before{grid-area:arrow}
+#bars .nutrients .row>.nutHead:before{grid-area:arrow}
 #bars .nutrients .nm{grid-area:nm;hyphens:auto}
 #bars .nutrients .nm .alias{display:none}
 #bars .nutrients :is(#nut61,#nut62) .nm .alias{display:block}
@@ -40,7 +40,7 @@
 #bars .nutrients .supplement button{color:#15634c;font-weight:660}
 #bars .nutrients .supplement button span{display:none}
 #bars .nutrients :is(.orientation,.supplement) button:hover{text-decoration:underline}
-#bars .nutrients .row>summary>.tracks{grid-area:track;margin:.52rem 0 .27rem;gap:.8rem}
+#bars .nutrients .row>.nutHead>.tracks{grid-area:track;margin:.52rem 0 .27rem;gap:.8rem}
 #bars .nutrients .tracks>.scale{position:static;margin:.34rem 0 0;font-size:.73rem}
 #bars .nutrients .tracks{display:block}
 #bars .nutrients .tracks .chartline+.chartline{margin-top:.93rem}
@@ -64,13 +64,13 @@
  #bars .analysisGrid{display:block}#rowInfo{display:none}
 }
 @container values (max-width:45rem){
- #bars .nutrients :is(.rowhead,.row>summary){grid-template-columns:.63rem minmax(0,1.29fr) minmax(0,1fr) minmax(0,.95fr);grid-template-areas:'arrow nm amt target' '. track track track';column-gap:.34rem;padding-inline:.1rem}
+ #bars .nutrients :is(.rowhead,.row>.nutHead){grid-template-columns:.63rem minmax(0,1.29fr) minmax(0,1fr) minmax(0,.95fr);grid-template-areas:'arrow nm amt target' '. track track track';column-gap:.34rem;padding-inline:.1rem}
  #bars .nutrients .rowhead span:nth-child(4),#bars .nutrients .rowhead span:nth-child(6){display:none}
  #bars .nutrients .row .supplement{grid-area:auto;grid-column:2/-1}
  #bars .nutrients .supplement button{min-height:30px;font-size:.88rem}
  #bars .nutrients .supplement button span{display:inline;font-size:.8rem;font-weight:500}
  #bars .nutrients .row .goal{gap:0 .65rem}
- #bars .nutrients .row>summary>.tracks{margin:.15rem 0 .1rem}
+ #bars .nutrients .row>.nutHead>.tracks{margin:.15rem 0 .1rem}
  #bars .nutrients .row .nm,#bars .nutrients .row .amt{font-size:.94rem}
  #bars .nutrients .rowbody{padding:.1rem .1rem .45rem}
  #bars .pieces{padding:.2rem}
@@ -101,9 +101,9 @@
 #bars .analysisTools #paneButton{width:auto}
 #bars .analysisLinks .legend .key,#bars .analysisLinks .legend>b{display:none}
 #bars .nutrients .rowhead.rowhead{min-height:1.85rem;grid-template-rows:auto;padding-block:.14rem}
-#bars .nutrients .row>summary>.tracks:has(.rmark.second){margin-bottom:.27rem}
+#bars .nutrients .row>.nutHead>.tracks:has(.rmark.second){margin-bottom:.27rem}
 #bars .nutrients .tracks:has(.rmark.second)>.scale{margin-top:.34rem}
-#bars .nutrients .row summary .tracks:empty{margin:0}
+#bars .nutrients .row .nutHead .tracks:empty{margin:0}
 #bars .nutrients .chartline:has(.refArea:nth-of-type(3)) .bar{position:absolute}
 #bars .analysisTools .goalButtons .switch button{font-size:.87rem}
 

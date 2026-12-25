@@ -20,12 +20,12 @@
 .sectionLinks .none{font-size:.85rem;color:var(--green);font-weight:500;min-height:1.75rem}
 #bars section.group{margin:1rem 0 0;padding:0}
 #bars .group h2{margin:.5rem 0 .2rem;font-size:1.23rem;letter-spacing:-.02em}
-#bars .rowhead,#bars .row>summary{grid-template-columns:.75rem minmax(0,1.02fr) minmax(0,.66fr) minmax(0,1.75fr) minmax(0,1.95fr);column-gap:.7rem;align-items:center}
+#bars .rowhead,#bars .row>.nutHead{grid-template-columns:.75rem minmax(0,1.02fr) minmax(0,.66fr) minmax(0,1.75fr) minmax(0,1.95fr);column-gap:.7rem;align-items:center}
 #bars .rowhead{padding:.22rem .2rem;font-size:.8rem}
-#bars .row>summary{min-height:3.72rem;padding:.32rem .2rem;font-size:.94rem;row-gap:.22rem}
+#bars .row>.nutHead{min-height:3.72rem;padding:.32rem .2rem;font-size:.94rem;row-gap:.22rem}
 #bars .row{margin:0}
-#bars .row[open]>summary{background:#f4f9f6}
-#bars .row>summary:hover{background:#f2f7f5}
+#bars .row[data-open]>.nutHead{background:#f4f9f6}
+#bars .row>.nutHead:hover{background:#f2f7f5}
 #bars .row .nm,#bars .row .amt{font-size:.98rem;line-height:1.25;min-width:0;overflow-wrap:anywhere;white-space:normal}
 #bars .row .nm small,#bars .row .amt small{font-size:.79rem;line-height:1.3;margin:.12rem 0 0;font-weight:450}
 #bars .row .goal{display:flex;flex-flow:row wrap;align-items:center;gap:.05rem .74rem;line-height:1.25;min-width:0;overflow-wrap:anywhere;color:var(--ink,#253536)}
@@ -39,7 +39,7 @@
 #bars .row .goal .expandRefs{font-size:.79rem;line-height:1.25;padding:.08rem .1rem;min-height:1.65rem;gap:.32rem;font-weight:500;margin:0;color:#26564e}
 #bars .expandRefs:before{min-width:1.03rem;height:1.03rem;font-size:1rem}
 #bars .goal .vitLimit{display:block;width:100%;min-height:1.75rem;font-size:.81rem;padding:.25rem .4rem;line-height:1.34;text-align:left;background:#fbf6ec;margin:.04rem 0;border:0;border-left:2px solid #98620f}
-#bars .row>summary>.tracks{margin:1.05rem .52rem;min-width:0}
+#bars .row>.nutHead>.tracks{margin:1.05rem .52rem;min-width:0}
 #bars .row .track{height:.64rem;overflow:visible;margin:0}
 #bars .paired .tracks{gap:2.55rem}
 #bars .nm .status{color:#785117}
@@ -65,15 +65,15 @@
 .overview>.floating{position:static;transform:none;width:auto;max-width:100%;flex-wrap:wrap;box-shadow:none;padding:.2rem .4rem;margin-bottom:1rem;justify-content:center}
 @container bars (max-width:52rem){
  #bars .rowhead{display:none}
- #bars .row>summary{grid-template-columns:.8rem minmax(0,1fr) minmax(0,.76fr);grid-template-areas:'arrow nm amt' '. track track' '. goal goal';column-gap:.56rem;padding:.57rem .14rem}
- #bars .row>summary:before{grid-area:arrow}
+ #bars .row>.nutHead{grid-template-columns:.8rem minmax(0,1fr) minmax(0,.76fr);grid-template-areas:'arrow nm amt' '. track track' '. goal goal';column-gap:.56rem;padding:.57rem .14rem}
+ #bars .row>.nutHead:before{grid-area:arrow}
  #bars .row .nm{grid-area:nm}
  #bars .row .amt{grid-area:amt;max-width:none}
- #bars .row>summary>.tracks{grid-area:track;margin:.96rem .65rem .91rem .16rem}
+ #bars .row>.nutHead>.tracks{grid-area:track;margin:.96rem .65rem .91rem .16rem}
  #bars .row .goal{grid-area:goal;gap:.1rem .75rem}
  #bars .row .nm small,#bars .row .amt small{display:block}
  #bars .row .goal button.refline,#bars .row .goal .expandRefs{min-height:2.05rem}
- #bars .row>summary .goal{font-size:.88rem}
+ #bars .row>.nutHead .goal{font-size:.88rem}
 }
 @container bars (max-width:26rem){
  #bars .sourceTools{justify-content:flex-start;column-gap:.8rem}
@@ -224,5 +224,5 @@ main :is(.article,.atlasMap) :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto}
  #bars .everyday #paneButton{min-height:36px;font-size:.94rem}
  #bars:has(.everyday) .sectionLinks{justify-content:space-between;gap:.1rem .25rem}
  #bars:has(.everyday) .sectionLinks .none{font-size:.86rem;min-height:32px}
- #bars:has(.everyday) .row>summary{padding-block:.42rem}
+ #bars:has(.everyday) .row>.nutHead{padding-block:.42rem}
 }

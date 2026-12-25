@@ -1,6 +1,7 @@
 // Wird nur im Testbuild ausgeführt. IDs entsprechen docs/Quellenmatrix.md.
 {
  const assert = require('node:assert/strict')
+ const allSourcePages=()=>['quellen','herleitung','beispiele','evidenz','technik','leitlinien','belege'].map(route=>sources(null,route)).join('')
  const tested = new Set()
  const close = (x,y) => assert.ok(Math.abs(x-y) < 1e-8, x+' ≠ '+y)
  const rowFor = i => csvRows().find(r => r[0] === name(i))
@@ -190,7 +191,7 @@
      hiddenSources=new Set(['D','E','G'])
      sim=simulate?{from:0,to:41008,g:100}:null
      const html=nutrient(4,currentTotals(),sum())
-     assert.match(html.split('</summary>')[0],/⚠ Zielkonflikt.*Beide Empfehlungen/)
+     assert.match(html.split('<div class="rowbody"')[0],/⚠ Zielkonflikt.*Beide Empfehlungen/)
      assert.match(html,/mindestens 35.*Fiktiv A.*höchstens 25.*Fiktiv B/s)
      assert.doesNotMatch(html,/data-ref=|data-opinion|class="rmark|class="bar reach|data-limit/)
      assert.ok(!proposals().includes('data-idea='))
@@ -340,7 +341,7 @@
      for(const id of ids)assert.ok(section.includes(topics[id-1][2]))
    }
    assert.doesNotMatch(analysis(),/data-ddg-read=/)
-   assert.match(sources(),/href="#ddg"/)
+   assert.match(allSourcePages(),/href="#ddg"/)
    assert.doesNotMatch(guide,/NaN|undefined|data-evidence=/)
    assert.ok(src.ada[1].endsWith('dc27-S005'))
    assert.equal(refstr(7,2000).includes('DDG'),false)
@@ -574,7 +575,7 @@
    const guide=vitDPage()
    for(const value of ['Pflegeheim','75 Jahren','Prädiabetes','Adipositas','Magenbypass','Osteoporose','Nierenkrankheit','Thiazide','Schwangerschaft','Rachitisprophylaxe','400–500 I.E.','20 µg (800 I.E.)'])assert.ok(guide.includes(value),value)
    for(const [,url] of Object.values(vitDSources))assert.ok(guide.includes(url))
-   assert.ok([row(),vitDReading(marks),sources(),ddgReading(31)].every(h=>h.includes('href="#vitamin-d"')))
+   assert.ok([row(),vitDReading(marks),allSourcePages(),ddgReading(31)].every(h=>h.includes('href="#vitamin-d"')))
    p={...defaults(),diabetes:true,age:75}
    assert.equal(vitDPage(),guide)
    assert.deepEqual(rulesFor(31),[['vd','est',20],['efVitD','ai',15],['efUL','ul',100]])
@@ -808,7 +809,7 @@
    for(const word of ['Holo-Transcobalamin','Methylmalonsäure','Ferritin','Transferrin','Transferrinsättigung','lösliche Transferrinrezeptor','Vitamin D'])assert.ok(faq().includes(word),word)
    assert.ok(faq().includes(src.ironStatus[1]))
    const labs=/Ferritin|Methylmalonsäure|Holo-Transcobalamin|Transferrin/i
-   assert.doesNotMatch(all+analysis()+sources()+comparisonPage('b12')+knowledgePage('b12'),labs)
+   assert.doesNotMatch(all+analysis()+allSourcePages()+comparisonPage('b12')+knowledgePage('b12'),labs)
    for(const age of [19,40,64,65,95]){
     p.age=age
     const list=refs(8,2000)
@@ -1066,7 +1067,7 @@
    for(const id of Object.keys(knowledgeTopics))assert.ok(map.includes('href="#wissen-'+id+'"'))
    for(const id of Object.keys(materiaIndex.rows))assert.ok(map.includes('href="#vergleich-'+id+'"'))
    for(const i of mainIds)assert.ok(map.includes('href="#analyse-'+i+'"'))
-   for(const page of [map,faq(),faq('b6'),sources(),comparisonPage(),germany()])assert.doesNotMatch(page,/<select|NaN|undefined|Testversion/)
+   for(const page of [map,faq(),faq('b6'),allSourcePages(),comparisonPage(),germany()])assert.doesNotMatch(page,/<select|NaN|undefined|Testversion/)
    assert.match(map,/href="#naehrwerte"/)
    assert.match(faq(),/id="faqSupplements"/)
    assert.equal(nvsRows.length,22)
@@ -1118,7 +1119,7 @@
    assert.match(section,/Neuralrohrdefekt.*ärztlich/s)
    assert.doesNotMatch(section.split('<details')[0],/<input|data-ref=|data-limit=|hidden|<select/)
    for(const k of ['folStart','folPreg','fol','folPri','folFaq'])assert.ok(section.includes(src[k][1]),k)
-   for(const block of [faq('folate'),profile(),sitemap(),sources(),comparisonRead('folate',0,false),nutrient(29,sum(),sum())])assert.ok(block.includes(href),'Einstieg Kinderwunsch')
+   for(const block of [faq('folate'),profile(),sitemap(),allSourcePages(),comparisonRead('folate',0,false),nutrient(29,sum(),sum())])assert.ok(block.includes(href),'Einstieg Kinderwunsch')
    assert.ok(knowledgeDetail('folate').includes(src.folBfr[1]))
    for(const stage of [1,2]){
     p={...defaults(),stage}
@@ -1189,7 +1190,7 @@
    assert.equal(before,riboDemo())
    assert.equal(lessonLinks().length,37)
    for(const path of ['beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen']){
-    assert.ok(sources().includes('#'+path)&&sitemap().includes('#'+path))
+    assert.ok(allSourcePages().includes('#'+path)&&sitemap().includes('#'+path))
     assert.doesNotMatch(pages[path](),/NaN|undefined|Infinity|<select/)
    }
  })
@@ -1199,7 +1200,7 @@
    assert.match(page,/150 g pochierter Kabeljau.*≈ 312\sµg.*≈ 45\sµg.*600 µg/s)
    assert.ok(page.includes('Jodsalz')&&page.includes('15–25 µg'))
    for(const key of ['iod','iodEF','iodFAQ','iodSalt','bls'])assert.ok(page.includes(src[key][1]),key)
-   for(const block of [riboDemo(),faq('iodine'),sitemap(),sources(),comparisonRead('iodine',0,false),nutrient(37,sum(),sum())])assert.ok(block.includes('#beispiel-jod'),'Einstieg Jod')
+   for(const block of [riboDemo(),faq('iodine'),sitemap(),allSourcePages(),comparisonRead('iodine',0,false),nutrient(37,sum(),sum())])assert.ok(block.includes('#beispiel-jod'),'Einstieg Jod')
    assert.ok(knowledgeDetail('iodine').includes(src.iodEF[1]))
    for(let plan=0;plan<3;plan++)for(const grams of [0,1,2])for(const fortified of [false,true]){
     const {plain,iodized,change,breakfast,marks}=iodineWeek(plan,grams,fortified)
@@ -1244,7 +1245,7 @@
    assert.match(knowledgeDetail('iodine'),/höchstens 150\sµg Jod pro Tagesportion eines Produkts.*keine Einnahmeempfehlung/)
    for(const key of ['iod','iodSalt','iodEF','iodATA','iodFAQ'])assert.ok(page.includes(src[key][1]),key)
    assert.ok(iodineDemo().includes(page))
-   for(const block of [profile(),folateDemo(),comparisonRead('iodine',0,false),nutrient(37,sum(),sum()),faq('iodine'),sitemap(),sources()]){
+   for(const block of [profile(),folateDemo(),comparisonRead('iodine',0,false),nutrient(37,sum(),sum()),faq('iodine'),sitemap(),allSourcePages()]){
     assert.ok(block.includes('href="#jod-schwangerschaft-stillzeit"'),'Einstieg Jod in Schwangerschaft und Stillzeit')
    }
    for(const stage of [1,2]){
@@ -1263,7 +1264,7 @@
    assert.deepEqual(dgePhytateMg,[0,330,660,990])
    assert.match(page,/Weißbrot ≈ 0,7\smg.*Weizenvollkornbrot ≈ 1,5\smg.*Sauerteiggärung.*Kupferaufnahme/s)
    for(const key of ['zinc','efZn','znFAQ','bls'])assert.ok(page.includes(src[key][1]),key)
-   for(const block of [iodineDemo(),faq('zinc'),sitemap(),sources(),comparisonRead('zinc',0,false),nutrient(39,sum(),sum())])assert.ok(block.includes('#beispiel-zink'),'Einstieg Zink')
+   for(const block of [iodineDemo(),faq('zinc'),sitemap(),allSourcePages(),comparisonRead('zinc',0,false),nutrient(39,sum(),sum())])assert.ok(block.includes('#beispiel-zink'),'Einstieg Zink')
    assert.deepEqual(csvRows(),saved)
    for(const sex of [0,1])for(const phytate of [0,1,2,3]){
     p={...defaults(),sex,phytate}
@@ -1320,7 +1321,7 @@
      assert.doesNotMatch(text,/undefined|NaN|Infinity/)
     }
    }
-   for(const block of [zincDemo(),sitemap(),sources(),faq('selenium'),comparisonRead('selenium',0,false),nutrient(54,sum(),sum())])assert.ok(block.includes('#beispiel-selen'),block.slice(0,55))
+   for(const block of [zincDemo(),sitemap(),allSourcePages(),faq('selenium'),comparisonRead('selenium',0,false),nutrient(54,sum(),sum())])assert.ok(block.includes('#beispiel-selen'),block.slice(0,55))
    assert.deepEqual(csvRows(),saved)
  })
  check('T-ZIELE',()=>{
@@ -1435,7 +1436,7 @@
    assert.match(ages,/40 Jahre.*Ab 65 Jahren/s)
    assert.match(bulkDetails,/:not\(\[id\^="parts"\]\)/)
    assert.ok(pages.app().includes('Zum Home-Bildschirm')&&sitemap().includes('#app'))
-   for(const html of [text,pages.protein(),quality(),analysis(),sources(),usPage(),seleniumDemo(),zincDemo()]){
+   for(const html of [text,pages.protein(),quality(),analysis(),allSourcePages(),usPage(),seleniumDemo(),zincDemo()]){
     assert.doesNotMatch(html.replace(/<[^>]+>/g,''),/\bUL\b|\b\w*[Mm]arken?\b/)
    }
  })
@@ -1474,7 +1475,7 @@
    assert.match(trainingResult(),/78,5 kg.*63 g.*65 g/s)
    assert.match(compare(40),/63 g/);assert.match(compare(65),/78 g/)
    assert.match(pages.protein(),/Robinson.*Krenitsky/s)
-   assert.match(sources(),/href="#protein-bezugsgewicht"/)
+   assert.match(allSourcePages(),/href="#protein-bezugsgewicht"/)
    const target=refs(4)[0].x
    p.training=1;p.splitSport=true;p.netWeek=1400
    close(refs(4)[0].x,target)
@@ -1575,7 +1576,7 @@
     assert.doesNotMatch(page,/NaN|undefined|<select/)
     assert.match(page,/Nieren/)
     assert.ok(page.includes(src.iomElements[1])&&page.includes(src.mineralLimits[1]))
-    for(const html of [faq(id),comparisonRead(id,0),sources(),sitemap()])assert.ok(html.includes('href="#'+id+'"'))
+    for(const html of [faq(id),comparisonRead(id,0),allSourcePages(),sitemap()])assert.ok(html.includes('href="#'+id+'"'))
    }
    for(const id of ['caCalculator','caHypo','caHyper','caKidney','caProduct'])assert.ok(calcium().includes(src[id][1]))
    for(const id of ['mgCramps','mgKidney','mgProduct'])assert.ok(magnesium().includes(src[id][1]))
@@ -1602,7 +1603,7 @@
     assert.match(pro,/Herleitung und Quellen/)
     assert.match(pro,/Internationaler Vergleich · 40 Jahre/)
     assert.doesNotMatch(base,/data-more=/)
-    const intake=html=>html.split('<span class="amt">')[1].split('<button type="button" class="tracks"')[0]
+    const intake=html=>html.split(/<span id="intake\d+" class="amt">/)[1].split('<button type="button" class="tracks"')[0]
     assert.equal(intake(pro),intake(base))
     assert.ok(pro.includes('class="goal"><button'))
     assert.equal(pro.split('class="orientation">')[1].split('</span>')[0],base.split('class="orientation">')[1].split('</span>')[0])
@@ -1696,7 +1697,7 @@
    for(const route of ['materia','iom']){
     assert.ok(sitemap().includes('#'+route))
     assert.equal(lessonSections.get(route)[0],'quellen')
-    assert.ok(sources().includes('id="'+lessonSections.get(route)[1]+'"'))
+    assert.ok(allSourcePages().includes('id="'+lessonSections.get(route)[1]+'"'))
    }
    assert.match(iomProfile(),/Institute of Medicine.*2015.*National Academy of Medicine.*NASEM/s)
    assert.match(materiaProfile(),/Foodie.*534.*7\.140.*CC BY 4\.0/s)
@@ -1706,7 +1707,7 @@
    assert.match(questionBox(),/Fehler gefunden.*Ich lese alle Rückmeldungen/s)
    assert.ok(pages.info().includes('#frage-stellen')&&faq().includes('#frage-stellen'))
    assert.ok(!pages.info().includes('jan@'))
-   assert.doesNotMatch(questionBox()+start()+pages.protein()+sources(),/Jan Engert|%%materia|%%foodie/)
+   assert.doesNotMatch(questionBox()+start()+pages.protein()+allSourcePages(),/Jan Engert|%%materia|%%foodie/)
    assert.match(comparisonRead('potassium',0,true),/NASEM · DRI USA/)
    assert.match(comparisonRead('phosphorus',0,true),/IOM · DRI USA/)
  })
@@ -1765,7 +1766,7 @@
     assert.equal(tagged(i,0,{...defaults(),kidney:true}).length,0)
     for(const o of tagged(i,0,{...defaults(),age:40}))assert.ok(findings[o.k])
     const target=i===40?'#natrium':'#wasser'
-    for(const page of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true)])assert.ok(page.includes(target))
+    for(const page of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true)])assert.ok(page.includes(target))
    }
    for(const n of [1,2,3,4])for(let j=0;j<4;j++){
     const [bread,topping]=breadValues(n,j)
@@ -1785,7 +1786,7 @@
    assert.match(profile(),/Niedrig · ≈ 330 mg.*Mittel · ≈ 660 mg.*Hoch · ≈ 990 mg/s)
    assert.match(knowledgeIndex(),/fünf Fragen.*225.*GRADE/s)
    assert.ok(!pages.mako)
-   assert.doesNotMatch(sitemap()+sources()+materiaProfile(),/href="#mako"|data-island|%%|<img[^>]*src="http/)
+   assert.doesNotMatch(sitemap()+allSourcePages()+materiaProfile(),/href="#mako"|data-island|%%|<img[^>]*src="http/)
    assert.equal(pageGuide('start',''),'')
    for(const key of Object.keys(pages).filter(k=>k!=='start')){
     assert.ok(Object.hasOwn(guidance,key),key)
@@ -1797,7 +1798,7 @@
    const before=JSON.stringify([p,entries()])
    for(const i of [38,46]){
     const link=i===38?'#vitamin-c':'#vitamin-b1'
-    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true)])assert.ok(html.includes(link),link)
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true)])assert.ok(html.includes(link),link)
     for(const [j,[code]] of vitaminFoods[i].entries())for(const g of (i===38?[50,100,150]:[30,60,120])){
      const amount=vitaminExample(i,j,g,0,40,0,0)
      close(amount.value,catalog.component(code,i===38?'VITC':'THIA').value*g/100)
@@ -1824,7 +1825,7 @@
    const before=JSON.stringify([p,entries()])
    for(const i of [49,47]){
     const route=i===49?'vitamin-b6':'vitamin-b3'
-    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('#'+route),route)
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('#'+route),route)
     for(const [j,[code]] of vitaminFoods[i].entries())for(const g of [50,100,150]){
      const raw=catalog.component(code,i===49?'VITB6':'NIAEQ').value
      close(vitaminExample(i,j,g,0,40,0).value,raw*g/(i===49?100000:100))
@@ -1851,7 +1852,7 @@
    const before=JSON.stringify([p,entries()])
    for(const [i,route,field,target] of [[48,'vitamin-b5','PANTAC',5],[50,'vitamin-b7','BIOT',40]]){
     const id=atlasRows[i]
-    for(const html of [sources(),sitemap(),knowledgeDetail(id),comparisonRead(id,0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(id),comparisonRead(id,0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
     for(const [j,[code]] of vitaminFoods[i].entries())for(const g of [25,50,100,150]){
      const raw=catalog.component(code,field)
      assert.equal(raw.unit,unit(i))
@@ -1893,7 +1894,7 @@
    const before=JSON.stringify([p,entries()])
    for(const [i,route,field] of [[41,'vitamin-a','VITAA'],[42,'vitamin-a','VITA'],[43,'vitamin-e','VITE']]){
     const id=atlasRows[i],page=i===42?41:i
-    for(const html of [sources(),sitemap(),knowledgeDetail(id),comparisonRead(id,0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(id),comparisonRead(id,0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
     for(const [j,[code]] of vitaminFoods[page].entries())for(const g of aePortions[page]){
      const raw=catalog.component(code,field)
      assert.equal(raw.unit,i===43?'mg':'µg')
@@ -1926,7 +1927,7 @@
  check('T-KCH',()=>{
    const before=JSON.stringify([p,entries()])
    for(const [i,route] of [[44,'vitamin-k'],[45,'vitamin-k'],[51,'cholin']]){
-    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
     for(const age of [19,50,51,65,95])for(const sex of [0,1]){
      const [ref]=tagged(i,0,{...defaults(),age,sex})
      assert.equal(ref.x,i===51?400:i===45?70:age<51?sex?70:60:sex?80:65)
@@ -1951,7 +1952,7 @@
  check('T-SPUREN',()=>{
    const before=JSON.stringify([p,entries()])
    for(const [i,route,field] of [[55,'kupfer','CU'],[56,'mangan','MN']]){
-    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])assert.ok(html.includes('href="#'+route+'"'),route)
     for(const age of [19,40,65,95])for(const sex of [0,1]){
      const [d,e]=tagged(i,0,{...defaults(),sex,age})
      assert.deepEqual(d.x,i===55?[1,1.5]:[2,5])
@@ -2124,7 +2125,7 @@
      assert.ok(!nutrient(60,sum(),sum()).includes('data-opinion="60"'))
     }
    }finally{p=savedProfile}
-   for(const html of [sources(),sitemap(),macroLesson(6),fattyLesson(),nutrient(6,sum(),sum()),nutrient(60,sum(),sum()),knowledgeDetail('ala'),knowledgeDetail('epa'),comparisonRead('ala',0,true),comparisonRead('epa',0,true)])
+   for(const html of [allSourcePages(),sitemap(),macroLesson(6),fattyLesson(),nutrient(6,sum(),sum()),nutrient(60,sum(),sum()),knowledgeDetail('ala'),knowledgeDetail('epa'),comparisonRead('ala',0,true),comparisonRead('epa',0,true)])
     assert.ok(html.includes('href="#omega-3"'))
    for(const k of [...Object.keys(omegaSources),'efAcids','blsdoc'])assert.ok(page.includes(src[k][1]),k)
    for(const key of [33,34,35,121])assert.ok(page.includes(knowledgeSources[key].url))
@@ -2194,7 +2195,7 @@
    const before=JSON.stringify([p,entries()])
    for(const [i,topics] of [[5,['carb','sugar']],[6,['fat','sat','trans']]]){
     const [route]=qualityExamples[i]
-    for(const html of [sources(),sitemap(),macroLesson(i),nutrient(i,sum(),sum()),...topics.map(id=>knowledgeDetail(id)),...topics.filter(id=>materiaIndex.rows[id]).map(id=>comparisonRead(id,0,true))])
+    for(const html of [allSourcePages(),sitemap(),macroLesson(i),nutrient(i,sum(),sum()),...topics.map(id=>knowledgeDetail(id)),...topics.filter(id=>materiaIndex.rows[id]).map(id=>comparisonRead(id,0,true))])
      assert.ok(html.includes('href="#'+route+'"'),route)
     const page=pages[route]()
     assert.doesNotMatch(page,/undefined|NaN|Infinity|<select/)
@@ -2269,7 +2270,7 @@
    const before=JSON.stringify([p,entries()])
    for(const i of [5,6]){
     const [route]=macroExamples[i],start=i===5?50:30
-    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])
      assert.ok(html.includes('href="#'+route+'"'),route)
     const page=pages[route]()
     assert.doesNotMatch(page,/undefined|NaN|Infinity|<select/)
@@ -2319,7 +2320,7 @@
    const before=JSON.stringify([p,entries()])
    for(const [i,targets] of [[52,[2300,3100]],[57,[[50,100],65]],[58,[[30,100]]]]){
     const [route]=elementExamples[i]
-    for(const html of [sources(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])
+    for(const html of [allSourcePages(),sitemap(),knowledgeDetail(atlasRows[i]),comparisonRead(atlasRows[i],0,true),nutrient(i,sum(),sum())])
      assert.ok(html.includes('href="#'+route+'"'),route)
     for(const age of [19,40,65,95])for(const sex of [0,1]){
      const rs=tagged(i,0,{...defaults(),sex,age})
@@ -2515,7 +2516,18 @@
    for(const i of [36,56])assert.match(html(i),/keine Obergrenze/)
    for(const i of [11,29,41,42,43,47])assert.doesNotMatch(html(i),/data-limit=/)
    assert.doesNotMatch(faq(),/Wie viele Fragen lassen sich beantworten/)
-   assert.match(sources(),/Wie viele Fragen lassen sich beantworten/)
+   assert.match(sources(null,'evidenz'),/Wie viele Fragen lassen sich beantworten/)
+   for(const [route] of [...sourcePaths,...sourceFolders])assert.ok(sources().includes('href="#'+route+'"'))
+   assert.doesNotMatch(sources(),/id="sourceEvidence"|class="sourceList"|class="evTable"/)
+   const references=sourceLibrary()
+   assert.equal(new Set(references.map(r=>r.url)).size,references.length)
+   for(const {url} of Object.values(knowledgeSources))assert.ok(references.some(r=>r.url===url))
+   for(const [route] of lessonLinks())assert.ok(sources(null,'beispiele').includes('href="#'+route+'"'))
+   for(const i of mainIds){
+    const row=nutrient(i,sum(),sum())
+    assert.ok(row.includes('aria-controls="nutBody'+i+'"')&&row.includes('id="nutBody'+i+'"'))
+    assert.ok(row.includes('aria-describedby="intake'+i+'"')&&row.includes('id="intake'+i+'"'))
+   }
    assert.match(knowledgeSupplementPage(),/data-supplement="b6".*data-supplement="magnesium"/s)
    assert.doesNotMatch(knowledgeSupplementPage(),/class="btn"/)
    manual=true;manualDraft={10:'2500',54:'200'}

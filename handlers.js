@@ -208,8 +208,10 @@ function setupQuickHelp(){
 setupQuickHelp()
 
 document.addEventListener('click',event=>{
- const summary=event.target.closest('.row > summary')
- if(!summary||event.target.closest('button,a'))return
+ const summary=event.target.closest('.row > .nutHead')
+ if(!summary||event.target.closest('button:not(.nm),a'))return
  infoRow=+summary.parentElement.id.slice(3)
+ setAnalysisRow(infoRow,!summary.parentElement.hasAttribute('data-open'))
+ updateBulkLabel()
  updateRowInfo()
 })

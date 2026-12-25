@@ -41,13 +41,18 @@ function buildIndex(){
   const title=el.querySelector('h3').textContent
   add(questionTargets[el.id]||'faq-protein',title,'Frage',el.textContent)
  }
- for(const [url,t] of [...guideCards,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich')
+ for(const [url,t] of [...sourcePaths,...sourceFolders,...guideCards,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich')
  publicIndex=list
  return list
 }
 function showHits(input){
  const q=searchNorm(input.value),out=$(input.id+'Hits')
  if(!q){out.replaceChildren();return}
+ if(input.id==='sourceFind'){
+  const topics=Object.keys(knowledgeTopics).filter(id=>searchMatch(q,topicWords(id)))
+  out.innerHTML=topics.length?topics.map(id=>jump('belege-'+id,'<span>'+knowledgeTopics[id].title+'</span><small>Einordnung und Belege →</small>','foundLink')).join(''):'<p>Kein passendes Thema. '+jump('belege','In den Originalquellen suchen')+'</p>'
+  return
+ }
  const results=buildIndex().filter(r=>searchMatch(q,r.text)).sort((a,b)=>score(b)-score(a))
  function score(r){
   if(r.group==='Nährstoff'&&searchMatch(q,r.text))return r.name===q?15:r.name.startsWith(q)?12:9
@@ -142,9 +147,9 @@ function savePlace(){
  visit.y=window.scrollY
  const rank=document.querySelector('[data-rank][aria-pressed=true]')
  visit.rank=rank?[+rank.dataset.rank,!!+rank.dataset.hundred]:null
- if($('bars')){visit.filter=rowFilter;visit.brief=briefOpen}
+ if($('bars')){visit.rows=Array.from(document.querySelectorAll('#bars .row[data-open]'),row=>row.id);visit.filter=rowFilter;visit.brief=briefOpen}
  visit.details=Array.from(document.querySelectorAll('#page details[open][id]'),d=>d.id)
- visit.query=$('faqFind')?.value||$('mapSearch')?.value||''
+ visit.query=$('sourceFind')?.value||$('directoryQuery')?.value||$('evidenceSearch')?.value||$('faqFind')?.value||$('mapSearch')?.value||''
  visit.find=$('overlay').open?$('atlasFind')?.value:null
 }
 function visitPage(path){
@@ -166,9 +171,13 @@ function visitPage(path){
  }
  if(!known||previous===visit||visit.y==null)return
  if(visit.rank&&$('ranking'))$('ranking').innerHTML=foodRanking(...visit.rank)
- if(visit.filter&&$('bars')){rowFilter=visit.filter;briefOpen=visit.brief;redraw()}
+ if(visit.filter&&$('bars')){rowFilter=visit.filter;briefOpen=visit.brief;openRows=visit.rows.map(id=>+id.slice(3));redraw()
+  for(const row of document.querySelectorAll('#bars .row'))setAnalysisRow(+row.id.slice(3),visit.rows.includes(row.id))}
  for(const id of visit.details)if($(id))$(id).open=true
  if(visit.query){
+  if($('sourceFind')){$('sourceFind').value=visit.query;showHits($('sourceFind'))}
+  if($('directoryQuery')){$('directoryQuery').value=visit.query;filterDirectory()}
+  if($('evidenceSearch')){$('evidenceSearch').value=visit.query;filterEvidence(visit.query)}
   if($('faqFind')){$('faqFind').value=visit.query;showHits($('faqFind'))}
   if($('mapSearch')){$('mapSearch').value=visit.query;filterMap(visit.query)}
  }

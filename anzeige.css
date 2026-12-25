@@ -5,10 +5,10 @@
 .scale>span{display:inline}
 .scaled,.bScale{min-width:0}
 .scaled .track,.benchLine:has(+.scale){margin-bottom:.2rem}
-#bars .row>summary>.tracks{position:relative;margin:1.15rem .5rem 1.32rem}
+#bars .row>.nutHead>.tracks{position:relative;margin:1.15rem .5rem 1.32rem}
 #bars .tracks>.scale{position:absolute;top:100%;left:0;right:0;pointer-events:none}
 #bars .tracks:has(.rmark.second)>.scale{margin-top:1.1rem}
-#bars .row>summary>.tracks:has(.rmark.second){margin-bottom:2.05rem}
+#bars .row>.nutHead>.tracks:has(.rmark.second){margin-bottom:2.05rem}
 #bars .row .goal .vitLimit{width:auto;padding:.1rem .42rem;min-height:1.55rem;font-size:.78rem;color:#70420a}
 #bars .vitLimit strong{margin-left:.5rem}
 #bars .rowbody{padding:.52rem .45rem .8rem 1.65rem;line-height:1.42}
@@ -31,12 +31,12 @@
 /* Schmale Analyse. Die Skala bleibt unter den Symbolen, der Papierkorb hat ein eigenes großes Tippfeld. */
 @container bars (max-width:38rem){
  #bars .group>h2{padding-bottom:.12rem}
- #bars .row>summary{grid-template-areas:'arrow nm amt' 'track track track' 'goal goal goal';padding:.42rem .12rem .28rem;row-gap:.1rem;column-gap:.38rem}
- #bars .row>summary>.tracks{margin:1.04rem .55rem 1.15rem}
- #bars .row>summary>.tracks:has(.rmark.second){margin-bottom:1.98rem}
- #bars .row>summary>.tracks:has(.opinion){margin-top:1.45rem}
- #bars .row>summary>.tracks:not(:has(.rmark)){margin-top:.55rem}
- #bars .row>summary>.tracks:empty{display:none}
+ #bars .row>.nutHead{grid-template-areas:'arrow nm amt' 'track track track' 'goal goal goal';padding:.42rem .12rem .28rem;row-gap:.1rem;column-gap:.38rem}
+ #bars .row>.nutHead>.tracks{margin:1.04rem .55rem 1.15rem}
+ #bars .row>.nutHead>.tracks:has(.rmark.second){margin-bottom:1.98rem}
+ #bars .row>.nutHead>.tracks:has(.opinion){margin-top:1.45rem}
+ #bars .row>.nutHead>.tracks:not(:has(.rmark)){margin-top:.55rem}
+ #bars .row>.nutHead>.tracks:empty{display:none}
  #bars .row .goal{gap:0 .6rem;line-height:1.2}
  #bars .row .goal button.refline,#bars .row .goal .expandRefs,#bars .row .goal .vitLimit{min-height:max(32px,2rem);padding-block:.16rem}
  #bars .row .goal .expandRefs{gap:.23rem}
@@ -84,7 +84,7 @@
 .draftActions{display:flex;flex-flow:row wrap;gap:.2rem .65rem;align-items:center;margin:.26rem 0}
 .draftActions .btn.main{background:var(--try);font-size:.9rem;padding:.38rem .68rem;min-height:2.35rem}
 #panel #response:not(:empty){margin:.52rem 0;font-weight:600;color:#714319}
-#bars .row.shifted>summary{border-left:2px dashed var(--try);background:var(--tint)}
+#bars .row.shifted>.nutHead{border-left:2px dashed var(--try);background:var(--tint)}
 #bars .row .amt small.moveTag{display:block;color:var(--try);font-weight:650;font-size:.84rem}
 #bars .shifted .bar.intake{background:var(--try)}
 #bars .shifted .track:nth-child(2){outline:1px dashed var(--try);outline-offset:3px}

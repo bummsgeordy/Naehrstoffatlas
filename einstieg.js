@@ -30,6 +30,11 @@ const guidance={
  naehrwerte:'1 · Übertrage App-Werte. Leere Felder bleiben in der Analyse offen.',
  analyse:'2 · Vergleiche deine Zufuhr mit den Empfehlungen.',
  fragen:'Hier erkläre ich die Begriffe und Empfehlungen aus der Analyse.',
+ herleitung:'So vergleiche ich dein Essen mit den Empfehlungen.',
+ beispiele:'Ändere die Mengen im Beispiel. Dein Protokoll bleibt gleich.',
+ belege:'Die Links führen direkt zur jeweiligen Veröffentlichung.',
+ leitlinien:'Wähle ein Thema oder vergleiche die Werte verschiedener Fachgesellschaften.',
+ technik:'So werden aus den Lebensmitteldaten die Balken in deiner Analyse.',
  quellen:'Prüfe, wie die Werte in der Analyse zustande kommen.',
  sitemap:'Finde alle Wege von deiner Eingabe bis zur Originalquelle.',
  wissen:'Lies nach, was über Wirkung und Risiken der Nährstoffe bekannt ist.',
@@ -103,7 +108,7 @@ function placeGuide(path,hash,target){
  if(faqPage)faqPage.insertAdjacentHTML('beforebegin',pageGuide('fragen','fragen'))
  if(point){
   if(!faqPage)point.insertAdjacentHTML('beforebegin',html)
-  jumpWithin(faqPage?target:'viewGuide')
+  jumpWithin(faqPage&&!['faqTopic','faqBasics','faqKnowledge','faqSupplements','faqProtein'].includes(target)?target:'viewGuide')
   const focus=point.querySelector(':scope > .faqHeading')||point
   focus.setAttribute('tabindex','-1')
   focus.focus({preventScroll:true})
