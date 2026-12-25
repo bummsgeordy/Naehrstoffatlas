@@ -55,7 +55,7 @@ function wordList(keys){
 function localTerms(root){
  const scan=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
  const text=[]
- while(scan.nextNode())text.push(scan.currentNode.nodeValue)
+ while(scan.nextNode())if(!scan.currentNode.parentElement.closest("[hidden]"))text.push(scan.currentNode.nodeValue)
  return termsIn(text.join(' '))
 }
 function glossarySetup(){
@@ -91,6 +91,6 @@ function glossarySetup(){
  const observer=new MutationObserver(()=>{
   if(!pending){pending=true;requestAnimationFrame(update)}
  })
- for(const r of [content,dialog])observer.observe(r,{childList:true,characterData:true,subtree:true})
+ for(const r of [content,dialog])observer.observe(r,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["hidden"]})
  update()
 }

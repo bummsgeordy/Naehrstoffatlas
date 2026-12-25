@@ -88,6 +88,7 @@ function restoreFile(x){
  // Erst nach vollständiger Prüfung des gesamten Protokolls den alten Stand ersetzen.
  checkFile(x)
  const e=x.entry
+ clearEntryTools()
  b12Clear()
  p={...x.profile};profileChanged=x.profileChanged;grouped=x.grouped;expert=x.expert
  manual=e.mode==='values';manualDraft=manual?{...e.values}:{};manualIU=manual&&e.iu;manualPeriod=manual?e.period:0

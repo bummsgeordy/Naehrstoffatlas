@@ -18,6 +18,16 @@ Die drei Bereiche behalten ihre Einträge beim Wechsel im selben Tab. Die Rückk
 
 Unten steht die Summe des gewählten Tages, in der Wochenansicht mit dem Wochentag. Die Analyse zeigt den Durchschnitt der berücksichtigten Tage. Bei manuellen Angaben zeigt die Leiste die Anzahl eingetragener Werte. Auf dem Smartphone führt „Profil“ direkt zu den persönlichen Angaben.
 
+## 0.33.0 · Wege durch den Atlas
+
+Die Lupe oder Strg bzw. ⌘ mit K findet Fragen, Nährstoffe, Beispiele und Bereiche. Bei „Eisen“ ist die Nährstoffübersicht der erste Treffer. Sie verknüpft die persönliche Analyse, Wissen, Vergleich, Risiken und wissenschaftliche Begründung, soweit verfügbar. Die Mengenliste verwendet 34 häufige Lebensmittel aus Materia, nach Gehalt in einer Beispielportion oder je 100 g sortiert. Fehlende Gehalte bleiben offen. Portionsgrößen sind redaktionelle Rechenbeispiele. Sie sind keine Verzehrempfehlungen.
+
+Die FAQ beginnt mit sechs Kategorien und drei offenen Antworten. Die übrigen Antworten erscheinen bei Auswahl der Kategorie oder über die Suche. Das geöffnete Suchfenster und die Leseposition lassen sich über „Zurück“ wieder aufrufen. Der Verlauf enthält nur eine Nummer je Eintrag. Suchtexte und zuletzt ausgewählte Lebensmittel bleiben im Arbeitsspeicher des Tabs.
+
+Über „Als eigenes Essen kopieren“ übernimmst du einen Beispieltagesplan oder die ganze Beispielwoche. Eigene Einträge für denselben Zeitraum werden nach Bestätigung ersetzt. In der Wochenansicht fügt „Kopieren“ eine Mahlzeit an den gewählten Tagen hinzu. Der letzte entfernte Eintrag lässt sich am gleichen Tag wiederherstellen. Die Mehrfachauswahl sammelt Lebensmittel über mehrere Suchvorgänge hinweg.
+
+In der Analyse erklärt ein Tipp auf den Balken den Abstand zum ersten passenden Marker. Bei Fett und Kohlenhydraten sind das Prozentpunkte. Ein Tipp auf den Namen öffnet weiterhin die Bestandteile. Der Kurzüberblick unterscheidet Unterschreitung, Überschreitung einer anwendbaren Obergrenze und fehlende Angaben. Energie und Vitamin D werden nicht als zu niedrig eingestuft. Die sichere Aufnahme bei Eisen und Mangan ist keine Obergrenze. Hinweise auf Grenzwerte und Konflikte bleiben auch bei einem Filter sichtbar. Die Vorschau verändert die Erfassung erst nach Übernahme.
+
 ## Nächste Schritte
 
 1. **Analyse mit Erstbesuchern prüfen.** Lässt sich eine Menge ablesen, die Funktion der Linie erklären und ein unvollständiges Protokoll erkennen? Kann jemand eine Änderung ausprobieren und rückgängig machen? Kann er den zugehörigen Beleg finden?

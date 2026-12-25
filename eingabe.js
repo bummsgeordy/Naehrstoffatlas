@@ -123,8 +123,8 @@ function record(){
  <div class="entryOrigin"><span id="context">${headline()}</span>${fileTools(true)}</div>
  <p id="fileResult" class="small" role="status"></p>
  <div class="entryGrid"><section id="meal" aria-label="Ernährungsprotokoll">${table()}</section>${profile()}</div>
- <div class="entryBar"><div id="entryTotal" role="status" aria-atomic="true">${entrySummary()}</div>
- <button class="none profileShortcut" data-profile-jump="dayProfile">Profil ↓</button>${analyse}</div>
+ <div class="entryFoot"><div id="undoRow" role="status"></div><div class="entryBar"><div id="entryTotal" role="status" aria-atomic="true">${entrySummary()}</div>
+ <button class="none profileShortcut" data-profile-jump="dayProfile">Profil ↓</button>${analyse}</div></div>
  <div class="spread little"><button class="none" data-act="reset">Alles zurücksetzen</button><button class="none" data-profile-jump="entryPage">Nach oben ↑</button></div>
  <section id="entryEnd">${entryEnd()}</section></div>`
 }

@@ -77,8 +77,8 @@ html{scroll-padding-top:8.6rem}.head{min-height:0}
 .effects{display:flex;flex-wrap:wrap;gap:.22rem 1rem;margin-top:.32rem;color:var(--navy);font-size:.92rem}.effects b{font-weight:600;white-space:nowrap}.comparehead .none{flex:none}
 @media(min-width:1091px){.panel{scrollbar-width:thin}.panel .spread h2{flex:1}}
 @media(max-width:740px){.group .inside .row{padding-inline:0}.nm small{line-height:1.35}.panel{scroll-margin:0}.comparehead .none{padding:.15rem 0}.comparehead{gap:.4rem}}
-@@materia/rechner.css@@@@extra.css@@@@design.css@@@@kompakt.css@@@@anzeige.css@@@@atlas.css@@@@profil.css@@@@vergleich-portion.css@@@@einstieg.css@@@@analyse.css@@@@erfassung.css@@</style></head>
-<body><header><div class="wrap head"><div class="brandbox"><a class="brand" href="#start"><img alt="" src="%%atlas.svg%%">Nährstoffatlas</a></div><nav aria-label="Hauptnavigation" id="nav"></nav></div></header>
+@@materia/rechner.css@@@@extra.css@@@@design.css@@@@kompakt.css@@@@anzeige.css@@@@atlas.css@@@@profil.css@@@@vergleich-portion.css@@@@einstieg.css@@@@analyse.css@@@@erfassung.css@@@@bedienung.css@@</style></head>
+<body><header><div class="wrap head"><div class="brandbox"><a class="brand" href="#start"><img alt="" src="%%atlas.svg%%">Nährstoffatlas</a></div><div id="headTools"></div><nav aria-label="Hauptnavigation" id="nav"></nav></div></header>
 <div id="appUpdate" class="band" hidden><div class="wrap updateBox" role="status"><div><b>Eine neue Version ist verfügbar.</b> Beim Neuladen gehen deine Eingaben verloren. Sichere bei Bedarf zuerst dein Protokoll unter „Ernährung erfassen“.</div>
  <div class="flex"><button id="restartApp" class="btn main">Jetzt neu laden</button><button id="laterApp" class="link">Später</button></div></div></div>
 <main id="page" tabindex="-1"></main><footer><div class="wrap atlasFoot">
@@ -93,6 +93,12 @@ html{scroll-padding-top:8.6rem}.head{min-height:0}
 <dialog id="installHint" aria-labelledby="hintTitle"></dialog>
 <dialog id="overlay" aria-label="Details"><div class="dlgClose"><button class="none" data-act="close">Schließen ×</button></div><div id="dialogContent"></div></dialog><script>(()=>{'use strict'
 const icons={
+ copy:'<path d="M8 8h13v13H8zM3 16V3h13v2"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ directory:'<path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/>',
+ source:'<path d="M5 3h10l4 4v14H5zM14 3v6h5M8 12h8M8 16h6"/>',
+ bars:'<path d="M4 20v-8h3v8zM11 20V4h3v16zM18 20V9h3v11z"/>',
+ home:'<path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>',
  need:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
  food:'<path d="M2 12h20c-1 5-4 8-10 8s-9-3-10-8Zm6 8v1h8v-1M12 12c-1-6-4-7-8-7 0 3 1 5 4 7m4-1c0-5 4-8 9-8 0 4-2 7-5 8"/>',
  book:'<path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>',
@@ -123,7 +129,7 @@ const navs={start:'Startseite',erfassen:'Ernährung erfassen',analyse:'Analyse',
 const diets=['Omnivor','Vegetarisch','Vegan'],days=['Mo','Di','Mi','Do','Fr','Sa','So'],sexes=['Weiblich','Männlich']
 const src={salt:['Speisesalz · DGE','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/speisesalzzufuhr-in-deutschland/'],fol:['Folat · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/folat/'],pot:['Kalium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/kalium/'],vd:['Vitamin D · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/'],sugar:['Kohlenhydrate · DGE','https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/'],blsdoc:['BLS 4.0 · Definitionen, S. 8','https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00069363/BLS_4_0_Dokumentation_DE.pdf#page=8'],foodPro:['Aminosäuren zweier Lebensmittel bei Foodie vergleichen','https://foodie.engert.me/grundlagen-proteinqualitaet.html'],protein:['Protein · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/protein/'],energy:['Energie · DGE, Fragen 6 und 7','https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/'],fiber:['Ballaststoffe · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/ballaststoffe/'],b2:['Riboflavin · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/riboflavin/'],b12:['Vitamin B12 · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/'],ca:['Calcium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/calcium/'],mg:['Magnesium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/magnesium/'],efsa:['Protein · EFSA','https://www.efsa.europa.eu/en/press/news/120209'],fat:['Fette · EFSA','https://doi.org/10.2903/j.efsa.2010.1461'],carb:['Kohlenhydrate · EFSA','https://doi.org/10.2903/j.efsa.2010.1462'],who:['Aminosäuren · WHO/FAO/UNU, Tabelle 23','https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164'],diaas:['Proteinqualität · FAO, Bericht 92','https://www.fao.org/4/i3124e/i3124e.pdf'],ckd:['Chronische Nierenkrankheit · KDIGO, Kapitel 3.3','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93'],vegan:['Vegane Ernährung · DGE','https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/'],sport:['Sporternährung · DGE','https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf'],study:['Krafttraining · Morton et al.','https://doi.org/10.1136/bjsports-2017-097608'],bls:['Bundeslebensmittelschlüssel 4.0','https://blsdb.de/download'],foodie:['Foodie · Datenauszug','https://github.com/bummsgeordy/Foodie/blob/main/daten.csv']}
 const cite=k=>link(src[k][1],src[k][0])
-const atlasVersion='0.32.0'
+const atlasVersion='0.33.0'
 const defaults=()=>({iron:0,phytate:0,age:40,kg:70,cm:175,sex:0,activity:0,training:0,splitSport:false,netWeek:null,stage:0,trimester:0,exclusive:false,gdm:false,sarc:false,kidney:false,absorb:false,lowIntake:false,diabetes:false,previous:false,skipModel:false})
 // Beim Start und beim Zurücksetzen beginnt die Erfassung mit dem vegetarischen Beispiel.
 const startDiet=1
@@ -179,14 +185,14 @@ function removeFoodButton(id,row,disabled=false){
 }
 function mealTables(a){
  const line=([id,g,m],i)=>`<tr><td><button type="button" class="foodpick" data-choose="${i}">${food[id][0]}</button>${a[i][4]?'<small class="added">manuell hinzugefügt</small>':''}${portionFields(id,i)}${b12Field(id,i)}${grouped&&(assigning||m===3)?`<select aria-label="Mahlzeit für Zeile ${i+1}" class="move" data-move="${i}">${options(mealNames,m)}</select>`:''}</td><td><input autocomplete="off" aria-label="Gramm für ${food[id][0]}, Zeile ${i+1}" type="number" min="0" max="${isSalt(id)?100:5000}" step="any" value="${g??''}" data-g="${i}" inputmode="decimal"></td><td>${removeFoodButton(id,i)}</td></tr>`
- return `<div class="spread top"><div class="switch" role="group" aria-label="Darstellung">${['Mahlzeiten','Liste'].map((t,i)=>`<button data-mode="${i}" aria-pressed="${grouped===!i}">${t}</button>`).join('')}</div>${grouped?'<button class="none" data-act="assign">'+(assigning?'Fertig':'Zuordnung ändern')+'</button>':''}</div>`+(grouped?[0,1,2,...(a.some(x=>x[2]===3)?[3]:[])]:[-1]).map(m=>`<div class="mealblock"><div class="spread"><h3>${m<0?'Lebensmittel':mealNames[m]}</h3><span class="small">Gramm</span></div><table aria-label="${mealNames[m]||'Tagesliste'}"><tbody>${a.map((v,i)=>m<0||m===v[2]?line(v,i):'').join('')}</tbody></table><button class="add" data-add="${m<0?3:m}">+ Lebensmittel${m<0?'':' hinzufügen'}</button></div>`).join('')
+ return `<div class="spread top"><div class="switch" role="group" aria-label="Darstellung">${['Mahlzeiten','Liste'].map((t,i)=>`<button data-mode="${i}" aria-pressed="${grouped===!i}">${t}</button>`).join('')}</div>${grouped?'<button class="none" data-act="assign">'+(assigning?'Fertig':'Zuordnung ändern')+'</button>':''}</div>`+(grouped?[0,1,2,...(a.some(x=>x[2]===3)?[3]:[])]:[-1]).map(m=>`<div class="mealblock"><div class="spread"><h3>${m<0?'Lebensmittel':mealNames[m]}</h3><span class="small">Gramm</span></div><table aria-label="${mealNames[m]||'Tagesliste'}"><tbody>${a.map((v,i)=>m<0||m===v[2]?line(v,i):'').join('')}</tbody></table><button class="add" data-add="${m<0?3:m}">+ Lebensmittel${m<0?'':' hinzufügen'}</button>${week&&m>=0&&a.some(row=>row[2]===m)?`<button class="none copyMeal" data-copy-meal="${m}">${icon('copy')} Kopieren</button>`:''}</div>`).join('')
 }
 
 
 function foodTable(){
 const a=current()[day]
 return `<div class="entryOptions">${example?pick('Kostform','diet',diets,diet):''}${pick('Zeitraum','period',['Ein Tag','Eine Woche'],+week)}</div>${week?'<div class="days top">'+days.map((v,i)=>`<button data-day="${i}" aria-pressed="${i===day}">${v}</button>`).join('')+'</div>':''}
-${partialChoice()}${week?'<p class="small">In der Analyse kannst du zwischen allen erfassten und nur den vollständigen Tagen wechseln. Leere Tage lasse ich immer aus.</p>':''}${mealTables(a)}`
+<div class="entryLine">${partialChoice()}${example?'<button class="none" data-food-action="sample">Als eigenes Essen kopieren</button>':''}</div>${week?'<p class="small">In der Analyse kannst du zwischen allen erfassten und nur den vollständigen Tagen wechseln. Leere Tage lasse ich immer aus.</p>':''}${mealTables(a)}`
 }
 const names=['Energie','Protein','Kohlenhydrate','Fett','Ballaststoffe','Vitamin B12','Vitamin B2','Calcium','Magnesium','Zucker insgesamt','Gesättigte Fettsäuren','Einfach ungesättigt','Mehrfach ungesättigt','Davon α-Linolensäure','Cystein','Histidin','Isoleucin','Leucin','Lysin','Methionin','Phenylalanin','Threonin','Tryptophan','Tyrosin','Valin','Kochsalz','Folat','Kalium','Vitamin D','Stärke','Wasserlöslich','Wasserunlöslich',null,'Eisen','Jod','Vitamin C','Zink','Natrium']
 const key=i=>wider[i]?widerKey(i,wider[i][6][0]):({28:'salt',29:'fol',30:'pot',31:'vd',36:'fe',37:'iod',38:'vitc',39:'zinc',40:'sodium'})[i]||['energy','protein','carb','fat','fiber','b12','b2','ca','mg'][i-3],name=i=>wider[i]?.[0]||names[i-3]
@@ -312,7 +318,7 @@ function redraw(aside=false){
  if($('sourceDock'))$('sourceDock').innerHTML=expert?sourceDock():''
  if(!aside&&$('stepList'))$('stepList').innerHTML=stepsUI()
  if($('grams')?.getAttribute('aria-invalid')==='true')document.querySelectorAll('[data-act="commit"]').forEach(b=>b.disabled=true)
- restore();updateBulkLabel();watchTracks();updateRowInfo()
+ restore();applyRowFilter();updateBulkLabel();watchTracks();updateRowInfo();if($('trialBox'))$('trialBox').innerHTML=trialBox()
 }
 
 
@@ -366,7 +372,7 @@ function charts(){
 
  <div class="analysisLinks"><div class="sectionLinks" role="navigation" aria-label="Nährstoffgruppen">${focus.length?`<button type="button" class="none" data-jump-group="phaseOverview">${p.stage===1?'Schwangerschaft':'Stillzeit'}</button>`:''}${sections.map(([title],i)=>`<button type="button" class="none" data-jump-group="group${i}" aria-label="${title}"><span class="fullGroup">${title}</span><span class="shortGroup" aria-hidden="true">${['Makros','Vitamine','Mineralstoffe','Spurenelemente'][i]}</span></button>`).join('')}</div>
  ${!expert&&!p.lowIntake?simpleLegend(s):`<div class="info inline legend" role="group" aria-label="Legende"><b>Legende</b>${p.lowIntake?(sim?'Oben erfasst · unten simuliert':'Erfasste Zufuhr')+' · ≈ gerundet · Schraffur bei Teilsummen':`${sim?'<span class="key"><i class="swatch old"></i>Oben · erfasst</span><span class="key"><i class="swatch new"></i>Unten · simuliert</span>':'<span class="key"><i class="swatch"></i>Zufuhr</span>'+(incompleteLog()?'': '<span class="key"><i class="swatch" style="background:var(--green)"></i>Referenz erreicht</span>')}<span>≈ gerundet</span><span class="key"><i class="indicator"></i>Referenz</span><span class="key"><i class="indicator dashed"></i>Schätzung</span>${p.diabetes&&!unavailable()&&!hiddenSources.has('B')?'<span class="key"><i class="indicator advice"></i>Beratungswert</span>':''}<span class="key"><i class="zone"></i>Bereich</span>${sourceOptions()}`}${!p.lowIntake&&(incompleteLog()||phaseIds(p).some(i=>s.gaps[i].size&&amount(s,i).status==='Teilsumme'))?jump('faq-luecken','Schraffur'):''}</div>`}
- <span id="viewGuide"></span></div><div class="analysisGrid"><div class="nutrients">${focus.length?`<section class="group" id="phaseOverview"><h2>${phaseLabel(p)}</h2>${groupHead}${rows(focus)}</section>`:''}
+ <span id="viewGuide"></span></div>${overview(s)}<div class="analysisGrid"><div class="nutrients">${focus.length?`<section class="group" id="phaseOverview"><h2>${phaseLabel(p)}</h2>${groupHead}${rows(focus)}</section>`:''}
  ${sections.map(([title,ids],j)=>`<section class="group" id="group${j}"><h2>${title}</h2>${groupHead}${rows(goalOrder(phaseGroup(ids)).filter(i=>!focus.includes(i)))}</section>`).join('')}
  <section class="group"><h2>Weitere Bestandteile</h2><p>Für sekundäre Pflanzenstoffe, organische Säuren${p.stage?'':', Koffein'} und Zuckeralkohole gibt es hier keinen persönlichen Zielmarker. Weitere Mengen stehen bei den Lebensmitteln unter „Daten“.</p>${jump('fragen','Fragen zu Ernährung und Supplementen')}</section></div><aside id="rowInfo" aria-label="Ausgewählter Nährstoff"></aside></div>`
 }
@@ -483,7 +489,7 @@ const basicAnswers=(open='',detail='',proteinOnly=false)=>[
 ['Ist jeder Pflanzendrink eine gute Calciumquelle?',drinkExample()+mineralLink(10)+caCalculatorLink()+'<p>'+calciumWarning+'</p>',true,'faqCalcium'],
 ['Gilt die Magnesium-Obergrenze auch für Mandeln?','Natürliches Magnesium aus Lebensmitteln zählt bei dieser Obergrenze nicht mit. '+magnesiumWarning+' '+mineralLink(11),false,'faqMagnesium'],
 ].filter(([,,,id])=>['faqProtein','faqQuality'].includes(id)===proteinOnly)
- .map(([q,a,formatted,id,target])=>textBlock(q,formatted?a:'<p>'+a+'</p>',id==='faqProtein'?null:id)+(target===open?detail:'')).join('')
+ .map(([q,a,formatted,id,target])=>textBlock(q,formatted?a:'<p>'+a+'</p>',id==='faqProtein'?null:id||(q.startsWith('Kann ein Bluttest')?'faqLabor':'faqHundred'))+(target===open?detail:'')).join('')
 const sources=(selection=null)=>`<div class="read article sources"><h1>Quellen und Rechenwege</h1><p>Öffne in der Analyse eine Referenzzahl für den Rechenweg, die Bezugsgruppe und die Fundstelle.</p>${sourceIndex()}
  ${materiaProfile()}${iomProfile()}
  <section class="directory" id="sourceEvidence">${knowledgeIndex(selection)}<p>${jump('wissen','Antworten nach Nährstoff ansehen')}</p></section>
@@ -501,6 +507,9 @@ const info=()=>`<div class="read article"><h1>Über den Nährstoffatlas</h1>
 const lessonRoutes={'beispiel-protein':4,'beispiel-ballaststoffe':7,'beispiel-salz':28,'beispiel-vitamin-d':31,'beispiel-eisen':36}
 @@wegweiser.js@@
 @@navigation.js@@
+@@finden.js@@
+@@erfassen-plus.js@@
+@@blick.js@@
 @@pwa/hilfe.js@@
 const pages={start,app:appPage,usa:usPage,sitemap,deutschland:germany,erfassen:record,analyse:analysis,fragen:faq,wissen:knowledgePage,'beispiel-b12':b12Demo,'beispiel-folat':folateDemo,'beispiel-b2':riboDemo,'beispiel-jod':iodineDemo,'beispiel-zink':zincDemo,'beispiel-selen':seleniumDemo,quellen:sources,evidenz:sources,vergleich:comparisonPage,ddg:ddgPage,'vitamin-d':vitDPage,info,protein,qualitaet:quality,calcium,magnesium,kalium:()=>kpPage(30),phosphor:()=>kpPage(53),'kalium-liste':()=>renalPage(30),'phosphor-liste':()=>renalPage(53),natrium:sodiumPage,wasser:waterPage,'vitamin-c':()=>vitaminLesson(38),'vitamin-b1':()=>vitaminLesson(46),'vitamin-b6':()=>vitaminLesson(49),'vitamin-b3':()=>vitaminLesson(47),'vitamin-b5':()=>vitaminLesson(48),'vitamin-b7':()=>vitaminLesson(50),'vitamin-a':()=>aeLesson(41),'vitamin-e':()=>aeLesson(43),'vitamin-k':()=>kcLesson(44),cholin:()=>kcLesson(51),kupfer:()=>traceLesson(55),mangan:()=>traceLesson(56),zucker:sugarLesson,fettsaeuren:fattyLesson,'omega-3':omegaLesson,kohlenhydrate:()=>macroLesson(5),fett:()=>macroLesson(6),chlorid:chlorideLesson,molybdaen:()=>microLesson(57),chrom:()=>microLesson(58)}
 const lessonSections=new Map([
@@ -514,6 +523,9 @@ const lessonSections=new Map([
  ['protein-sport',['protein','sportProtein']],
  ['protein-operation',['protein','surgeryProtein']],
  ['protein-inkretine',['protein','incretinProtein']],
+ ...supplementTopics.map((_,n)=>['praeparat-'+n,['fragen','preparation'+n]]),
+ ...Object.keys(categories).map(id=>[id,['fragen','faqBasics']]),
+ ['faq-hundert',['fragen','faqHundred']],['faq-labor',['fragen','faqLabor']],
  ['haeufige-fragen',['fragen','faqBasics']],
  ['faq-protein',['fragen','faqProtein']],
  ['faq-b12',['fragen','faqB12']],
@@ -536,20 +548,24 @@ function render(){
  if($('overlay').open)$('overlay').close()
  const k=location.hash.slice(1),lesson=Object.hasOwn(lessonRoutes,k)?lessonRoutes[k]:null
  const referenceId=k.startsWith('vergleich-')&&Object.hasOwn(materiaIndex.rows,k.slice(10))?k.slice(10):null
- const topic=k.startsWith('wissen-')&&knowledgeRoute(k.slice(7))?k.slice(7):null
+ const [topicMode,slug]=k.split('-')
+ const hub=topicMode==='thema'&&Object.hasOwn(knowledgeTopics,slug)
+ const focusTopic=['belege','risiken'].includes(topicMode)&&Object.hasOwn(knowledgeTopics,slug)
+ const topic=focusTopic?slug:k.startsWith('wissen-')&&knowledgeRoute(k.slice(7))?k.slice(7):null
  const deep=k.startsWith('analyse-')&&phaseIds(p).includes(+k.slice(8))?+k.slice(8):null
  if(k==='naehrwerte')manual=true
  const section=lessonSections.get(k),selectedEvidence=evidencePath(k)
  const topicFilter=selectedEvidence?$('evidenceSearch')?.value:''
- const path=selectedEvidence?'evidenz':section?section[0]:k==='naehrwerte'?'erfassen':deep?'analyse':topic||k==='wissen'?'wissen':referenceId?'vergleich':lesson?'quellen':Object.hasOwn(pages,k)?k:'start',last=active
- if(path==='erfassen'){stack=[];sim=null;panelOpen=false}
+ const path=hub?'sitemap':selectedEvidence?'evidenz':section?section[0]:k==='naehrwerte'?'erfassen':deep?'analyse':topic||k==='wissen'?'wissen':referenceId?'vergleich':lesson?'quellen':Object.hasOwn(pages,k)?k:'start',last=active
+ if(path==='erfassen'){clearOverview();stack=[];sim=null;panelOpen=false}
  if(last==='analyse'){expanded=new Set([...document.querySelectorAll('details[open][id]')].map(t=>t.id));openRows=[...document.querySelectorAll('.row[open]')].map(e=>Number(e.id.slice(3)));scrollY0=window.scrollY}
  if(deep&&!openRows.includes(deep))openRows.push(deep)
- if(deep)infoRow=deep
+ if(deep){infoRow=deep;rowFilter='all'}
  active=path
 
  $('nav').innerHTML=Object.entries(navs).map(([id,t])=>`<a href="#${id}" ${id===path||id==='fragen'&&['wissen','protein','qualitaet'].includes(path)||id==='quellen'&&['ddg','usa','vitamin-d','vergleich','beispiel-b12','beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','kohlenhydrate','fett','zucker','fettsaeuren','omega-3','chlorid','molybdaen','chrom','deutschland','evidenz'].includes(path)?'aria-current="page"':''}>${t}</a>`).join('')
- $('page').innerHTML=selectedEvidence?sources(selectedEvidence):path==='wissen'?faq(topic||''):['protein','qualitaet'].includes(path)?faq('',path):referenceId?comparisonPage(referenceId):pages[path]();if(path==='erfassen'){prepareProfile();syncTraining()}if(path==='analyse')restore()
+ atlasHeader()
+ $('page').innerHTML=hub?topicPage(slug):selectedEvidence?sources(selectedEvidence):path==='wissen'?faq(topic||''):['protein','qualitaet'].includes(path)?faq('',path):referenceId?comparisonPage(referenceId):pages[path]();if(path==='erfassen'){prepareProfile();syncTraining();showUndo();validateEntry(false)}if(path==='analyse'){restore();applyRowFilter()}
  if($('renalTable'))updateRenal()
  if($('readerQuestion')){$('readerQuestion').value=questionDraft;connectFAQ(topic)}
  const faqBack=returnToFAQ(k,section)
@@ -557,17 +573,20 @@ function render(){
  $('page').focus({preventScroll:true})
  window.scrollTo(0,path==='analyse'&&['protein','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','kohlenhydrate','fett','zucker','fettsaeuren','omega-3','chlorid','molybdaen','chrom','qualitaet','ddg','vitamin-d','vergleich','wissen','beispiel-b12','beispiel-folat','beispiel-b2','beispiel-jod','beispiel-zink','beispiel-selen'].includes(last)?scrollY0:0)
  if(faqBack)faqBack.id='faqBack'
- const target=faqBack?'faqBack':section?section[1]:deep?'nut'+deep:
+ const target=focusTopic?(topicMode==='risiken'?'safetyTopic':'scienceTopic'):faqBack?'faqBack':section?section[1]:deep?'nut'+deep:
   ['protein','qualitaet'].includes(path)?'faqProteinDetail':
   path==='evidenz'?(selectedEvidence?'evidenceResult':'sourceEvidence'):
   path==='wissen'?(!topic?'faqKnowledge':topic==='praeparate'?'faqSupplements':'faqTopic'):null
+ arrangeFAQ(focusTopic?'wissen-'+slug:k,focusTopic?'faqTopic':target)
  placeGuide(path,k,target)
+ if(hub)$('viewGuide').querySelector('span').textContent='Wähle, was du über diesen Nährstoff wissen möchtest.'
+ visitPage(path)
  if(path==='analyse')updateBulkLabel()
  watchTracks();updateRowInfo()
  if(lesson)explore(lesson)
 }
-function updateMeal(){ $('meal').innerHTML=table();$('entryEnd').innerHTML=entryEnd();updateEntrySummary() }
-function fresh(){if(location.hash==='#naehrwerte')history.replaceState(null,'','#erfassen');infoRow=3;regularStrength=false;focusGoal='bedarf';compareGoals=false;completeRequested=false;partlyRecorded.clear();renalPortions.clear();questionDraft='';compareGender=0;manual=false;manualPeriod=0;manualIU=false;manualDraft={};moreRows.clear();b12Clear();$('dialogContent').replaceChildren();expert=false;assigning=false;stack=[];allSources=false;hiddenSources.clear();sim=null;panelOpen=false;grouped=true;expanded.clear();p=defaults();diet=startDiet;day=0;week=profileChanged=false;edited=new Set();example=true;menus={};openRows=[];active='';render()}
+function updateMeal(){ $('meal').innerHTML=table();$('entryEnd').innerHTML=entryEnd();updateEntrySummary();showUndo();$('fileResult').textContent='' }
+function fresh(){clearEntryTools();visitBook.clear();visit=null;if(location.hash==='#naehrwerte')history.replaceState(null,'','#erfassen');infoRow=3;regularStrength=false;focusGoal='bedarf';compareGoals=false;completeRequested=false;partlyRecorded.clear();renalPortions.clear();questionDraft='';compareGender=0;manual=false;manualPeriod=0;manualIU=false;manualDraft={};moreRows.clear();b12Clear();$('dialogContent').replaceChildren();expert=false;assigning=false;stack=[];allSources=false;hiddenSources.clear();sim=null;panelOpen=false;grouped=true;expanded.clear();p=defaults();diet=startDiet;day=0;week=profileChanged=false;edited=new Set();example=true;menus={};openRows=[];active='';render()}
 const customKey=()=>example?diet:3
 function csvRows(){
  const s=sum(),v=sim?sum(altered(),1):null
@@ -600,26 +619,28 @@ let url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(v=>v.map(c=>'"'+String(
 const a=document.createElement('a');a.href=url;a.download='Naehrstoffatlas-Auswertung.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 @@handlers.js@@
+@@finder-events.js@@
 document.addEventListener('click',e=>{
  const a=e.target.closest('button,a');if(!a)return
 
  if(a.hash===location.hash&&a.getAttribute('href')?.startsWith('#')){if($('overlay').open)$('overlay').close();if(['protein','qualitaet'].includes(active)||active==='wissen'||active==='evidenz'||lessonSections.has(location.hash.slice(1))||location.hash.startsWith('#analyse-')){e.preventDefault();render()}else window.scrollTo(0,0);return}
  let t=a.dataset
  if(t.act==='pane'){
+ if(!panelOpen)trialRow=0
  panelOpen=!panelOpen;redraw()
  if(panelOpen){$('panel').scrollTop=0;if(matchMedia('(max-width: 1090px)').matches)$('panel').scrollIntoView({block:'start'})}
  else {$('paneButton').focus({preventScroll:true});if(matchMedia('(max-width:1090px)').matches)$('paneButton').scrollIntoView({block:'start'})}
  }
  if(active==='analyse')previewClick(t)
  if('day'in t){day=+t.day;updateMeal();document.querySelector('[data-day=\"'+day+'\"]').focus({preventScroll:true})}
- if('remove'in t){b12Remove(current()[day][+t.remove][0]);current()[day].splice(+t.remove,1);edited.add(customKey());updateMeal()}
+ if('remove'in t){removeEntry(+t.remove);updateMeal();$('undoRow').querySelector('button').focus({preventScroll:true})}
  if(t.act==='assign'){assigning=!assigning;updateMeal();$('meal').querySelector('[data-act=assign]').focus({preventScroll:true})}
  if('mode'in t){assigning=false;grouped=!Number(t.mode);updateMeal();$('meal').querySelector('[data-mode="'+t.mode+'"]').focus({preventScroll:true})}
  if('add'in t){pickFood('add'+t.add)}
  if(t.entry&&a.getAttribute('aria-pressed')!=='true'){
    completeRequested=false
    manual=t.entry==='values'
-   history.replaceState(null,'','#erfassen')
+   if(location.hash!=='#erfassen'){history.replaceState(history.state,'','#erfassen');if(visit)visit.hash=location.hash}
    if(!manual)example=t.entry==='sample'
    day=0;assigning=false;sim=null;stack=[];panelOpen=false;updateMeal()
    $('meal').querySelector('[data-entry="'+t.entry+'"]').focus({preventScroll:true})
@@ -631,6 +652,8 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('input',e=>{
  const el=e.target,k=el.dataset.profileKey||el.dataset.choice||el.id,d=el.dataset
+ if(el.matches('#entryPage input:is([data-g],[data-manual],#age,#kg,#atlasHeightCm,#netWeek)'))markError(el)
+ if('copyDay'in d)document.querySelector('[data-copy-to]').disabled=!document.querySelector('[data-copy-day]:checked')
  if(k==='regularStrength'){
   regularStrength=el.checked
   redraw()
@@ -669,6 +692,7 @@ $('overlay').addEventListener('close',()=>{
  if(!$('overlay').open&&($('bUnit')||$('filePicker')||$('fileDownload')))$('dialogContent').replaceChildren()
  if(!$('overlay').open&&Object.hasOwn(lessonRoutes,location.hash.slice(1)))history.replaceState(null,'','#quellen')
 })
+connectFinder()
 window.addEventListener('hashchange',render)
 window.addEventListener('resize',positionRenalHeader)
 window.addEventListener('pageshow',e=>{

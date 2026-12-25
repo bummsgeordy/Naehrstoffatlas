@@ -61,7 +61,7 @@ function commitPlan(){
  if(manual||!steps().length)return false
  const plan=draftPlan()
  if(!plan)return false
- const list=current(),old=entries().map(r=>r[0])
+ lastRemoval=null;const list=current(),old=entries().map(r=>r[0])
  plan.forEach((rows,i)=>list[i]=rows)
  for(const k of old)if(k<0&&!list.flat().some(([id])=>id===k))b12Remove(k)
  edited.add(customKey())
@@ -96,7 +96,7 @@ function side(){
  const edit=sim&&sim.g>0,salt=edit&&isSalt(sim.to)
  return `<div class="spread"><h2>Was wäre, wenn …?</h2><button aria-label="Seitenbereich schließen" class="none" data-act="pane">${icon('close')}</button></div>
  <p class="small little">Kombiniere beliebig viele Lebensmittel. Erst „Übernehmen“ ändert deine Erfassung. Wenn du zur Erfassung wechselst, endet die Vorschau. ${week?(onlyComplete()?'Deine Änderungen gelten nur für die vollständig erfassten Tage.':'Deine Änderungen gelten für alle Tage mit Einträgen.')+' Mengen pro Tag.':'Alle Mengen gelten für diesen Tag.'}</p>
- <div id="proposals">${proposals()}</div>
+ <div id="trialBox">${trialBox()}</div><div id="proposals">${proposals()}</div>
  <label for="simSearch" class="label">+ Lebensmittel suchen</label>
  <input id="simSearch" type="search" autocomplete="off" placeholder="Name oder BLS-Code" aria-controls="simHits">
  <div id="simHits"></div><p class="small" role="status" id="response"></p>

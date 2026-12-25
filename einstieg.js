@@ -4,11 +4,12 @@ const start=()=>`<div class="wrap welcome">
  ${welcomeImage}
  <dl class="primer"><div><dt>Makronährstoffe</dt><dd>Eiweiß, Fett und Kohlenhydrate liefern Energie und Bausteine für deinen Körper.</dd></div>
  <div><dt>Mikronährstoffe</dt><dd>Vitamine und Mineralstoffe brauchst du in kleinen Mengen, etwa für Nerven und Knochen.</dd></div></dl></section>
- <section class="firstSteps"><h2>So probierst du den Atlas aus</h2>
+ <div class="welcomeActions">${jump('erfassen','Tag erfassen '+icon('go'),'btn main')}${jump('themen',icon('search')+' Nährstoff finden','btn')}</div>
+ <section class="firstSteps"><h2>In zwei Schritten zur Analyse</h2>
  <ol><li><a href="#erfassen"><span>1</span>Ernährung erfassen ${icon('go')}</a>
- <p>Beschreibe deinen Alltag und trage ein, was du isst und trinkst. Oder starte mit einem meiner Beispieltage für Mischkost, vegetarische oder vegane Ernährung.</p></li>
+ <p>Starte mit einem Beispiel für Mischkost, vegetarische oder vegane Ernährung. Oder gib deinen Alltag und dein eigenes Essen ein.</p></li>
  <li><a href="#analyse"><span>2</span>Zur Analyse ${icon('go')}</a>
- <p>Die Balken zeigen, wie viel du aufnimmst. An den Markern siehst du, wie nah du den Empfehlungen verschiedener Fachgesellschaften kommst und wo sie sich unterscheiden.</p></li></ol></section>
+ <p>Die Balken zeigen deine Zufuhr. Tippe auf einen Balken, um die Menge mit der Empfehlung zu vergleichen. Über den Namen öffnest du die Einzelheiten.</p></li></ol></section>
  ${foodieIntro()}
  <section class="learnMore"><h2>Wie sicher sind die Empfehlungen?</h2>
  <p>Ich erkläre dir, für wen die Werte gelten und wie gut sie belegt sind. Die geschätzte Zufuhr allein zeigt dir nicht, ob dir ein Nährstoff fehlt.</p>

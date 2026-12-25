@@ -3,6 +3,8 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ entryAction(b)
+ overviewAction(b,event)
  if(d.profileJump)jumpWithin(d.profileJump)
  if(active==='kalium-liste'||active==='phosphor-liste')renalAction(d)
  if('aaBack' in d)document.querySelector('[data-amino][aria-pressed="true"]').focus()

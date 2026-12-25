@@ -1,4 +1,10 @@
-# Prüfbuch · 0.32.0 · 25. Dezember 2026
+# Prüfbuch · 0.33.0 · 25. Dezember 2026
+
+## Prüfung von 0.33.0
+
+T-EINGABE prüft zusätzlich die 45 Themenseiten, Portionswerte, unabhängige Kopien von Etikettangaben, Rückgängig sowie die Unterscheidung zwischen null, fehlender Zufuhr und einer Überschreitung. Bei unvollständigen Tagen und ausgesetzten Zielen darf die Kurzansicht keine Unterschreitung ausweisen.
+
+Lokale Durchläufe in Chromium und WebKit mit Testprofilen prüfen die Kategorien, Suchziele, Zurück mit Leseposition, Mehrfachauswahl, Löschkorrektur, Wochenkopie, Fehler an Menge und Körpergröße, Vorschau, Kurzüberblick, Filter, Tastatur und schmale Ansichten mit doppelter Schrift. Auf dem iPhone bleiben Touchbedienung mit Bildschirmtastatur, lokales Öffnen und Offline-Update als Praxistest.
 
 ## Prüfung von 0.32.0
 

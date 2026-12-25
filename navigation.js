@@ -19,7 +19,7 @@ function faq(topic='',proteinDetail=''){
  ${section}<div class="shortcuts">${proteinDetail==='qualitaet'?jump('faq-qualitaet','↑ Zur Frage zur Proteinqualität'):jump('faq-protein','↑ Zur Proteinfrage')}${jump('protein-aminosaeuren','Zur Grafik der Aminosäuren')}${jump('analyse-4','Analyse · Protein')}</div></section>`:''
  const activeTopic=Object.hasOwn(knowledgeTopics,topic)
  const article=activeTopic?knowledgePage(topic):''
- return `<article class="read article kPage faqPage"><h1>Fragen &amp; Antworten</h1>${faqSections()}
+ return `<article class="read article kPage faqPage"><h1>Fragen &amp; Antworten</h1>${faqStart()}${faqSections()}
  <section id="faqBasics" class="faqBasics">${faqHeading(0)}<div class="detailLinks" role="navigation" aria-label="Alltag und Gesundheit">${inlineLinks(['faqZiele','faqLuecken','faqDaily','faqDensity','faqDigestion','faqGut','faqWeight','faqStomach','faqAllergy','faqPregnancy','faqCalcium','faqMagnesium'].map(id=>faqOrigins[id]))}</div>${basicAnswers(proteinDetail,detail,false)}</section>
  <section id="faqProtein" class="faqBasics">${faqHeading(1)}${basicAnswers(proteinDetail,detail,true)}</section>
  <section id="proteinBausteine">${faqHeading(2)}${knowledgeAminoPage()}</section>

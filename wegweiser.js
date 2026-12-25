@@ -17,13 +17,13 @@ function mapActions(id,topic){
 }
 function topicMap(){
  return `<section class="directory mapDirectory" id="topicMap">
- <h2>Ein Nährstoff, verschiedene Fragen</h2>
- <p>Bei Kochsalz kannst du zum Beispiel deine Zufuhr ansehen, Richtwerte vergleichen oder nachlesen, wie Salz wirkt.</p>
- <div class="mapGuide">${mapKinds.map(([action,title,description],n)=>`<div class="goal${n}"><b>${action} · ${title}</b><p>${description()}</p></div>`).join('')}</div>
+ <h2>Nährstoffverzeichnis</h2>
+ <p>Tippe auf einen Namen für die Übersicht mit Lebensmitteln. Über die Links daneben kommst du direkt zum Ziel.</p>
  <label class="evSearch">Thema suchen<input id="mapSearch" type="search" placeholder="z. B. Kochsalz" autocomplete="off"></label>
+ <div class="mapGuide">${mapKinds.map(([action,title,description],n)=>`<div class="goal${n}"><b>${action} · ${title}</b><p>${description()}</p></div>`).join('')}</div>
  <p class="small" id="mapFound" role="status"></p>
  ${knowledgeGroups.map((label,j)=>`<section class="mapGroup"><h3>${label}</h3>
- ${Object.entries(knowledgeTopics).filter(([,t])=>t.group===j).map(([id,t])=>`<div class="mapTopic" data-topic="${id}"><b>${t.title}</b>${mapActions(id,t)}</div>`).join('')}</section>`).join('')}</section>`
+ ${Object.entries(knowledgeTopics).filter(([,t])=>t.group===j).map(([id,t])=>`<div class="mapTopic" data-topic="${id}"><b>${jump("thema-"+id,t.title+" →")}</b>${mapActions(id,t)}</div>`).join('')}</section>`).join('')}</section>`
 }
 function filterMap(value){
  const query=value.trim().toLocaleLowerCase('de')
@@ -31,8 +31,8 @@ function filterMap(value){
  for(const group of document.querySelectorAll('.mapGroup')){
   let hits=0
   for(const row of group.querySelectorAll('.mapTopic')){
-   const names=Array.from(row.querySelectorAll('a'),a=>a.getAttribute('aria-label').split(' für ').pop())
-   row.hidden=!names.some(title=>title.toLocaleLowerCase('de').includes(query))
+   const names=Array.from(row.querySelectorAll('a[aria-label]'),a=>a.getAttribute('aria-label').split(' für ').pop())
+   row.hidden=!searchMatch(searchNorm(query),topicWords(row.dataset.topic))&&!names.some(title=>title.toLocaleLowerCase('de').includes(query))
    if(!row.hidden)hits++
   }
   group.hidden=hits===0
