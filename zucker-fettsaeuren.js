@@ -7,10 +7,10 @@ function macroTopicLinks(id){
  if(id==='ala'||id==='epa')return `<div class="detailLinks">${jump(...omegaRoute)}</div>`
  const i=({carb:5,sugar:5,fat:6,sat:6,trans:6,la:6})[id]
  if(!i)return ''
- return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}${id==='fat'?jump(...omegaRoute):''}</div>`
+ return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}${['fat','sat','la'].includes(id)?oilsLink():''}${id==='fat'?jump(...omegaRoute):''}</div>`
 }
 Object.assign(src,{
- whoTransOrigin:['WHO · Transfettsäuren aus beiden Quellen, 2023','https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/'],
+ whoTransOrigin:['WHO · Gesättigte Fette und Transfette, 2023','https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/'],
  dgeTrans:['DGE · Transfettsäuren und Zutatenliste','https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/'],
  whoFree:['WHO · Freie Zucker und Karies','https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children'],
  dgeAcids:['DGE/ÖGE · Fettsäuren, Fußnote ag',materiaIndex.urls.D_sat],
@@ -73,7 +73,8 @@ function sugarLesson(){
 const fatChoices=[
  ['Q180000','Rapsöl','Rapsöl liefert vor allem einfach ungesättigte Fettsäuren. Verwende es zum Beispiel statt Butter zum Dünsten.'],
  ['H120100','Walnüsse','Walnüsse liefern vor allem mehrfach ungesättigte Fettsäuren. Du könntest zum Brot Walnüsse essen und dafür weniger Butter verwenden.'],
- ['C133000','Haferflocken','Haferflocken liefern vor allem Kohlenhydrate und enthalten Ballaststoffe. Hier tauschst du einen Teil des Fetts gegen Vollkorn.']
+ ['C133000','Haferflocken','Haferflocken liefern vor allem Kohlenhydrate und enthalten Ballaststoffe. Hier tauschst du einen Teil des Fetts gegen Vollkorn.'],
+ ['Q320000','Sonnenblumenöl','Das Öl in diesem Beispiel liefert viel Linolsäure. Ein spezielles Bratöl aus ölsäurereichen Sonnenblumenkernen kann anders zusammengesetzt sein.']
 ]
 function butterSwap(option,grams){
  const butter=ensureFood(catalog.codes.Q630000)
@@ -103,6 +104,10 @@ function fattyReading(option,grams,kcal){
  <p>Die DGE und ÖGE empfehlen möglichst wenig und unter 1 %, die WHO höchstens 1 %. Bei ${fmt(kcal)} kcal entspricht 1 % rund ${fmt(macroGrams(6,kcal,1))} g.</p></div>
  <p class="small">${jump('materia','Bundeslebensmittelschlüssel (BLS) 4.0')} · ${a.code} und ${b.code}. Die drei Gruppen ergeben zusammen nicht zwingend das gesamte Fett.</p>`
 }
+const swapControls=['fatSwap','butterGrams','fatEnergy']
+function updateSwap(){
+ $('fatOutput').innerHTML=fattyReading(...swapControls.map(k=>+choice(k)))
+}
 function fattyLesson(){
  return `<article class="read article mineralLesson qualityLesson" lang="de"><div class="faqTrail">${jump('quellen','Quellen')} › Lehrbeispiele › Fettsäuren</div>
  <h1>${qualityExamples[6][1]}</h1>
@@ -112,6 +117,7 @@ function fattyLesson(){
  ${pick('Stattdessen','fatSwap',fatChoices.map(x=>x[1]),0)}
  ${exampleEnergy('fatEnergy')}
  <div id="fatOutput" aria-live="polite">${fattyReading(0,20,2000)}</div></section>
+ <p>${jump('faq-samenoele',oilQuestion)}</p>
  ${oilExample()}
  <h2>Wo stecken Transfettsäuren?</h2>
  <p>Sie kommen natürlich in Milch und Fleisch von Wiederkäuern vor und können bei der industriellen Teilhärtung von Fetten entstehen. Die WHO rät, industrielle Transfette zu vermeiden. Achte bei verpackten Produkten auf den Hinweis „teilweise gehärtet“ in der Zutatenliste.</p>

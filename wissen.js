@@ -76,8 +76,10 @@ function knowledgeSupplementPage(heading=true){
 }
 function knowledgeAminoPage(){
  return `${aminoChart()}
+ ${bcaaAnswer()}
  <h3>Was gilt für isolierte Aminosäuren?</h3>
- <p>Für gesunde Erwachsene nennt das BfR vorsorgliche Werte für die zusätzliche isolierte Einnahme pro Tag. Isoleucin 2,2 g, Leucin 4 g und Valin 2 g ergeben zusammen 8,2 g. Auch jede Einzelmenge zählt. Ein Pulver mit 6 g Leucin läge schon über dem Einzelwert.</p>
+ <p>Die vorsorglichen Werte des BfR gelten nur für die zusätzliche isolierte Einnahme bei gesunden Erwachsenen. Was du über gewöhnliche Lebensmittel isst, zählt hier nicht mit. Isoleucin 2,2 g, Leucin 4 g und Valin 2 g ergeben zusammen 8,2 g. Auch jede Einzelmenge zählt. Ein Pulver mit 6 g Leucin läge schon über dem Einzelwert.</p>
+ <p>Für Kinder, Jugendliche, Schwangere und Stillende rät das BfR von solchen BCAA-Präparaten ab. Bei eingeschränkter Nierenfunktion oder einer eiweißarmen Diät besprich sie vorher mit deiner Ärztin oder deinem Arzt.</p>
  <p>Tryptophan kann zusammen mit Arzneimitteln, die das Serotoninsystem beeinflussen, unerwünschte Wirkungen verstärken. Kombinationen vorab ärztlich oder in der Apotheke abklären.</p>${knowledgeReading([216,217,211])}
  <div class="shortcuts">${jump('protein-aminosaeuren','↑ Zur Grafik') }${jump('faq-protein','↑ Zur Proteinfrage')}</div>`
 }
@@ -88,6 +90,7 @@ function knowledgeDetail(id){
  return `<h1>${t.title}</h1>
  <p class="small">${knowledgeScope}</p>
  ${dailyKnowledge(id)}
+ ${id==='protein'?bcaaLink():''}
  ${id==='calcium'?caCalculatorLink()+`<p class="hint">${calciumWarning}</p>`+mineralLink(10):id==='magnesium'?`<p class="hint">${magnesiumWarning}</p>`+mineralLink(11):id==='potassium'?kpLink(30):id==='phosphorus'?kpLink(53):id==='sodium'||id==='sodiumPrevent'?fluidLink(40):id==='water'?fluidLink(59):id==='vitc'?vitaminLink(38):id==='b1'?vitaminLink(46):id==='b6'?vitaminLink(49):id==='b3'?vitaminLink(47):id==='b5'?vitaminLink(48):id==='biotin'?vitaminLink(50):id==='vita'?vitaminLink(41):id==='vite'?vitaminLink(43):id==='vitk'?kcLink(44):id==='choline'?kcLink(51):id==='copper'?traceLink(55):id==='manganese'?traceLink(56):macroTopicLinks(id)||elementTopicLink(id)}
  ${id==='biotin'?biotinNote():''}
  ${id==='iodine'?iodineCaution()+jump(...iodinePregnancyRoute):''}

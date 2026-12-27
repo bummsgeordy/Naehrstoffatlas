@@ -1,6 +1,6 @@
 # Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 27.12.2026 · Atlas 0.36.0 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 27.12.2026 · Atlas 0.37.0 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
@@ -339,7 +339,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M03 | [BLS 4.0](https://doi.org/10.25826/Data20251217) · [IQWiG](https://www.gesundheitsinformation.de/kalzium-rechner.html) · [Lehrfälle](Calcium-und-Magnesium.md) | Tagesmittel, Getränketausch und Mandeln. Unbekannte Beiträge bleiben offen. T-MINERAL |
 | M04 | [EFSA Tabelle 1, Fußnote g](https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=2) · [BfR und klinische Belege](Calcium-und-Magnesium.md) | Obergrenzen in mg täglich. Calcium 2.500 insgesamt, Magnesium 250 für bestimmte Quellen. Keine Berechnung klinischer Zielmengen. T-MINERAL |
 | L14 | P18 · [US-Leitlinie](https://cdn.realfood.gov/DGA_508.pdf#page=3) · [RDA](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html) | 1,2–1,6 und 0,8 g/kg täglich mit unterschiedlichem Zweck. Alle sechs Referenzwerke sichtbar, gleiche Analysewerte in beiden Ansichten. T-ANSICHT |
-| W07 | [Aminosäuren](../aminosaeuren.js) · [Wissensbereich](Wissen.md) | Neun Mengenvergleiche und fünf Bewertungen mit eigenem Geltungsbereich. T-FAQ |
+| W07 | [Aminosäuren](../aminosaeuren.js) · [Wissensbereich](Wissen.md) · [Aminosäuren und Diabetes](Podcast-Einordnung.md) | Neun Mengenvergleiche und fünf Bewertungen mit eigenem Geltungsbereich. Ergänzende Frage zu Blutwert, Zufuhr und Präparaten, getrennt von den fünf Bewertungen. Portionsvergleich von Linsen und Joghurt. T-FAQ |
 | L15 | [Installationshilfe](../pwa/hilfe.js) · [Offlinebetrieb](PWA.md) | Einmaliger Hinweis, gerätespezifische Anleitung, blockierter Speicher. T-INSTALL |
 
 ## Kalium, Phosphor und Datenbasis in 0.13.0
@@ -431,7 +431,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | M23 | [DGE, DAG und DDG](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/) · [WHO 2015](https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children) · [EFSA 2022](https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible) | Freie Zucker unter 10 Energieprozent täglich. Unter 5 Energieprozent als bedingte Empfehlung. Gesamtzucker aus dem BLS, Aufteilung nur anhand bekannter Zutaten. T-ZUCKER |
 | M24 | [US-Leitlinie 2025–2030, S. 5](https://www.realfood.gov/documents/DGA.pdf#page=5) | Höchstens 10 g zugesetzter Zucker je Mahlzeit. Tagesanteil freier Zucker und Menge je Mahlzeit getrennt. T-ZUCKER |
 | M25 | [DGE/ÖGE, Fußnote ag](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635) · [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) · [US-Leitlinie, S. 4](https://www.realfood.gov/documents/DGA.pdf#page=4) · [EFSA, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) | Gesättigte Fettsäuren höchstens 10 Energieprozent. Transfettsäuren unter 1 bei DGE/ÖGE, höchstens 1 bei WHO. EFSA qualitativ. T-FETTSAEUREN |
-| M26 | [DGE · Kennzeichnung und Vorkommen](https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/) · [BLS 4.0](https://blsdb.de/download) | Gleiche Energie, getrennte Fettsäuregruppen. Keine Summenbildung für Transfette. T-FETTSAEUREN |
+| M26 | [DGE · Kennzeichnung und Vorkommen](https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/) · [BLS 4.0](https://blsdb.de/download) · [Samenöle und Herzgesundheit](Podcast-Einordnung.md) | Gleiche Energie, getrennte Fettsäuregruppen. Keine Summenbildung für Transfette. Sonnenblumenöl als vierte Alternative zu Butter, Kerne und Öl je 10 g. T-FETTSAEUREN |
 
 ## Kohlenhydrate und Diabetes in 0.24.0
 
@@ -471,7 +471,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 | ID | Beleg | Geltungsbereich und Gegenprobe |
 |---|---|---|
 | H04 | [Internationale Vergleiche](Zeitvergleich.md#was-zeigen-die-anderen-länder) · [DGE/ÖGE, Kapitelstände](https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2) · [Katalog und Fundstellen](Zeitvergleich.md) | [45 Themen](Fachpruefung-036.md), 39 Paare, sechs Einordnungen, Magnesium ab 2015, historische Fettsäuregruppen ohne Deckungsquote. T-ZEIT und T-ZEITPROFIL |
-| H05 | [Frühere Materia-Stände](../zeitarchiv.json) · [Protokolle](Protokoll.md) | 18 Versionen mit Namen und 0.35.0 mit vollständiger Prüfsumme, unveränderte Eingaben, alte Dateien, Messlücken, Sicherheitssperren und Berechnungswege. T-ARCHIV |
+| H05 | [Frühere Materia-Stände](../zeitarchiv.json) · [Protokolle](Protokoll.md) | 18 Versionen mit Namen und die Fassungen 0.35.0 und 0.36.0 mit vollständigen Prüfsummen, unveränderte Eingaben, alte Dateien, Messlücken, Sicherheitssperren und Berechnungswege. T-ARCHIV |
 | H06 | [Max Rubner-Institut · Errata (Korrekturen)](https://blsdb.de/bls) · [BLS 4.0 mit Berichtigungen vom August 2026](BLS-Korrekturen.md) | Gehalte, gemeldete Nullwerte, abgeleitete und unvollständige Angaben. T-ERRATA |
 | H07 | [Quellenpflege](Quellenpflege.md) | Freiwilliger Hinweis mit öffentlicher Fundstelle, Fassung und lokaler Vorschau. T-MELDUNG |
 | H08 | [Schätzung und eigene Einträge](Protokoll.md) | Modellanteil der erfassten Portionen und ihrer Zufuhr im Beispiel, getrennte eigene Liste, Vorschau und Wochenmittel. T-ANTEIL |

@@ -20,7 +20,7 @@ function faq(topic='',proteinDetail=''){
  const activeTopic=Object.hasOwn(knowledgeTopics,topic)
  const article=activeTopic?knowledgePage(topic):''
  return `<article class="read article kPage faqPage"><h1>Fragen &amp; Antworten</h1>${faqStart()}${faqSections()}
- <section id="faqBasics" class="faqBasics">${faqHeading(0)}<div class="detailLinks" role="navigation" aria-label="Alltag und Gesundheit">${inlineLinks(['faqZiele','faqLuecken','faqDaily','faqDensity','faqDigestion','faqGut','faqWeight','faqStomach','faqAllergy','faqPregnancy','faqCalcium','faqMagnesium'].map(id=>faqOrigins[id]))}</div>${basicAnswers(proteinDetail,detail,false)}</section>
+ <section id="faqBasics" class="faqBasics">${faqHeading(0)}<div class="detailLinks" role="navigation" aria-label="Alltag und Gesundheit">${inlineLinks(['faqZiele','faqLuecken','faqDaily','faqDensity','faqOils','faqDigestion','faqGut','faqWeight','faqStomach','faqAllergy','faqPregnancy','faqCalcium','faqMagnesium'].map(id=>faqOrigins[id]))}</div>${basicAnswers(proteinDetail,detail,false)}</section>
  <section id="faqProtein" class="faqBasics">${faqHeading(1)}${basicAnswers(proteinDetail,detail,true)}</section>
  <section id="proteinBausteine">${faqHeading(2)}${knowledgeAminoPage()}</section>
  <section class="faqArea" id="faqKnowledge">${faqHeading(3)}
@@ -45,16 +45,18 @@ function sitemap(){
  <div class="mapBranches">
  ${branch('Erfassen und auswerten',[['erfassen','Ernährung erfassen'],['naehrwerte','Nährwerte aus einer App eingeben'],['kalium-liste','Kalium und Phosphor · Lebensmittel nach Portion'],['deutschland','Deutschland im Vergleich'],['analyse','Nährstoffanalyse'],['protein','Proteingrundlagen im Atlas'],weightRoute,['qualitaet','Proteinqualität']])}
  ${branch('Lehrbeispiele',lessonLinks())}
- ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['faq-ziele','Unterschiedliche Empfehlungen'],['faq-luecken','Fehlende Angaben'],['faq-alltag','Lebensmittelauswahl'],['faq-dichte','Nährstoffdichte'],['faq-darm','Darmbakterien'],['faq-gewicht','Mangelernährung'],['faq-magenoperation','Magenoperationen'],['faq-allergie','Allergie und Unverträglichkeit'],['faq-aufnahme','Verdauung und Aufnahmestörungen'],['faq-schwangerschaft','Schwangerschaft und Stillzeit'],['protein-aminosaeuren','Protein und Aminosäuren'],['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Hast du einen Fehler gefunden oder fehlt eine Frage?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
+ ${branch('Fragen &amp; Antworten',[['fragen','Häufige Fragen'],['faq-ziele','Unterschiedliche Empfehlungen'],['faq-luecken','Fehlende Angaben'],['faq-alltag','Lebensmittelauswahl'],['faq-dichte','Nährstoffdichte'],['faq-darm','Darmbakterien'],['faq-gewicht','Mangelernährung'],['faq-magenoperation','Magenoperationen'],['faq-allergie','Allergie und Unverträglichkeit'],['faq-aufnahme','Verdauung und Aufnahmestörungen'],['faq-schwangerschaft','Schwangerschaft und Stillzeit'],['protein-aminosaeuren','Protein und Aminosäuren'],...podcastRoutes,['wissen','Wissen zu 45 Themen'],['wissen-praeparate','Präparate und Wechselwirkungen'],['frage-stellen','Hast du einen Fehler gefunden oder fehlt eine Frage?'],['wissen-b6','B6 zusammenzählen'],['wissen-magnesium','Magnesium ausprobieren']])}
  ${branch('Quellen und Projekt',[['quellen','Quellen und Rechenwege'],['herleitung','Wie entsteht mein Ziel?'],['zeitvergleich','Zeitvergleich · gleiche Portionen, frühere und heutige Werte'],['zeitdaten','Korrekturen bei Lebensmitteln'],['leitlinien','Empfehlungen und Leitlinien'],['belege','Originalquellen'],['technik','Daten und Technik'],['evidenz','Wie viele Fragen lassen sich beantworten?'],['vergleich','Internationaler Vergleich'],['beispiele','Beispiele zum Ausprobieren'],['iom','IOM und Referenzwerte für die USA und Kanada'],['materia','Materia · gemeinsame Datenbasis mit Foodie'],weightRoute,usRoute,['ddg','DDG · 35 Themen'],['vitamin-d','Vitamin D und Risikogruppen'],folPregnancyRoute,iodinePregnancyRoute,['app','App installieren und offline nutzen'],['info','Über den Nährstoffatlas und Datenschutz']])}
  </div>
  ${topicMap()}</div>`
 }
-function jumpWithin(id){
+const sectionFocus=el=>el.querySelector(':scope > .faqHeading, :scope.proseBlock > h3')||el
+function jumpWithin(id,focus){
  const el=$(id)
  if(!el)return
- el.setAttribute('tabindex','-1')
- el.focus({preventScroll:true})
+ const target=focus||el
+ target.setAttribute('tabindex','-1')
+ target.focus({preventScroll:true})
  const header=document.querySelector('header')
  const top=(getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:0)+12
  window.scrollBy(0,el.getBoundingClientRect().top-top)
@@ -95,6 +97,7 @@ function updateBulkLabel(){
 // Die Zuordnung lebt nur bis zum nächsten Seitenwechsel und enthält keine Eingaben.
 const faqOrigins={
  faqDaily:['faq-alltag','Lebensmittelauswahl'],
+ faqOils:['faq-samenoele','Samenöle'],
  faqDensity:['faq-dichte','Nährstoffdichte'],
  faqGut:['faq-darm','Darmbakterien'],
  faqZiele:['faq-ziele','Unterschiedliche Empfehlungen'],faqLuecken:['faq-luecken','Fehlende Angaben'],faqWeight:['faq-gewicht','Mangelernährung'],faqStomach:['faq-magenoperation','Magenoperationen'],
@@ -111,7 +114,7 @@ function connectFAQ(topic){
  for(const a of article.querySelectorAll('a[href^="#"]')){
   const to=a.hash.slice(1)
   if(!lessonsHere.has(to)&&![folPregnancyRoute[0],iodinePregnancyRoute[0]].includes(to)&&!/^(?:beispiel-|vergleich-|evidenz-|vitamin-(?:a|d|e|k|c|b1|b3|b5|b6|b7)$|usa$|cholin$|calcium$|magnesium$|kalium(?:-liste)?$|phosphor(?:-liste)?$|natrium$|wasser$|iom$|materia$)/.test(to))continue
-  const area=a.closest('#faqTopic,#faqZiele,#faqLuecken,#faqDaily,#faqDensity,#faqGut,#faqWeight,#faqStomach,#faqAllergy,#faqDigestion,#faqPregnancy,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
+  const area=a.closest('#faqTopic,#faqZiele,#faqLuecken,#faqDaily,#faqDensity,#faqOils,#faqGut,#faqWeight,#faqStomach,#faqAllergy,#faqDigestion,#faqPregnancy,#faqB12,#faqCalcium,#faqMagnesium,#faqProteinDetail,#faqKnowledge,#faqSupplements')
   const origin=area?.id==='faqTopic'&&knowledgeTopics[topic]?['wissen-'+topic,knowledgeTopics[topic].title]:faqOrigins[area?.id]
   if(!origin)continue
   if(!a.closest('.evLine')&&!a.textContent.startsWith('Quellen'))a.prepend('Quellen › ')

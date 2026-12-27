@@ -76,7 +76,68 @@ async function test(engine,offline){
   if(apply){await click('#fileApply');assert.match(await text('#fileResult'),/geöffnet/)}
   else{await page.waitForFunction(()=>document.querySelector('#fileStatus')?.innerText.includes('erhalten'));await page.keyboard.press('Escape')}
  }
+ const podcastQuestions=async()=>{
+  for(const [term,route,id,episode] of [['BCAA','faq-bcaa','faqBcaa','1000807442174'],['Samenöle','faq-samenoele','faqOils','1000806645628']]){
+   await go('quellen')
+   await el('#sourceFind').fill(term)
+   assert.ok(await el('#sourceFindHits a[href="#'+route+'"]').isVisible())
+   await go('fragen')
+   const find=el('#faqFind')
+   await find.fill(term)
+   assert.equal(await el('#faqFindHits a').getAttribute('href'),'#'+route)
+   await find.press('Enter')
+   await page.waitForURL(start+'#'+route)
+   await settle()
+   const block='#'+id
+   assert.ok(await active(block+'>h3'),route)
+   assert.ok((await text(block)).includes('Hörtipp auf Englisch'))
+   const podcast=el(block+' a[href^="https://podcasts.apple.com/"]')
+   assert.equal(new URL(await podcast.getAttribute('href')).searchParams.get('i'),episode)
+   assert.match(await podcast.getAttribute('rel'),/noreferrer/)
+   assert.ok(!await page.locator(block+' details[open]').count())
+   for(const toggle of await page.locator(block+'>details>summary').all()){
+    await toggle.focus()
+    await page.keyboard.press('Enter')
+   }
+   await audit('Hörtipp '+route,!offline)
+   if(term==='BCAA'){
+    assert.match(await text('#bcaaPortion table'),/Linsen, gekocht\s+1,2\s+0,7\s+0,8\s+Naturjoghurt\s+0,6\s+0,3\s+0,4/)
+    assert.match(await text(block),/Framingham.*vier Wochen.*vier Stunden/s)
+    await go('protein-aminosaeuren')
+    await click('#proteinBausteine [data-amino="8"]')
+    assert.match(await text('#aminoRead'),/Valin.*BCAA/s)
+    await click('#proteinBausteine [data-amino="4"]')
+    assert.equal(await page.locator('#aminoRead a[href="#faq-bcaa"]').count(),0)
+    await click('#proteinBausteine [data-amino="1"]')
+    await click('#aminoRead a[href="#faq-bcaa"]')
+    await settle()
+    assert.ok(await active(block+'>h3'))
+    await page.goBack()
+    await settle()
+    assert.match(await text('#aminoRead'),/Isoleucin.*BCAA/s)
+   }else{
+    assert.match(await text('#oelKerne table'),/Kerne\s+4,8\s+2,6\s+0,6\s+Öl\s+10\s+0\s+0/)
+    await click('#faqOils a[href="#fettsaeuren"]')
+    await click('[name="fatSwap"][value="3"] + span')
+    assert.match(await text('#fatOutput'),/Sonnenblumenöl.*9,3.g weniger.*Q320000/s)
+    await click('a.faqReturn[href="#faq-samenoele"]')
+    await settle()
+    assert.ok(await active(block+'>h3'))
+    await page.goBack()
+    await settle()
+    assert.match(await text('#fatOutput'),/Sonnenblumenöl.*Q320000/s)
+   }
+  }
+  await go('belege')
+  for(const term of ['BCAA','Samenöle']){
+   await el('#directoryQuery').fill(term)
+   const visible=await text('.sourceList')
+   assert.match(visible,term==='BCAA'?/Møller 2025/:/Steen 2026/)
+   assert.doesNotMatch(visible,/Hörtipp|Dirt to Dinner|Bikman/)
+  }
+ }
  const review=async()=>{
+  await podcastQuestions()
   await go('ddg')
   const search=el('#ddgSearch')
   assert.equal(await page.locator('#ddgTopics .ddg-topic:visible').count(),35)
@@ -135,7 +196,7 @@ async function test(engine,offline){
   if(offline)return
   for(const [width,zoom] of [[320,false],[1280,true]]){
    await page.setViewportSize({width,height:800})
-   for(const route of ['ddg','evidenz-2-offen','evidenz-5-bewertet','wissen-vitk','vergleich-manganese','vergleich-proteinPct']){
+   for(const route of ['faq-bcaa','faq-samenoele','fettsaeuren','ddg','evidenz-2-offen','evidenz-5-bewertet','wissen-vitk','vergleich-manganese','vergleich-proteinPct']){
     await go(route)
     await page.evaluate(large=>{
      document.documentElement.style.fontSize=large?'200%':''
@@ -176,7 +237,7 @@ async function test(engine,offline){
    await page.reload()
    assert.match(await text('#nut3'),/2.075/)
    await review()
-   console.log(engine+' · DDG, Evidenz, Vergleich, Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
+   console.log(engine+' · Podcastfragen, DDG, Evidenz, Vergleich, Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
    return
   }
   const list=await page.locator('[data-time-id]').evaluateAll(nodes=>nodes.map(e=>e.dataset.timeId))
@@ -292,6 +353,10 @@ async function test(engine,offline){
   altered.basis.data='f'.repeat(64)
   await open(altered,false)
   await open(original)
+  const last={...original,atlas:'0.36.0'}
+  await open(last)
+  assert.deepEqual(await download(),original)
+  await open({...last,basis:{...original.basis,catalog:'0'.repeat(64)}},false)
   const before=structuredClone(original)
   before.atlas='0.35.0';before.materia='0.8.1-local';before.references='2026-12-23.1'
   await open(before,false)

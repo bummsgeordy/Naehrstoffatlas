@@ -2,7 +2,9 @@
 
 [Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
 
-**27. Dezember 2026 · Atlas 0.36.0** · [Fachprüfung und Entscheidungen](Fachpruefung-036.md). Die Fragen beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Für die Übernahme als persönliche Empfehlung ist eine eigene Prüfung erforderlich.
+**27. Dezember 2026 · Atlas 0.37.0** · [Fachprüfung und Entscheidungen](Fachpruefung-036.md). Die Fragen beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Für die Übernahme als persönliche Empfehlung ist eine eigene Prüfung erforderlich.
+
+[Zwei Fragen aus Podcasts](Podcast-Einordnung.md) ergänzen die bestehenden Erläuterungen. Die Hörtipps stehen bei den Antworten. Die Studien findest du unter [Originalquellen](https://naehrstoffatlas.engert.me/#belege) mit „BCAA“ für die verzweigtkettigen Aminosäuren und mit „Samenöle“ für die Fettqualität. Damit kommen keine neuen Bewertungen zu den 225 Fragen hinzu.
 
 ## Von der Übersicht zur Einzelfrage
 

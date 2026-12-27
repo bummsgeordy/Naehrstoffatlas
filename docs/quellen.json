@@ -1783,6 +1783,166 @@
       ]
     },
     {
+      "id": "aaBlood",
+      "titel": "Wang 2011 · Blutwerte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaFood",
+      "titel": "Zheng 2016 · drei US-Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27413102/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaPooled",
+      "titel": "Wang 2025 · Ernährung und Diabetesrisiko",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269111/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaSun",
+      "titel": "de la O 2025 · spanische Studie",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41153840/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaMuscle",
+      "titel": "Gelfand und Barrett 1987 · Muskelabbau",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3298320/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaInsulin",
+      "titel": "Møller 2025 · Insulinwirkung",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40404819/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaErratum",
+      "titel": "Korrektur der Einheit 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13109163/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaPowder",
+      "titel": "Woo 2019 · Blutzucker",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31005973/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaLeucine",
+      "titel": "Churchward-Venne 2012 · Leucin und Muskelaufbau",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3424729/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaHours",
+      "titel": "Jackman 2017 · nach dem Training",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28638350/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "aaTraining",
+      "titel": "Martinho 2022 · 24 Studien im Sport",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36235655/",
+      "zeilen": [
+        "Aminosäuren und Diabetes · BCAA"
+      ]
+    },
+    {
+      "id": "oilGuide",
+      "titel": "DGE · Pflanzliche Öle",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilLdl",
+      "titel": "Schwingshackl 2018 · Blutfette",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30006369/",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilEvents",
+      "titel": "Steen 2026 · Herz und Kreislauf",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41397264/",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilReview",
+      "titel": "Clemente-Suárez 2026 · Samenöle",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43092919/",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilCooking",
+      "titel": "Verbraucherzentrale · Braten und Erhitzen",
+      "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/speiseoele-welche-eignen-sich-fuer-was-38811",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilTime",
+      "titel": "Aniołowska 2016 · Bratdauer",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4711448/",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilTest",
+      "titel": "Liu 2023 · Messungen in Ölen",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10412762/",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilLaw",
+      "titel": "Extraktionslösungsmittelverordnung · Anlage 3",
+      "url": "https://www.gesetze-im-internet.de/elv/anlage_3.html",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
+      "id": "oilHexane",
+      "titel": "EFSA · Bewertung von Hexan",
+      "url": "https://www.efsa.europa.eu/en/topics/extraction-solvents",
+      "zeilen": [
+        "Samenöle und Braten"
+      ]
+    },
+    {
       "id": "digestion",
       "titel": "Verdauung · US-Institut für Verdauungs- und Nierenkrankheiten",
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
@@ -1933,7 +2093,7 @@
     },
     {
       "id": "whoTransOrigin",
-      "titel": "WHO · Transfettsäuren aus beiden Quellen, 2023",
+      "titel": "WHO · Gesättigte Fette und Transfette, 2023",
       "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/",
       "zeilen": [
         "Fettsäuren"

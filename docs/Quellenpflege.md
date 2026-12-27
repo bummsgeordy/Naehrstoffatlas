@@ -1,6 +1,8 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet in Version 0.36.0 insgesamt 632 öffentliche Quellenschlüssel mit 569 unterschiedlichen URLs einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet in Version 0.37.0 insgesamt 652 öffentliche Quellenschlüssel mit 589 unterschiedlichen URLs einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+Die [zwei Podcastfragen](Podcast-Einordnung.md) bringen 20 Fachbelege ins Register. Die Hörtipps und der Begleitartikel bleiben als redaktionelle Anlässe außerhalb des wissenschaftlichen Quellenverzeichnisses. Die Neubewertung von Hexan durch die Europäische Behörde für Lebensmittelsicherheit ist bei der nächsten Quellenprüfung zu beachten.
 
 ## Zeitvergleich und Rückmeldungen
 

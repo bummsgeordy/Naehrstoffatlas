@@ -10,6 +10,7 @@ function aminoEvidence(grade=''){
 function aminoChoice(n){
  const [title,who,ear,rda]=knowledgeAminos[n]
  return `<strong>${title}</strong><p>Mittlerer Bedarf laut WHO ${who} und laut IOM ${ear} mg/kg täglich. Die IOM-Empfehlung beträgt ${rda} mg/kg. Für 70 kg sind das ${fmt(rda*70/1000,2)} g täglich${[4,5].includes(n)?' für das Paar zusammen':''}.</p>
+ ${['Leucin','Isoleucin','Valin'].includes(title)?'<p>'+title+' gehört zu den verzweigtkettigen Aminosäuren (BCAA). '+bcaaLink()+'</p>':''}
  <p><b>${aminoRows.length} Fragen · ${aminoFilter("Gering").length} mit geringer Evidenz · ${aminoFilter("Offen").length} offen</b></p>
  <p>Die Grafik vergleicht Mengen für die Ernährung. Die Evidenz unten bezieht sich auf ${n===2?'die Gruppe und auf Leucin beim Training':'die Gruppe. Für die Trainingsfrage wurde nur Leucin bewertet'}.</p>`
 }
@@ -31,12 +32,12 @@ function aminoChart(){
  <div id="aaEvidence" aria-live="polite">${aminoEvidence()}</div>${knowledgeGuide()}
  </section>`
 }
-function selectAmino(button){
+function selectAmino(button,move=true){
  const index=Number(button.dataset.amino)
  if(!knowledgeAminos[index])return
  document.querySelectorAll('[data-amino]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
  $('aminoRead').innerHTML=aminoChoice(index)
  document.querySelectorAll('[data-aa-grade]').forEach(b=>b.setAttribute('aria-pressed',String(!b.dataset.aaGrade)))
  $('aaEvidence').innerHTML=aminoEvidence()
- jumpWithin('aminoRead')
+ if(move)jumpWithin('aminoRead')
 }

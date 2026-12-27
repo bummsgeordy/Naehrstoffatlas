@@ -12,6 +12,12 @@
    const file=structuredClone(source)
    const [,minor,patch]=atlas.split('.').map(Number)
    file.atlas=atlas
+   if(atlas==='0.36.0'){
+    file.materia='0.8.2-local'
+    file.references='2026-12-27.1'
+    file.basis.catalog='af8e3b52122426cd53930797748b67d67966e2002ccfbb3546569dedd2ef5983'
+    return file
+   }
    file.references='2026-12-23.1'
    if(atlas==='0.35.0'){
     file.materia='0.8.1-local'
@@ -1714,7 +1720,32 @@
    assert.deepEqual(aminoFilter('Gering').map(r=>r.i),[1,3])
    assert.match(aminoChoice(2),/Leucin.*2,94 g/s)
    assert.match(aminoChoice(4),/Paar zusammen/)
-   for(const [index,[name]] of knowledgeAminos.entries())assert.ok(aminoChoice(index).includes(name))
+   for(const [index,[name]] of knowledgeAminos.entries()){
+    assert.ok(aminoChoice(index).includes(name))
+    assert.equal(aminoChoice(index).includes('href="#faq-bcaa"'),['Leucin','Isoleucin','Valin'].includes(name))
+   }
+   const aa=knowledgeAminoPage()
+   assert.match(aa,/id="faqBcaa".*BCAA.*BCAA im Blut.*BCAA-Pulver.*langfristig.*offen/s)
+   assert.match(aa,/Linsen, gekocht<\/th><td>1,2<\/td><td>0,7<\/td><td>0,8.*Naturjoghurt<\/th><td>0,6<\/td><td>0,3<\/td><td>0,4/s)
+   for(const field of ['LEU','ILE','VAL']){
+    assert.equal(catalog.component('H730132',field).source,'Rezeptberechnung')
+    assert.equal(catalog.component('M141300',field).source,'Analyse')
+   }
+   for(const [route] of podcastRoutes)assert.ok(sitemap().includes('href="#'+route+'"'))
+   assert.match(aa,/Bikman vermutet.*Muskelabbau.*offen.*vier Wochen.*vier Stunden/s)
+   assert.match(aa,/isolierte Einnahme.*Lebensmittel.*8,2 g.*Nierenfunktion/s)
+   assert.match(aa,/podcasts\.apple\.com\/us\/podcast\/[^"]+i=1000807442174"/)
+   assert.match(words.BCAA,/Leucin, Isoleucin und Valin/)
+   assert.deepEqual(lessonSections.get('faq-bcaa'),['fragen','faqBcaa'])
+   for(const html of [knowledgeDetail('protein'),nutrient(4,sum(),sum())])assert.ok(html.includes('href="#faq-bcaa"'))
+   for(const [topic,group] of questionSources){
+    const lib=sourceLibrary()
+    for(const [k,[,url]] of Object.entries(group)){
+     assert.ok((group===bcaaSources?aa:seedOilAnswer()).includes(url),k)
+     assert.ok(lib.some(r=>r.url===url&&r.terms.has(searchNorm(src[k][0]+' '+topic))),k)
+    }
+    for(const [,url] of Object.values(listening))assert.ok(!lib.some(r=>r.url===url))
+   }
    for(const article of ['protein','qualitaet']){
     const page=faq('',article)
     assert.equal((page.match(/<h1>/g)||[]).length,1)
@@ -2306,7 +2337,8 @@
  })
  check('T-FETTSAEUREN',()=>{
    const before=JSON.stringify([p,entries()])
-   for(const option of [0,1,2])for(const g of [10,20,30]){
+   assert.deepEqual(fatChoices.map(x=>x[0]),['Q180000','H120100','C133000','Q320000'])
+   for(const option of fatChoices.keys())for(const g of [10,20,30]){
     const {kcal,rows}=butterSwap(option,g)
     close(kcal,7.47*g)
     for(const r of rows){
@@ -2326,7 +2358,23 @@
     }
    }
    assert.match(fattyReading(0,20,2000),/11,1.g.*16,6.g.*1,2.g.*9,9 g weniger.*4,5 Prozentpunkte/s)
+   assert.match(fattyReading(3,20,2000),/Sonnenblumenöl.*9,3.g weniger.*4,2 Prozentpunkte.*Q320000/s)
    assert.match(fattyLesson(),/Transfettsäuren bleibt offen/)
+   for(const html of [fattyLesson(),macroLesson(6),nutrient(6,sum(),sum()),...['fat','sat','la'].map(knowledgeDetail)])
+    assert.ok(html.includes('href="#faq-samenoele"'))
+   const oils=seedOilAnswer()
+   assert.match(oils,/podcasts\.apple\.com\/us\/podcast\/[^"]+i=1000806645628"/)
+   assert.match(oils,/LDL-Cholesterin.*Pfanne.*Leinöl.*Entzündungswerte.*Rauchpunkt.*Hexan.*Spuren/s)
+   assert.match(oils,/Kerne<\/th><td>4,8<\/td><td>2,6<\/td><td>0,6.*Öl<\/th><td>10<\/td><td>0<\/td><td>0/s)
+   for(const field of ['PROT625','FIBT']){
+    assert.equal(catalog.component('Q320000',field).status,'zero')
+    assert.ok(catalog.component('H430100',field).value>0)
+   }
+   assert.deepEqual(lessonSections.get('faq-samenoele'),['fragen','faqOils'])
+   assert.ok(categories['faq-essen'].includes('faqOils'))
+   assert.equal((faq().match(/id="faqOils"/g)||[]).length,1)
+   assert.equal((faq().match(/id="faqBcaa"/g)||[]).length,1)
+   assert.doesNotMatch(faq(),/<(?:audio|iframe|video|embed)\b/)
    assert.match(nutrient(6,sum(),sum()),/Transfettsäuren fehlt ein Gesamtwert/)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
@@ -2618,6 +2666,15 @@
    const legacy={...snapshot}
    delete legacy.basis
    assert.throws(()=>parseFile(JSON.stringify(legacy)))
+   const previousRelease=historicFile(snapshot,'0.36.0')
+   assert.deepEqual(previousRelease.basis,timeArchive.hashed['0.36.0'].basis)
+   assert.match(filePreview(parseFile(JSON.stringify(previousRelease))),/Rechenregeln und Lebensmittelberechnung stimmen/)
+   restoreFile(previousRelease)
+   assert.deepEqual(fileSnapshot(),snapshot)
+   for(const k of Object.keys(timeBuild)){
+    const copy=structuredClone(previousRelease);copy.basis[k]='fremd'
+    assert.throws(()=>restoreFile(copy));assert.deepEqual(fileSnapshot(),snapshot)
+   }
    const prev=historicFile(snapshot,'0.35.0')
    assert.notEqual(prev.basis.catalog,timeBuild.catalog)
    assert.deepEqual(prev.basis,timeArchive.hashed[prev.atlas].basis)
@@ -2629,7 +2686,8 @@
     assert.throws(()=>restoreFile(copy));assert.deepEqual(fileSnapshot(),snapshot)
    }
    const older=historicFile(snapshot,'0.34.0')
-   for(const mismatch of [{...prev,references:materiaIndex.version},{...prev,atlas:'0.35.1'},
+   for(const mismatch of [{...previousRelease,atlas:'0.36.1'},{...previousRelease,basis:prev.basis},
+     {...previousRelease,references:prev.references},{...prev,references:materiaIndex.version},{...prev,atlas:'0.35.1'},
      {...prev,basis:timeBuild},{...snapshot,basis:prev.basis},{...prev,materia:Materia.version},
      {...older,references:materiaIndex.version},{...older,materia:Materia.version},{...older,atlas:'0.34.77'},
      {...older,basis:timeBuild},{...snapshot,atlas:'0.34.0'},{...snapshot,atlas:'0.18.0'}]){

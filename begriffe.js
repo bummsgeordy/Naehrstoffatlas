@@ -6,6 +6,7 @@ const words={
  'SHA-256':'Prüfsumme zum Abgleichen von Dateiinhalten',DGExpert:'Ernährungssoftware der Deutschen Gesellschaft für Ernährung',
  AU:'Australien',NZ:'Neuseeland','Std.':'Stunden', 'z. B.':'zum Beispiel','bzw.':'beziehungsweise','ca.':'circa · ungefähr','ggf.':'gegebenenfalls','et al.':'und weitere Mitwirkende',
  '2C':'Leitliniengrad bei KDIGO · bedingte Empfehlung bei geringer Evidenzsicherheit',R2:'Empfehlung 2',SGLT2:'Natrium-Glukose-Cotransporter 2',
+ BCAA:'Branched-Chain Amino Acids · verzweigtkettige Aminosäuren Leucin, Isoleucin und Valin',
  LDL:'Lipoprotein geringer Dichte · transportiert unter anderem Cholesterin im Blut.',
  RAE:'Retinolaktivitätsäquivalent · Maß für Vitamin A, das pflanzliche Vorstufen anders gewichtet als das Retinoläquivalent.',
  RE:'Retinoläquivalent · Maß für Vitamin A einschließlich seiner Vorstufen.',

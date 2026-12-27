@@ -106,6 +106,20 @@
         "ruleFile": "dffe7221535227acebc9560a2cbeac02b00ba4c8e6aa042233854c5f8c259ccf",
         "catalog": "05157e7aa61b7809cf18a8ca72fe29ecf61fc12096f3e62716242f548374299f"
       }
+    },
+    "0.36.0": {
+      "commit": "158cfd77f384733095885e72f6fdcc6865451c5c",
+      "materia": "0.8.2-local",
+      "references": "2026-12-27.1",
+      "basis": {
+        "corrections": "BLS 4.0 · Korrekturen 08/2026",
+        "erratum": "ae021760436f1b6af09fd1df46e93b64d94e415f0a3b665e1d901cdee4ddd8c3",
+        "rules": "2026-12-23-prototyp-r6",
+        "data": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+        "projection": "40baa095df9d46d8f1b5f2735a586373221fad72ba78886f8c18083358685965",
+        "ruleFile": "dffe7221535227acebc9560a2cbeac02b00ba4c8e6aa042233854c5f8c259ccf",
+        "catalog": "af8e3b52122426cd53930797748b67d67966e2002ccfbb3546569dedd2ef5983"
+      }
     }
   }
 }

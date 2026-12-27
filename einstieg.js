@@ -110,9 +110,6 @@ function placeGuide(path,hash,target){
  if(faqPage)faqPage.insertAdjacentHTML('beforebegin',pageGuide('fragen','fragen'))
  if(point){
   if(!faqPage)point.insertAdjacentHTML('beforebegin',html)
-  jumpWithin(faqPage&&!['faqTopic','faqBasics','faqKnowledge','faqSupplements','faqProtein'].includes(target)?target:'viewGuide')
-  const focus=point.querySelector(':scope > .faqHeading')||point
-  focus.setAttribute('tabindex','-1')
-  focus.focus({preventScroll:true})
+  jumpWithin(faqPage&&!['faqTopic','faqBasics','faqKnowledge','faqSupplements','faqProtein'].includes(target)?target:'viewGuide',sectionFocus(point))
  }else if(!faqPage)head.insertAdjacentHTML('beforebegin',html)
 }

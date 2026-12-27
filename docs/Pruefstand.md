@@ -1,4 +1,13 @@
-# Prüfbuch · 0.36.0 · 27. Dezember 2026
+# Prüfbuch · 0.37.0 · 27. Dezember 2026
+
+## Prüfung von 0.37.0
+
+- [Fachlicher Abgleich beider Podcastfragen](Podcast-Einordnung.md) mit Trennung von Hörtipps und Studien, Bezug zu Lebensmitteln und Prüfung der Berichtigung bei Møller. Die Gesamtbewertung im [Wissensbereich](Wissen.md) und die persönlichen Berechnungen bleiben unverändert.
+- `python3 build.py --test --quellen` prüft 215 Zuordnungen und 73 Testgruppen. [W07 und M26](Quellenmatrix.md) prüfen die verlinkten Fragen, die Portionen und den Buttertausch mit vier Alternativen. 652 Quellenschlüssel entsprechen 589 verschiedenen Adressen im Register.
+- `python3 zeitarchiv.py` prüft 18 Versionen mit Namen und die veröffentlichten Fassungen 0.35.0 und 0.36.0 mit ihren jeweiligen Prüfsummen. Gültige Protokolle öffnen, unbekannte Stände und veränderte Prüfsummen werden abgewiesen.
+- `node test-zeitvergleich.cjs` mit 124 Prüfungen in Chromium und 46 in WebKit mit axe-core. Die beiden Antworten sind über die Suche erreichbar. Tastaturfokus, Portionsvergleiche, Rückweg zum gewählten Beispiel, Quellenzuordnung, 320 bis 1.280 Pixel und 200 % Schrift sind mit erfasst. Ohne Netz funktionieren auch die neuen Inhalte und der Tausch in Chromium. Für den Aufruf externer Belege und Podcasts ist eine Verbindung erforderlich.
+- Ergänzend wurde 0.36.0 aus Commit `158cfd7` lokal gebaut. In einem leeren Chromium-Profil ein Beispiel damit gespeichert, die App online auf 0.37.0 aktualisiert, im neuen Tab ohne Netz importiert und erneut exportiert. Außer der Atlas-Versionsnummer war der Inhalt identisch. Beide neuen Tabellen ließen sich offline öffnen.
+- `node test-zugang.cjs` mit 34 Prüfungen bei 390 Pixeln und 79 bei 1.280 Pixeln. Sichtprüfung in WebKit und Chromium mit 320 und 390 Pixeln sowie mit 1.024 bzw. 1.360 Pixeln. Keine Prüfung auf einem echten iPhone mit VoiceOver.
 
 ## Prüfung von 0.36.0
 

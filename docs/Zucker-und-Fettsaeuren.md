@@ -33,6 +33,9 @@ Die [US-Ernährungsleitlinie 2025–2030, Seite 5](https://www.realfood.gov/docu
 | Rapsöl Q180000 | ≈ 16,6 g | ≈ 1,2 g | ≈ 9,5 g | ≈ 4,5 g |
 | Walnüsse H120100 | ≈ 20,7 g | ≈ 1,4 g | ≈ 2,4 g | ≈ 10,7 g |
 | Haferflocken C133000 | ≈ 42,9 g | ≈ 0,6 g | ≈ 1,0 g | ≈ 1,2 g |
+| Sonnenblumenöl Q320000 | ≈ 16,6 g | ≈ 1,8 g | ≈ 5,1 g | ≈ 9,1 g |
+
+Die [Frage zu Samenölen](https://naehrstoffatlas.engert.me/#faq-samenoele) ergänzt den Tausch seit 0.37.0 um Herzgesundheit, Linolsäure, Erhitzen und Rückstände. Der Tabelleneintrag für Sonnenblumenöl gilt nicht automatisch für ölsäurereiches Bratöl. [Einordnung und Studien](Podcast-Einordnung.md).
 
 Die [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) empfiehlt unter anderem den Ersatz durch mehrfach ungesättigte Fettsäuren, einfach ungesättigte Fettsäuren aus Pflanzen oder ballaststoffreiche Kohlenhydratquellen. Haferflocken veranschaulichen den Wechsel des Energieträgers. Eine bestimmte Änderung des persönlichen Erkrankungsrisikos lässt sich aus dieser Rechnung nicht ableiten.
 

@@ -16,7 +16,7 @@ const searchBox=(id,label)=>`<label class="findInput">${icon('search')}<input ty
 const faqStart=()=>`<div class="faqStart">${searchBox('faqFind','Was möchtest du wissen?')}<div class="categoryGrid">${guideCards.map(([route,label,ico,hint])=>jump(route,icon(ico)+'<span><b>'+label+'</b><small>'+hint+'</small></span>','topicCard')).join('')}</div>
  <div class="atlasLinks">${jump('frage-stellen','Frage stellen oder Fehler melden')}${jump('haeufige-fragen','Alle Fragen')}</div></div>`
 const categories={
- 'faq-essen':['faqDaily','faqDensity','faqDigestion','faqGut','faqB12','faqCalcium','faqMagnesium'],
+ 'faq-essen':['faqDaily','faqDensity','faqOils','faqDigestion','faqGut','faqB12','faqCalcium','faqMagnesium'],
  'faq-situationen':['faqPregnancy','faqWeight','faqStomach','faqAllergy','faqLabor'],
  'faq-analyse':['faqHundred','faqZiele','faqLuecken']
 }
@@ -35,6 +35,7 @@ function buildIndex(){
   add('zeit-'+id,t.title+' · früher und heute','Zeitvergleich','historische Referenzwerte Geschichte Empfehlungen '+topicWords(id))
   add('belege-'+id,t.title+' · Studien und Evidenz','Wissen',knowledgeQuestions.join(' '))
  }
+ for(const [route,title,terms] of podcastRoutes)add(route,title,'Frage',terms)
  add('protein-aminosaeuren','Aminosäuren im Vergleich','Bereich',knowledgeAminos.map(row=>row[0]).join(' '))
  supplementTopics.forEach((entry,n)=>add('praeparat-'+n,entry.title,'Präparate',entry.note||entry.design))
  for(const [url,t] of lessonLinks())add(url,t,'Lehrbeispiel')
@@ -42,7 +43,7 @@ function buildIndex(){
  fragment.innerHTML=basicAnswers()+basicAnswers('','',true)
  for(const el of fragment.content.querySelectorAll('.proseBlock')){
   const title=el.querySelector('h3').textContent
-  add(questionTargets[el.id]||'faq-protein',title,'Frage',el.textContent)
+  if(el.id!=='faqOils')add(questionTargets[el.id]||'faq-protein',title,'Frage',el.textContent)
  }
  for(const [url,t] of [...sourcePaths,...sourceFolders,...guideCards,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich')
  publicIndex=list
@@ -53,7 +54,10 @@ function showHits(input){
  if(!q){out.replaceChildren();return}
  if(input.id==='sourceFind'){
   const topics=Object.keys(knowledgeTopics).filter(id=>searchMatch(q,topicWords(id)))
-  out.innerHTML=topics.length?topics.map(id=>jump('belege-'+id,'<span>'+knowledgeTopics[id].title+'</span><small>Einordnung und Belege →</small>','foundLink')).join(''):'<p>Kein passendes Thema. '+jump('belege','In den Originalquellen suchen')+'</p>'
+  const questions=podcastRoutes.filter(([,title,terms])=>searchMatch(q,searchNorm(title+' '+terms)))
+  const hits=topics.map(id=>jump('belege-'+id,'<span>'+knowledgeTopics[id].title+'</span><small>Einordnung und Belege →</small>','foundLink'))
+  for(const [route,title] of questions)hits.push(jump(route,'<span>'+title+'</span><small>Frage und Studien →</small>','foundLink'))
+  out.innerHTML=hits.join('')||'<p>Kein passendes Thema. '+jump('belege','In den Originalquellen suchen')+'</p>'
   return
  }
  const results=buildIndex().filter(r=>searchMatch(q,r.text)).sort((a,b)=>score(b)-score(a))
@@ -72,7 +76,7 @@ function arrangeFAQ(hash,target){
  if(!root)return
  const home=!hash||hash==='fragen'
  const group=Object.keys(categories).find(k=>hash===k||categories[k].includes(target))
- const protein=['protein','qualitaet'].includes(active)||['faqProtein','faqQuality','proteinBausteine'].includes(target)
+ const protein=['protein','qualitaet'].includes(active)||['faqProtein','faqQuality','proteinBausteine','faqBcaa'].includes(target)
  const keep=hash.startsWith('praeparat-')?'faqSupplements':home||group||['faqBasics','faqHundred','faqLuecken'].includes(target)?'faqBasics':protein?'faqProtein':target
  for(const el of root.querySelectorAll(':scope>section,:scope>.faqBasics,:scope>#askQuestion'))el.hidden=el.id!==keep&&!(protein&&el.id==='proteinBausteine')
  if(keep==='faqSupplements'){
@@ -93,7 +97,7 @@ function arrangeFAQ(hash,target){
   root.querySelector('h1').innerHTML=jump('fragen','← Fragen & Antworten')
   root.querySelector('h1').className='backHeading'
  }
- if(protein)$('faqProtein').querySelector('.faqHeading').insertAdjacentHTML('afterend',jump('protein-aminosaeuren','Zur Grafik der Aminosäuren ↓'))
+ if(protein)$('faqProtein').querySelector('.faqHeading').insertAdjacentHTML('afterend','<div class="detailLinks">'+jump('protein-aminosaeuren','Zur Grafik der Aminosäuren ↓')+bcaaLink()+'</div>')
  if(keep==='faqKnowledge'){
   const group=$('faqKnowledge')
   group.querySelector('p').textContent='Wähle einen Nährstoff für deine Analyse, Lebensmittel, Erklärungen und Belege.'
@@ -150,6 +154,10 @@ function savePlace(){
  if(!visit)return
  visit.y=window.scrollY
  saveTimePlace(visit)
+ // Beim Rückweg von der Erklärung die Auswahl im Beispiel erhalten.
+ if($('fatOutput'))visit.swap=swapControls.map(choice)
+ const amino=document.querySelector('#proteinBausteine:not([hidden]) [data-amino][aria-pressed=true]')
+ if(amino)visit.amino=amino.dataset.amino
  const rank=document.querySelector('[data-rank][aria-pressed=true]')
  visit.rank=rank?[+rank.dataset.rank,!!+rank.dataset.hundred]:null
  if($('bars')){visit.rows=Array.from(document.querySelectorAll('#bars .row[data-open]'),row=>row.id);visit.filter=rowFilter;visit.brief=briefOpen}
@@ -181,6 +189,11 @@ function visitPage(path){
  }
  if(!known||previous===visit||visit.y==null)return
  restoreTimePlace(visit)
+ if(visit.swap&&$('fatOutput')){
+  swapControls.forEach((key,i)=>$(key).querySelector('input[value="'+visit.swap[i]+'"]').checked=true)
+  updateSwap()
+ }
+ if(visit.amino&&$('aminoRead'))selectAmino(document.querySelector('[data-amino="'+visit.amino+'"]'),false)
  if(visit.rank&&$('ranking'))$('ranking').innerHTML=foodRanking(...visit.rank)
  if(visit.filter&&$('bars')){rowFilter=visit.filter;briefOpen=visit.brief;openRows=visit.rows.map(id=>+id.slice(3));redraw()
   for(const row of document.querySelectorAll('#bars .row'))setAnalysisRow(+row.id.slice(3),visit.rows.includes(row.id))}

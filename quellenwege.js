@@ -34,6 +34,7 @@ function sourceLibrary(){
   add(entry.label,entry.url,topicWords(id))
  }
  for(const [label,url] of Object.values(src))add(label,url)
+ for(const [topic,group] of questionSources)for(const [label,url] of Object.values(group))add(label,url,topic)
  for(const {title,url,id,at} of timeLibrary())add(title,url,'Zeitvergleich '+(id?topicWords(id):'')+' '+at)
  return [...items.values()].sort((a,b)=>a.label.localeCompare(b.label,'de'))
 }

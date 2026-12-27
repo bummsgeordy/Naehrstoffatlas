@@ -26,7 +26,7 @@ function aminos(s){
  }).join('')
  return `<div class="pieces"><div class="aaHead"><h3>Unentbehrliche Aminosäuren</h3><span>${eligible?'Mittlerer Bedarf':'Zufuhr'}</span></div>${rows}
  <p>${eligible?'Die Linie zeigt den mittleren Bedarf nach WHO/FAO/UNU für '+fmt(p.kg,3)+' kg. Alle Balken reichen bis '+fmt(100*scale)+' %.':'Die Balken reichen bis '+fmt(scale)+' mg. Für dieses Profil zeige ich keinen persönlichen Bedarf.'} Zwei Paare werden gemeinsam bewertet. Die Verdaulichkeit ist nicht eingerechnet.</p>
- <div class="detailLinks">${jump('protein-aminosaeuren','Aminosäuren vergleichen')} ${jump('qualitaet','Biologische Wertigkeit und DIAAS')} ${expert?cite('who'):''}</div></div>`
+ <div class="detailLinks">${jump('protein-aminosaeuren','Aminosäuren vergleichen')} ${bcaaLink()} ${jump('qualitaet','Biologische Wertigkeit und DIAAS')} ${expert?cite('who'):''}</div></div>`
 }
 function subDetails(i,s){
  if(i===4)return aminos(s)
@@ -52,5 +52,5 @@ function subDetails(i,s){
   7:'Die Gesamtmenge steht separat im BLS. Teilwerte können fehlen oder auf anderen Messmethoden beruhen. Deshalb kann ihre Summe abweichen.'
  }[i]
  const proof=i===3?link('https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011R1169','Energiefaktoren · EU 1169/2011, Anhang XIV'):(i===5?cite('sugar')+' · ':'')+cite('blsdoc')
- return `<div class="pieces"><div class="aaHead"><h3>${title}</h3><span>${amount(s,i).status?'Gesamtmenge offen':'Anteil an '+estimate(s.t[i],i)}</span></div>${lines}<p>${note} ${expert?proof:''}</p></div>`
+ return `<div class="pieces"><div class="aaHead"><h3>${title}</h3><span>${amount(s,i).status?'Gesamtmenge offen':'Anteil an '+estimate(s.t[i],i)}</span></div>${lines}<p>${note} ${i===6?oilsLink():''} ${expert?proof:''}</p></div>`
 }

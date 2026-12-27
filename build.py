@@ -45,7 +45,7 @@ html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
 materia = json.loads(read("materia/manifest.json"))
 basis = protocol_basis(materia)
 archive = json.loads(read("zeitarchiv.json"))
-# Die bisher bestätigte Übernahme aus 0.35.0 betrifft nur einen Katalogwechsel.
+# Falls nur der Vergleichskatalog wechselt, bleiben die persönlichen Berechnungen kompatibel.
 for version, record in archive["hashed"].items():
     if {**record["basis"], "catalog": basis["catalog"]} != basis:
         sys.exit(f"Geänderte Berechnung · Übernahme aus {version} prüfen")

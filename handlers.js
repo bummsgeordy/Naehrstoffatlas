@@ -122,7 +122,7 @@ document.addEventListener('change',e=>{
   if(k!=='omegaTimes')$('fishComparison').innerHTML=fishTable(fish,grams)
  }
  if(k==='sugarFruit'||k==='sugarAdded'||k==='sugarEnergy')$('sugarOutput').innerHTML=sugarReading(+choice('sugarFruit'),+choice('sugarAdded'),+choice('sugarEnergy'))
- if(k==='fatSwap'||k==='butterGrams'||k==='fatEnergy')$('fatOutput').innerHTML=fattyReading(+choice('fatSwap'),+choice('butterGrams'),+choice('fatEnergy'))
+ if(swapControls.includes(k))updateSwap()
  if(k==='macroCal'||k==='macroPct')$('macroDay').innerHTML=macroDay(+$('macroDay').dataset.focus,+choice('macroCal'),+choice('macroPct'))
  if(k==='macroPair'||k==='macroAmount')$('macroTable').innerHTML=macroTable(+$('macroTable').dataset.focus,+choice('macroPair'),+choice('macroAmount'))
  if(['vitFood','vitPortion','vitSex','vitAge','vitActivity','vitSmoking'].includes(k))refreshVitaminLesson()

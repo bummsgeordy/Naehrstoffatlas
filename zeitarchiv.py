@@ -11,7 +11,10 @@ from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parent
 BASE = '46d93fbac1fd39adeb5b4fe7a1654f32125bfe99'
-FIRST_HASHED = 'd341e9e602e5f64d1b91e17fd2f46ff24f672b36'
+HASHED_RELEASES = {
+    '0.35.0': 'd341e9e602e5f64d1b91e17fd2f46ff24f672b36',
+    '0.36.0': '158cfd77f384733095885e72f6fdcc6865451c5c',
+}
 FIRST_EXPORT = 'b144367b42d06faa424eadab7a217c8ad936dda2'
 DEST = ROOT / 'zeitarchiv.json'
 
@@ -77,7 +80,7 @@ def archive():
     # Die alten Manifeste (einschließlich referenzen.js) sind bis 0.34 identisch.
     previous = reference_version(BASE)
     hashed = {}
-    for version, rev in [('0.35.0', FIRST_HASHED)]:
+    for version, rev in HASHED_RELEASES.items():
         snapshot(rev)
         m = json.loads(git('show', rev + ':materia/manifest.json'))
         if ("atlasVersion='" + version + "'") not in git('show', rev + ':vorlage.html').decode() or (
@@ -96,4 +99,4 @@ if __name__ == '__main__':
         DEST.write_text(data, encoding='utf-8')
     if DEST.read_text(encoding='utf-8') != data:
         sys.exit('Abweichendes Archiv')
-    print('18 Protokollfassungen mit Versionsnamen, 0.35.0 mit Prüfsummen, sieben frühere Manifeste, ein BLS-Datenstand, getrennte Regeln und Projektionen verifiziert.')
+    print(f'18 Protokollfassungen mit Versionsnamen, {len(HASHED_RELEASES)} mit Prüfsummen, sieben frühere Manifeste, ein BLS-Datenstand, getrennte Regeln und Projektionen verifiziert.')

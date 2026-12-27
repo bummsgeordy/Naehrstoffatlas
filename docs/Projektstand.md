@@ -2,9 +2,13 @@
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
-**Atlas 0.36.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.37.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
 [Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 215 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.37.0 · Zwei Podcastfragen
+
+[Verzweigtkettige Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) und [Samenöle in der Küche](https://naehrstoffatlas.engert.me/#faq-samenoele) verbinden die [Fachbelege](Podcast-Einordnung.md) mit Portionen aus Materia. Beim Buttertausch ist jetzt auch Sonnenblumenöl wählbar. Der Vergleichskatalog, die persönlichen Regeln und die Evidenzbewertungen bleiben unverändert.
 
 ## Version 0.36.0 · Was ist fachlich geklärt?
 

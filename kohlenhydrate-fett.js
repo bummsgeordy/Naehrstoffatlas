@@ -91,7 +91,7 @@ function macroLesson(i){
  ${choices('Energie je Portion','macroAmount',(carbs?[50,100,150]:[45,90,135]).map(n=>[n,n+' kcal']),carbs?100:90)}</div>
  <div id="macroTable" data-focus="${i}" aria-live="polite">${macroTable(i,0,carbs?100:90)}</div></section>
  ${carbs?carbGuide():`<h2>Welche Fette wähle ich?</h2>
- <p>Ersetze einen Teil der gesättigten Fettsäuren durch ungesättigte, etwa mit pflanzlichen Ölen, oder durch ballaststoffreiche Lebensmittel wie Vollkorn. Die Fettsäuren sind Teile des Gesamtfetts. Die aufgeführten Gruppen müssen sich nicht zum Gesamtfett addieren.</p>`}
+ <p>Ersetze einen Teil der gesättigten Fettsäuren durch ungesättigte, etwa mit pflanzlichen Ölen, oder durch ballaststoffreiche Lebensmittel wie Vollkorn. Die Fettsäuren sind Teile des Gesamtfetts. Die aufgeführten Gruppen müssen sich nicht zum Gesamtfett addieren. ${oilsLink()}</p>`}
  <div class="detailLinks small">${link(src.energy[1],'DGE · Energie je Gramm')}</div>
  ${kpRefs('dgeCarb','dgeFat','carb','fat','macroWHO',...(carbs?['whoDiet','blsdoc']:[]))}
  <div class="detailLinks">${jump(...qualityExamples[i])}${carbs?'':jump(...omegaRoute)}${jump(...macroExamples[11-i])}${knowledgeLink(topic,'Fragen und Antworten · '+name(i))}${jump('vergleich-'+topic,'Internationaler Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div></article>`

@@ -2,7 +2,9 @@
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
-**27. Dezember 2026 · [Atlas 0.36.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**27. Dezember 2026 · [Atlas 0.37.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+
+**[Zwei Fragen aus Podcasts](Podcast-Einordnung.md)** · Die Vergleiche zu Aminosäuren und Samenölen sind im Wissensbereich ergänzt. Sie helfen, Blutwerte von der aufgenommenen Menge und die Zusammensetzung eines Lebensmittels von möglichen Langzeiteffekten zu unterscheiden. Die persönlichen Ziele bleiben gleich.
 
 **[Fachprüfung vom 27. Dezember](Fachpruefung-036.md)** · 16 Entscheidungen sind abgestimmt. Die 45 Zeitvergleiche und die zuvor offenen Evidenzfragen sind einzeln durchgesehen. In 76 Fällen reichen die Belege für die konkrete Frage weiterhin nicht aus. Den Volltext zur Ernährung bei Typ-2-Diabetes habe ich mit der Vorfassung abgeglichen.
 
