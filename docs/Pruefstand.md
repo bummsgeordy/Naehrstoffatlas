@@ -1,4 +1,14 @@
-# Prüfbuch · 0.34.0 · 25. Dezember 2026
+# Prüfbuch · 0.35.0 · 27. Dezember 2026
+
+## Prüfung von 0.35.0
+
+- `python3 build.py --test --quellen` prüft 215 Regelkennungen und 73 Testgruppen. Das Register enthält 588 Quellenschlüssel. Das sind keine 588 unabhängigen Publikationen. Die Einträge H04 bis H11 der [Quellenmatrix](Quellenmatrix.md) verknüpfen die neuen Tests mit den Fundstellen.
+- `python3 zeitarchiv.py` vergleicht sieben historische Manifeststände und 18 Protokollfassungen mit den Git-Objekten. Der Import prüft die dazu passenden Versionskombinationen anhand synthetischer Dateien. `pruefe-errata.py` verglich die sieben Listen des [Korrekturdokuments](BLS-Korrekturen.md). Das Rohdatenmodul bleibt identisch. Mengen aus früheren Prüfungen im Prüfbuch beziehen sich jeweils auf die damalige Rechenfassung.
+- T-ZEITPROFIL prüft 45 Themen für 120 Kombinationen aus Geschlecht, Alter, Kostform und Zeitraum. 1.296 passende Vergleiche stimmen mit den Einzelbeiträgen überein. In 4.104 Fällen erklärt die App die fehlende Vergleichbarkeit. Diese Zahlen sind technische Prüffälle und keine Stichprobe von Menschen.
+- [Zeitvergleich](Zeitvergleich.md) mit 45 Themen, den vier Jodkombinationen, geänderten Einheiten, ungeeigneten Profilen, unvollständigen Tagen und alten Dateien. Die persönliche Rechnung, Lebensmittelliste und der Export dürfen durch einen Wechsel im Zeitvergleich nicht verändert werden.
+- Nach dem Build `node test-zeitvergleich.cjs` mit Playwright in Chromium und WebKit, über `CHROMIUM_PATH` wahlweise mit vorhandenem Chromium. 103 und 25 Prüfungen mit axe-core. `node test-zugang.cjs` ergänzt 34 und 79 in Chromium. Insgesamt 241 teilweise überlappende Prüfsituationen ohne gemeldeten Regelverstoß. 320 bis 1.280 Pixel, vergrößerte Schrift, Tastatur, Zurück, Quellenhinweis, Dateivorschau und Offline-Start in einem neuen Tab mit Neuladen in Chromium.
+- Zusätzliche Stichproben mit synthetischen Daten in Chromium und WebKit betrafen die bisherige Erfassung, Analyse, medizinische Sperren, Dateien und Quellen. [Gegenprobe mit Foodie](Materia-Abgleich.md) im Übergangsmodus. Gleichstand erst nach Übernahme der neuen Materia-Fassung in Foodie.
+- Offen bleiben der Test mit VoiceOver am echten iPhone, die Verständlichkeitsprobe mit unabhängigen Personen und die fachliche Freigabe neuer Belege. Automatische Prüfungen belegen weder medizinische Richtigkeit noch vollständige Barrierefreiheit.
 
 ## Prüfung von 0.34.0
 
@@ -202,7 +212,7 @@ Am 23.12.2026 mit fiktiven Eingaben. Die lokalen Prüfungen und die in `python3 
 | Tastatur und Update | Wechsel der Ansicht und Aufruf des Quellenfensters per Eingabetaste. Escape bringt den Fokus zum Proteinmarker zurück. Lokales Update im Browser bis „Offline bereit“ geprüft. Ein physisches iPhone einschließlich Mail und Flugmodus steht noch aus. |
 | Ergänzende lokale Gegenproben | [Materia und Foodie](Materia-Abgleich.md) sowie 264 Bedienfolgen für Folat, B2, Jod, Zink und Selen. Profiländerung, medizinische Sperre, Statusfilter mit Suche und Verwerfen des Entwurfs zusätzlich im simulierten Dokument geprüft. |
 
-Die [Roadmap](Projektplan.md#roadmap-ab-0250) bewertet die ursprünglichen Prüfsituationen gesondert. Die Prüfung der Tabellenzuordnung ersetzt keine unabhängige Literaturprüfung aller 225 Aussagen.
+Die [Roadmap](Projektplan.md#29-ursprüngliche-abnahmefälle) bewertet die ursprünglichen Prüfsituationen gesondert. Die Prüfung der Tabellenzuordnung ersetzt keine unabhängige Literaturprüfung aller 225 Aussagen.
 
 ## Selen, Protein und Web-App in 0.10.0
 

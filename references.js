@@ -62,7 +62,7 @@ const moreRows=new Set()
 const unavailable=()=>!!p.stage||clinicalHold(p)
 const kind={adjusted:'Atlas-Modell mit korrigiertem Gewicht',interval:'Schätzbereich',gt:'Richtwert',guide:'Richtwert',context:'Bei PAL bis 1,7',group:'Gruppenmittel',equiv:'Salzäquivalent',safe:'Sicher und angemessen',advice:'Beratungswert',ai:'Angemessene Zufuhr',point:'Empfohlene Zufuhr',est:'Schätzwert',min:'Mindestens',max:'Bis zu',lt:'Unter',band:'Bereich',ul:'Tolerierbare Obergrenze',energy:'Schätzung',pri:'PRI',rda:'RDA'}
 let allSources=false, hiddenSources=new Set()
-const refs=(i,cal=sum().t[3])=>conflictFor(i)?[]:p.stage?phaseRules(i,p):tagged(i,i===7&&incompleteLog()?0:cal,p)
+const refs=(i,cal=completeEnergy(sum()))=>conflictFor(i)?[]:p.stage?phaseRules(i,p):tagged(i,i===7&&incompleteLog()?0:cal,p)
 function scope(i){
  if(conflictFor(i))return '⚠ Zielkonflikt'
  if(i===4&&clash())return 'Protein individuell planen'

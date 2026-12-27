@@ -1,0 +1,72 @@
+"""Reproduce the small public archive from pinned Git objects, without executing old JS.
+Run 'python3 zeitarchiv.py' in a full clone. Pages builds use the reviewed JSON offline.
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from functools import lru_cache
+
+ROOT = Path(__file__).resolve().parent
+BASE = '46d93fbac1fd39adeb5b4fe7a1654f32125bfe99'
+FIRST_EXPORT = 'b144367b42d06faa424eadab7a217c8ad936dda2'
+DEST = ROOT / 'zeitarchiv.json'
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT)
+
+
+@lru_cache(maxsize=None)
+def digest(oid):
+    return hashlib.sha256(git('cat-file', 'blob', oid)).hexdigest()
+
+
+def snapshot(rev):
+    raw = git('show', rev + ':materia/manifest.json')
+    m = json.loads(raw)
+    for name, expected in m['sha256'].items():
+        oid = git('rev-parse', rev + ':materia/' + name).decode().strip()
+        if digest(oid) != expected:
+            sys.exit('Abweichender Inhalt in ' + rev + ' · ' + name)
+    return dict(commit=rev, manifest=hashlib.sha256(raw).hexdigest(),
+                materia=m['version'], rules=m['rules'], data=m.get('dataVersion', m['data']),
+                foods=m['sha256']['bls.js'], projection=m['sha256']['lebensmittel.js'],
+                ruleFile=m['sha256']['regeln.js'])
+
+
+def archive():
+    revs = git('log', '--reverse', '--format=%H', BASE, '--', 'materia/manifest.json').decode().splitlines()
+    history = [snapshot(rev) for rev in revs]
+    if (len(revs) != 7 or len({m['foods'] for m in history}) != 1
+            or history[0]['rules'] != history[1]['rules']
+            or history[0]['projection'] == history[1]['projection']):
+        sys.exit('Historische Daten oder Projektionen prüfen')
+    versions = {}
+    # Include every version since the first export. An identical manifest alone does
+    # not prove that the matching paths were left untouched in the intervening commits.
+    commits = git('rev-list', '--first-parent', '--reverse', FIRST_EXPORT+'^..'+BASE).decode().splitlines()
+    for rev in commits:
+        if snapshot(rev)['manifest'] != history[-1]['manifest']:
+            sys.exit('Dateizugehörigkeit prüfen')
+        template = git('show', rev + ':vorlage.html').decode()
+        version = re.search(r"atlasVersion='([0-9.]+)'", template)[1]
+        protocol = git('show', rev + ':protokoll.js')
+        if (version in versions or b"fileFormat='Naehrstoffatlas/1'" not in protocol
+                or b'bls:BLS.version,materia:Materia.version,references:materiaIndex.version' not in protocol):
+            sys.exit('Referenzkennung prüfen')
+        versions[version] = rev
+    if len(versions) != 18 or versions['0.19.0'] != FIRST_EXPORT or versions['0.34.0'] != BASE:
+        sys.exit('Archiv der Protokollversionen prüfen')
+    return {'versions': versions, 'history': history}
+
+
+if __name__ == '__main__':
+    data = json.dumps(archive(), indent=2, ensure_ascii=False) + '\n'
+    if sys.argv[1:] == ['--write']:
+        DEST.write_text(data, encoding='utf-8')
+    if DEST.read_text(encoding='utf-8') != data:
+        sys.exit('Abweichendes Archiv')
+    print('18 Protokollfassungen, sieben Manifeste, ein BLS-Datenstand, getrennte Regeln und Projektionen verifiziert.')

@@ -1,10 +1,18 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet in Version 0.29.1 insgesamt 509 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet in Version 0.35.0 insgesamt 588 öffentliche Quellenschlüssel einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+
+## Zeitvergleich und Rückmeldungen
+
+- Bei Änderungen im [Zeitvergleich](Zeitvergleich.md) alte und neue Fundstelle, Personengruppe, Typ, Richtung, Jahr und Einheit getrennt prüfen. Den alten Beleg als solchen erhalten. Veraltete Werte dürfen keine persönliche Empfehlung auslösen. Über die Aufnahme fachlich strittiger heutiger Werte entscheidet der Herausgeber.
+- Beim [BLS](BLS-Korrekturen.md) zuerst die Berichtigungen beim [Max Rubner-Institut](https://blsdb.de/bls) und die Lizenz der jeweiligen Ausgabe prüfen. Nach einem Datenwechsel die Korrekturen einzeln gegen das neue Original prüfen. Eine bereits übernommene Berichtigung darf kein zweites Mal angewandt werden.
+- Unter [Belege](https://naehrstoffatlas.engert.me/#belege) und bei den Belegen im Zeitvergleich öffnet „Hinweis zur Quelle“ eine Vorschau. Automatisch zulässig sind Atlas-Version, öffentlicher Quellentitel und Link sowie gegebenenfalls eine feste Fundstelle oder die BLS-Berichtigungskennung. Nur der selbst geschriebene Hinweis kommt hinzu. Bitte keine persönlichen Gesundheitsangaben eintragen. Kopieren oder Mail öffnen geschieht erst auf Wunsch. Der Versand erfordert eine Bestätigung im eigenen Mailprogramm.
+
+## Beobachtung nach Themen
 
 Bei [Omega-3](Omega-3.md) die beiden Referenzwerte, die BLS-Codes, die Daten zu Vorhofflimmern und die Übertragbarkeit der Ergebnisse von Arzneimittelstudien prüfen.
 
-Bei [Kohlenhydraten und Diabetes](Kohlenhydrate-und-Diabetes.md) die DDG-Langfassung 2026 zu Messzeiten und Mahlzeiten sowie die ADA-Tabelle 15.2 für Gestationsdiabetes ohne Insulin prüfen. Diagnose und Therapie getrennt halten.
+Bei [Kohlenhydraten und Diabetes](Kohlenhydrate-und-Diabetes.md) bei einer neuen Fassung die [bereits abgeglichene Langfassung 2026](Quellen-und-Zielkonflikte-028.md) zu Messzeiten und Mahlzeiten sowie die Tabelle 15.2 der American Diabetes Association für Gestationsdiabetes ohne Insulin erneut prüfen. Diagnose und Therapie getrennt halten.
 
 Bei [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) die Bezugsgrößen pro Mahlzeit und Tag, die bedingte Empfehlung bei freien Zuckern und die Richtung der Begrenzung bei Transfettsäuren nachprüfen. Bei neuem Datenstand kontrollieren, welche Summenfelder verfügbar sind.
 

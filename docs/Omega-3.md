@@ -4,7 +4,7 @@
 
 ## Was zeigen die Marker?
 
-Für gesunde Erwachsene nennen [DGE und ÖGE](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123) und die [Europäische Behörde für Lebensmittelsicherheit, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) die folgenden Werte.
+Für gesunde Erwachsene nennen [DGE und ÖGE](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635) und die [Europäische Behörde für Lebensmittelsicherheit, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) die folgenden Werte.
 
 - Alpha-Linolensäure (ALA) ist essenziell. 0,5 Prozent der Tagesenergie entsprechen bei 2.000 Kilokalorien rechnerisch 2.000 × 0,005 ÷ 9 ≈ 1,1 g. Die Markierung wandert mit der Tagesenergie.
 - Eicosapentaensäure (EPA) und Docosahexaensäure (DHA) zusammen ergeben den zweiten Vergleich mit 250 mg täglich. Die [DGE](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/) empfiehlt ein bis zwei Fischmahlzeiten pro Woche. Die 125 g sind eine gewählte Beispielportion.

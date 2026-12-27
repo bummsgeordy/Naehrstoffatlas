@@ -88,7 +88,9 @@ body [hidden],#page [hidden],#bars .nutrients .row>.nutHead>button[hidden]{displ
 @media(max-width:740px) and (min-height:490px) {
  :root{--dock:calc(3.24rem + env(safe-area-inset-bottom))}
  body{padding-bottom:var(--dock)}
- header{position:sticky;top:0}
+ /* Auf kleinen Bildschirmen bleibt die untere Navigation im Blick.
+    Die Kopfzeile scrollt mit, damit sie keine Nährstoffzeile verdeckt. */
+ header{position:relative;top:auto}
  header .head{container-type:normal}
  header #nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:white;z-index:10;border-top:1px solid #b2cfc0;box-shadow:0 -3px 14px #14372a0b;padding-bottom:env(safe-area-inset-bottom)}
  header #nav a{font-size:clamp(.64rem,2.85vw,.8rem);min-width:0;white-space:normal;display:grid;place-items:center;min-height:3.2rem;padding:.1rem 0;text-decoration:none;border:0;color:#3b5552}
@@ -99,7 +101,7 @@ body [hidden],#page [hidden],#bars .nutrients .row>.nutHead>button[hidden]{displ
  #entryPage .entryFoot{bottom:var(--dock)}
  #entryPage .entryBar{padding-bottom:.35rem}
  .floating,#sourceDock .floating{bottom:calc(var(--dock) + .25rem)}
- html{scroll-padding-bottom:calc(var(--dock) + .45rem);scroll-padding-top:4rem}
+ html{scroll-padding-bottom:calc(var(--dock) + .45rem);scroll-padding-top:.5rem}
 }
 @container atlas-screen (max-width:20rem){
  header #nav{position:static;display:flex;flex-wrap:wrap;justify-content:space-evenly;column-gap:.6rem;box-shadow:none;padding:0}

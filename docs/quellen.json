@@ -28,7 +28,8 @@
       "zeilen": [
         "Protein",
         "Protein je kg Körpergewicht",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Protein"
       ]
     },
     {
@@ -47,7 +48,9 @@
       "zeilen": [
         "Kohlenhydrate",
         "Evidenz und Risiken",
-        "Kohlenhydrate gesamt"
+        "Kohlenhydrate gesamt",
+        "Zeitvergleich · Kohlenhydrate gesamt",
+        "Zeitvergleich · Stärke"
       ]
     },
     {
@@ -71,7 +74,8 @@
         "Evidenz und Risiken",
         "Gesamtfett",
         "Linolsäure · LA",
-        "α-Linolensäure · ALA"
+        "α-Linolensäure · ALA",
+        "Zeitvergleich · Gesamtfett"
       ]
     },
     {
@@ -95,7 +99,9 @@
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/",
       "zeilen": [
         "Ballaststoffe",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Ballaststoffe",
+        "Zeitvergleich · Lösliche und unlösliche Fasern"
       ]
     },
     {
@@ -109,13 +115,18 @@
     {
       "id": "atlas_60_D",
       "titel": "DGE/ÖGE · EPA und DHA",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635",
       "zeilen": [
         "EPA und DHA",
         "Gesättigte Fettsäuren",
         "Linolsäure (LA)",
         "α-Linolensäure (ALA)",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Gesättigte Fettsäuren",
+        "Zeitvergleich · Transfettsäuren",
+        "Zeitvergleich · Linolsäure · LA",
+        "Zeitvergleich · α-Linolensäure · ALA",
+        "Zeitvergleich · EPA und DHA"
       ]
     },
     {
@@ -141,7 +152,8 @@
         "Wasser insgesamt",
         "Wasser aus Speisen und Getränken",
         "Evidenz und Risiken",
-        "Wasser"
+        "Wasser",
+        "Zeitvergleich · Wasser"
       ]
     },
     {
@@ -157,7 +169,8 @@
       "titel": "Vitamin B12 · DGE/ÖGE",
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/",
       "zeilen": [
-        "Vitamin B12"
+        "Vitamin B12",
+        "Zeitvergleich · Vitamin B12"
       ]
     },
     {
@@ -184,7 +197,8 @@
       "zeilen": [
         "Folat",
         "Evidenz und Risiken",
-        "Folat · B9"
+        "Folat · B9",
+        "Zeitvergleich · Folat · B9"
       ]
     },
     {
@@ -203,7 +217,16 @@
         "Vitamin B6",
         "Biotin",
         "Vitamin C",
-        "Cholin"
+        "Cholin",
+        "Zeitvergleich · Vitamin E",
+        "Zeitvergleich · Vitamin B1 · Thiamin",
+        "Zeitvergleich · Vitamin B2 · Riboflavin",
+        "Zeitvergleich · Vitamin B3 · Niacin",
+        "Zeitvergleich · Vitamin B5 · Pantothensäure",
+        "Zeitvergleich · Biotin · B7",
+        "Zeitvergleich · Folat · B9",
+        "Zeitvergleich · Vitamin B12",
+        "Zeitvergleich · Vitamin C"
       ]
     },
     {
@@ -212,7 +235,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/",
       "zeilen": [
         "Vitamin D",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin D"
       ]
     },
     {
@@ -238,7 +262,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-c/",
       "zeilen": [
         "Vitamin C",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin C"
       ]
     },
     {
@@ -256,7 +281,8 @@
       "zeilen": [
         "Vitamin B2",
         "Vitamin B2 · Riboflavin",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin B2 · Riboflavin"
       ]
     },
     {
@@ -274,7 +300,8 @@
       "zeilen": [
         "Vitamin A · RAE",
         "Vitamin A",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin A"
       ]
     },
     {
@@ -291,7 +318,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-e/",
       "zeilen": [
         "Vitamin E",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin E"
       ]
     },
     {
@@ -308,7 +336,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-k/",
       "zeilen": [
         "Vitamin K",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin K"
       ]
     },
     {
@@ -326,7 +355,8 @@
       "zeilen": [
         "Vitamin B1",
         "Vitamin B1 · Thiamin",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin B1 · Thiamin"
       ]
     },
     {
@@ -344,7 +374,8 @@
       "zeilen": [
         "Niacin · B3",
         "Vitamin B3 · Niacin",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin B3 · Niacin"
       ]
     },
     {
@@ -362,7 +393,8 @@
       "zeilen": [
         "Pantothensäure · B5",
         "Vitamin B5 · Pantothensäure",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin B5 · Pantothensäure"
       ]
     },
     {
@@ -379,7 +411,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-b6/",
       "zeilen": [
         "Vitamin B6",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Vitamin B6"
       ]
     },
     {
@@ -397,7 +430,8 @@
       "zeilen": [
         "Biotin · B7",
         "Biotin",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Biotin · B7"
       ]
     },
     {
@@ -423,7 +457,8 @@
       "zeilen": [
         "Kochsalz",
         "Natrium · Prävention und Grenzen",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Kochsalz"
       ]
     },
     {
@@ -452,7 +487,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/calcium/",
       "zeilen": [
         "Calcium",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Calcium"
       ]
     },
     {
@@ -469,7 +505,14 @@
         "Selen",
         "Kupfer",
         "Mangan",
-        "Molybdän"
+        "Molybdän",
+        "Zeitvergleich · Magnesium",
+        "Zeitvergleich · Phosphor",
+        "Zeitvergleich · Eisen",
+        "Zeitvergleich · Jod",
+        "Zeitvergleich · Zink",
+        "Zeitvergleich · Kupfer",
+        "Zeitvergleich · Mangan"
       ]
     },
     {
@@ -478,7 +521,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/kalium/",
       "zeilen": [
         "Kalium",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Kalium"
       ]
     },
     {
@@ -495,7 +539,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/magnesium/",
       "zeilen": [
         "Magnesium",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Magnesium"
       ]
     },
     {
@@ -514,7 +559,8 @@
         "Natrium",
         "Natrium · Zufuhr",
         "Evidenz und Risiken",
-        "Kochsalz"
+        "Kochsalz",
+        "Zeitvergleich · Natrium"
       ]
     },
     {
@@ -532,7 +578,8 @@
       "zeilen": [
         "Chlorid",
         "Evidenz und Risiken",
-        "Kochsalz"
+        "Kochsalz",
+        "Zeitvergleich · Chlorid"
       ]
     },
     {
@@ -550,7 +597,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/phosphor/",
       "zeilen": [
         "Phosphor",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Phosphor"
       ]
     },
     {
@@ -568,7 +616,8 @@
       "zeilen": [
         "Jod",
         "Evidenz und Risiken",
-        "Kochsalz"
+        "Kochsalz",
+        "Zeitvergleich · Jod"
       ]
     },
     {
@@ -585,7 +634,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/selen/",
       "zeilen": [
         "Selen",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Selen"
       ]
     },
     {
@@ -606,7 +656,11 @@
         "Molybdän",
         "Chrom",
         "Evidenz und Risiken",
-        "Chrom(III)"
+        "Chrom(III)",
+        "Zeitvergleich · Kupfer",
+        "Zeitvergleich · Mangan",
+        "Zeitvergleich · Molybdän",
+        "Zeitvergleich · Chrom(III)"
       ]
     },
     {
@@ -671,7 +725,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/eisen/",
       "zeilen": [
         "Eisen",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Eisen"
       ]
     },
     {
@@ -696,7 +751,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/zink/",
       "zeilen": [
         "Zink",
-        "Evidenz und Risiken"
+        "Evidenz und Risiken",
+        "Zeitvergleich · Zink"
       ]
     },
     {
@@ -1040,7 +1096,8 @@
       "titel": "DGE · Riboflavin, Ableitung",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/riboflavin/",
       "zeilen": [
-        "Vitamin B2 · Lehrbeispiel"
+        "Vitamin B2 · Lehrbeispiel",
+        "Zeitvergleich · Vitamin B2 · Riboflavin"
       ]
     },
     {
@@ -1218,7 +1275,14 @@
         "Schwangerschaft und Stillzeit · Selen",
         "Schwangerschaft und Stillzeit · Kupfer",
         "Schwangerschaft und Stillzeit · Mangan",
-        "Schwangerschaft und Stillzeit · Molybdän"
+        "Schwangerschaft und Stillzeit · Molybdän",
+        "Zeitvergleich · Magnesium",
+        "Zeitvergleich · Phosphor",
+        "Zeitvergleich · Eisen",
+        "Zeitvergleich · Jod",
+        "Zeitvergleich · Zink",
+        "Zeitvergleich · Kupfer",
+        "Zeitvergleich · Mangan"
       ]
     },
     {
@@ -1237,7 +1301,16 @@
         "Schwangerschaft und Stillzeit · Pantothensäure · B5",
         "Schwangerschaft und Stillzeit · Vitamin B6",
         "Schwangerschaft und Stillzeit · Biotin · B7",
-        "Schwangerschaft und Stillzeit · Cholin"
+        "Schwangerschaft und Stillzeit · Cholin",
+        "Zeitvergleich · Vitamin E",
+        "Zeitvergleich · Vitamin B1 · Thiamin",
+        "Zeitvergleich · Vitamin B2 · Riboflavin",
+        "Zeitvergleich · Vitamin B3 · Niacin",
+        "Zeitvergleich · Vitamin B5 · Pantothensäure",
+        "Zeitvergleich · Biotin · B7",
+        "Zeitvergleich · Folat · B9",
+        "Zeitvergleich · Vitamin B12",
+        "Zeitvergleich · Vitamin C"
       ]
     },
     {
@@ -1830,7 +1903,7 @@
     {
       "id": "dgeAcids",
       "titel": "DGE/ÖGE · Fettsäuren, Fußnote ag",
-      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635",
       "zeilen": [
         "Fettsäuren"
       ]
@@ -1842,7 +1915,8 @@
       "zeilen": [
         "Fettsäuren",
         "Evidenz und Risiken",
-        "Transfettsäuren"
+        "Transfettsäuren",
+        "Zeitvergleich · Transfettsäuren"
       ]
     },
     {
@@ -2275,7 +2349,8 @@
       "titel": "DGE · Vitamin C, Aufgaben und Lebensmittel",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-c/",
       "zeilen": [
-        "Vitamin C"
+        "Vitamin C",
+        "Zeitvergleich · Vitamin C"
       ]
     },
     {
@@ -2390,7 +2465,8 @@
       "titel": "NASEM · Kalium, 2019",
       "url": "https://www.nationalacademies.org/read/25353/chapter/2",
       "zeilen": [
-        "Kalium"
+        "Kalium",
+        "Zeitvergleich · Natrium"
       ]
     },
     {
@@ -2656,7 +2732,8 @@
       "zeilen": [
         "Vergleich und Hintergrund",
         "Evidenz und Risiken",
-        "Vitamin B12"
+        "Vitamin B12",
+        "Zeitvergleich · Vitamin B12"
       ]
     },
     {
@@ -2690,7 +2767,8 @@
       "titel": "DGE · Eisen in Lebensmitteln",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/eisen/",
       "zeilen": [
-        "Vergleich und Hintergrund"
+        "Vergleich und Hintergrund",
+        "Zeitvergleich · Eisen"
       ]
     },
     {
@@ -2711,7 +2789,9 @@
         "Vergleich und Hintergrund",
         "Evidenz und Risiken",
         "Protein",
-        "Proteinanteil"
+        "Proteinanteil",
+        "Zeitvergleich · Protein",
+        "Zeitvergleich · Proteinanteil"
       ]
     },
     {
@@ -3310,7 +3390,8 @@
       "url": "https://www.dge.de/wissenschaft/referenzwerte/energie/",
       "zeilen": [
         "Evidenz und Risiken",
-        "Energie"
+        "Energie",
+        "Zeitvergleich · Energie"
       ]
     },
     {
@@ -4569,6 +4650,711 @@
       "zeilen": [
         "Magenoperationen",
         "FAQ · Nährstoffversorgung"
+      ]
+    },
+    {
+      "id": "zeit_fam_4",
+      "titel": "Eidgenössische Forschungsanstalt für Milchwirtschaft · Energie nach D-A-CH, 2002",
+      "url": "https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=17804#page=4",
+      "zeilen": [
+        "Zeitvergleich · Energie"
+      ]
+    },
+    {
+      "id": "zeit_energy",
+      "titel": "DGE · Energie bei geringer Aktivität 2015",
+      "url": "https://www.dge.de/presse/meldungen/pressearchiv/wie-viel-energie-braucht-der-mensch/",
+      "zeilen": [
+        "Zeitvergleich · Energie"
+      ]
+    },
+    {
+      "id": "zeit_errBLS",
+      "titel": "Max Rubner-Institut · BLS 4.0, Korrekturen",
+      "url": "https://blsdb.de/bls",
+      "zeilen": [
+        "Zeitvergleich · Energie",
+        "Zeitvergleich · Protein",
+        "Zeitvergleich · Gesamtfett",
+        "Zeitvergleich · Vitamin A",
+        "Zeitvergleich · Calcium",
+        "Zeitvergleich · Jod",
+        "Zeitvergleich · Zink"
+      ]
+    },
+    {
+      "id": "zeit_chronik_2",
+      "titel": "DGE/ÖGE · 3. Auflage 2025, Kapitelstände auf Seite 2",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2",
+      "zeilen": [
+        "Zeitvergleich · Energie",
+        "Zeitvergleich · Protein",
+        "Zeitvergleich · Proteinanteil",
+        "Zeitvergleich · Kohlenhydrate gesamt",
+        "Zeitvergleich · Stärke",
+        "Zeitvergleich · Freie Zucker",
+        "Zeitvergleich · Ballaststoffe",
+        "Zeitvergleich · Lösliche und unlösliche Fasern",
+        "Zeitvergleich · Gesamtfett",
+        "Zeitvergleich · Gesättigte Fettsäuren",
+        "Zeitvergleich · Transfettsäuren",
+        "Zeitvergleich · Linolsäure · LA",
+        "Zeitvergleich · α-Linolensäure · ALA",
+        "Zeitvergleich · EPA und DHA",
+        "Zeitvergleich · Wasser",
+        "Zeitvergleich · Natrium",
+        "Zeitvergleich · Kochsalz",
+        "Zeitvergleich · Chlorid",
+        "Zeitvergleich · Kalium",
+        "Zeitvergleich · Vitamin A",
+        "Zeitvergleich · Vitamin D",
+        "Zeitvergleich · Vitamin E",
+        "Zeitvergleich · Vitamin K",
+        "Zeitvergleich · Vitamin B1 · Thiamin",
+        "Zeitvergleich · Vitamin B2 · Riboflavin",
+        "Zeitvergleich · Vitamin B3 · Niacin",
+        "Zeitvergleich · Vitamin B5 · Pantothensäure",
+        "Zeitvergleich · Vitamin B6",
+        "Zeitvergleich · Biotin · B7",
+        "Zeitvergleich · Folat · B9",
+        "Zeitvergleich · Vitamin B12",
+        "Zeitvergleich · Vitamin C",
+        "Zeitvergleich · Cholin",
+        "Zeitvergleich · Calcium",
+        "Zeitvergleich · Magnesium",
+        "Zeitvergleich · Phosphor",
+        "Zeitvergleich · Eisen",
+        "Zeitvergleich · Jod",
+        "Zeitvergleich · Zink",
+        "Zeitvergleich · Selen",
+        "Zeitvergleich · Kupfer",
+        "Zeitvergleich · Mangan",
+        "Zeitvergleich · Molybdän",
+        "Zeitvergleich · Chrom(III)",
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
+      "id": "zeit_pr17_2",
+      "titel": "DGE · Neuberechnung für Ältere 2017",
+      "url": "https://www.dge.de/fileadmin/dok/presse/meldungen/2011-2018/DGE-Pressemeldung-aktuell-08-2017-Referenzwert-Protein.pdf#page=2",
+      "zeilen": [
+        "Zeitvergleich · Protein"
+      ]
+    },
+    {
+      "id": "zeit_eu93_242",
+      "titel": "Wissenschaftlicher Lebensmittelausschuss der Europäischen Gemeinschaft · Bericht 1993",
+      "url": "https://ec.europa.eu/food/fs/sc/scf/reports/scf_reports_31.pdf#page=242",
+      "zeilen": [
+        "Zeitvergleich · Protein",
+        "Zeitvergleich · Vitamin B1 · Thiamin",
+        "Zeitvergleich · Vitamin B2 · Riboflavin",
+        "Zeitvergleich · Vitamin B3 · Niacin",
+        "Zeitvergleich · Folat · B9",
+        "Zeitvergleich · Vitamin B12",
+        "Zeitvergleich · Vitamin C"
+      ]
+    },
+    {
+      "id": "zeit_eu17_24",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Zusammenfassung 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=24",
+      "zeilen": [
+        "Zeitvergleich · Protein"
+      ]
+    },
+    {
+      "id": "zeit_report_63",
+      "titel": "DGE · Ernährungsbericht 2004",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/ernaehrungsberichte/2004/DGE-Ern%C3%A4hrungsbericht-2004.pdf#page=63",
+      "zeilen": [
+        "Zeitvergleich · Proteinanteil"
+      ]
+    },
+    {
+      "id": "zeit_carb19_4",
+      "titel": "Hauner und Mitautorinnen und Mitautoren · Leitfaden Ernährungstherapie 2019",
+      "url": "https://www.dge.de/fileadmin/dok/presse/meldungen/2019/Hauner-H-2019-Leitfaden-Ernaehrungstherapie-in-Klinik-und-Praxis-LEKuP_02.pdf#page=4",
+      "zeilen": [
+        "Zeitvergleich · Kohlenhydrate gesamt"
+      ]
+    },
+    {
+      "id": "zeit_grain",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Übersicht über Referenzwerte",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=13",
+      "zeilen": [
+        "Zeitvergleich · Stärke"
+      ]
+    },
+    {
+      "id": "zeit_sugar",
+      "titel": "Deutsche Fachgesellschaften für Adipositas, Diabetes und Ernährung · Zucker 2018",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/stellungnahmen/Konsensuspapier_Zucker_DAG_DDG_DGE_2018.pdf#page=5",
+      "zeilen": [
+        "Zeitvergleich · Freie Zucker"
+      ]
+    },
+    {
+      "id": "zeit_whoSugar",
+      "titel": "Weltgesundheitsorganisation · Freie Zucker 2015",
+      "url": "https://www.who.int/news-room/detail/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+      "zeilen": [
+        "Zeitvergleich · Freie Zucker"
+      ]
+    },
+    {
+      "id": "zeit_report_65",
+      "titel": "DGE · Ernährungsbericht 2004",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/ernaehrungsberichte/2004/DGE-Ern%C3%A4hrungsbericht-2004.pdf#page=65",
+      "zeilen": [
+        "Zeitvergleich · Ballaststoffe"
+      ]
+    },
+    {
+      "id": "zeit_errata_1",
+      "titel": "DGE/ÖGE · Berichtigungen vom Mai 2026",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/Erratum_Referenzwerte_1_2026.pdf#page=1",
+      "zeilen": [
+        "Zeitvergleich · Ballaststoffe"
+      ]
+    },
+    {
+      "id": "zeit_report_64",
+      "titel": "DGE · Ernährungsbericht 2004",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/ernaehrungsberichte/2004/DGE-Ern%C3%A4hrungsbericht-2004.pdf#page=64",
+      "zeilen": [
+        "Zeitvergleich · Gesamtfett",
+        "Zeitvergleich · Gesättigte Fettsäuren"
+      ]
+    },
+    {
+      "id": "zeit_fat06_3",
+      "titel": "Bundesinstitut für Risikobewertung · Fettsäuren 2006",
+      "url": "https://www.bfr.bund.de/cm/343/muessen_fischverzehrer_ihre_ernaehrung_durch_fischoel_kapseln_ergaenzen.pdf#page=3",
+      "zeilen": [
+        "Zeitvergleich · Linolsäure · LA",
+        "Zeitvergleich · α-Linolensäure · ALA"
+      ]
+    },
+    {
+      "id": "zeit_omega_15",
+      "titel": "DGE · Leitlinie Fett, koronare Herzkrankheit 2015",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/leitlinien/fette/09-koronare-Herzkrankheit-DGE-Leitlinie-Fett-2015.pdf#page=15",
+      "zeilen": [
+        "Zeitvergleich · EPA und DHA"
+      ]
+    },
+    {
+      "id": "zeit_water_4",
+      "titel": "K. Köhnke · Wasserbilanz und Getränke 2011",
+      "url": "https://ernaehrungs-umschau.de/wp-content/uploads/2026/free_pdfs/EU02_2011_088_095.qxd.pdf#page=4",
+      "zeilen": [
+        "Zeitvergleich · Wasser"
+      ]
+    },
+    {
+      "id": "zeit_min_49",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=49",
+      "zeilen": [
+        "Zeitvergleich · Natrium"
+      ]
+    },
+    {
+      "id": "zeit_electro",
+      "titel": "DGE · Natrium, Chlorid und Kalium",
+      "url": "https://www.dge.de/presse/meldungen/2011-2018/aktualisierte-referenzwerte-fuer-natrium-chlorid-kalium/",
+      "zeilen": [
+        "Zeitvergleich · Natrium",
+        "Zeitvergleich · Chlorid",
+        "Zeitvergleich · Kalium"
+      ]
+    },
+    {
+      "id": "zeit_na05",
+      "titel": "Institute of Medicine · Natrium 2005",
+      "url": "https://www.nationalacademies.org/read/10925/chapter/2",
+      "zeilen": [
+        "Zeitvergleich · Natrium"
+      ]
+    },
+    {
+      "id": "zeit_report_66",
+      "titel": "DGE · Ernährungsbericht 2004",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/ernaehrungsberichte/2004/DGE-Ern%C3%A4hrungsbericht-2004.pdf#page=66",
+      "zeilen": [
+        "Zeitvergleich · Kochsalz"
+      ]
+    },
+    {
+      "id": "zeit_min_59",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=59",
+      "zeilen": [
+        "Zeitvergleich · Chlorid"
+      ]
+    },
+    {
+      "id": "zeit_min_68",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=68",
+      "zeilen": [
+        "Zeitvergleich · Kalium"
+      ]
+    },
+    {
+      "id": "zeit_potassium",
+      "titel": "US-amerikanische National Academies · Kalium 2019, Tabelle 4-7",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK545428/?report=reader",
+      "zeilen": [
+        "Zeitvergleich · Kalium"
+      ]
+    },
+    {
+      "id": "zeit_vit_31",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=31",
+      "zeilen": [
+        "Zeitvergleich · Vitamin A"
+      ]
+    },
+    {
+      "id": "zeit_a20",
+      "titel": "DGE · Bewertung der Vorstufen von Vitamin A 2020",
+      "url": "https://www.dge.de/presse/meldungen/2020/neue-d-a-ch-referenzwerte-fuer-die-vitamin-a-zufuhr/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin A"
+      ]
+    },
+    {
+      "id": "zeit_vit_65",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=65",
+      "zeilen": [
+        "Zeitvergleich · Vitamin D"
+      ]
+    },
+    {
+      "id": "zeit_us97",
+      "titel": "Institute of Medicine · Calcium und Vitamin D 1997",
+      "url": "https://www.nationalacademies.org/read/5776/chapter/2",
+      "zeilen": [
+        "Zeitvergleich · Vitamin D",
+        "Zeitvergleich · Calcium"
+      ]
+    },
+    {
+      "id": "zeit_us11",
+      "titel": "Institute of Medicine · Calcium und Vitamin D 2011",
+      "url": "https://www.nationalacademies.org/read/13050/chapter/2",
+      "zeilen": [
+        "Zeitvergleich · Vitamin D",
+        "Zeitvergleich · Calcium"
+      ]
+    },
+    {
+      "id": "zeit_vit_90",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=90",
+      "zeilen": [
+        "Zeitvergleich · Vitamin E"
+      ]
+    },
+    {
+      "id": "zeit_e25",
+      "titel": "DGE · Jod und Vitamin E 2025",
+      "url": "https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-jod-und-vitamin-e/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin E"
+      ]
+    },
+    {
+      "id": "zeit_eu93_243",
+      "titel": "Wissenschaftlicher Lebensmittelausschuss der Europäischen Gemeinschaft · Bericht 1993",
+      "url": "https://ec.europa.eu/food/fs/sc/scf/reports/scf_reports_31.pdf#page=243",
+      "zeilen": [
+        "Zeitvergleich · Vitamin E",
+        "Zeitvergleich · Vitamin B5 · Pantothensäure",
+        "Zeitvergleich · Biotin · B7",
+        "Zeitvergleich · Magnesium",
+        "Zeitvergleich · Phosphor",
+        "Zeitvergleich · Eisen",
+        "Zeitvergleich · Jod",
+        "Zeitvergleich · Zink",
+        "Zeitvergleich · Kupfer",
+        "Zeitvergleich · Mangan"
+      ]
+    },
+    {
+      "id": "zeit_vitk",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Vitamin K, Tabelle 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7010012/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin K"
+      ]
+    },
+    {
+      "id": "zeit_eu93_154",
+      "titel": "Wissenschaftlicher Lebensmittelausschuss der Europäischen Gemeinschaft · Bericht 1993",
+      "url": "https://ec.europa.eu/food/fs/sc/scf/reports/scf_reports_31.pdf#page=154",
+      "zeilen": [
+        "Zeitvergleich · Vitamin K"
+      ]
+    },
+    {
+      "id": "zeit_eu17_69",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Zusammenfassung 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=69",
+      "zeilen": [
+        "Zeitvergleich · Vitamin K"
+      ]
+    },
+    {
+      "id": "zeit_vit_121",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=121",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "zeit_b1",
+      "titel": "DGE · Erläuterungen zu Thiamin",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/thiamin/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B1 · Thiamin"
+      ]
+    },
+    {
+      "id": "zeit_vit_133",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=133",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B2 · Riboflavin"
+      ]
+    },
+    {
+      "id": "zeit_vit_145",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=145",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "zeit_b3",
+      "titel": "DGE · Erläuterungen zu Niacin",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/niacin/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "zeit_vit_192",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=192",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "zeit_b5",
+      "titel": "DGE · Pantothensäure, Änderungen 2021",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-pantothensaeure/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B5 · Pantothensäure"
+      ]
+    },
+    {
+      "id": "zeit_vit_157",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=157",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B6"
+      ]
+    },
+    {
+      "id": "zeit_b6",
+      "titel": "DGE · Erläuterungen zu Vitamin B6",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b6/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B6"
+      ]
+    },
+    {
+      "id": "zeit_b6limit",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Obergrenze für B6, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10189633/",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B6"
+      ]
+    },
+    {
+      "id": "zeit_vit_201",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=201",
+      "zeilen": [
+        "Zeitvergleich · Biotin · B7"
+      ]
+    },
+    {
+      "id": "zeit_vit_173",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=173",
+      "zeilen": [
+        "Zeitvergleich · Folat · B9"
+      ]
+    },
+    {
+      "id": "zeit_f13",
+      "titel": "DGE · Neufassung Folat 2013",
+      "url": "https://www.dge.de/presse/meldungen/pressearchiv/dge-veroeffentlicht-neue-referenzwerte-fuer-folat/",
+      "zeilen": [
+        "Zeitvergleich · Folat · B9"
+      ]
+    },
+    {
+      "id": "zeit_fupdate",
+      "titel": "DGE · Folat, erneute Prüfung mit gleicher Menge",
+      "url": "https://www.dge.de/presse/meldungen/pressearchiv/referenzwerte-fuer-die-zufuhr-von-folat-aktualisiert/",
+      "zeilen": [
+        "Zeitvergleich · Folat · B9"
+      ]
+    },
+    {
+      "id": "zeit_b12_5",
+      "titel": "DGE · Vitamin B12, Dezember 2018",
+      "url": "https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Vitamin_B12-2018.pdf#page=5",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B12"
+      ]
+    },
+    {
+      "id": "zeit_b12_4",
+      "titel": "DGE · Vitamin B12, Dezember 2018",
+      "url": "https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Vitamin_B12-2018.pdf#page=4",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B12"
+      ]
+    },
+    {
+      "id": "zeit_eu17_51",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Zusammenfassung 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=51",
+      "zeilen": [
+        "Zeitvergleich · Vitamin B12"
+      ]
+    },
+    {
+      "id": "zeit_vit_228",
+      "titel": "Bundesinstitut für Risikobewertung · Vitamine 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_vitaminen_in_lebensmitteln.pdf#page=228",
+      "zeilen": [
+        "Zeitvergleich · Vitamin C"
+      ]
+    },
+    {
+      "id": "zeit_choline",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Mitteilung zu Cholin 2016",
+      "url": "https://www.efsa.europa.eu/en/press/news/160817",
+      "zeilen": [
+        "Zeitvergleich · Cholin"
+      ]
+    },
+    {
+      "id": "zeit_min_97",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=97",
+      "zeilen": [
+        "Zeitvergleich · Calcium"
+      ]
+    },
+    {
+      "id": "zeit_cal",
+      "titel": "DGE · Calcium 2013",
+      "url": "https://www.dge.de/presse/meldungen/pressearchiv/dge-aktualisiert-die-referenzwerte-fuer-calcium/",
+      "zeilen": [
+        "Zeitvergleich · Calcium"
+      ]
+    },
+    {
+      "id": "zeit_mag15_2",
+      "titel": "Bundesinstitut für Risikobewertung · Magnesium nach D-A-CH 2015",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-magnesium-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=2",
+      "zeilen": [
+        "Zeitvergleich · Magnesium"
+      ]
+    },
+    {
+      "id": "zeit_mag",
+      "titel": "DGE · Magnesium, Frage 3",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-magnesium/",
+      "zeilen": [
+        "Zeitvergleich · Magnesium"
+      ]
+    },
+    {
+      "id": "zeit_min_117",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=117",
+      "zeilen": [
+        "Zeitvergleich · Phosphor"
+      ]
+    },
+    {
+      "id": "zeit_trio",
+      "titel": "DGE · Eisen, Phosphor und Fluorid 2024",
+      "url": "https://www.dge.de/presse/meldungen/2024/dge-veroeffentlicht-ueberarbeitete-referenzwerte-fuer-eisen-phosphor-und-fluorid/",
+      "zeilen": [
+        "Zeitvergleich · Phosphor",
+        "Zeitvergleich · Eisen",
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
+      "id": "zeit_min_194",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=194",
+      "zeilen": [
+        "Zeitvergleich · Eisen"
+      ]
+    },
+    {
+      "id": "zeit_min_206",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=206",
+      "zeilen": [
+        "Zeitvergleich · Jod"
+      ]
+    },
+    {
+      "id": "zeit_iodine",
+      "titel": "DGE · Warum sich der Jodwert 2025 geändert hat",
+      "url": "https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-die-jodzufuhr/",
+      "zeilen": [
+        "Zeitvergleich · Jod"
+      ]
+    },
+    {
+      "id": "zeit_min_254",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=254",
+      "zeilen": [
+        "Zeitvergleich · Zink"
+      ]
+    },
+    {
+      "id": "zeit_b6zn",
+      "titel": "DGE · Zink und Vitamin B6, Überarbeitung 2019",
+      "url": "https://www.dge.de/presse/meldungen/pressearchiv/neue-referenzwerte-fuer-die-zufuhr-von-zink-und-vitamin-b6/",
+      "zeilen": [
+        "Zeitvergleich · Zink"
+      ]
+    },
+    {
+      "id": "zeit_min_266",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=266",
+      "zeilen": [
+        "Zeitvergleich · Selen"
+      ]
+    },
+    {
+      "id": "zeit_selimit",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Obergrenze für Selen, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9854220/",
+      "zeilen": [
+        "Zeitvergleich · Selen"
+      ]
+    },
+    {
+      "id": "zeit_min_281",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=281",
+      "zeilen": [
+        "Zeitvergleich · Kupfer"
+      ]
+    },
+    {
+      "id": "zeit_min_294",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=294",
+      "zeilen": [
+        "Zeitvergleich · Mangan"
+      ]
+    },
+    {
+      "id": "zeit_min_312",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=312",
+      "zeilen": [
+        "Zeitvergleich · Molybdän"
+      ]
+    },
+    {
+      "id": "zeit_min_302",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=302",
+      "zeilen": [
+        "Zeitvergleich · Chrom(III)"
+      ]
+    },
+    {
+      "id": "zeit_chrome",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Chrom 2014",
+      "url": "https://backend.orbit.dtu.dk/ws/files/103005307/DRV_Chromium.pdf#page=2",
+      "zeilen": [
+        "Zeitvergleich · Chrom(III)"
+      ]
+    },
+    {
+      "id": "zeit_min_244",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=244",
+      "zeilen": [
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
+      "id": "zeit_fluorNow",
+      "titel": "DGE/ÖGE · Fluorid",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/fluorid/",
+      "zeilen": [
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
+      "id": "zeit_fluoride",
+      "titel": "DGE · Gesamtfluorid und Referenzkörpergewicht",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/fluorid/",
+      "zeilen": [
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
+      "id": "zeit_errata",
+      "titel": "DGE/ÖGE · Berichtigungen vom Mai 2026",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/Erratum_Referenzwerte_1_2026.pdf",
+      "zeilen": [
+        "Zeitvergleich · Basis und Lizenz"
+      ]
+    },
+    {
+      "id": "zeit_bls",
+      "titel": "Max Rubner-Institut · Bundeslebensmittelschlüssel ab Version 4.0",
+      "url": "https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsbereiche/bundeslebensmittelschluessel-bls/",
+      "zeilen": [
+        "Zeitvergleich · Basis und Lizenz"
+      ]
+    },
+    {
+      "id": "zeit_alt",
+      "titel": "Hinweis eines Softwareanbieters zu alten BLS-Lizenzen",
+      "url": "https://www.nutritional-software.at/content/support/faq/daten/",
+      "zeilen": [
+        "Zeitvergleich · Basis und Lizenz"
       ]
     }
   ]

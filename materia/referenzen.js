@@ -18,7 +18,7 @@ const materiaIndex={
   U_fiber:"https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/dietary-fibre",
   D_fat:"https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/",
   F_fat:"https://www.anses.fr/fr/article/lipides",
-  D_sat:"https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123",
+  D_sat:"https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635",
   U_la:"https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/fats-total-fat-fatty-acids",
   D_water:"https://www.dge.de/wissenschaft/referenzwerte/wasser/",
   R_water:"https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",

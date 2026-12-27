@@ -3,6 +3,7 @@ const materiaProfile=()=>`<section class="directory" id="materiaProfile">
  <div class="materiaHeader"><img width="60" height="60" src="%%materia.svg%%" alt=""><div><h2>Materia</h2><strong>Eine Datenbasis für den Nährstoffatlas und Foodie</strong></div></div>
  <div class="materiaPair"><div><h3>Materia · Was steckt im Lebensmittel?</h3>
  <p>Aus dem offenen Bundeslebensmittelschlüssel (BLS 4.0) bereite ich die Nährwerte je 100 g für den Atlas und ${link('https://foodie.engert.me/','Foodie')} auf. Materia verbindet diese Daten mit gemeinsamen Maßeinheiten und Rechenregeln.</p>
+ <p class="small">Im Atlas verwende ich ${BLSStand.id}. Foodie übernimmt geprüfte Fassungen separat. So können einzelne Werte vorübergehend abweichen. ${jump('zeitdaten','Welche Lebensmittel betrifft das?')}</p>
  <h3>Mako · Was zeigt dir der Atlas?</h3>
  <p>So nenne ich die interaktive Verarbeitung hier im Browser. Wählst du ${jump('kalium','160 g Banane')}, wird aus dem Kaliumgehalt je 100 g (${estimate(ensureFood(catalog.codes.F503100)[30],30)}) der Beitrag deiner Portion (${estimate(Materia.contribution(160,ensureFood(catalog.codes.F503100)[30]),30)}). Änderst du die Menge, aktualisiert Mako die Tagessumme und den Balken neben deinen Referenzwerten.</p>
  <p class="small">Der Atlas nutzt 7.140 Lebensmittel, Foodie eine Auswahl daraus. Fehlende Werte bleiben offen. Deine Eingaben werden nicht an Foodie übertragen.</p></div>

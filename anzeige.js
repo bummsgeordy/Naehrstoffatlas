@@ -33,7 +33,7 @@ function movement(s,b,i){
   const modified=[...s.gaps[i]].some(k=>!b.gaps[i].has(k))||[...b.gaps[i]].some(k=>!s.gaps[i].has(k))
   return modified||Math.abs(mass)>1e-8?'<small class="moveTag">Vergleich offen</small>':''
  }
- const part=[5,6].includes(i)&&s.t[3]&&b.t[3]?share(s.t[i],i,s.t[3])-share(b.t[i],i,b.t[3]):0
+ const part=[5,6].includes(i)&&completeEnergy(s)&&completeEnergy(b)?share(s.t[i],i,completeEnergy(s))-share(b.t[i],i,completeEnergy(b)):0
  return change(mass,x=>estimate(x,i))+change(part,x=>(x<.1?'< 0,1':'≈ '+fmt(x,1))+' %-Pkt.')
 }
 function missingGuide(i,refs){
@@ -52,18 +52,52 @@ function missingGuide(i,refs){
 // EFSA/SCF, Tabellen 1–3. Nur vergleichbare Gesamtmengen, keine formgebundenen Obergrenzen.
 const fullLimits={10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8}
 const safetyNote={
- 11:'Die Obergrenze gilt nur für bestimmte Magnesiumverbindungen aus Zusätzen, Präparaten und Wasser.',
- 29:'Die Obergrenze zählt zugesetzte Folsäure und bestimmte 5-MTHF-Salze. Die Summe in FÄ ist damit nicht vergleichbar.',
- 41:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',42:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',
+ 11:'Die Obergrenze gilt nur für bestimmte Magnesiumverbindungen aus Zusätzen, Präparaten und Wasser. Diese Anteile kann ich nicht zuverlässig trennen.',
+ 42:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',
  43:'Die Obergrenze für α-Tocopherol gilt unter anderem bei Gerinnungshemmern, Plättchenhemmern, kardiovaskulärer Sekundärprävention oder Vitamin-K-Malabsorption nicht.',
- 47:'Nicotinsäure und Nicotinamid haben unterschiedliche Obergrenzen.',
+ 47:'Die Lebensmitteltabelle trennt die beiden Formen nicht auf. Der Vergleich bleibt offen.',
  55:'Die EFSA beurteilt Kupfer seit 2023 auch nach dem Körpergewicht. Die frühere Obergrenze und der ADI sind unterschiedliche Größen.'
 }
-function limitContext(i){
+// Die Form zählt. Die Spalten für Folatäquivalente und Gesamtvitamin A gehen hier nie ein.
+const formLimits={
+ 29:{field:'FOLAC',label:'Zugesetzte Folsäure',high:1000,ref:68,scope:'Natürliches Folat zählt hier nicht mit. Bestimmte weitere Formen (5-MTHF-Salze) zählen mit, sind aber nicht getrennt erfasst.'},
+ 41:{field:'RETOL',label:'Retinol',high:3000,ref:44,scope:'Nur vorgebildetes Vitamin A zählt, einschließlich Retinylestern. Pflanzliche Vorstufen wie β-Carotin zählen nicht mit.'}
+}
+function recordedForm(i,s){
+ const spec=formLimits[i]
+ if(!spec||!usable()||conflictFor(i))return null
+ const gaps=new Set(),sources=[]
+ let amount=0
+ if(!s.manual)for(const [k,g] of s.items){
+  if(!(g>0))continue
+  const code=ensureFood(k)[1],part=catalog.component(code,spec.field)
+  if(!Number.isFinite(part?.value)){gaps.add(code);continue}
+  const quantity=Materia.contribution(g,part.value)/s.daysCount
+  if(quantity>0)sources.push([code,quantity])
+  amount+=quantity
+ }
+ const known=!s.manual&&s.items.some(([k,g])=>g>0&&!gaps.has(ensureFood(k)[1]))
+ return {...spec,amount:known?amount:null,atLimit:known&&amount>=spec.high,gaps,sources}
+}
+function formReading(record){
+ const {label,amount,atLimit,gaps,high}=record
+ const value=amount===null?'Menge offen':amount===0?'0 µg':amount<1?'unter 1 µg':'≈ '+fmt(amount,0)+' µg'
+ const missing=gaps.size?' Für '+gaps.size+' Lebensmittel fehlen Mengenangaben.':''
+ const highNote=atLimit?' Bereits diese Teilmenge erreicht oder überschreitet die Obergrenze. Ein einzelner Tag belegt keinen Schaden. Lass regelmäßig so hohe Mengen ärztlich einordnen.':''
+ return `${label} aus erfassten Lebensmitteln · ${value} pro Tag.${missing} Obergrenze für Erwachsene · ${fmt(high,0)} µg pro Tag.${highNote} ${record.scope} Präparate und weitere Zusätze können fehlen. Die Gesamtmenge für diesen Vergleich bleibt offen.`
+}
+function formCsvNote(i,s){
+ const record=recordedForm(i,s)
+ return record?' · '+formReading(record)+' · '+knowledgeSources[record.ref].url:''
+}
+function limitContext(i,s=currentTotals()){
  const topic=knowledgeTopics[atlasRows[i]]
  if(!usable()||!topic||![4,11,29,38,41,42,43,47,51,53,55,60].includes(i))return ''
  if(!expert&&i===4)return '<p class="small safetyContext"><b>Gut zu wissen</b> · Für Eiweiß ist keine feste Obergrenze bekannt. Das bedeutet nicht, dass jede Menge unbedenklich ist.</p>'
- return `<p class="small safetyContext"><b>Einordnung hoher Mengen</b> · ${topic.limit}${safetyNote[i]?' '+safetyNote[i]:''} ${expert?knowledgeLink(atlasRows[i],'Geltungsbereich und Quellen'):''}</p>`
+ const record=recordedForm(i,s)
+ const text=record?formReading(record):topic.limit+(safetyNote[i]?' '+safetyNote[i]:'')
+ const basis=expert&&record?`BLS-Feld ${record.field} · ${knowledgeRefs([record.ref])} `:''
+ return `<p class="small safetyContext${record?.atLimit?' clinical':''}"><b>Einordnung hoher Mengen</b> · ${text} ${basis}${expert?knowledgeLink(atlasRows[i],'Geltungsbereich und Quellen'):''}</p>`
 }
 function limitDistance(i,high,s=currentTotals()){
  const v=s.t[i],max=niceEnd(1.1*Math.max(high,v)),diff=Math.abs(v-high)

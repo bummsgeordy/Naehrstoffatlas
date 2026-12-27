@@ -179,3 +179,57 @@ assert.equal(traces.component('R111000','NA').status,'trace')
 assert.equal(traces.component('R111000','NACL').value,null)
 console.log('Materia '+M.version+' · 8 Profilvergleiche, 7.140 BLS-Zeilen, 43 offene Salzbeiträge, Teilauszug und Referenzen geprüft.')
 
+
+// Jeder Vergleich bezieht sich auf den unveränderten BLS-Schlüssel und dieselbe Rohdatei.
+const get=(code,key)=>db.component(code,key)
+assert.equal(db.revision,manifest.corrections.id)
+assert.throws(()=>BLSIndex({...BLS,version:'BLS 4.1'}),/BLS-Ausgabe/)
+assert.throws(()=>BLSIndex({...BLS,sha256:'fremd'}),/BLS-Ausgabe/)
+for(const [code,key,raw,value] of [
+ ['M111100','RETOL',414,2.4],['M111100','VITA',415,3.1],['M111100','VITAA',414,2.7],
+ ['M111200','ID',2.8,9.5],['M113200','ID',8.3,11.6],['M1A5200','ID',8.3,11.6],
+ ['H210100','CA',84.864,254],['H210200','CA',84.864,236]
+]){
+ const c=get(code,key)
+ assert.equal(c.raw,raw)
+ assert.equal(c.value,value)
+ assert.equal(db.full[db.codes[code]][3][BLS.headers.indexOf(c.header)],raw)
+ assert.ok(c.revision?.chapter)
+ const i=db.fields.indexOf(key)
+ if(i>=0)assert.equal(db.food[db.codes[code]][i+3],value)
+}
+const affected=(field,select)=>BLS.rows.map(row=>get(row[0],field)).filter(select)
+for(const [chapter,field,count] of [['7.1','VITA',6],['7.1','VITAA',6],['7.1','RETOL',6],
+ ['7.2','ID',19],['7.3','CA',132],['7.6','PHE',118],['','PHE',32],
+ ['6.4','FAT',17],['6.4','F20:5CN3',17],['6.4','F18:3CN3',17],['6.4','ENERCC',17]]){
+ const uncertain=affected(field,c=>c.revision?.chapter===chapter)
+ assert.equal(uncertain.length,count)
+ assert.ok(uncertain.every(c=>c.value===null&&c.status==='pending'))
+}
+assert.equal(get('T104100','PROT625').value,20.1)
+assert.ok(get('T104100','FAT').revision.note.includes('2,3 bis 6,3'))
+assert.equal(get('G322132','ZN').revision.flag,'<LOQ')
+assert.equal(get('M715800','ZN').revision.flag,'<LOD')
+const zinc=affected('ZN',c=>c.revision)
+assert.equal(zinc.filter(c=>c.revision.flag==='-').length,53)
+assert.equal(zinc.filter(c=>c.status==='below-limit').length,6)
+assert.ok(zinc.every(c=>c.value===null&&c.raw===null))
+for(const [key,factor] of [['ENERCC',2],['ENERCJ',8]]){
+ const energy=affected(key,c=>c.revision?.chapter==='3.5')
+ assert.equal(energy.length,411)
+ for(const c of energy){
+  const ols=get(c.code,'OLSAC').value
+  assert.ok(c.value>0&&c.value<c.raw&&c.revision.approx)
+  assert.ok(Math.abs((c.raw-c.value)-ols*factor)<1e-8)
+  if(key==='ENERCC')assert.equal(db.food[db.codes[c.code]][3],c.value)
+ }
+}
+assert.equal(get('S151000','ENERCC').value,317.6)
+assert.equal(get('S151000','ENERCJ').value,1351.4)
+assert.equal(get('F110100','ENERCC').revision,undefined)
+const mini=BLSIndex({...BLS,rows:BLS.rows.filter(r=>['H210100','G322132','T104100','S151000'].includes(r[0]))})
+for(const code of Object.keys(mini.codes))for(const h of BLS.headers){
+ const field=h.split(' ')[0]
+ assert.deepEqual(mini.component(code,field),get(code,field))
+}
+console.log('MRI-Korrekturen · Einzelwerte, Rezepturen, beide Energieeinheiten, offene Beiträge und Teilauszug geprüft.')

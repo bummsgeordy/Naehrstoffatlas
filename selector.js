@@ -21,20 +21,33 @@ function pickFood(i){
 function matches(){searchFoods()}
 function missingReason(code,field){
  const c=catalog.component(code,field)
+ if(c?.revision?.note)return c.revision.note
  if(c?.status==='unquantified-sodium')return 'Salz offen · Natrium '+missingReason(code,c.dependency.field)
  if(c?.status==='trace')return 'in Spuren (TR)'
  if(c?.status==='below-limit')return ({'<LOD':'unter der Nachweisgrenze','<LOQ':'unter der Bestimmungsgrenze'})[c.raw]||'unter der Nachweis- oder Bestimmungsgrenze'
  return 'ohne Mengenangabe'
 }
+function revisionHint(c){
+ const v=c.revision
+ if(!v)return ''
+ const source=v.chapter?'Korrekturliste · Abschnitt '+v.chapter:'Zusätzliche Plausibilitätsprüfung'
+ const raw=c.raw==null?'leer':Number.isFinite(c.raw)?fmt(c.raw,7):String(c.raw)
+ return `<small class="revision">${source} · bisher ${safe(raw)}${v.note?' · '+safe(v.note):''}</small>`
+}
+function componentLine(id,h){
+ const key=h.split(' ')[0],c=catalog.component(id,key)
+ const {source,reference:ref,revision:r}=c
+ const uncertain=c.status==='unquantified-sodium'
+ const value=r?r.value??r.flag??'offen':c.raw
+ const text=Number.isFinite(value)?(r?.approx?'≈ ':'')+fmt(value,7)+(/^(VITD|ERGCAL|CHOCAL)$/.test(key)?`<small>${fmt(Materia.vitaminDIU(value),7)} I.E./100 g</small>`:''):safe(String(value??'–'))
+ return `<div class="foundItem"><span>${safe(h)}${uncertain?'<small>Rohwert · Salzbeitrag in der Auswertung offen</small>':''}${revisionHint(c)}<small>${safe(String(source||'Herkunft offen'))}${ref&&ref!=='-'?' · '+safe(String(ref)):''}</small></span><b>${text}</b></div>`
+}
 function detailsFood(k){
- const [id,n,en,vals,pairs]=catalog.full[k]
+ const [id,n]=catalog.full[k]
  const uncertain=catalog.component(id,'NACL').status==='unquantified-sodium'
- const block=BLS.headers.map((h,j)=>{
-  let [source,ref]=BLS.provenance[pairs[j]]
-  return `<div class="foundItem"><span>${safe(h)}${uncertain&&h.startsWith('NACL ')?'<small>Rohwert · Salzbeitrag in der Auswertung offen</small>':''}<small>${safe(String(source||'Herkunft offen'))}${ref&&ref!=='-'?' · '+safe(String(ref)):''}</small></span><b>${Number.isFinite(vals[j])?fmt(vals[j],7)+(/^(VITD|ERGCAL|CHOCAL) /.test(h)?`<small>${fmt(Materia.vitaminDIU(vals[j]),7)} I.E./100 g</small>`:''):safe(String(vals[j]??'–'))}</b></div>`
- }).join('')
+ const block=BLS.headers.map(h=>componentLine(id,h)).join('')
  $('lookup').parentElement.hidden=true
- $('found').innerHTML=`<button class="none little" data-act="results">← Trefferliste</button><h3 class="top">${safe(n)}</h3><p>${id} · 138 Komponenten je 100 g</p><p class="small">„–“ steht für fehlende Angaben, TR für Spuren, LOD und LOQ für Nachweis- und Bestimmungsgrenzen.</p>${uncertain?`<p class="hint note">${missingReason(id,'NACL')}. Die Tabelle zeigt den BLS-Rohwert. Er geht nicht in die Salzsumme ein.</p>`:''}${multiPick?'':`<button class="btn main little" data-use="${k}">Übernehmen</button>`}${block}`
+ $('found').innerHTML=`<button class="none little" data-act="results">← Trefferliste</button><h3 class="top">${safe(n)}</h3><p>${id} · 138 Komponenten je 100 g</p><p class="small">„–“ steht für fehlende Angaben, TR für Spuren, LOD und LOQ für Nachweis- und Bestimmungsgrenzen.</p>${catalog.changed(id)?`<p class="hint note">Für dieses Lebensmittel hat sich die Berechnung geändert. Zu überprüfende Beiträge bleiben offen. ${link(BLSStand.url,'Max Rubner-Institut · Errata, August 2026')}</p>`:''}${uncertain?`<p class="hint note">${missingReason(id,'NACL')}. Die Tabelle zeigt den BLS-Rohwert. Er geht nicht in die Salzsumme ein.</p>`:''}${multiPick?'':`<button class="btn main little" data-use="${k}">Übernehmen</button>`}${block}`
  $('found').querySelector('[data-act="results"]').focus({preventScroll:true})
  $('overlay').scrollTop=0
 }

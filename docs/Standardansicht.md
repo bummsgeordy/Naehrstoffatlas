@@ -1,5 +1,11 @@
 # Verständlichkeit im Nährstoffatlas
 
+## 0.35.0 · Zeitvergleich
+
+Über Quellen, Suche und Seitenübersicht gelangst du zum [Zeitvergleich](Zeitvergleich.md). In der Analyse führt die Fachansicht zum passenden Thema. Das normale Lesen der heutigen Analyse erfordert keine Wahl eines Jahres. Im Zeitvergleich sind die beiden Referenzen nebeneinander oder auf kleinen Bildschirmen untereinander angeordnet. Du kannst dieselben Mengen einmal mit einer anderen Empfehlung und einmal mit einem anderen Lebensmittelstand ansehen.
+
+Wenn es für das Essen keinen zweiten Stand gibt, erkläre ich die Lücke. Wenn sich Einheit oder Bezugsgröße geändert haben, entfällt ein irreführender Prozentvergleich. Bei passenden Profilen kannst du deine Eingaben heranziehen. Bei Schutzfunktionen bleibt das allgemeine Lehrbeispiel als solches erkennbar. Quellen und technische Einzelheiten sind über die jeweilige Fundstelle zugänglich.
+
 ## 0.31.0 · Analyse mit Quellenzeile
 
 Die Standardansicht soll drei Fragen schnell beantworten. Was habe ich gegessen? Wie passt die Menge zur Empfehlung? Was würde sich beim Austausch eines Lebensmittels ändern?

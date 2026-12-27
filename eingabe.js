@@ -117,6 +117,7 @@ function updateEntrySummary(){
  if(guide)guide.textContent=guidance[manual?'naehrwerte':'erfassen']
  $('context').textContent=headline()
  $('entryTotal').innerHTML=entrySummary()
+ if($('entryParts'))$('entryParts').innerHTML=modelSummary(true)
 }
 function record(){
  const analyse=jump('analyse','Zur Analyse '+icon('go'),'btn main')

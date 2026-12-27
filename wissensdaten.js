@@ -803,7 +803,7 @@ const knowledgeSources={
  "117":{"label":"EFSA · Hafer","url":"https://doi.org/10.2903/j.efsa.2010.1885"},
  "118":{"label":"DGE/ÖGE · Fett und essenzielle Fettsäuren","url":"https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/"},
  "119":{"label":"ANSES · Lipide","url":"https://www.anses.fr/fr/article/lipides"},
- "120":{"label":"DGE · Tabelle","url":"https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123"},
+ "120":{"label":"DGE · Tabelle","url":"https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635"},
  "121":{"label":"VITAL · Omega-3","url":"https://doi.org/10.1056/NEJMoa1811403"},
  "122":{"label":"EFSA · Omega-3","url":"https://www.efsa.europa.eu/en/press/news/120727"},
  "123":{"label":"EFSA · Omega-3","url":"https://doi.org/10.2903/j.efsa.2012.2815"},

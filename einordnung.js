@@ -74,6 +74,65 @@ function betweenMinimums(rs,s,i){
  if(!mins.length)return ''
  const low=Math.min(...mins.map(o=>o.x)),high=Math.max(...mins.map(o=>o.x))
  const x=s.t[i]
- if(!(x>=low&&x<high&&displayed(x,i)<high))return ''
+ if(minimumPosition(low,high,x)!=='between'||displayed(x,i)>=high)return ''
  return 'Rechnerisch erreichst du die niedrigere Empfehlung. Für die höhere reicht die eingetragene Menge nicht. Beides sind Mindestangaben. Ob du ausreichend versorgt bist, bleibt offen.'
+}
+
+// Nur für tatsächlich verwendete Zutaten und betroffene Zeilen, unabhängig von Ziel und Quellenwahl.
+function correctionNotice(i,s){
+ if(s.manual)return ''
+ const field=({3:'ENERCC',4:'PHE',6:'FAT',10:'CA',37:'ID',39:'ZN',41:'VITAA',42:'VITA',60:'F20:5CN3',61:'F22:6CN3'})[i]
+ const energyDependent=[5,6].includes(i)&&s.gaps[3].size
+ const energyNote=energyDependent?'Ohne die gesamte Energie bleibt der Energieanteil offen. ':''
+ if(!field&&!energyNote)return ''
+ const changed=new Map()
+ if(field)for(const [k,g] of s.items){
+  if(g<=0)continue
+  const code=food[k][1]
+  if(!catalog.changed(code)||changed.has(code))continue
+  const c=catalog.component(code,field)
+  if(c?.revision)changed.set(code,c)
+ }
+ if(!changed.size&&!energyNote)return ''
+ const cells=[...changed.values()]
+ const pending=cells.some(c=>c.status==='pending')
+ if(!expert&&!pending&&!energyNote)return ''
+ const notes=[...new Set(cells.map(c=>c.revision.note).filter(Boolean))]
+ const reasons=i===4&&pending?'Die genaue Menge an Phenylalanin ist bei einzelnen Lebensmitteln ungeklärt. Die Eiweißmenge bleibt erhalten.':notes.length?notes.join(' · ')+'.':''
+ const detail=expert&&cells.length?' '+cells.map(c=>c.code).join(', ')+' · '+jump('zeitdaten','Lebensmitteldaten und Korrekturen'):''
+ return `<p class="small">${energyNote}${reasons}${detail}</p>`
+}
+
+// Nur für zwei Mindestangaben auf derselben Basis. Keine Toleranz aus gerundeten Ziffern ableiten.
+function minimumPosition(low,high,left,right=left){
+ if(![low,high,left,right].every(Number.isFinite)||low<0||low>=high||left<0||left>right)return 'invalid'
+ if(right<low)return 'below'
+ if(left>=high)return 'both'
+ return left>=low&&right<high?'between':'uncertain'
+}
+const minimumCases=[[30,30],[28,32],[24,36],[35,35]]
+function minimumResult(n){
+ const [left,right]=minimumCases[n]
+ const pos=minimumPosition(25,35,left,right)
+ const message={
+  both:'Mit 35 erreichst du beide Mindestmengen.',
+  between:left===right?'Mit 30 erreichst du 25, aber noch keine 35.':'Bei 28 bis 32 ist es genauso. Du erreichst sicher 25 und bleibst unter 35.',
+  uncertain:'Bei 24 bis 36 ist beides offen. Die tatsächliche Menge könnte unter 25 oder sogar über 35 liegen.'
+ }[pos]
+ return `<div class="minChart" aria-hidden="true">
+  <i style="width:${pct(2*left)}"></i>${left===right?'':`<i class="minRange" style="left:${pct(2*left)};width:${pct(2*(right-left))}"></i>`}
+  <b style="left:50%">25</b><b style="left:70%">35</b>
+ </div><p>${message} Die beiden Empfehlungen lassen sich gleichzeitig erfüllen.</p>`
+}
+function minimumExample(){
+ return `<div class="minExample">
+  <span class="small"><strong>Rechenbeispiel</strong> · Wähle eine erfundene Tagesmenge oder eine Spanne.</span>
+  <div class="minChoices" role="group" aria-label="Menge im Rechenbeispiel">${minimumCases.map(([a,b],n)=>`<button type="button" aria-pressed="${n===0}" data-minimum="${n}">${a===b?a:a+'–'+b}</button>`).join('')}</div>
+  <div role="status" aria-atomic="true">${minimumResult(0)}</div>
+ </div>`
+}
+function switchMinimum(btn){
+ const box=btn.closest('.minExample')
+ for(const choice of box.querySelectorAll('button'))choice.setAttribute('aria-pressed',String(choice===btn))
+ box.querySelector('[role="status"]').innerHTML=minimumResult(+btn.dataset.minimum)
 }

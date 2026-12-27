@@ -1,6 +1,6 @@
 # Zucker und Fettsäuren
 
-**24. Dezember 2026 · Atlas 0.23.0 · zur fachlichen Abnahme**
+**Grundlagen abgenommen · 24. Dezember 2026 · Atlas 0.23.0 · Ölvergleich geprüft am 27. Dezember 2026**
 
 Die beiden Beispiele zeigen, wie sich die Zusammensetzung einer Mahlzeit auf die Einordnung auswirkt. Sie rechnen mit festgelegten Lebensmitteln für gesunde Erwachsene. Die Tagesenergie lässt sich unabhängig davon ändern. Persönliche Angaben und Protokolle bleiben unverändert.
 
@@ -34,9 +34,22 @@ Die [US-Ernährungsleitlinie 2025–2030, Seite 5](https://www.realfood.gov/docu
 
 Die [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) empfiehlt unter anderem den Ersatz durch mehrfach ungesättigte Fettsäuren, einfach ungesättigte Fettsäuren aus Pflanzen oder ballaststoffreiche Kohlenhydratquellen. Haferflocken veranschaulichen den Wechsel des Energieträgers. Eine bestimmte Änderung des persönlichen Erkrankungsrisikos lässt sich aus dieser Rechnung nicht ableiten.
 
-- **Gesättigte Fettsäuren** begrenzen die [Deutsche und die Österreichische Gesellschaft für Ernährung (DGE und ÖGE)](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123), die WHO und die [US-Leitlinie, Seite 4](https://www.realfood.gov/documents/DGA.pdf#page=4) auf höchstens 10 Prozent der Tagesenergie. Bei 2.000 kcal sind das etwa 22,2 g.
+- **Gesättigte Fettsäuren** begrenzen die [Deutsche und die Österreichische Gesellschaft für Ernährung (DGE und ÖGE)](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635), die WHO und die [US-Leitlinie, Seite 4](https://www.realfood.gov/documents/DGA.pdf#page=4) auf höchstens 10 Prozent der Tagesenergie. Bei 2.000 kcal sind das etwa 22,2 g.
 - **Transfettsäuren** sollen laut DGE und ÖGE möglichst gering ausfallen und unter 1 Prozent bleiben (Fußnote ag). Die WHO nennt höchstens 1 Prozent. Das entspricht bei 2.000 kcal rund 2,2 g. Für beide Gruppen nennt die [EFSA, Tabelle 2](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23) eine möglichst niedrige Aufnahme im Rahmen einer ausgewogenen Ernährung.
 - **Datenlücke** Für die gesamte Transfettmenge fehlt dem Atlas ein Summenfeld. Der einzelne Eintrag für eine konjugierte Linolsäure und die Differenz zwischen Gesamtfett und erfassten Fettsäuren erlauben keine Schätzung. [Hinweise der DGE zur Zutatenliste](https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/).
+
+## Gleiche Portionen verschiedener Öle
+
+[Ölvergleich](https://naehrstoffatlas.engert.me/#fettsaeuren) · Jeweils 10 g, berechnet aus dem [Bundeslebensmittelschlüssel 4.0](https://doi.org/10.25826/Data20251217-134202-0). Die Nachkommastellen dienen der technischen Kontrolle.
+
+| Öl | Code | Linolsäure in g | Alpha-Linolensäure in g |
+|---|---|---:|---:|
+| Rapsöl | Q180000 | 1,877 | 0,847 |
+| Leinöl | Q160000 | 1,43 | 5,28 |
+| Olivenöl | Q120000 | 0,67 | 0,07 |
+| Sonnenblumenöl | Q320000 | 5,45 | 0,01 |
+
+Eicosapentaensäure (EPA) und Docosahexaensäure (DHA) sind für alle vier Einträge jeweils mit null angegeben. Die Alpha-Linolensäure aus Pflanzen wird getrennt ausgewiesen. Für den Vergleich mit Fisch und zu Präparaten siehe [Omega-3](Omega-3.md).
 
 ## Fragen zur Abnahme
 

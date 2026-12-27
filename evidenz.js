@@ -25,7 +25,7 @@ const findings={
 }
 // Keine Übertragung von Empfehlungsgraden zwischen verschiedenen Systemen.
 function evidenceGrade(o){
- if(o.phase)return 'Für diesen Vergleich ist kein gesonderter Empfehlungsgrad hinterlegt.'
+ if(o.phase)return 'Der Originalgrad für diese Lebensphase ist hier noch nicht bewertet.'
  if(o.t==='adjusted')return 'Atlas-Modell · kein eigener Leitliniengrad für diese Kombination.'
  const original={senior:'ESPEN · Empfehlung 2, Grad B mit starkem Konsens.',ada:'ADA · Evidenzgrad B im eigenen Bewertungssystem.',easd:'DNSG/EASD · moderate Evidenz. Kein separater Empfehlungsgrad ausgewiesen.',ddg:'DDG 2025 · kein eigener Empfehlungsgrad für diese Beratungsmenge.'}
  if(Object.hasOwn(original,o.k))return original[o.k]
@@ -36,7 +36,7 @@ function evidence(o,i){
  if(o.phase)return ''
  if(o.t==='adjusted')return ''
  let f=findings[o.k]
- if(!f)return `<p class="small">Für diese Aussage ist die vertiefte Einordnung noch offen.</p>${o.basis?"":cite(o.k)}`
+ if(!f)return o.basis?"":cite(o.k)
  const parts=f.slice(1)
  if(o.k==='ada'){
   parts[1]='Evidenzgrad B im Bewertungssystem der ADA. Dieser ist nicht direkt mit einer GRADE-Stufe vergleichbar.'
@@ -73,7 +73,7 @@ function visibleReference(o,j,expanded){
  return !j||o.t==='ul'||(!hiddenSources.has(o.a)&&(expanded||['E','G','A','B'].includes(o.a)))
 }
 function compareSet(i,s,b){
- const pickFor=u=>goalSources(i,u.t[3])
+ const pickFor=u=>goalSources(i,completeEnergy(u))
  const now=pickFor(s),was=pickFor(b)
  let reasons={}
  const test=rs=>rs.forEach((o,j)=>{if(j)reasons[o.k]=isRelevant(i,o,rs[0],[s,b])||reasons[o.k]||''})
@@ -83,7 +83,7 @@ function compareSet(i,s,b){
 }
 const currentTotals=()=>sim?sum(altered(),1):sum()
 function currentRefs(){
- const t=currentTotals().t[3]
+ const t=completeEnergy(currentTotals())
  return phaseIds(p).flatMap(i=>refs(i,t).map(o=>({...o,i})))
 }
 function sourceDock(){
@@ -91,12 +91,17 @@ function sourceDock(){
  const activeSources=[...new Set(currentRefs().map(o=>o.a))]
  return `<div class="floating" aria-label="Quellen und Datenqualität"><button data-method="all" aria-label="Quellen und Leseschlüssel">Quellen</button>${activeSources.map(a=>`<button data-method="${a}" class="${hiddenSources.has(a)?'dim':''}" aria-label="${agencies[a][0]} · Einordnung">${badge(a)}</button>`).join('')}${clash()?'<button data-clinical="1">KDIGO · ESPEN</button>':''}</div>`
 }
+function reviewStatus(o){
+ if(o.t==='adjusted')return 'Modellannahmen und Grenzen separat erläutert.'
+ if(o.phase||!Object.hasOwn(findings,o.k))return 'Vertiefte Einordnung noch nicht bewertet.'
+ return 'Einordnung und Grenzen siehe unten. Ich vergebe keinen eigenen Empfehlungsgrad.'
+}
 function sourceBlock(i,o,reason,shown){
- return `<section class="rulecard"><h3>${badge(o.a,o.agency)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(o.t!=='context'?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p><p class="small"><b>Originalgrad</b> · ${evidenceGrade(o)}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8&&!o.phase?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}</section>`
+ return `<section class="rulecard"><h3>${badge(o.a,o.agency)} · ${fmtRef(o,i)}</h3>${smallBasis(i,o)}<small>${kind[o.t]} · ${o.t==='ul'?'gesonderter Sicherheitshinweis':shown?(o.t!=='context'?'im Diagramm':'zum Vergleich'):'im Detailvergleich'}</small>${sourceLink(i,o)}<p>${o.note||'Allgemeiner Vergleich für die gewählte Referenzgruppe.'}</p><p class="small"><b>Originalgrad</b> · ${evidenceGrade(o)}<br><b>Prüfstand im Atlas</b> · ${reviewStatus(o)}</p>${reason?`<p class="hint">${reason}</p>`:''}${evidence(o,i)}${i===8&&!o.phase?b12SourceNotes(o.k):''}${o.k==='ddg'?ddgLink():''}${src[o.k]?sourceReportButton(src[o.k][1],src[o.k][0]):''}</section>`
 }
 function openEvidence(i,selected){
  if(conflictFor(i))return showDialog(conflictEvidence(i))
- const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,s.t[3])
+ const s=currentTotals(),b=sum(),selection=compareSet(i,s,b),rs=refs(i,completeEnergy(s))
  const notice=i===4&&proteinWeight(p)?'Atlas-Modell · korrigiertes Gewicht für Protein':why(i)||scope(i)
  const extra=p.stage?jump('faq-schwangerschaft','Zur Einordnung von Gesamtzufuhr und Präparaten'):i===4&&proteinWeight(p)?modelExplanation(p):i===31&&selected==='efUL'&&rs.some(o=>o.t==='ul')?'<h3>Abstand zur Obergrenze für D₂/D₃</h3>'+limitDistance(i,rs.find(o=>o.t==='ul').x,s)+vitDLink():i===37?`<div class="detailLinks">${iodineLink()}${jump(...iodinePregnancyRoute)}${cite('iodEF')}${cite('iodFAQ')}</div>`:i===54?`<div class="detailLinks">${seleniumLink()}${cite('seEF')}${cite('seNIH')}</div>`:i===39?`<div class="detailLinks">${zincLink()}${cite('znFAQ')}</div>`:i===9?'<p>'+cite('b2Pri')+' · '+jump('beispiel-b2','Wochenplan ausprobieren')+'</p>':i===29?`<div class="detailLinks">${cite('folPri')}${jump('beispiel-folat','Folat und Folsäure vergleichen')}${jump(...folPregnancyRoute)}</div>`:i===31?vitDLink():i===36&&!unavailable()?ironReading():i===4&&authorApplies()?proteinVoice():''
  const blocks=rs.slice().sort((a,b)=>Number(b.k===selected)-Number(a.k===selected)).map(o=>sourceBlock(i,o,selection.reasons[o.k],selection.now.some(r=>r.k===o.k)))

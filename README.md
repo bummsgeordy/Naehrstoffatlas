@@ -4,7 +4,9 @@
 
 Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
-**Version 0.34.0 · [Quellen und Barrierefreiheit](docs/Standardansicht.md) · [Persönliche Ziele](docs/Persoenliche-Ziele.md) · 25. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md), [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md), [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md), [Pantothensäure und Biotin](docs/Vitamin-B5-und-Biotin.md), [Vitamin A und E](docs/Vitamin-A-und-E.md), [Vitamin K und Cholin](docs/Vitamin-K-und-Cholin.md), [Kupfer und Mangan](docs/Kupfer-und-Mangan.md), [Chlorid, Molybdän und Chrom](docs/Chlorid-Molybdaen-Chrom.md), [Kohlenhydrate und Fett](docs/Kohlenhydrate-und-Fett.md), [Diabetesergänzungen](docs/Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](docs/Zucker-und-Fettsaeuren.md) und [Omega-3](docs/Omega-3.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
+[Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [Ziele und verbleibende Schritte](docs/Projektplan.md)
+
+**Version 0.35.0 · [Quellen und Barrierefreiheit](docs/Standardansicht.md) · [Persönliche Ziele](docs/Persoenliche-Ziele.md) · 27. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md), [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md), [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md), [Pantothensäure und Biotin](docs/Vitamin-B5-und-Biotin.md), [Vitamin A und E](docs/Vitamin-A-und-E.md), [Vitamin K und Cholin](docs/Vitamin-K-und-Cholin.md), [Kupfer und Mangan](docs/Kupfer-und-Mangan.md), [Chlorid, Molybdän und Chrom](docs/Chlorid-Molybdaen-Chrom.md), [Kohlenhydrate und Fett](docs/Kohlenhydrate-und-Fett.md), [Diabetesergänzungen](docs/Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](docs/Zucker-und-Fettsaeuren.md) und [Omega-3](docs/Omega-3.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
 **[Omega-3](docs/Omega-3.md)** · Am 25.12.2026 einschließlich Fischvergleich, Präparaten, Sicherheit und persönlicher Einschätzung abgenommen. [Daumen bei 250 mg](https://naehrstoffatlas.engert.me/#analyse-60) · [Lehrbeispiel](https://naehrstoffatlas.engert.me/#omega-3) · [Ernährung im Alltag und Beispiele zu allen 45 Themen](docs/Alltagswissen.md)
 
@@ -20,7 +22,7 @@ Der Atlas wertet Tages- und Wochenprotokolle aus. Die Planung einer Woche gehör
 
 [Materia und die offenen Lebensmitteldaten](https://naehrstoffatlas.engert.me/#materia) · [Institute of Medicine (IOM) und NASEM](https://naehrstoffatlas.engert.me/#iom) · [Rezepte bei Foodie](https://foodie.engert.me/alltag-kochbuch.html)
 
-**Weitere Funktionen** · [225 Evidenzfragen mit Begründungen](https://naehrstoffatlas.engert.me/#evidenz) · [Fehler, Fragen und Anregungen](https://naehrstoffatlas.engert.me/#frage-stellen) · [Zufuhr, Vergleich oder Wissen](https://naehrstoffatlas.engert.me/#themen) · [Protein ab BMI 30](docs/Protein-bei-Adipositas.md) · [Nächste Schritte](docs/Projektplan.md#roadmap-ab-0250)
+**Weitere Funktionen** · [225 Evidenzfragen mit Begründungen](https://naehrstoffatlas.engert.me/#evidenz) · [Fehler, Fragen und Anregungen](https://naehrstoffatlas.engert.me/#frage-stellen) · [Zufuhr, Vergleich oder Wissen](https://naehrstoffatlas.engert.me/#themen) · [Protein ab BMI 30](docs/Protein-bei-Adipositas.md) · [Nächste Schritte](docs/Projektplan.md#29-ursprüngliche-abnahmefälle)
 
 In der [mobilen Analyse](https://naehrstoffatlas.engert.me/#analyse) steht die Legende unmittelbar vor der ersten Gruppe. Die gestrichelten Proteinmarker ab BMI 30 zeigen eine Modellrechnung des Atlas. Die altersabhängigen Faktoren stammen aus Materia. Die redaktionelle Übernahme der neuen Inhalte aus 0.10.0 ist im [Prüfbuch](docs/Pruefstand.md) dokumentiert.
 
@@ -64,17 +66,26 @@ Danach die erzeugte `index.html` im Browser öffnen. Die gespeicherte Datei enth
 
 Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenmatrix. Die früheren Hinweise B1 bis B3 sind jetzt verpflichtende Tests. Sie prüfen den Schutz des Proteinvergleichs, unsichere Salzwerte und die Fundstelle für Vitamin D. Die Prüfung der Referenzen ergänzt eine separate Gegenprobe der Offline-Funktionen.
 
+## Die zwei Änderungen getrennt prüfen
+
+Öffne unter Quellen den [Zeitvergleich zu Jod](https://naehrstoffatlas.engert.me/#zeit-iodine). Wechsle zwischen früherer und heutiger Empfehlung. Die Jodmenge aus den drei Lebensmitteln bleibt gleich. Wechsle dann die Berechnung der Milch. Die Empfehlung bleibt stehen. So kannst du die [vier möglichen Ergebnisse nachrechnen](docs/Zeitvergleich.md). Bei fehlenden Zahlen oder verändertem Bezug siehst du die jeweilige Einschränkung.
+
+- `python3 zeitarchiv.py` prüft die archivierten Versionsangaben und Dateien mit der lokalen Git-Historie. Der normale Build funktioniert auch ohne Git.
+- [Korrekturen des BLS 4.0 und Lizenzprüfung](docs/BLS-Korrekturen.md) beschreiben Originalwerte, Näherungen und offene Beiträge. Es wird kein älterer BLS 3.02 ausgeliefert.
+- `node test-zeitvergleich.cjs` und `node test-zugang.cjs` prüfen die erzeugte App in einer Testumgebung mit Playwright, Chromium, WebKit und axe-core. Die Werkzeuge gehören nicht zur App. Siehe [Prüfbuch](docs/Pruefstand.md).
+- [Lokale Protokolle](docs/Protokoll.md) behalten die eingegebenen Mengen. Vor dem Öffnen einer alten Datei wird die Neuberechnung erklärt.
+
 ## Was wird versioniert?
 
 Quellmodule, Tests, Dokumentation und die konvertierten BLS-Daten liegen im Repository. `index.html` entsteht aus `vorlage.html` und wird lokal erzeugt. [docs/quellen.json](docs/quellen.json) wird aus den hinterlegten Schlüsseln neu geschrieben. Die Quellenmatrix beschreibt auch spätere Ausgaben, die in der App noch nicht aktiviert sind.
 
-Historische Referenzen, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte bleiben außerhalb der Versionsverwaltung. Keine Gesundheitsdaten in Tests, Issues, Commits oder Anhängen. Bei der Erfassung bleiben Eingaben im Arbeitsspeicher. Über den bewussten Download entstehen eine Ergebnistabelle oder eine weiterbearbeitbare, unverschlüsselte Protokolldatei mit Gesundheitsangaben.
+Die belegten Zeitvergleiche und Prüfsummen gehören zum Quellcode. Das frühere Arbeitsverzeichnis `referenz/`, Rohdatenarchiv, lokale Arbeitsunterlagen und Exporte bleiben außerhalb der Versionsverwaltung. Keine Gesundheitsdaten in Tests, Issues, Commits oder Anhängen. Bei der Erfassung bleiben Eingaben im Arbeitsspeicher. Über den bewussten Download entstehen eine Ergebnistabelle oder eine weiterbearbeitbare, unverschlüsselte Protokolldatei mit Gesundheitsangaben.
 
 ## Bedienung und Datenstand
 
 Die Erfassung bietet Beispielpläne, eigene Lebensmittel und manuelle Nährwerte. Ein einzelner Tag oder ein bereits berechneter Tagesdurchschnitt lässt sich direkt aus einer App übertragen. Lasse unbekannte Angaben leer. Eine Null ist ein bekannter Wert. Die Lebensmittel bleiben getrennt im Tab. Für einen Austausch einzelner Zutaten zur Lebensmittelliste wechseln. Weder der Seitenwechsel noch die Wahl eines Referenzwerks überträgt das Profil an andere Projekte.
 
-Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.0-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marker nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
+Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.1-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marker nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
 
 Künftige Ansichten zeigen die wesentlichen Einstellungen, Erläuterungen und Alternativen von Anfang an. Eingeklappte Bereiche sind für Quellen, Rechenschritte und weitere Einzelheiten gedacht. Der Atlas zeigt die Analysewerte kompakt. Die Herkunft in Klammern öffnet im Alltag eine Kurzerklärung mit Wechsel zur Fachansicht. Dort sind Rechenweg, Originalbelege, Evidenz und der internationale Vergleich direkt erreichbar. Die Zusatznamen und Sicherheitsinformationen bleiben in beiden Ansichten sichtbar. Die [Seitenübersicht](navigation.js) wird aus den vorhandenen Verzeichnissen erstellt.
 
@@ -109,7 +120,7 @@ Die Module materia/rechner.js und materia/rechner.css enthalten Darstellung, Ein
 
 materia/bls.js enthält die öffentliche Lebensmittelbasis, materia/auswahl.js die 34 Kurzbezeichnungen und materia/lebensmittel.js den Suchindex sowie eine Projektion für die Analyse. Identität über Datenversion und BLS-Code sichern. Lokale Zahlen-IDs können sich bei einer Neuauflage ändern. Trenne produktspezifische Daten und Foodie-Preise von generischen BLS-Angaben. materia/regeln.js enthält den vorläufigen Regelsatz. references.js und evidenz.js enthalten die Beschriftung, Zuordnung und Einordnung der Belege. Vor Freigabe müssen Originalstelle, Geltungsbereich, Aktualität und Evidenz jeder Regel unabhängig geprüft werden.
 
-## Materia 0.8.0-local
+## Materia 0.8.1-local
 
 Das Verzeichnis materia ist die lokale Bibliothek. Das Manifest enthält die genauen Dateiprüfsummen. Teste die Bibliothek mit `node materia/test.cjs`. Der Befehl für den Atlas führt diese Tests ebenfalls aus. Die acht Kompatibilitätsfälle vergleichen zwei Eingabezuordnungen lokal. Ab 0.7.3-local kann `materiaRules` bei Typ 2 den Referenztyp `advice` für die DDG liefern. `materiaLessonRules` ergänzt die geriatrische Empfehlung der ESPEN im Proteinbeispiel und die ADA als Perspektive für Typ-2-Diabetes im Salzbeispiel. In der persönlichen Auswertung bleibt `materiaRules` maßgeblich. Ab 0.7.5-local zeigt der Atlas Vitamin D in µg und I.E. an. `Materia.vitaminDIU` rechnet D₂/D₃ aus der ungerundeten Menge um. Die drei Referenzen für Vitamin D werden anhand ihrer Schlüssel unterschieden. Siehe [Umstieg](materia/README.md). Eine laufende Foodie-Installation ist nicht Bestandteil dieses Tests.
 
@@ -119,7 +130,7 @@ Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet 
 
 ## Projektgrenzen
 
-Foodie verwendet seit [59b76f4](https://github.com/bummsgeordy/Foodie/commit/59b76f4497726b2ddd233eea60ae9b31c0f158ca) eine feste Ausgabe von Materia. Die [Gegenprobe](docs/Materia-Abgleich.md) umfasst auch die veröffentlichten Tageswerte in 97beca4. Beide Anwendungen sind eigenständig und übertragen keine Eingabedaten untereinander. Der zusätzliche Test `node abgleich-foodie.cjs` liest den gebauten Nachbarordner `../Foodie` und benötigt Node ab 24 sowie dessen installierte Abhängigkeiten. Der reguläre Atlas-Build bleibt davon unabhängig. Die Adresse lautet [naehrstoffatlas.engert.me](https://naehrstoffatlas.engert.me/). Keine zeitgesteuerten Prüfungen.
+Der [Übergangstest](docs/Materia-Abgleich.md) `node abgleich-foodie.cjs --uebergang` zeigt die Unterschiede zur Ausgabe 0.8.0-local von Foodie. Für die Gleichheit beider Projekte muss nach der dortigen Übernahme wieder der strenge Test ohne Zusatz bestehen. Foodie verwendet seit [59b76f4](https://github.com/bummsgeordy/Foodie/commit/59b76f4497726b2ddd233eea60ae9b31c0f158ca) eine feste Ausgabe von Materia. Die [Gegenprobe](docs/Materia-Abgleich.md) umfasst auch die veröffentlichten Tageswerte in 97beca4. Beide Anwendungen sind eigenständig und übertragen keine Eingabedaten untereinander. Der zusätzliche Test `node abgleich-foodie.cjs` liest den gebauten Nachbarordner `../Foodie` und benötigt Node ab 24 sowie dessen installierte Abhängigkeiten. Der reguläre Atlas-Build bleibt davon unabhängig. Die Adresse lautet [naehrstoffatlas.engert.me](https://naehrstoffatlas.engert.me/). Keine zeitgesteuerten Prüfungen.
 
 ## Veröffentlichung auf GitHub Pages
 

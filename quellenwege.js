@@ -2,6 +2,7 @@
 const sourcePaths=[
  ['herleitung','Wie entsteht mein Ziel?','need','Bezugsgruppe und Rechenweg'],
  ['vergleich','Warum unterscheiden sich die Werte?','swap','Internationale Empfehlungen vergleichen'],
+ ['zeitvergleich','Was hat sich geändert?','clock','Frühere und heutige Werte vergleichen'],
  ['evidenz','Wie sicher ist das Wissen?','bars','Studien, offene Fragen und Grenzen']
 ]
 const sourceFolders=[
@@ -33,6 +34,7 @@ function sourceLibrary(){
   add(entry.label,entry.url,topicWords(id))
  }
  for(const [label,url] of Object.values(src))add(label,url)
+ for(const {title,url,id,at} of timeLibrary())add(title,url,'Zeitvergleich '+(id?topicWords(id):'')+' '+at)
  return [...items.values()].sort((a,b)=>a.label.localeCompare(b.label,'de'))
 }
 let directoryTerms=[]
@@ -45,7 +47,7 @@ function sourceDirectory(kind){
  <div class="directorySearch"><label for="directoryQuery">${examples?'Beispiel suchen':'Nach Thema, Titel oder Herausgeber suchen'}</label>
  <div><input id="directoryQuery" type="search" autocomplete="off" placeholder="z. B. Vitamin D"><button class="none" id="clearDirectory" type="button">Alle zeigen</button></div></div>
  <p class="small" role="status" id="directoryCount">${entries.length} Einträge</p>
- <ul class="sourceList ${examples?'examples':''}">${entries.map(item=>`<li>${examples?jump(item.route,item.label):link(item.url,item.label)}</li>`).join('')}</ul>`
+ <ul class="sourceList ${examples?'examples':''}">${entries.map(item=>`<li>${examples?jump(item.route,item.label):link(item.url,item.label)+sourceReportButton(item.url,item.label)}</li>`).join('')}</ul>`
 }
 function filterDirectory(){
  const query=searchNorm($('directoryQuery').value)
@@ -58,6 +60,7 @@ function filterDirectory(){
  $('directoryCount').textContent=found?found+' von '+entries.length+' Einträgen':'Keine Treffer. Versuche einen kürzeren Suchbegriff.'
 }
 function sources(selection=null,route='quellen'){
+ if(timePages().includes(route))return timePage(route)
  const key=['materia','mako'].includes(route)?'technik':route==='iom'?'leitlinien':selection?'evidenz':route
  const page={
   herleitung:sourceMethod,

@@ -26,6 +26,8 @@ const foodieIntro=()=>`<section class="together" aria-labelledby="foodieTitle">
 
 // Der Hinweis folgt dem Ziel eines Direktlinks. Er bleibt außerhalb von Tabellen und Bedienelementen.
 const guidance={
+ zeitdaten:'Prüfe, welche Mengen sich durch berichtigte Lebensmitteldaten ändern.',
+ zeitvergleich:'Vergleiche frühere und heutige Werte bei gleichem Essen. Deine Analyse bleibt unverändert.',
  erfassen:'1 · Wähle ein Beispiel oder erfasse deinen Tag.',
  naehrwerte:'1 · Übertrage App-Werte. Leere Felder bleiben in der Analyse offen.',
  analyse:'2 · Vergleiche deine Zufuhr mit den Empfehlungen.',
@@ -90,7 +92,7 @@ const guidance={
 }
 function pageGuide(path,hash){
  if(path==='start')return ''
- const message=path==='erfassen'&&manual?guidance.naehrwerte:path==='analyse'&&p.lowIntake?'2 · Sieh dir die erfassten Mengen ohne Zielwerte an.':Object.hasOwn(guidance,hash)?guidance[hash]:guidance[path]
+ const message=hash?.startsWith('zeit-')?'Zeitvergleich · Deine persönliche Analyse bleibt unverändert.':path==='erfassen'&&manual?guidance.naehrwerte:path==='analyse'&&p.lowIntake?'2 · Sieh dir die erfassten Mengen ohne Zielwerte an.':Object.hasOwn(guidance,hash)?guidance[hash]:guidance[path]
  return `<aside id="viewGuide" class="guideLine" aria-label="Orientierung">${icon('book')}<span>${message}</span></aside>`
 }
 function placeGuide(path,hash,target){

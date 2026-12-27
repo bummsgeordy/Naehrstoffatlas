@@ -1,4 +1,5 @@
 // Nur der ausgewählte Zeitraum wird exportiert. Keine DOM-Fragmente, Ergebniswerte oder internen Lebensmittel-IDs.
+let openedAtlas=null
 const fileFormat='Naehrstoffatlas/1', maxFileBytes=2*1024*1024
 const fileTools=(short=false)=>`<div class="fileTools"><button class="none" data-file="save">${icon('download')} ${short?'Speichern':'Protokoll speichern'}</button><button class="none" data-file="open">${icon('book')} ${short?'Öffnen':'Protokoll öffnen'}</button></div>`
 const fileCheck=(ok,message='Die Datei enthält unzulässige oder fehlende Angaben.')=>{if(!ok)throw Error(message)}
@@ -11,7 +12,7 @@ function fileRow([id,grams,meal,portion,added]){
   b12:!label?null:label.mode==='unknown'?{mode:'unknown'}:{mode:label.mode,micrograms:label.micrograms,grams:label.grams}}
 }
 function fileSnapshot(){
- return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,
+ return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,basis:{...timeBuild},
   profile:{...p},profileChanged,expert,grouped,completeOnly:onlyComplete(),partial:manual?[partialAt(0)]:dayList().map((_,n)=>partialAt(n)),
   entry:manual?{mode:'values',period:manualPeriod,iu:manualIU,values:Object.fromEntries(Object.entries(manualDraft).filter(([k])=>phaseIds(p).includes(+k)))}:
    {mode:'food',sample:example?diet:null,edited:edited.has(customKey()),day,days:dayList().map(list=>list.map(fileRow))}}
@@ -38,9 +39,15 @@ function checkFile(x){
  fileCheck(x&&typeof x==='object')
  fileCheck(x.format===fileFormat&&typeof x.atlas==='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(x.atlas),'Diese Dateiversion kann der Atlas nicht öffnen.')
  const parts=x.atlas.split('.').map(Number),currentVersion=atlasVersion.split('.').map(Number)
+ fileCheck(x.atlas===parts.join('.'),'Die Schreibweise der Atlas-Version stimmt nicht.')
  const differing=parts.findIndex((v,j)=>v!==currentVersion[j])
  fileCheck(differing===-1||parts[differing]<currentVersion[differing],'Das Protokoll stammt aus einer neueren Atlas-Version. Aktualisiere zuerst die App.')
- fileCheck(x.bls===BLS.version&&x.materia===Materia.version&&x.references===materiaIndex.version,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
+ // Die beiden lokalen Entwürfe haben einen dokumentierten Weg zur Ergänzung fehlender Felder.
+ // Alte, vor Einführung der Prüfsummen erstellte Dateien dürfen keinen späteren Rechenstand behaupten.
+ const legacy=Object.hasOwn(timeArchive.versions,x.atlas)||['0.28.0','0.29.0'].includes(x.atlas)
+ const compatible=legacy?x.materia===timeArchive.history.at(-1).materia&&!Object.hasOwn(x,'basis'):
+  parts[0]===0&&parts[1]>=35&&x.materia===Materia.version&&Object.hasOwn(x,'basis')
+ fileCheck(x.bls===BLS.version&&compatible&&x.references===materiaIndex.version,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
  fileCheck([x.profileChanged,x.grouped,x.expert].every(b=>typeof b==='boolean'))
  const a=x.profile,base=defaults(),entry=x.entry
  const len=entry?.mode==='values'?1:entry?.days?.length
@@ -48,7 +55,12 @@ function checkFile(x){
  if(parts[0]===0&&parts[1]<29&&!Object.hasOwn(x,'partial'))x.partial=Array(len).fill(false)
  if(parts[0]===0&&(parts[1]<29||parts[1]===29&&parts[2]===0)&&!Object.hasOwn(x,'completeOnly'))x.completeOnly=false
  fileCheck(typeof x.completeOnly==='boolean'&&(!x.completeOnly||len===7))
- fileKeys(x,['format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry','partial','completeOnly'])
+ // Vor 0.35 gab es nur Versionsnamen. Nie ungeprüfte Hashes aus einer Datei zur Auswahl von Code verwenden.
+ if(Object.hasOwn(x,'basis')){
+  fileKeys(x.basis,Object.keys(timeBuild))
+  fileCheck(Object.keys(timeBuild).every(k=>x.basis[k]===timeBuild[k]),'Die Datenbasis oder der Rechenweg hat sich geändert. Eine sichere Übernahme ist derzeit nicht möglich.')
+ }
+ fileKeys(x,[...(Object.hasOwn(x,'basis')?['basis']:[]),'format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry','partial','completeOnly'])
  fileCheck(Array.isArray(x.partial)&&x.partial.length===len&&x.partial.every(b=>typeof b==='boolean'))
  // Bis 0.26 gab es keine Unterteilung der Lebensphase. Keine Zusatzannahmen.
  if(parts[0]===0&&parts[1]<27&&a&&typeof a==='object'&&['trimester','exclusive','gdm'].every(k=>!Object.hasOwn(a,k)))
@@ -87,10 +99,12 @@ function parseFile(raw){
 function restoreFile(x){
  // Erst nach vollständiger Prüfung des gesamten Protokolls den alten Stand ersetzen.
  checkFile(x)
+ openedAtlas=x.atlas
  const e=x.entry
  clearEntryTools()
  b12Clear()
- p={...x.profile};profileChanged=x.profileChanged;grouped=x.grouped;expert=x.expert
+ // In Dateireihenfolge exportieren, auch wenn ältere Dateien die Lebensphase noch nicht kannten.
+ p=Object.assign(defaults(),x.profile);profileChanged=x.profileChanged;grouped=x.grouped;expert=x.expert
  manual=e.mode==='values';manualDraft=manual?{...e.values}:{};manualIU=manual&&e.iu;manualPeriod=manual?e.period:0
  example=!manual&&e.sample!==null;diet=example?e.sample:1;day=manual?0:e.day;week=!manual&&e.days.length===7
  menus={};edited=new Set()
@@ -107,13 +121,19 @@ function restoreFile(x){
  }
  assigning=false;stack=[];sim=null;panelOpen=false;openRows=[];expanded.clear();moreRows.clear();allSources=false;hiddenSources.clear()
 }
+function legacyFileNotice(x){
+ const known=Object.hasOwn(timeArchive.versions,x.atlas)
+ const first=known?'Diese frühere Fassung ist im Archiv belegt. ':'Die Datei nennt eine ältere Entwurfsfassung. '
+ return first+'Die Datei enthält noch keine Prüfsummen. '+(x.entry.mode==='values'?'Manuelle Tagesangaben bleiben unverändert.':'Ich rechne deine Mengen mit den BLS-Korrekturen vom August 2026 neu. Ergebnisse können sich ändern, etwa für Mandeln oder Milch.')
+}
 function filePreview(x){
  const e=x.entry,a=x.profile
  const what=e.mode==='values'?`${e.period?'Tagesmittel':'Ein Tag'} · ${Object.values(e.values).filter(v=>v.trim()).length} manuelle Nährwerte`:
   `${e.days.length===7?'Eine Woche':'Ein Tag'} · ${e.days.flat().length} Einträge · ${e.sample===null?'Eigene Tabelle':diets[e.sample]}`
  return `<p><b>${what}</b>${x.completeOnly?' · Auswertung nur für vollständige Tage':x.partial.some(Boolean)?' · unvollständig erfasst':''}</p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
  ${a.lowIntake?'<p class="intakeAlert">Ungewollter Gewichtsverlust oder längere Nahrungspause ausgewählt. Persönliche Ziele bleiben ausgesetzt.</p>':''}
- <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Referenzen ${x.references}</p>
+ <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Vergleichskatalog ${x.references}</p>
+ <p class="small">${x.basis?'Daten, Rechenregeln und Lebensmittelberechnung stimmen mit dieser App überein.':legacyFileNotice(x)}</p>
  ${x.atlas!==atlasVersion?'<p class="hint">Andere Atlas-Version. Die Analyse wird mit der aktuellen App neu berechnet.</p>':''}`
 }
 const filePrivacy='<p class="hint note"><b>Enthält dein Profil einschließlich Gesundheitsangaben.</b> Die Datei ist unverschlüsselt. Wähle einen privaten Speicherort und achte darauf, ob dein Gerät ihn mit einer Cloud synchronisiert.</p>'

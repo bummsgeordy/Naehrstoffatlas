@@ -40,6 +40,16 @@ def verify_matrix():
 
 template = read("vorlage.html")
 html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
+# Identität der tatsächlich eingebetteten Dateien, unabhängig vom Stand des Vergleichskatalogs.
+materia = json.loads(read("materia/manifest.json"))
+basis = {"corrections": materia["corrections"]["id"], "erratum": materia["corrections"]["sha256"],
+         "rules": materia["rules"], "data": materia["sha256"]["bls.js"],
+         "projection": materia["sha256"]["lebensmittel.js"],
+         "ruleFile": materia["sha256"]["regeln.js"], "catalog": materia["sha256"]["referenzen.js"]}
+archive = json.loads(read("zeitarchiv.json"))
+if any(row["foods"] != basis["data"] for row in archive["history"]):
+    sys.exit("BLS-Wechsel · Zeitvergleich und Zuordnungen vor der Veröffentlichung prüfen")
+html = html.replace("%%zeitarchiv%%", json.dumps(archive)).replace("%%zeitstand%%", json.dumps(basis))
 # Bilder bleiben auch in der Offline-Datei verfügbar. Kein Abruf bei Foodie.
 for asset, mime in [("atlas.svg", "svg+xml"), ("engert.svg", "svg+xml"), ("materia.webp", "webp"), ("materia.svg", "svg+xml"), ("foodie.svg", "svg+xml"), ("mako.svg", "svg+xml")]:
     raw = (root / "marken" / asset).read_bytes()

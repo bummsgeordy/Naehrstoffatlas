@@ -7,6 +7,19 @@
  const rowFor = i => csvRows().find(r => r[0] === name(i))
  const foodId = code => catalog.codes[code]
  const rulesFor = (i,kcal) => refs(i,kcal).map(({k,t,x}) => [k,t,x])
+ // Synthetische Altdateien entsprechen dem damaligen Dateiaufbau. Keine neuen Prüfsummen zurückdatieren.
+ function historicFile(source,atlas){
+   const file=structuredClone(source)
+   const [,minor,patch]=atlas.split('.').map(Number)
+   file.atlas=atlas
+   file.materia='0.8.0-local'
+   delete file.basis
+   if(minor<27)for(const k of ['trimester','exclusive','gdm'])delete file.profile[k]
+   if(minor<28||minor===28&&patch===0)delete file.profile.lowIntake
+   if(minor<29)delete file.partial
+   if(minor<29||minor===29&&patch===0)delete file.completeOnly
+   return file
+ }
  function check(id, run) {
    assert.ok(!tested.has(id), id)
    p=defaults(); menus={}; diet=1; example=true; day=0; week=false
@@ -50,10 +63,11 @@
  })
  check('T-TAG', () => {
    const s=sum()
-   close(s.t[3],2075.85); close(s.t[4],80.6803)
+   // 130 g Dinkelvollkornbrötchen, B491000. Doppelzählung der Oligosaccharide im BLS entfernt.
+   close(s.t[3],2075.85-130/100*2*.4); close(s.t[4],80.6803)
    close(Materia.calc(p).raw,1980.56432)
    assert.equal(energy(),1980)
-   assert.equal(rowFor(3)[1],'2.076 kcal')
+   assert.equal(rowFor(3)[1],'2.075 kcal')
    assert.ok(rowFor(3)[2].includes('1.980 kcal'))
    assert.equal(rowFor(4)[1],'80,7 g')
    assert.ok(rowFor(4)[2].includes('56 g'))
@@ -233,7 +247,7 @@
    completeRequested=false;restoreFile(parseFile(JSON.stringify(snapshot)))
    assert.ok(onlyComplete())
    assert.throws(()=>checkFile({...snapshot,completeOnly:'true'}))
-   const old={...snapshot,atlas:'0.29.0'};delete old.completeOnly
+   const old=historicFile(snapshot,'0.29.0')
    assert.equal(checkFile(old).completeOnly,false)
    stack=[{from:apple,to:apple,g:75}];sim={from:0,to:41008,g:20}
    const prediction=currentTotals()
@@ -267,7 +281,7 @@
    const saved=fileSnapshot()
    restoreFile(parseFile(JSON.stringify(saved)));assert.ok(incompleteLog())
    assert.throws(()=>checkFile({...saved,partial:['ja']}))
-   const old={...saved,atlas:'0.28.2'};delete old.partial
+   const old=historicFile(saved,'0.28.2')
    assert.ok(!checkFile(old).partial.some(Boolean))
    sim={from:apple,to:apple,g:75};stack=[{from:0,to:41008,g:30}]
    const preview=currentTotals()
@@ -312,9 +326,9 @@
    sim={from:0,to:foodId('F110100'),g:150}
    const [day,change]=[rowFor(7)[2],rowFor(7)[6]]
    assert.equal(day,before)
-   assert.match(day,/29,1 g/); assert.match(change,/30,3 g/)
-   close(refs(7,currentTotals().t[3])[1].x,30.2799)
-   assert.ok(charts().includes('29,1 g → ≥ 30,3 g'))
+   assert.match(day,/29 g/); assert.match(change,/30,3 g/)
+   close(refs(7,currentTotals().t[3])[1].x,30.26534)
+   assert.ok(charts().includes('29 g → ≥ 30,3 g'))
  })
  check('T-DDG', () => {
    const guide=pages.ddg()
@@ -377,8 +391,8 @@
    assert.match(rowFor(7)[2],/DDG 30 g/)
    hiddenSources.clear()
    sim={from:0,to:foodId('F110100'),g:150}
-   assert.match(rowFor(7)[2],/rechnerisch 31,14 g/)
-   assert.match(rowFor(7)[6],/rechnerisch 32,44 g/)
+   assert.match(rowFor(7)[2],/rechnerisch 31,12 g/)
+   assert.match(rowFor(7)[6],/rechnerisch 32,43 g/)
    for(const flag of ['kidney','sarc','stage','absorb']){
      p={...defaults(),diabetes:true,[flag]:true}
      assert.deepEqual(refs(7,2500),[])
@@ -1558,11 +1572,13 @@
     close(mineralValues(11,plan,0,30).contribution,65.3952)
    }
    const ca=mineralValues(10,1,2,250),mg=mineralValues(11,1,0,30)
-   close(ca.baseline,843.9536895357141)
-   close(ca.total,1133.0203395357141)
+   // 30 g Mandeln pro Tag, Calcium im Erratum von 84,864 auf 254 mg je 100 g berichtigt.
+   const almondCorrection=.3*(254-84.864)
+   close(ca.baseline,843.9536895357141+almondCorrection)
+   close(ca.total,1133.0203395357141+almondCorrection)
    close(mg.total,475.5308613214285)
    assert.match(mineralReading(10,1,0,40,250,0,500),/Teilsumme.*Abstand zur Obergrenze bleibt offen/s)
-   assert.match(mineralReading(10,1,0,24,250,2,500),/1.633\s+mg insgesamt/)
+   assert.match(mineralReading(10,1,0,24,250,2,500),/1\.684\s+mg insgesamt/)
    for(const [dose,answer] of [[0,'unter der'],[200,'unter der'],[250,'erreicht'],[300,'50 mg über']]){
     const html=mineralReading(11,1,0,40,30,0,dose)
     assert.ok(html.includes(answer)&&html.includes(dose+' mg aus dem Präparat'))
@@ -2018,8 +2034,7 @@
    const x=fileSnapshot()
    delete x.profile.lowIntake
    assert.throws(()=>parseFile(JSON.stringify(x)))
-   x.atlas='0.27.0'
-   assert.equal(parseFile(JSON.stringify(x)).profile.lowIntake,false)
+   assert.equal(parseFile(JSON.stringify(historicFile(x,'0.27.0'))).profile.lowIntake,false)
    p.lowIntake=false;assert.ok(refs(4).length)
    assert.equal(manualDraft[3],'420')
  })
@@ -2098,9 +2113,7 @@
    const old=fileSnapshot()
    old.profile.trimester=4
    assert.throws(()=>parseFile(JSON.stringify(old)))
-   old.atlas='0.26.0'
-   for(const k of ['trimester','exclusive','gdm'])delete old.profile[k]
-   restoreFile(parseFile(JSON.stringify(old)))
+   restoreFile(parseFile(JSON.stringify(historicFile(old,'0.26.0'))))
    assert.equal(p.trimester,0);assert.equal(p.exclusive,false);assert.equal(p.gdm,false)
    close(sum([[foodId('T102162'),125]],1).t[61],1658.75)
    manual=true;manualDraft={60:'800',62:'201'}
@@ -2159,6 +2172,12 @@
    assert.match(fishTable(0,100),/739.*1.182.*1.921.*3,9.*2.172.*369.*263/s)
    assert.match(page,/1,5 g EPA und DHA.*1 g zusätzliches DHA.*unter 0,3/s)
    assert.ok(knowledgeDetail('epa').includes(omegaLimits()))
+   assert.match(oilExample(),/Leinöl liefert.*EPA und DHA.*#omega-3/)
+   for(const [code,la,ala] of [['Q180000',1.877,.847],['Q160000',1.43,5.28],['Q120000',.67,.07],['Q320000',5.45,.01]]){
+     close(.1*catalog.component(code,'F18:2CN6').value,la)
+     close(.1*catalog.component(code,'F18:3CN3').value,ala)
+     for(const k of ['F20:5CN3','F22:6CN3'])assert.equal(catalog.component(code,k).status,'zero')
+   }
    assert.match(oilExample(),/Rapsöl.*1,88.*0,85.*Leinöl.*5,28.*Sonnenblumenöl.*0,01/s)
    assert.match(drinkExample(),/Soja.*unter Nachweisgrenze.*Hafer.*>0<.td>.*Hafer \+.*240.*45/s)
    assert.match(faq(),/faqDigestion.*faqPregnancy.*550 µg.*27 mg.*200 mg Docosahexaensäure/s)
@@ -2359,6 +2378,375 @@
    assert.match(pages.chrom(),/keinen Referenzwert.*keinen Mangel.*Chrompräparate/s)
    assert.equal(JSON.stringify([p,entries()]),before)
  })
+ check('T-ZEIT',()=>{
+   assert.equal(materiaIndex.urls.D_sat,'https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635')
+   assert.equal(knowledgeSources[120].url,materiaIndex.urls.D_sat)
+   assert.equal(Object.keys(timeExamples).length,45)
+   assert.equal(Object.values(timeExamples).filter(e=>e.international).length,9)
+   assert.equal(Object.keys(timeEurope).length,18)
+   for(const [id,[oldPage,newPage,comment]] of Object.entries(timeEurope)){
+    assert.ok(Object.hasOwn(knowledgeTopics,id)&&!timeExamples[id].international&&timeEuropeTables[newPage])
+    const refs=timeSources(id)
+    assert.ok(refs.some(s=>s.url===timeStudies.eu93[1]+'#page='+oldPage),id)
+    assert.ok(refs.some(s=>s.url===timeStudies.eu17[1]+'#page='+newPage),id)
+    if([45,72].includes(newPage))assert.ok(refs.some(s=>s.url===timeStudies.eu17[1]+'#page='+(newPage+2)),id)
+    const page=timePage('zeit-'+id)
+    assert.ok(page.includes('Europa · 1993 und 2017')&&page.includes(comment),id)
+   }
+   assert.match(timePage('zeit-iodine'),/130 µg.*150 µg/s)
+   assert.match(timePage('zeit-iron'),/90 %.*95 %/s)
+   assert.match(timePage('zeit-vitk'),/verzichtete.*auf eine Empfehlung/s)
+   assert.match(timePage('zeit-b2'),/1,3 auf 1,6 mg/s)
+   for(const [id,r] of [['vitd',/600 I.E./],['sodium',/Risikosenkung/],['calcium',/Schätzwert/]]){
+     assert.match(timePage('zeit-'+id),r)
+     assert.equal(timeSources(id).filter(e=>e.url.includes('nationalacademies.org/read/')).length,2)
+   }
+   assert.deepEqual(Object.keys(timeExamples).sort(),Object.keys(knowledgeTopics).sort())
+   assert.equal(new Set(timePages()).size,47)
+   const start=JSON.stringify(fileSnapshot()),calculation=csvRows()
+   assert.deepEqual(Object.keys(timeExamples).filter(id=>!timeExamples[id].old).sort(),['choline','epa','fiberTypes','proteinPct','starch','sugar'])
+   for(const sex of [0,1]){
+    timeSex=sex
+    const directory=timePage('zeitvergleich')
+    assert.equal((directory.match(/data-time-id=/g)||[]).length,45)
+    for(const id of Object.keys(knowledgeTopics)){
+     const m=timeCompare(id,{sex}),links=timeSources(id)
+     assert.ok(m.entry.note&&m.kind in timeKinds&&links.length>=2,id)
+     if(m.then){
+      assert.ok(m.then.unit&&m.then.type&&m.then.year,id)
+      assert.ok(m.entry.old.unit&&m.entry.old.type&&m.entry.old.year,id)
+      assert.ok(m.now.unit&&m.now.type,id)
+     }
+     assert.ok(links.every(r=>r.title&&r.at&&/^https:\/\//.test(r.url)),id)
+     const html=timePage('zeit-'+id)
+     assert.ok(html.includes(knowledgeTopics[id].title)&&html.includes('Was ist belegt?'))
+     assert.doesNotMatch(html,/undefined|NaN|Infinity|<select/)
+     for(const f of m.foods){
+      assert.ok(f.amount==null||Number.isFinite(f.amount)&&f.amount>=0,id)
+      if(!f.complete||m.now.op||m.now.unit!==m.then.unit||typeof m.now.value==='object'||typeof m.then.value==='object')
+       assert.deepEqual(f.ratios,[null,null],id)
+      for(const rule of [0,1])for(const basis of [0,m.foods.length-1]){
+       Object.assign(timeState,{rule,basis})
+       assert.doesNotMatch(timeDetail(id),/undefined|NaN|Infinity/)
+      }
+     }
+     if(!timeReason(id)){
+      timeState.record=true
+      assert.doesNotMatch(timeDetail(id),/undefined|NaN|Infinity/)
+     }
+    }
+   }
+   for(const [id,oldF,oldM,nowF,nowM] of [
+    ['energy',1900,2400,1800,2300],['protein',56,56,56,56],['iodine',200,200,150,150],
+    ['b12',3,3,4,4],['b2',1.2,1.4,1.1,1.4],['folate',400,400,300,300],['b3',13,16,12,15],
+    ['b5',6,6,5,5],['b6',1.2,1.5,1.4,1.6],['vitc',100,100,95,110],['calcium',1000,1000,1000,1000],
+    ['magnesium',300,350,300,350],['fluoride',3.1,3.8,3,3.5],['iron',15,10,16,11],['phosphorus',700,700,550,550],
+    ['vita',800,1000,700,850],['vite',12,14,8,8],['vitd',5,5,20,20],['zinc',7,10,8,14],
+    ['sodium',550,550,1500,1500],['potassium',2000,2000,4000,4000],['chloride',830,830,2300,2300]
+   ]){
+    const pair=[timeRules(id,0),timeRules(id,1)]
+    assert.deepEqual(['then','now'].flatMap(key=>pair.map(r=>r[key].value)),[oldF,oldM,nowF,nowM],id)
+   }
+   assert.deepEqual([timeRules('protein',1,70).then.value,timeRules('protein',1,70).now.value],[56,70])
+   assert.equal(timeRules('protein',1,65).now.type,'Schätzwert')
+   for(const invalid of [['protein',2],['protein',1,64],['protein',0,96],['protein',0,40,0],['b12',0,51],['toString']])assert.equal(timeRules(...invalid),null)
+   const vitd=timePage('zeit-vitd')
+   assert.match(vitd,/200\sI\.E\./);assert.match(vitd,/800\sI\.E\./)
+   assert.equal(timeRules('magnesium',0).then.type,'Empfohlene Zufuhr')
+   assert.equal(timeRules('magnesium',0).now.type,'Schätzwert')
+   for(const id of ['biotin','vitd','vita','vite','zinc','sodium','chloride','potassium','copper','sat','salt','carb','energy'])
+    assert.ok(timeCompare(id).foods.every(f=>f.ratios.every(x=>x==null)),id)
+   const b=timeCompare('b12'),j=timeCompare('iodine'),ca=timeCompare('calcium')
+   close(b.foods[0].amount,4.2);close(b.foods[1].amount,4.164)
+   close(j.foods[0].amount,182.4);close(j.foods[1].amount,195.8)
+   close(ca.foods[0].amount,.25*84.864);close(ca.foods[1].amount,63.5)
+   for(const x of [b,j,ca])for(const f of x.foods){
+    close(f.ratios[0]*x.then.value,f.amount);close(f.ratios[1]*x.now.value,f.amount)
+   }
+   const a=timeCompare('vita')
+   close(a.foods[0].amount,1098.12);close(a.foods[1].amount,624.96)
+   assert.deepEqual(a.foods.map(f=>f.variant),['re','current'])
+   assert.match(timeBreakdown(b,0),/4,164.*Nachkommastelle.*4,2.*Andersson/s)
+   assert.match(timeBreakdown(ca,0),/84,864.*je 100 g.*Ursprünglicher Eintrag/s)
+   assert.doesNotMatch(timeBreakdown(ca,0),/USDA Foundation/)
+   assert.match(timeBreakdown(ca,1),/254.*je 100 g.*USDA Foundation.*Abschnitt 2/s)
+   const salt=timeCompare('salt')
+   close(salt.foods[0].amount,.0032);close(salt.foods[1].amount,.002)
+   assert.equal(salt.foods[1].complete,false)
+   for(const [id,key] of [['ala','F18:3CN3'],['la','F18:2CN6'],['sat','FASAT']]){
+    const f=timeCompare(id).foods[0],mass=f.contributions.reduce((n,c)=>n+c.grams/100*catalog.component(c.code,key).value,0)
+    close(f.amount,900*mass/f.energy)
+   }
+   assert.deepEqual(csvRows(),calculation);assert.equal(JSON.stringify(fileSnapshot()),start)
+   timeReset()
+ })
+ check('T-ZEITPROFIL',()=>{
+   // Beide Geschlechter und Altersgrenzen, alle Kostformen, ein Tag und eine Woche.
+   // Jede angezeigte aktuelle Summe muss auch aus ihren Einzelbeiträgen entstehen.
+   let checked=0,blocked=0
+   regularStrength=false
+   for(const sex of [0,1])for(const age of [19,24,25,40,50,51,64,65,70,95])
+    for(diet of [0,1,2])for(week of [false,true]){
+     p={...defaults(),sex,age,iron:sex?0:1,phytate:2}
+     menus={}
+     const total=sum(),before=fileSnapshot()
+     for(const id of Object.keys(timeExamples)){
+      const sample=timeCompare(id,{record:true})
+      if(sample.reason){
+       assert.equal(sample.foods,undefined)
+       assert.equal(typeof sample.reason,'string')
+       assert.ok(sample.reason.length>0)
+       blocked++
+       continue
+      }
+      assert.ok(age>=25&&age<51||id==='protein'&&age>=65,id)
+      assert.equal(sample.age,age)
+      assert.equal(sample.sex,sex)
+      const f=sample.foods.at(-1),i=timeRows[id]
+      if(f.complete)assert.ok(f.contributions.every(c=>Number.isFinite(c.amount)),id)
+      if(f.quantity!=null){
+       close(f.quantity,f.contributions.reduce((n,c)=>n+(c.amount??0),0))
+       // Linolsäure hat eine eigene BLS-Spalte außerhalb der Hauptzeilen.
+       if(id==='la')close(f.quantity,entries().reduce((n,[k,g])=>n+catalog.component(food[k][1],'F18:2CN6').value*g/100,0)/dayDivisor())
+       else close(f.quantity,total.t[i])
+      }else assert.ok(!f.complete&&f.ratios.every(x=>x===null),id)
+      timePage('zeit-'+id)
+      timeState.record=true
+      assert.doesNotMatch(timeDetail(id),/NaN|undefined|Infinity/)
+      checked++
+     }
+     assert.deepEqual(fileSnapshot(),before)
+    }
+   assert.deepEqual([checked,blocked],[1296,4104])
+   timeReset()
+ })
+ check('T-ARCHIV',()=>{
+   assert.equal(timeArchive.history.length,7)
+   assert.equal(new Set(timeArchive.history.map(x=>x.foods)).size,1)
+   const [first,second]=timeArchive.history
+   assert.equal(first.foods,timeBuild.data);assert.equal(first.rules,second.rules)
+   assert.notEqual(first.projection,second.projection)
+   assert.notEqual(timeBuild.projection,timeArchive.history.at(-1).projection)
+   assert.equal(timeBuild.erratum,BLSStand.sha256)
+   assert.equal(timeBuild.corrections,catalog.revision)
+   for(const k of ['data','erratum','projection','ruleFile','catalog'])assert.match(timeBuild[k],/^[a-f0-9]{64}$/)
+   const snapshot=fileSnapshot()
+   for(const k of Object.keys(timeBuild)){
+    const copy=structuredClone(snapshot);copy.basis[k]='fremd'
+    assert.throws(()=>restoreFile(copy));assert.deepEqual(fileSnapshot(),snapshot)
+   }
+   const legacy={...snapshot}
+   delete legacy.basis
+   assert.throws(()=>parseFile(JSON.stringify(legacy)))
+   const older=historicFile(snapshot,'0.34.0')
+   for(const mismatch of [{...older,materia:Materia.version},{...older,atlas:'0.34.77'},
+     {...older,basis:timeBuild},{...snapshot,atlas:'0.34.0'},{...snapshot,atlas:'0.18.0'}]){
+    assert.throws(()=>restoreFile(mismatch))
+    assert.deepEqual(fileSnapshot(),snapshot)
+   }
+   for(const draft of ['0.28.0','0.29.0'])
+    assert.match(filePreview(checkFile(historicFile(snapshot,draft))),/Entwurfsfassung/)
+   assert.equal(Object.keys(timeArchive.versions).length,18)
+   for(const [atlas,commit] of Object.entries(timeArchive.versions)){
+    assert.match(commit,/^[0-9a-f]{40}$/)
+    const file=parseFile(JSON.stringify(historicFile(snapshot,atlas)))
+    assert.deepEqual(file.profile,snapshot.profile)
+    assert.deepEqual(file.entry,snapshot.entry)
+    assert.ok(Object.hasOwn(timeArchive.versions,atlas))
+    assert.match(filePreview(file),/noch keine Prüfsummen.*BLS-Korrekturen/)
+    restoreFile(file)
+    assert.equal(openedAtlas,atlas)
+    assert.equal(fileSnapshot().materia,Materia.version)
+    assert.deepEqual(fileSnapshot().basis,timeBuild)
+   }
+   openedAtlas=null
+   example=false
+   current()[0]=[[foodId('M111200'),200,0],[foodId('T204100'),65,0],[foodId('E111132'),60,0]]
+   const journal=timeCompare('iodine',{record:true})
+   close(journal.foods[0].amount,182.4);close(journal.foods[1].amount,195.8)
+   close(journal.foods[1].amount,sum().t[37])
+   for(const flag of ['sarc','stage','absorb','kidney','lowIntake','diabetes','skipModel']){
+    p[flag]=flag==='stage'?1:true
+    assert.ok(timeCompare('iodine',{record:true}).reason,flag)
+    p=defaults()
+   }
+   p.age=51;assert.ok(timeReason('iodine'))
+   p.age=65;assert.equal(timeReason('protein'),'')
+   p=defaults()
+   sim={from:0,to:foodId('F110100'),g:10}
+   assert.ok(timeCompare('iodine',{record:true}).reason)
+   sim=null;week=true
+   current()[1]=[[foodId('M111200'),100,0]]
+   partlyRecorded.add(partialKey(1))
+   let partial=timeCompare('iodine',{record:true}).foods.at(-1)
+   assert.equal(partial.complete,false);assert.deepEqual(partial.ratios,[null,null])
+   close(partial.amount,(195.8+9.5)/2)
+   completeRequested=true
+   close(timeCompare('iodine',{record:true}).foods.at(-1).amount,195.8)
+   week=false;partlyRecorded.clear()
+   current()[0]=[[foodId('C660000'),200,0]]
+   b12Set(current()[0][0],b12Entry('unknown'))
+   const unknown=timeCompare('b12',{record:true}).foods
+   assert.equal(unknown.length,1);assert.equal(unknown[0].amount,null)
+   b12Set(current()[0][0],b12Entry('g','0,4'))
+   const label=timeCompare('b12',{record:true}).foods
+   assert.equal(label.length,2);close(label[1].amount,.8)
+   b12Clear()
+   manual=true;manualDraft={8:'0',54:'35',5:'220'}
+   assert.ok(timeReason('carb'));assert.ok(timeReason('b2'))
+   const zero=timeCompare('b12',{record:true}).foods[0]
+   assert.equal(zero.amount,0);assert.deepEqual(zero.ratios,[0,0])
+   assert.deepEqual(timeCompare('selenium',{record:true}).foods[0].ratios,[null,null])
+   manualDraft[3]='2000'
+   close(timeCompare('carb',{record:true}).foods[0].amount,44)
+   timeReset()
+ })
+ check('T-ERRATA',()=>{
+   const all=timeFoodData()
+   assert.equal(all.length,778)
+   assert.equal(all.filter(r=>r.flags.includes('direct')).length,6)
+   assert.equal(all.filter(r=>r.flags.includes('energy')).length,411)
+   assert.ok(all.every(r=>r.cells.length>0&&r.cells.every(c=>c.revision&&r.code===c.code)))
+   assert.match(timeFoodPage(),/August 2026/)
+   for(const [code,field,pattern] of [
+    ['M111100','VITAA',/bisher 414.*2,7/],['H210100','CA',/bisher 84,864.*254/],['G322132','ZN',/Bestimmungsgrenze.*&lt;LOQ/],
+    ['T104100','FAT',/2,3 bis 6,3.*offen/],['F140100','PHE',/wird überprüft.*offen/]]){
+    assert.match(componentLine(code,catalog.component(code,field).header),pattern)
+   }
+   example=false
+   current()[0]=[[foodId('T104100'),100,0],[foodId('F110100'),150,0]]
+   p.diabetes=true
+   const missing=sum()
+   assert.equal(completeEnergy(missing),null)
+   for(const i of [3,6,13,16,60])assert.ok(missing.gaps[i].size)
+   assert.equal(rowFor(3)[3],'Teilsumme')
+   assert.doesNotMatch(rowFor(5)[1],/% Energie/)
+   assert.ok(!refs(7).some(o=>o.k==='ada'&&Number.isFinite(o.x)))
+   assert.match(nutrient(5,missing,missing),/Anteil offen/)
+   assert.match(nutrient(6,missing,missing),/Fettspanne/)
+   assert.ok(!nutrient(6,missing,missing).includes('NaN'))
+   current()[0]=[[foodId('H210100'),25,0]]
+   assert.equal(timeFoodAmounts().get('H210100'),25)
+   const almond=timeDayValues(timeFoodAmounts()).find(c=>c.field==='CA')
+   close(almond.before,21.216);close(almond.after,63.5)
+   p.kidney=true
+   assert.equal(timeReason('calcium')!=='',true)
+   assert.deepEqual(timeDayValues(timeFoodAmounts()).find(c=>c.field==='CA'),almond)
+   assert.match(timeDayTable(timeFoodAmounts()),/Calcium.*21,2.*63,5/s)
+   assert.doesNotMatch(timeDayTable(timeFoodAmounts()),/Prozent|Empfehlung|Referenzwert/)
+   const pending=timeDayValues(new Map([['T104100',80]]))
+   assert.ok(pending.length>=2&&pending.every(r=>r.after===null&&r.before===null))
+   p=defaults()
+   close(sum().t[10],63.5)
+   assert.ok(csvRows()[0][0].includes(BLSStand.id))
+ })
+ check('T-MELDUNG',()=>{
+   const ref=timeSources('iodine')[0]
+   const published=sourceReportText(ref.url,ref.at)
+   assert.ok(published.includes(ref.url)&&published.includes(ref.at)&&published.includes(atlasVersion))
+   p.age=77;p.kg=103;p.kidney=true
+   manual=true;manualDraft={8:'7,8543'}
+   assert.equal(sourceReportText(ref.url,ref.at),published)
+   assert.doesNotMatch(sourceReportText(ref.url,'Privat 7,8543'),/Privat|7,8543/)
+   assert.equal(sourceReportText('https://unbekannt.invalid/'),null)
+   assert.equal(sourceReportText('javascript:alert(1)'),null)
+   assert.ok(sourceReportText(BLSStand.url).includes(BLSStand.id))
+   assert.ok(questionMail('Frage \ud800').url.startsWith('mailto:'))
+   assert.ok(questionMail(published+'\n'+'ä'.repeat(500)).long)
+ })
+ check('T-FORM',()=>{
+   const meal=(k,g)=>[foodId(k),g,1]
+   const carrot=meal('G620100',100),milk=meal('M111100',100),salt=meal('R113100',1),drink=meal('C650000',100)
+   example=false
+   current()[0]=[carrot,salt,drink]
+   let s=sum()
+   assert.ok(s.t[41]>900)
+   assert.equal(recordedForm(41,s).amount,0)
+   assert.equal(recordedForm(29,s).amount,100)
+   assert.equal(recordedForm(29,s).gaps.size,1)
+   assert.equal(recordedForm(29,sum([drink],1)).amount,null)
+   assert.match(limitContext(29,s),/100 µg.*fehlen Mengenangaben.*Natürliches Folat.*5-MTHF/)
+   assert.match(rowFor(29)[3],/100 µg.*Gesamtmenge.*offen/)
+   const liver=meal('V532182',20)
+   assert.equal(recordedForm(41,sum([liver],1)).atLimit,true)
+   assert.match(limitContext(41,sum([liver],1)),/einzelner Tag/)
+   assert.equal(recordedForm(41,sum([liver],2)).atLimit,false)
+   close(recordedForm(41,sum([milk],1)).amount,2.4)
+   assert.equal(recordedForm(11,s),null)
+   assert.equal(recordedForm(47,s),null)
+   sim={from:0,to:liver[0],g:20}
+   assert.equal(recordedForm(41,currentTotals()).atLimit,true)
+   assert.match(rowFor(41)[5],/erreicht oder überschreitet/)
+   assert.doesNotMatch(rowFor(41)[3],/erreicht oder überschreitet/)
+   sim=null;manual=true;manualDraft={29:'5000',41:'6300'}
+   for(const i of [29,41]){
+     assert.equal(recordedForm(i,sum()).amount,null)
+     assert.match(limitContext(i,sum()),/Menge offen/)
+     assert.doesNotMatch(limitContext(i,sum()),/erreicht oder überschreitet/)
+   }
+   p.kidney=true
+   assert.equal(recordedForm(29,s),null)
+   assert.equal(recordedForm(41,s),null)
+   assert.equal(formCsvNote(41,s),'')
+ })
+ check('T-MINIMUM',()=>{
+   for(const [a,b,pos] of [[30,30,'between'],[25,34.999,'between'],[24,25,'uncertain'],[23,24,'below'],[25,35,'uncertain'],[35,35,'both'],[35,36,'both'],[36,35,'invalid'],[0,null,'invalid']])
+    assert.equal(minimumPosition(25,35,a,b),pos)
+   assert.equal(minimumPosition(25,25,30),'invalid')
+   assert.equal(minimumPosition(25,35,null),'invalid')
+   assert.match(minimumResult(0),/30 erreichst du 25/)
+   assert.match(minimumResult(1),/bleibst unter 35/)
+   assert.match(minimumResult(2),/beides offen/)
+   assert.match(minimumResult(3),/beide Mindestmengen/)
+   assert.equal(minimumExample().match(/data-minimum=/g).length,4)
+   const m=sum(),rs=[{t:'min',x:25},{t:'min',x:35}]
+   m.t[7]=30
+   assert.match(betweenMinimums(rs,m,7),/niedrigere Empfehlung/)
+   m.gaps[7].add('Unklar')
+   assert.equal(betweenMinimums(rs,m,7),'')
+   assert.equal(conflictFor(7),undefined)
+ })
+ check('T-ANTEIL',()=>{
+   assert.equal(modelParts(),null)
+   const d=current()[0],before=sum(),n=d.length
+   d.push(newFoodRow(foodId('F110100'),1),newFoodRow(foodId('H210100'),2))
+   edited.add(customKey())
+   const after=sum(),m=modelParts()
+   const energyRow=timeDayValues(timeFoodAmounts()).find(c=>c.field==='ENERCC')
+   close(energyRow.after,after.t[3])
+   close(energyRow.before-energyRow.after,1.04)
+   assert.equal(m.preset.length,n)
+   assert.equal(m.changed.length,2)
+   close(m.share,before.t[3]/after.t[3])
+   for(const i of [3,4,8,10,37,41]){
+     close(m.fromExample.t[i]+m.own.t[i],after.t[i])
+     assert.ok(modelContribution(i,m).includes('Ergänzt'))
+   }
+   assert.match(modelLabel(m),/Schätzung.*2 ergänzt/)
+   assert.ok(csvRows()[0].join(' ').includes(modelLabel(m)))
+   restoreFile(parseFile(JSON.stringify(fileSnapshot())))
+   close(modelParts().share,m.share)
+   const first=current()[0][0]
+   first[1]=first[1]+1
+   assert.equal(modelParts().preset.length,n-1)
+   first[1]=null
+   assert.equal(modelParts().share,null)
+   first[1]=menu(0,diet)[0][1]
+   sim={from:0,to:foodId('F110100'),g:100}
+   assert.equal(modelParts().changed.length,3)
+   assert.equal(modelParts(true).changed.length,2)
+   sim=null;week=true
+   assert.equal(modelParts().preset.length,7*n)
+   close(modelParts().own.t[3],m.own.t[3]/7)
+   partlyRecorded.add(partialKey(0));completeRequested=true
+   assert.equal(modelParts(),null)
+   assert.equal(modelParts(true).preset.length,n)
+   manual=true
+   assert.equal(modelParts(),null)
+   manual=false;example=false
+   assert.equal(modelParts(),null)
+   assert.equal(entries().length,0)
+ })
  check('T-DATEI',()=>{
    const roundTrip=()=>{
     const snapshot=fileSnapshot(),report=csvRows(),raw=JSON.stringify(snapshot)
@@ -2377,8 +2765,7 @@
    const raw=roundTrip()
    assert.match(raw,/C650000/)
    assert.doesNotMatch(raw,/per100|questionDraft|simSearch|<script/)
-   const legacy=JSON.parse(raw)
-   legacy.atlas='0.19.0'
+   const legacy=historicFile(JSON.parse(raw),'0.19.0')
    restoreFile(legacy)
    assert.equal(JSON.stringify(fileSnapshot()),raw)
    const future=atlasVersion.split('.').map(Number)
@@ -2424,6 +2811,12 @@
     }
    }
    assert.match(evidenceGrade({t:'adjusted'}),/Modell/)
+   assert.match(reviewStatus({k:'unbekannt'}),/noch nicht bewertet/)
+   assert.match(reviewStatus({phase:true,k:'protein'}),/noch nicht bewertet/)
+   assert.match(reviewStatus({t:'adjusted'}),/Modellannahmen/)
+   assert.match(reviewStatus({k:'protein'}),/keinen eigenen Empfehlungsgrad/)
+   p=defaults();sim=null
+   assert.match(sourceBlock(4,refs(4)[0],null,true),/Originalgrad.*Prüfstand im Atlas/)
    assert.match(evidenceGrade({k:'b2Iom'}),/keinen eigenen Empfehlungsgrad/)
    assert.match(evidenceGrade({k:'unbekannt'}),/noch nicht bewertet/)
    assert.match(evidenceGrade({k:'senior'}),/Grad B/)

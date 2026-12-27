@@ -33,6 +33,7 @@ function oilExample(){
  return `<h2>Welches Öl liefert welche Fettsäure?</h2>
  <p>Linolsäure (Omega-6) und Alpha-Linolensäure (Omega-3) sind mehrfach ungesättigt und lebensnotwendig. Ölsäure ist einfach ungesättigt. Entscheidend ist, wie viel du jeweils aufnimmst. Dasselbe Verhältnis kann bei sehr kleinen und bei großen Mengen entstehen. Die EFSA nennt dafür kein eigenes Verhältnisziel. ${cite('plantFat')}</p>
  ${exampleTable('Näherungswerte je 10 g Öl','Öl',oilExamples,10,[['Linolsäure<br>g',materiaIndex.rows.la.bls[0],2],['Alpha-Linolensäure<br>g',materiaIndex.rows.ala.bls[0],2]])}
+ <p>Leinöl liefert hier am meisten Alpha-Linolensäure. Für die langkettigen Omega-3-Fettsäuren EPA und DHA stehen bei allen vier Ölen jeweils 0 g in der Tabelle. Der Körper wandelt nur einen kleinen Teil der Alpha-Linolensäure um. ${jump(...omegaRoute)}</p>
  <p>In kontrollierten Studien stiegen die untersuchten Entzündungswerte im Blut bei höherer Linolsäurezufuhr insgesamt nicht eindeutig an. ${cite('plantMarkers')}</p>`
 }
 function drinkExample(){

@@ -3,10 +3,10 @@ let rowFilter='all',briefOpen=false,trialRow=0
 function clearOverview(){rowFilter='all';briefOpen=false;trialRow=0}
 const filters={all:'Alle',below:'Unter Orientierung',above:'Über Obergrenze',missing:'Angaben fehlen'}
 function rowReading(i,s){
- const rules=goalSources(i,s.t[3]),r=rules.find(hasMark)
+ const rules=goalSources(i,completeEnergy(s)),r=rules.find(hasMark)
  const band=i===5||i===6
- const missing=!!amount(s,i).status||incompleteLog()||band&&(!s.t[3]||!!amount(s,3).status)
- const v=band&&s.t[3]?share(s.t[i],i,s.t[3]):s.t[i]
+ const missing=!!amount(s,i).status||incompleteLog()||band&&(!completeEnergy(s)||!!amount(s,3).status)
+ const v=band&&completeEnergy(s)?share(s.t[i],i,completeEnergy(s)):s.t[i]
  const conflict=!!conflictFor(i)
  const limit=conflict?null:rules.find(a=>a.t==='ul')?.x??(usable()&&![36,56].includes(i)?fullLimits[i]:null)
  const above=!!limit&&s.t[i]>limit

@@ -1,5 +1,20 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
+## Übergang am 27. Dezember 2026 · Atlas 0.35.0
+
+Im geprüften Foodie-Auszug steckt Materia 0.8.0-local. Der Atlas verarbeitet die identische Rohdatei des Bundeslebensmittelschlüssels (BLS) jetzt mit Materia 0.8.1-local und den [Berichtigungen](BLS-Korrekturen.md). Die Regeln bleiben gleich. Im Referenzkatalog wurde der gemeinsame Link zur Fetttabelle für beide Geschlechter berichtigt. Beide Projekte arbeiten lokal. Es werden keine Profile oder Mahlzeiten übertragen.
+
+| Test | Ergebnis |
+|---|---|
+| Vor den Änderungen, `node abgleich-foodie.cjs` | Strenger Abgleich des früheren Atlas mit dem Foodie-Auszug bestanden. |
+| Übergang, `node abgleich-foodie.cjs --uebergang` | Die identische Rohbasis ist belegt. Bei 97 Lebensmitteln mit je 138 Feldern weichen zwölf Felder bei sieben Lebensmitteln ab. |
+| Dieselben Rohdaten mit der neuen Verarbeitung im Speicher | Alle 13.386 Felder stimmen mit dem neuen Atlas überein. Das ist eine Probe für die Übernahme in Foodie. Die eigentliche Foodie-Anwendung blieb unverändert. |
+| Wieder gleichauf | Nach einer gesonderten Aktualisierung des Auszugs im Foodie-Projekt den strengen Test ohne `--uebergang` mit beiden gebauten Anwendungen wiederholen. Bis dahin ist er erwartungsgemäß nicht erfüllt. |
+
+Die Unterschiede betreffen Kilokalorien und Kilojoule bei B491000, H742100, H742132, H742902 und H750100 sowie Calcium bei H210100 und Phenylalanin bei G103100. Beim Vergleich müssen unbekannte Beiträge offen bleiben. Insbesondere dürfen die fehlenden Phenylalaninwerte nicht als null ausgegeben werden. Für eine neue Ausgabe den in Foodie dokumentierten Import verwenden und auch die dortige Behandlung von Folat und Riboflavin prüfen. Historische Testergebnisse im Folgenden beziehen sich auf die jeweils genannte Fassung.
+
+## Stand vom 23. Dezember 2026
+
 **23. Dezember 2026 · Technische Gegenprobe bestanden, fachliche Freigabe offen.** Getestet wurden ausschließlich synthetische Daten. Beide Websites rechnen eigenständig. Zwischen ihnen fließen weder Profile noch Mahlzeiten.
 
 ## Gegenprobe für Atlas 0.22.0

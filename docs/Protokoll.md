@@ -9,6 +9,20 @@ Unter [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) findest
 
 Die Ergebnistabelle (CSV, Tabelle mit Trennzeichen) dient der Auswertung. Zum Weiterbearbeiten benötigst du die separate Protokolldatei (JSON, JavaScript Object Notation). „Alles zurücksetzen“ verändert keine heruntergeladenen Dateien. Zum Löschen musst du auch den Speicherort und mögliche Sicherungskopien berücksichtigen.
 
+## Zwei Ausgaben auseinanderhalten · ab 0.35.0
+
+Eine Protokolldatei beschreibt deine Eingaben. Wenn du sie wieder öffnest, rechnet der Atlas mit seiner jetzigen Fassung. Wenn du auch die frühere Anzeige behalten möchtest, sichere die Ergebnistabelle zusätzlich.
+
+Die Datei nennt weiterhin Atlas, Bundeslebensmittelschlüssel (BLS), Materia und Vergleichskatalog. Das zusätzliche Feld `basis` trennt die Fassung der Regeln (`rules`) von den Prüfsummen für Regeldatei (`ruleFile`), Vergleichskatalog (`catalog`), Lebensmittel (`data`), Verarbeitung der Lebensmittel (`projection`) sowie Kennung und Prüfsumme der [Berichtigung](BLS-Korrekturen.md) (`corrections`, `erratum`). Damit lassen sich auch zwei Rechenwege bei gleichem BLS unterscheiden. Diese Angaben belegen keine Echtheit der Nutzereingaben.
+
+- Für die 18 im [Git-Archiv](../zeitarchiv.json) geprüften Ausgaben von 0.19.0 bis 0.34.0 ist Materia 0.8.0-local ohne diese Prüfsummen belegt. Für 0.28.0 und 0.29.0 bleiben die schon vorgesehenen Übergänge aus den damaligen lokalen Entwürfen erhalten. Die Vorschau kennzeichnet sie gesondert. Bei passender Struktur, BLS-Ausgabe und passendem Katalog steht die Neuberechnung vor der Übernahme in der Vorschau. Die Mengen deiner Lebensmittel bleiben erhalten. Berichtigte Gehalte können die Summe verändern. Bei manuellen Tageswerten gibt es keine zugrundeliegenden Lebensmittel zum Neuberechnen.
+- Für neue Dateien sind alle Kennungen erforderlich. Ein unbekannter Datenstand, eine neuere Atlas-Version oder widersprüchliche Angaben verhindern die Übernahme. Beim Abbruch bleibt die bisherige Eingabe erhalten. Der Atlas lädt keinen Programmcode aus einer Datei.
+- Im [Zeitvergleich](Zeitvergleich.md) wechseln nur die dargestellten Grundlagen. Das Ausprobieren ändert weder Protokoll noch Analyse noch Export. Die Datei enthält keine Suchbegriffe, ausgewählten historischen Werte oder Entwürfe für Quellenhinweise.
+
+**Welchen Anteil habe ich selbst geändert?** Bei bearbeiteten Kostformen vergleiche ich jede Portion mit dem Beispiel für denselben Tag. Unveränderte Einträge werden einmal zugeordnet. Neue Lebensmittel, geänderte Mengen und eigene Produktangaben erscheinen gesondert. Ein Anteil an der Energie ist nur bei vollständiger, positiver Energiesumme möglich. Das ist eine Schätzung des Modellanteils. Aus ihr lässt sich keine Aussage zur Genauigkeit der übrigen Daten ableiten.
+
+**Welche Stoffform ist bekannt?** Der Atlas weist bei Folsäure und Retinol nur die jeweils erfasste Form aus. Lebensmitteldaten allein können Präparate oder weitere Formen auslassen. Gesamtfolat und pflanzliche Vitamin-A-Vorstufen zählen hier nicht als die begrenzten Formen. Eine fehlende oder unvollständige Angabe gibt keine Entwarnung. [Quellen und Prüffälle H08 und H10](Quellenmatrix.md).
+
 ## Wenn etwas fehlt · ab 0.29.1
 
 - **Leerer Tag** · Ohne Lebensmittel mit positiver Menge bleibt der Tag aus der Rechnung. Sind Dienstag und Freitag die einzigen Tage mit Einträgen, teile ich ihre Summe durch zwei. Wenn alle Tage leer sind, bitte ich zuerst um eine Eingabe.

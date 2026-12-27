@@ -1,4 +1,4 @@
-# Materia · Entwicklungsstand 0.8.0-local
+# Materia · Entwicklungsstand 0.8.1-local
 
 Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,15 @@
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Korrekturstand 0.8.1-local
+
+`rechner.js` ändert nur die Versionskennung. Die Energiebedarfsformel und die Empfehlungen bleiben gleich. `lebensmittel.js` wertet den ursprünglichen BLS 4.0 mit der [Korrekturliste des Max Rubner-Instituts](https://blsdb.de/bls) vom August 2026 aus. Der Reiter „Errata (Korrekturen)“ enthält die Fassung. Die Liste ist mit einem eigenen Fingerabdruck in `manifest.json` belegt. [Regeln, Grenzen, Testfälle und Attribution](../docs/BLS-Korrekturen.md).
+
+- Dieselbe Rohdatei oder ein Auszug mit derselben Herkunft ist erforderlich. `BLSIndex` prüft Fassung und Kennung der Ausgangsdatei und stellt die Berichtigungen vor der Berechnung auf `food` und `component` bereit. Auch Teilmengen werden nach Code und Feld zugeordnet. Jede Anwendung prüft die tatsächlichen Dateien beim Bau zusätzlich gegen die hinterlegten Prüfsummen.
+- `component(code,field).raw` und `full` bleiben die veröffentlichten Originalwerte. Für Berechnungen ausschließlich `value` oder `food` verwenden. Bei einer Änderung enthält `revision` Kapitel, Herkunft des ursprünglichen Eintrags und gegebenenfalls `approx` für angenäherte Beträge, `flag` für Messgrenzen oder `note` zur Lücke. `status: 'pending'` bedeutet, dass es keine belastbare Einzelzahl gibt. `changed(code)` zeigt, ob mindestens ein Feld berührt ist. `revision` am Index benennt die Fassung.
+- Alte Protokolle enthalten Eingaben, die nach einem Hinweis neu berechnet werden können. Ein alter Wert darf nur in einem ausdrücklich gekennzeichneten Rückblick auftauchen. Aus einer aufgehobenen Null wird keine geschätzte Aufnahme.
+- Für Foodie sind die [Gegenprobe und der getrennte Freigabeweg](../docs/Materia-Abgleich.md) dokumentiert. Die Korrekturlogik steht nur in dieser gemeinsamen Bibliothek. Der bisherige geprüfte Code ist über den Git-Stand `46d93fb` erreichbar.
 
 ## Umstieg auf 0.8.0-local
 
@@ -56,6 +65,6 @@ Beide Anwendungen können `BLSIndex(BLS, quick).component('F556100', 'NACL')` ve
 
 Führe im Verzeichnis der Bibliothek node test.cjs aus. Getestet werden beide Referenzgruppen und vier Aktivitätsstufen, die Entkopplung von Training, die Eingabegrenzen, die Portionsrechnung und ausgewählte Referenzfälle. Die vorhandenen Formeltests enthalten keine Nutzerdaten. Vor einer produktiven Integration müssen dieselben Fälle auch über die Foodie-Formulare laufen.
 
-Die Daten zu den Referenzregeln sind ein Arbeitsstand vom 23.12.2026. Die zugehörigen Quellen und Erklärungen sind im Atlas-Paket in references.js, evidenz.js und vorlage.html hinterlegt. Bei einem separaten Release ist dieses Register mitzugeben. Version und Prüfsummen im Manifest gelten für die beigelegten Dateien.
+Die Daten zu den Referenzregeln sind ein Arbeitsstand vom 23.12.2026. Am 27.12.2026 wurde im Vergleichskatalog nur der DGE-Link zu Fettsäuren auf die Tabelle für beide Geschlechter umgestellt. Die Werte und die Regelkennung blieben gleich. Das Manifest enthält die neue Prüfsumme. Die zugehörigen Quellen und Erklärungen sind im Atlas-Paket in references.js, evidenz.js und vorlage.html hinterlegt. Bei einem separaten Release ist dieses Register mitzugeben. Version und Prüfsummen im Manifest gelten für die beigelegten Dateien.
 
 Datenquelle der Lebensmittel ist das Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, Karlsruhe, DOI 10.25826/Data20251217-134202-0. https://blsdb.de/download · https://creativecommons.org/licenses/by/4.0/ . Die Originaltabelle wurde nach JavaScript konvertiert. Wiederholte Herkunftsangaben wurden zusammengefasst. Für die Vorauswahl gibt es Kurzbezeichnungen. Die Lizenzangabe bezieht sich auf den BLS.

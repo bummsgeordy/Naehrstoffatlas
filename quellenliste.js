@@ -85,5 +85,16 @@ for(const [key,{label:titel,url}] of Object.entries(knowledgeSources)){
  const label=+key>=209&&+key<=217?'Aminosäuren':+key>=218?'FAQ · Nährstoffversorgung':'Evidenz und Risiken'
  for(const z of [label,...areas])if(!entry.zeilen.includes(z))entry.zeilen.push(z)
 }
+// Gleiches Ziel mit gleicher Fundstelle einmal registrieren. Bestehende Regel-IDs bleiben stabil.
+for(const {title,url,id,sourceKey} of timeLibrary()){
+ let r=[...register.values()].find(x=>x.url===url)
+ if(!r){
+  r={id:'zeit_'+sourceKey,titel:title,url,zeilen:[]}
+  if(register.has(r.id))throw Error('Doppelte Quelle · '+r.id)
+  register.set(r.id,r)
+ }
+ const topic='Zeitvergleich · '+(id?knowledgeTopics[id].title:'Basis und Lizenz')
+ if(!r.zeilen.includes(topic))r.zeilen.push(topic)
+}
 process.stdout.write(JSON.stringify({zweck:'Öffentliche Startliste für die Quellenbeobachtung. Keine fachliche Freigabe.',quellen:[...register.values()]},null,2))
 

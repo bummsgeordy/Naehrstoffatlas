@@ -65,7 +65,7 @@ document.addEventListener('click',event=>{
  if(d.evidence){
   event.preventDefault()
   const i=+d.evidence
-  const o=!expert&&b.classList.contains('refline')&&refs(i,currentTotals().t[3]).find(r=>r.k===d.ref)
+  const o=!expert&&b.classList.contains('refline')&&refs(i,completeEnergy(currentTotals())).find(r=>r.k===d.ref)
   if(o&&o.t!=='ul')showDialog(`<h2>${name(i)} · ${fmtRef(o,i)}</h2><p>${badge(o.a,o.agency)} · ${kind[o.t]}</p><p>${why(i)||o.note||''}</p><button class="btn little" data-expert-ref="${i}" data-ref="${o.k}">Fachansicht mit Quellen öffnen</button>`)
   else openEvidence(i,d.ref)
  }

@@ -1,0 +1,94 @@
+{
+  "versions": {
+    "0.19.0": "b144367b42d06faa424eadab7a217c8ad936dda2",
+    "0.20.0": "dc4b3e47368922be24924783d5b3aa3401fb3bec",
+    "0.21.0": "039d351ba977f31c4791e788822be6adebc5a6cb",
+    "0.22.0": "bd0ea216d7e88c379cf715e286a36f9bc85e308f",
+    "0.23.0": "36c8119ffdfabfa81e0360611e5affed90e15546",
+    "0.24.0": "c4346755e0f83bd8b98b8636ac217ecd64705e6a",
+    "0.25.0": "14bb372b9539496f7ff9a30257f24a8192226a61",
+    "0.26.0": "03fcbce9bd7f163e1ee8927e03e8942e96a79d1b",
+    "0.27.0": "fbc6b28490acf8bfb32feb0b3573706b92d7943a",
+    "0.28.1": "c1c1ad06e37b86b98ef9b819a54dae4e72b5d143",
+    "0.28.2": "7cc73155e8d05d8f508209f798b7d9335cd6a376",
+    "0.29.1": "9318811a1454dc78168db0cbb46f94f7652868c0",
+    "0.30.0": "06089ceb12c1d98078a2afb06005bd3aa8ddc6ca",
+    "0.30.1": "66e5a8d4ac48760deb9b783c410f372c0456469d",
+    "0.31.0": "7f8763da3c9e75c9aaae73967159d0233d820f2d",
+    "0.32.0": "2698aa044656c3dea17721efa303795b92cbc181",
+    "0.33.0": "5dbb60e58ad6a722058eb4df9f6de38f3a8e6c8a",
+    "0.34.0": "46d93fbac1fd39adeb5b4fe7a1654f32125bfe99"
+  },
+  "history": [
+    {
+      "commit": "016c37408b49808b2234684ec6b82e8d7b8b642a",
+      "manifest": "3a41a61b22955b87361075fcb57da1b7f3b1276df18bc540be4088a0802bb7a0",
+      "materia": "0.7.0-local",
+      "rules": "2026-12-23-prototyp",
+      "data": "BLS 4.0",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "57d9389864e8822538f36ac892551621d954c0c9433649fe597b92fcf20858a5",
+      "ruleFile": "b3c8e6e94835df97409805bcc3480a77cb0bef048b7774282625faef9c4dcf85"
+    },
+    {
+      "commit": "4f3828000626a0acbe31a05a553fb1bf2fe2f546",
+      "manifest": "7e03395110bde5c0416956b19d95ecc135a7efa352486d0cf65bb44803cb9837",
+      "materia": "0.7.1-local",
+      "rules": "2026-12-23-prototyp",
+      "data": "BLS 4.0 · MRI 2025",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+      "ruleFile": "b3c8e6e94835df97409805bcc3480a77cb0bef048b7774282625faef9c4dcf85"
+    },
+    {
+      "commit": "861e71787a604478a514650af71a329a53e07a65",
+      "manifest": "c37ab2180ecaefae4beff7826a7f7687d79524ecb6c774d7289ae9c7c2e4a047",
+      "materia": "0.7.2-local",
+      "rules": "2026-12-23-prototyp-r2",
+      "data": "BLS 4.0 · MRI 2025",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+      "ruleFile": "8029115869e04eeb4d5ded649af4dcb873f7fd1c0f71ce298761ade8c72b4db8"
+    },
+    {
+      "commit": "0742c383da9e99313c9251e1eba3ff597c6a757c",
+      "manifest": "b6a0c0fd80556e2265a044aabfbe9e6010982ff0b6c47ae39b89e55f62434c62",
+      "materia": "0.7.3-local",
+      "rules": "2026-12-23-prototyp-r3",
+      "data": "BLS 4.0 · MRI 2025",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+      "ruleFile": "82c70afad6e772e4f00ea3b7e20ab338bbd5d9f937b8bd5ccbb32e488e84cdd1"
+    },
+    {
+      "commit": "619297e3698893cd29ab0bb943c9f678ad0ab6e3",
+      "manifest": "46f466f7e6d7ca1defc46fdbbf9e5301150cb4520edf4e49be6524a21dd997e2",
+      "materia": "0.7.4-local",
+      "rules": "2026-12-23-prototyp-r4",
+      "data": "BLS 4.0 · MRI 2025",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+      "ruleFile": "75501354a40fdd3e749eaa392b3e798e66328481aa9b1b1ed0c3e0936569e151"
+    },
+    {
+      "commit": "3ddc60ae1e7c58d6de5a8f696f9ba918ef7015cb",
+      "manifest": "ae84f5e09570e6d50587e333337313c45f7ea41dfe794dafe06cd3a36a4bd196",
+      "materia": "0.7.5-local",
+      "rules": "2026-12-23-prototyp-r5",
+      "data": "BLS 4.0 · MRI 2025",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+      "ruleFile": "27b58dd5929e79b9278655b5c1e22f1dd76ac45ca7fa567b3d139f909a347499"
+    },
+    {
+      "commit": "5819857710a83e3457c0d2a97533f30fc05fad9c",
+      "manifest": "82eab6887f9282c4a00245a8adef057cf258cc1f251edb7c35f036272ad15d16",
+      "materia": "0.8.0-local",
+      "rules": "2026-12-23-prototyp-r6",
+      "data": "BLS 4.0 · MRI 2025",
+      "foods": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+      "projection": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+      "ruleFile": "dffe7221535227acebc9560a2cbeac02b00ba4c8e6aa042233854c5f8c259ccf"
+    }
+  ]
+}

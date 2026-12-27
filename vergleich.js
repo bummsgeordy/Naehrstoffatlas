@@ -124,6 +124,7 @@ function comparisonRead(id,sex,show=true){
  <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r)}</div></div>`
  const lesson=({protein:4,iron:36,vitd:31,salt:28,fiber:7})[id]
  return `<h2 class="gap">${row.label}</h2><p class="small">40 Jahre · ${sex?'männlich':'weiblich'}${!sex&&id==='iron'?' · Menstruation mit üblichen Verlusten':''}${id==='vitc'?' · Nichtrauchergruppe':''}</p>
+ <p class="timeLink">${jump('zeit-'+knowledgeId(id),'Zeitvergleich · '+knowledgeTopics[knowledgeId(id)].title+' früher und heute')}</p>
  ${id==='protein'?usPlanning():id==='proteinPct'?`<p>Die US-Leitlinie gibt das Planungsziel pro kg Körpergewicht an. ${jump('vergleich-protein','USA · 1,2–1,6 g/kg und RDA vergleichen')}</p>`:''}
  <div class="bench">${items.slice(0,2).map(cell).join('')}</div>
  <button class="expandRefs" id="compareExpand" aria-expanded="${show}" aria-controls="compareRest">${show?'Auf DGE/ÖGE und EFSA reduzieren':'Alle sechs Referenzwerke zeigen'}</button>

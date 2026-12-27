@@ -132,3 +132,48 @@ function entryAction(b){
  }
  if(act==='undo'&&lastRemoval){undoRemoval();updateMeal()}
 }
+
+// Pro Tag kann jede Vorlagenportion höchstens einmal passen. Eine zweite, identische
+// Portion aus der Suche bleibt damit als Ergänzung erkennbar. Keine automatische Auffüllung.
+function modelParts(today=false){
+ if(!example||manual)return null
+ const plan=!today&&sim?draftPlan():dayList()
+ if(!plan)return null
+ const include=today?plan.map((_,n)=>n===day):includedDays()
+ const preset=[],changed=[]
+ let altered=false
+ plan.forEach((list,n)=>{
+  if(!include[n])return
+  const rest=menu(n,diet)
+  for(const row of list){
+   const [key,g,,,added]=row
+   if(!Number.isFinite(g)||g<=0){altered=true;continue}
+   const found=!added&&!b12Products.has(key)?rest.findIndex(([k,grams])=>k===key&&g===grams):-1
+   if(found<0)changed.push(row)
+   else{preset.push(row);rest.splice(found,1)}
+  }
+  if(rest.length)altered=true
+ })
+ if(!altered&&!changed.length||!preset.length&&!changed.length)return null
+ const daysCount=today?1:dayDivisor()
+ const fromExample=sum(preset,daysCount),own=sum(changed,daysCount)
+ const total=fromExample.t[3]+own.t[3]
+ const available=!fromExample.gaps[3].size&&!own.gaps[3].size&&total>0&&plan.every((rows,n)=>!include[n]||rows.every(([k,g])=>Number.isFinite(g)&&g>=0&&g<=(isSalt(k)?100:5000)))
+ return {preset,changed,fromExample,own,share:available?fromExample.t[3]/total:null}
+}
+function modelLabel(parts){
+ const {preset,changed,share}=parts
+ const n=preset.length,m=changed.length
+ const energy=share==null?'Energieanteil offen':share===0?'0 % der Energie':share>0&&share<.01?'unter 1 % der Energie':share>.99&&share<1?'über 99 % der Energie':'≈ '+fmt(100*share,0)+' % der Energie'
+ return `Schätzung · ${n} von ${n+m} Portionen wie im Beispiel (${energy}).${m?' '+m+' ergänzt oder geändert.':''}`
+}
+function modelSummary(today=false){
+ const parts=modelParts(today)
+ if(!parts)return ''
+ return `<p class="small modelShare">${!today&&sim?'Vorschau · ':''}${modelLabel(parts)}</p>`
+}
+function modelContribution(i,parts){
+ if(!parts||!parts.preset.length||!parts.changed.length)return ''
+ const text=u=>amount(u,i).status==='Offen'?'offen':amountText(u,i)
+ return `<p class="small">Wie im Beispiel · <b>${text(parts.fromExample)}</b> · Ergänzt oder geändert · <b>${text(parts.own)}</b></p>`
+}

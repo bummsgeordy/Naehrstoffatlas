@@ -27,9 +27,12 @@ function buildIndex(){
  if(publicIndex)return publicIndex
  const list=[]
  const add=(url,title,group,extra='')=>list.push({url,title,group,name:searchNorm(title),text:searchNorm(title+' '+extra)})
+ add('zeitvergleich','Empfehlungen im Zeitvergleich','Quellen','Geschichte Lebensmitteldaten frühere Referenzwerte')
+ add('zeitdaten','Korrekturen bei Lebensmitteln','Quellen','BLS Korrekturliste Errata Jod Milch Energie Mandeln Sardellen')
  for(const [id,t] of Object.entries(knowledgeTopics))add('thema-'+id,t.title,'Nährstoff',topicAliases[id]||'')
  for(const [id,t] of Object.entries(knowledgeTopics)){
   add('risiken-'+id,t.title+' · Risiken und Präparate','Wissen',t.risk)
+  add('zeit-'+id,t.title+' · früher und heute','Zeitvergleich','historische Referenzwerte Geschichte Empfehlungen '+topicWords(id))
   add('belege-'+id,t.title+' · Studien und Evidenz','Wissen',knowledgeQuestions.join(' '))
  }
  add('protein-aminosaeuren','Aminosäuren im Vergleich','Bereich',knowledgeAminos.map(row=>row[0]).join(' '))
@@ -132,6 +135,7 @@ function topicPage(id){
  ${i&&portionFoods(i).length?`<button class="topicCard" data-show-foods="1">${icon('food')}<span><b>Lebensmittel</b><small>Menge je Portion</small></span></button>`:''}
  ${card('wissen-'+id,'Einfach erklärt','Wissen und Beispiele','book')}
  ${compare.map(k=>card('vergleich-'+k,'Empfehlungen',materiaIndex.rows[k].label+' · 40 Jahre','need')).join('')}
+ ${card('zeit-'+id,'Zeitvergleich','Frühere und heutige Werte','clock')}
  ${card('belege-'+id,'Wissenschaft','Fünf Fragen und ihre Belege','search')}
  ${card('risiken-'+id,'Risiken & Präparate','Einordnung höherer Mengen','ca')}
  </div><div class="atlasLinks">${jump('themen','Alle Nährstoffe')}${jump('wissen-praeparate','Wechselwirkungen')}</div>
@@ -145,6 +149,7 @@ let visitNo=0,visit=null
 function savePlace(){
  if(!visit)return
  visit.y=window.scrollY
+ saveTimePlace(visit)
  const rank=document.querySelector('[data-rank][aria-pressed=true]')
  visit.rank=rank?[+rank.dataset.rank,!!+rank.dataset.hundred]:null
  if($('bars')){visit.rows=Array.from(document.querySelectorAll('#bars .row[data-open]'),row=>row.id);visit.filter=rowFilter;visit.brief=briefOpen}
@@ -159,8 +164,13 @@ function visitPage(path){
  if(known&&known.hash===location.hash)visit=known
  else{
   visit={hash:location.hash,title:document.querySelector('#page h1')?.textContent||navs[path],parent:previous}
-  visitBook.set(++visitNo,visit)
-  history.replaceState({atlasVisit:visitNo},'')
+  try{
+   history.replaceState({atlasVisit:++visitNo},'')
+   visitBook.set(visitNo,visit)
+  }catch(e){
+   // WebKit begrenzt schnelle Wechsel. Die Seite bleibt auch ohne Verlaufsnummer nutzbar.
+   if(e.name!=='SecurityError')throw e
+  }
  }
  if(visit.parent&&path!=='start'){
   const back=document.createElement('button')
@@ -170,6 +180,7 @@ function visitPage(path){
   $('headTools').prepend(back)
  }
  if(!known||previous===visit||visit.y==null)return
+ restoreTimePlace(visit)
  if(visit.rank&&$('ranking'))$('ranking').innerHTML=foodRanking(...visit.rank)
  if(visit.filter&&$('bars')){rowFilter=visit.filter;briefOpen=visit.brief;openRows=visit.rows.map(id=>+id.slice(3));redraw()
   for(const row of document.querySelectorAll('#bars .row'))setAnalysisRow(+row.id.slice(3),visit.rows.includes(row.id))}
