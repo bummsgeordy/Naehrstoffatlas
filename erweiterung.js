@@ -42,7 +42,7 @@ const fieldHint={
  47:'NE steht für Niacinäquivalente. Sie berücksichtigen auch die Bildung aus Tryptophan.',
  51:'Die EFSA gibt eine angemessene Zufuhr an. Für Cholin enthält der BLS 4.0 keine eigene Spalte.',
  54:'Im BLS 4.0 fehlt eine eigene Spalte für Selen. Ein Tageswert kann manuell eingetragen werden.',
- 58:'Die DGE veröffentlicht einen Schätzbereich. Die EFSA hat für Chrom keinen Referenzwert abgeleitet.',
+ 58:'Die DGE veröffentlicht einen Schätzbereich. Ob Gesunde Chrom über das Essen brauchen, ist offen. Die EFSA hat keinen Referenzwert abgeleitet. Aus dem Schätzbereich lässt sich keine Bedarfsdeckung ablesen.',
  59:'Hier zählt Wasser aus Getränken und Speisen. Wenn du gesund bist, regulieren Durst und Nieren die Flüssigkeitsbilanz. Eine exakte Trinkmenge musst du meist nicht erreichen.',
  60:'Summe der langkettigen Omega-3-Fettsäuren EPA und DHA. Bei fehlendem Einzelwert ist der Beitrag des Lebensmittels offen.'
 }

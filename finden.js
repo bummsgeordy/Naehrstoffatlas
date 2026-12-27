@@ -154,7 +154,7 @@ function savePlace(){
  visit.rank=rank?[+rank.dataset.rank,!!+rank.dataset.hundred]:null
  if($('bars')){visit.rows=Array.from(document.querySelectorAll('#bars .row[data-open]'),row=>row.id);visit.filter=rowFilter;visit.brief=briefOpen}
  visit.details=Array.from(document.querySelectorAll('#page details[open][id]'),d=>d.id)
- visit.query=$('sourceFind')?.value||$('directoryQuery')?.value||$('evidenceSearch')?.value||$('faqFind')?.value||$('mapSearch')?.value||''
+ visit.query=$('sourceFind')?.value||$('directoryQuery')?.value||$('evidenceSearch')?.value||$('ddgSearch')?.value||$('faqFind')?.value||$('mapSearch')?.value||''
  visit.find=$('overlay').open?$('atlasFind')?.value:null
 }
 function visitPage(path){
@@ -184,14 +184,15 @@ function visitPage(path){
  if(visit.rank&&$('ranking'))$('ranking').innerHTML=foodRanking(...visit.rank)
  if(visit.filter&&$('bars')){rowFilter=visit.filter;briefOpen=visit.brief;openRows=visit.rows.map(id=>+id.slice(3));redraw()
   for(const row of document.querySelectorAll('#bars .row'))setAnalysisRow(+row.id.slice(3),visit.rows.includes(row.id))}
- for(const id of visit.details)if($(id))$(id).open=true
  if(visit.query){
   if($('sourceFind')){$('sourceFind').value=visit.query;showHits($('sourceFind'))}
   if($('directoryQuery')){$('directoryQuery').value=visit.query;filterDirectory()}
   if($('evidenceSearch')){$('evidenceSearch').value=visit.query;filterEvidence(visit.query)}
+  if($('ddgSearch')){$('ddgSearch').value=visit.query;filterDdg(visit.query)}
   if($('faqFind')){$('faqFind').value=visit.query;showHits($('faqFind'))}
   if($('mapSearch')){$('mapSearch').value=visit.query;filterMap(visit.query)}
  }
+ for(const id of visit.details)if($(id))$(id).open=true
  window.scrollTo(0,visit.y)
  if(visit.find!=null)openFinder(visit.find)
 }

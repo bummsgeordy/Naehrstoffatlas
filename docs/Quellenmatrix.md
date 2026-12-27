@@ -1,18 +1,18 @@
 # Quellenmatrix für die 37 Lehrfälle
 
-**Bestandsaufnahme vom 25.12.2026 · Atlas 0.29.1 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**Bestandsaufnahme vom 27.12.2026 · Atlas 0.36.0 · Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen abgenommen · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 Die wichtigste Unterscheidung ist die zwischen der **erfassten Zufuhr**, der **Referenz für eine Gruppe** und der **Versorgung eines Menschen**. Ein Tagesprotokoll kann die erste Größe schätzen. Aus der Differenz zur zweiten folgt keine Diagnose.
 
 [Protein](#protein) · [Ballaststoffe](#ballaststoffe) · [DDG](#ddg-bei-typ-2-diabetes) · [Kochsalz und Natrium](#kochsalz-und-natrium) · [Vitamin D](#vitamin-d) · [Eisen](#eisen) · [Vitamin B12](Vitamin-B12.md) · [Folat und Vitamin B2](Folat-und-B2.md) · [Jod](Jod.md) · [Zink](Zink.md) · [Weitere Analysezeilen und Eingabe](#weitere-analysezeilen-und-eingabe-in-090) · [Suchprotokoll](#suchprotokoll) · [Fehler und Entscheidungen](Projektstand.md)
 
-[Modell für Protein ab BMI 30](Protein-bei-Adipositas.md) · [Evidenztabelle](https://naehrstoffatlas.engert.me/#evidenz)
+[Modell für Protein ab BMI 30](Protein-bei-Adipositas.md) · [Fachprüfung und Fundstellen](Fachpruefung-036.md) · [Evidenztabelle](https://naehrstoffatlas.engert.me/#evidenz)
 
 ## Leseschlüssel
 
 - Eine ID bezeichnet eine Aussage in einem bestimmten Geltungsbereich. **Fassung M17** aktualisiert P14 und M12 und ergänzt M13 und V01–V02. M15–M16 ergänzen M05–M12. M14 ergänzt M01–M04, L14–L15 und W07. M13 ergänzt P19–P20, W06 und L13. M12 ergänzt Z06, H01–H03, P14–P18 und L12. Die Fassung M11 ergänzt M10 (L11 und J01 bis J05) um J06 bis J10 zu Schwangerschaft, Stillzeit und Schilddrüse sowie Z01 bis Z05 zu Zink. Der Versionsschlüssel kombiniert ID, Matrixfassung und Quellenausgabe. Bei einem Quellenwechsel bleibt die alte Aussage belegt.
 - Abruf und inhaltlicher Erstabgleich durch Codex am **23.12.2026** im unten beschriebenen Umfang. Die Abnahmen von [Vitamin B12](Vitamin-B12.md), der [Beispiele für Folat und Vitamin B2 bei Erwachsenen](Folat-und-B2.md), des [Jodvergleichs](Jod.md) und des [Zinkvergleichs](Zink.md) sind auf Modulebene dokumentiert. Die Freigaben einzelner Regeln bleiben getrennt zu führen. Die nächste Prüfung ist vor Übernahme oder bei neuer Ausgabe vorgesehen. Es läuft kein Zeitplan.
-- Der Prototyp verwendet Materia `0.8.0-local`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
+- Der Prototyp verwendet Materia `0.8.2-local`, Katalog `2026-12-27.1`, Regeln `2026-12-23-prototyp-r6` und BLS 4.0. Die Schlüssel in Code-Schrift stehen in [quellen.json](quellen.json). Diese Datei bildet die App ab. Recherchefunde stehen zunächst nur hier.
 - Standard sind Erwachsene von 19 bis 95 Jahren im Modell. Die freiwillige Schutzfunktion M40 hat Vorrang vor allen persönlichen Zielwerten. Für Schwangerschaft und Stillzeit ersetzt M36 den Standardvergleich. Bei zusätzlichem Diabetes, einschließlich aktuellem Schwangerschaftsdiabetes, bleiben die Phasenmarker aus. Bei ungültigem Grundprofil, Resorptionsstörung, Nierenkrankheit oder Sarkopenie sperrt der Prototyp **alle** persönlichen Marker. Bei Typ-2-Diabetes gelten für Ballaststoffe und Natrium eigene Regeln, Protein bleibt offen. Vitamin D und Eisen erscheinen dann als allgemeine Vergleiche mit noch ungeprüfter Übertragbarkeit.
 - Alle Tabellenwerte gelten **pro Tag**, soweit kein anderer Nenner angegeben ist. Die Anzeige rundet erst am Ende. Die Tests in [test-quellen.js](../test-quellen.js) überprüfen das Verhalten der Software. Bei einer Textstelle ohne ausführbare Regel prüft der zugehörige Test nur die aktuelle Auswahl oder Sperre. Ein bestandener Test bestätigt keine Leitlinie.
 
@@ -68,25 +68,25 @@ Die folgenden Angaben dokumentieren, warum die App keine eigene Zielzahl ausgibt
 | F05 | F-G, dieselbe Empfehlung, Klammerangabe | 4 g/1.000 kJ als Dichte | Erläuterung, keine zweite Zielzahl · T-FASER |
 | F06 | A26, 5.24, Diabetes | ≥ 14 g/1.000 kcal, ballaststoffreiche, wenig verarbeitete Kohlenhydratquellen | Historischer Stand bis 0.8.0, siehe F07 · T-FASER |
 | F07 | A27, 5.23, Nachfolger von F06 | Gleiche Dichte und Einstufung B | `ada` · Dichte × aufgenommene kcal / 1.000, nur bei positiver Energie · T-FASER |
-| F08 | [DDG 2025, Skurk et al., S265](https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf), „Ballaststoffe allgemein“, Typ 2 | Beratungsgröße 30 g bzw. 15 g/1.000 kcal bei geringer Evidenz laut Kasten | `ddg` · Beratungswert ohne Mindestoperator. Dichte als Erläuterung bei positiver Zufuhr · T-DDG · T-FASER |
+| F08 | [DDG 2026, Skurk et al., PDF-S. 8](https://doi.org/10.1055/a-2874-4254), „Ballaststoffe allgemein“, Typ 2 | Beratungsgröße 30 g bzw. 15 g/1.000 kcal bei geringer Evidenz für die genaue Menge | `ddg` · Beratungswert ohne Mindestoperator. Dichte als Erläuterung bei positiver Zufuhr · T-DDG · T-FASER |
 | F09 | DDG, gleicher Abschnitt, Fließtext | Ausgangsbeispiel 20 g plus 15 g ergibt 35 g | Veränderungsbeispiel getrennt von F08 lesen · T-FASER |
 
 **Rechenprobe.** Der ADA-Marker liegt bei 2.000 kcal bei 28 g und bei 2.500 kcal bei 35 g. Der Tageswert F04 bleibt unverändert. Würde man stattdessen F05 umrechnen, ergäben sich bei 2.500 kcal und 4,184 kJ/kcal rund 41,8 g. Nur der Tagesmarker der EASD stimmt dann mit der ADA überein. Für die DDG bleibt der Marker bei 30 g. Die Dichte F08 entspricht bei 2.000 kcal genau 30 g und bei 2.500 kcal 37,5 g. Das ist keine zweite Anforderung. Bei der Simulation verwendet der Atlas die Energie jeder Spur vor der Rundung. Das Aktivitätsniveau verändert die Marker nicht.
 
 ## DDG bei Typ-2-Diabetes
 
-Die 35 Kästen der [Praxisempfehlung 2025](https://doi.org/10.1055/a-2592-8207) sind im [Themenüberblick](../ddg.js) nach Fragen gruppiert. Die Nummern entsprechen der Reihenfolge im Volltext. Auf S260 erläutert die DDG, wie Ziele, Lebenssituation und Therapie die Beratung bestimmen. Eine konkrete Evidenzeinstufung der Menge ist bei F08 angegeben. Die Übersicht setzt keine eigenen Grade und löst keine weiteren Rechenregeln aus.
+Der [Themenüberblick](../ddg.js) fasst die 35 Kästen der [Praxisempfehlung von Dezember 2026](https://doi.org/10.1055/a-2874-4254) nach Fragen zusammen. Die Nummern bezeichnen die Reihenfolge im Volltext. Seitenzahlen ab der ersten PDF-Seite. G08 ist ein gesonderter Begleittext. Der [Abgleich mit der Vorfassung und abweichenden Aussagen](Fachpruefung-036.md) dokumentiert die Grenzen der Übertragung.
 
 | ID | Stelle und Gruppe | Gegenstand | Atlas und Test |
 |---|---|---|---|
-| G01 | S260–261 · 1–6 | Gewicht, Remission, Begleitung, Bewegung und Low Carb | Indikation, Alter und Insulin beachten · T-DDG |
-| G02 | S262–263 · 7–13 | Fette, Fasten, Formulakost und Insulin | Begleitung, keine Dosisberechnung · T-DDG |
-| G03 | S264–265 · 14–17 | Ernährungsmuster, Protein, glykämischer Index | Gewichtsverlauf und Nierenfunktion offen. 60 Jahre im Kasten nicht explizit zugeordnet · T-DDG |
-| G04 | S265–266 · 18–23 | Ballaststoffe, Geriatrie, Lebensumstände und Getränke | F08 als Beratungsgröße, Vielfalt, lösliche und unlösliche Fasern · T-DDG |
-| G05 | S267–268 · 24–27 | Vollkorn, Obst, Gemüse, Fisch und Fleisch | Insulin berücksichtigen. [DGE zu Fleisch und Wurst](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/) separat · T-DDG |
-| G06 | S269–270 · 28–34 | Zimt, Süßstoffe, Darmflora, Fruktose, Alkohol und Supplemente | B12 unter Metformin, Vitamin D bei Mangel. [DGE zu Alkohol](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/) separat · T-DDG |
-| G07 | S271 · 35 | Hafertage bei ausgeprägter Insulinresistenz | Ambulante und stationäre Situation unterscheiden · T-DDG |
-| G08 | [DDG 2026, 02.12.](https://doi.org/10.1055/a-2874-4254) | Neuerung zur Begleitung von GLP-1- und GIP/GLP-1-Therapie | Nur öffentlicher Änderungshinweis. Keine Zahlen aus 2026 abgeleitet · T-DDG |
+| G01 | PDF-S. 2–4 · 1–6 | Gewicht, Remission, Begleitung, Bewegung und Low Carb | Indikation, Alter und Insulin beachten · T-DDG |
+| G02 | PDF-S. 4–6 · 7–13 | Fette, Fasten, Formulakost und Insulin | Begleitung, keine Dosisberechnung · T-DDG |
+| G03 | PDF-S. 6–7 · 14–17 | Ernährungsmuster, Protein, glykämischer Index | Gewichtsverlauf und Nierenfunktion beachten. Das Alter von genau 60 Jahren ist im Kasten nicht ausdrücklich zugeordnet · T-DDG |
+| G04 | PDF-S. 8–9 · 18–23 | Ballaststoffe, Geriatrie, Lebensumstände und Getränke | F08 als Beratungsgröße, Vielfalt, lösliche und unlösliche Fasern · T-DDG |
+| G05 | PDF-S. 9–11 · 24–27 | Vollkorn, Obst, Gemüse, Fisch und Fleisch | Insulin berücksichtigen. [DGE zu Fleisch und Wurst](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/) separat · T-DDG |
+| G06 | PDF-S. 11–14 · 28–34 | Zimt, Süßstoffe, Darmflora, Fruktose, Alkohol und Supplemente | B12 unter Metformin, Vitamin D bei Mangel. [DGE zu Alkohol](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/) separat · T-DDG |
+| G07 | PDF-S. 14 · 35 | Hafertage bei ausgeprägter Insulinresistenz | Ambulante und stationäre Situation unterscheiden · T-DDG |
+| G08 | [DDG, PDF-S. 13](https://doi.org/10.1055/a-2874-4254) | Begleittext zu GLP-1 und GIP/GLP-1 | Muskelerhalt, Essmenge und Gewichtsverlauf. Ausnahme für Multivitamine nur bei beiden Bedingungen, 100 % nur fachlich. Kein automatisches Therapieziel · T-DDG |
 
 ## Kochsalz und Natrium
 
@@ -95,7 +95,7 @@ Die [DGE-Stellungnahme von 2016](https://www.dge.de/wissenschaft/stellungnahmen-
 | ID | Stelle und Gruppe | Originalaussage | Atlas und Test |
 |---|---|---|---|
 | S01 | DGE, Erwachsene, gesamte Salzzufuhr | Orientierung ≤ 6 g Salz, keine Obergrenze und kein gesonderter Grad in der FAQ | `salt`, 6 g noch innerhalb der Orientierung · T-SALZ |
-| S02 | WHO, Erwachsene laut Leitlinie ab 16, hier ab 19 | < 2 g Natrium, starke Empfehlung | Quellengröße von S03, kein zusätzlicher Marker · T-SALZ |
+| S02 | [WHO, Empfehlung und Begründung](https://www.ncbi.nlm.nih.gov/sites/books/NBK133292/), Erwachsene laut Leitlinie ab 16, hier ab 19 | < 2 g Natrium, starke Empfehlung | Quellengröße von S03, kein zusätzlicher Marker · T-SALZ |
 | S03 | WHO, derselbe Endpunkt, als Salz | < 5 g Salz, exakt 5 g fallen nicht mehr darunter | `whosalt`, zweiter Marker · T-SALZ |
 | S04 | [DGE/ÖGE, Natrium](https://www.dge.de/wissenschaft/referenzwerte/natrium/), Ableitung 2016, vier Erwachsenenzeilen | Schätzwert für angemessene Zufuhr 1.500 mg, Fußnote a zur mmol-Einheit | `sodium` beantwortet eine eigene Frage · T-SALZ |
 | S05 | A26, 5.20, Diabetes, sofern klinisch geeignet | < 2.300 mg Natrium, B | Historischer Stand bis 0.8.0, siehe S06 · T-SALZ |
@@ -223,7 +223,7 @@ Am 23.12.2026 lautete die Prüffrage, ob sich die fünf bereits programmierten E
 | EFSA und WHO | [EFSA-Übersicht](https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values), Originalgutachten und WHO-Faktenblatt mit Leitlinie wurden gegengeprüft. | Bei den EFSA-Einzelgutachten wurden die genannten Abschnitte ausgewertet. Keine erneute Bewertung sämtlicher zugrunde liegender Primärstudien. |
 | ADA | Tabelle 5.1 der [Verlagsfassung 2026](https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S89/848861/dc26s005.pdf#page=5) und S100 der [zugänglichen Heftkopie 2027](https://waltersport.com/wp-content/uploads/2026/12/standards-of-care-2027_compressed.pdf#page=106) gelesen. Beide neuen Zeilen stimmen mit dem indexierten Verlagstext überein. | [Verlagsseite 2027](https://diabetesjournals.org/care/article/50/Supplement_1/S95/173034/5-Facilitating-Positive-Health-Behaviors-and-Well) im Browser am 23.12.2026 direkt geprüft. Tabelle 5.1, Nummern 5.19 und 5.23 sowie B bestätigt. |
 | DNSG/EASD | Verlagsseite mit Abstract, dazu [zugängliche Kopie der korrigierten Publikation](https://endoinfo.ru/guidelines/s00125-023-05894-8_1.pdf) im Volltext. [ADA/EASD-Konsens 2026](https://doi.org/10.1007/s00125-026-06855-7) und [Korrektur](https://doi.org/10.1007/s00125-026-06911-2) geprüft. Die Korrektur betrifft die ESSENCE-Stichprobe. | Verlagsvolltext der Ernährungsleitlinie 2023 zugangsbeschränkt. Der breitere Konsens liefert keinen belegten Ersatz der angegebenen Dichte. |
-| Deutschland | [NVL Typ-2-Diabetes 3.0, S. 4](https://www.leitlinien.de/themen/diabetes/langfassung/diabetes-vers3-0.pdf#page=4) listet Ernährungstherapie unter ausstehenden Themen. [Versionsseite](https://www.leitlinien.de/themen/diabetes) nennt Gültigkeit bis 15.05.2028. DDG-Praxisempfehlung 2025 im Volltext geprüft. | [DDG-Fachfassung 2026](https://www.thieme-connect.de/products/ejournals/abstract/10.1055/a-2874-4254) vom 02.12.2026 bestätigt. Öffentlicher Änderungshinweis G08 geprüft. Der Verlag verlangt für den Volltext eine Anmeldung. Ein Abgleich der Kästen ist damit noch offen. |
+| Deutschland | [NVL Typ-2-Diabetes 3.0, S. 4](https://www.leitlinien.de/themen/diabetes/langfassung/diabetes-vers3-0.pdf#page=4) listet Ernährungstherapie unter ausstehenden Themen. [Versionsseite](https://www.leitlinien.de/themen/diabetes) nennt Gültigkeit bis 15.05.2028. | Die [Fassung für Typ-2-Diabetes 2025](https://doi.org/10.1055/a-2592-8207) und die [DDG-Aktualisierung 2026](https://doi.org/10.1055/a-2874-4254) sind abgeglichen. Die Nachprüfung vom 27.12.2026 ergänzt das Suchprotokoll vom 23.12. · G01–G08 |
 | KDIGO und ESPEN | Original-PDFs 2024 und 2022 sowie [ESPEN-Verzeichnis](https://www.espen.org/guidelines-home/espen-guidelines) geprüft. | [KDIGO-Übersicht](https://kdigo.org/guidelines/ckd-evaluation-and-management/) im Direktabruf nicht erreichbar. Hinweise auf ein Arzneimittel-Update 2027 sind keine neue Ernährungsregel. |
 | MRI | [BLS 4.0, MRI 2025](https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsbereiche/bundeslebensmittelschluessel-bls/), DOI [10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0). Lokale Originaldokumentation S. 17–20 und Datenmappe geprüft. | Der [Download](https://blsdb.de/download) war im direkten Webabruf nicht verfügbar. Bytegleichheit gilt für die mitgelieferte Mappe. |
 
@@ -327,7 +327,7 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 |---|---|---|
 | P19 | [WHO, Erwachsene](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight) · [Omni, Formel und Anwendungsgrenzen](https://www.omnicalculator.com/health/adjusted-weight) · [Robinson 1983](https://pubmed.ncbi.nlm.nih.gov/6869387/) | Atlas-Modell ab BMI 30. Bezugsgewicht nach Robinson plus 40 % des Mehrgewichts. Berechnungsbeispiel, keine klinisch validierte Proteindosis. T-MODELL |
 | P20 | P-D, P-E, P17 · [DGE FAQ 7](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) · [Krenitsky 2005](https://aspenjournals.onlinelibrary.wiley.com/doi/10.1177/0115426505020004468) · [Einordnung](Protein-bei-Adipositas.md) | Bestehende Faktoren auf das korrigierte Gewicht übertragen. Alterswechsel, Ausschlüsse, Export und Vorschau. Krenitsky betrifft die Energie in der Klinik. T-MODELL |
-| W06 | [Evidenztabelle](../evidenz-tabelle.js) · [Wissen](Wissen.md) | Alle 225 Zuordnungen einzeln mit Status, Begründung und Originalbelegen aus W01. T-EVIDENZ |
+| W06 | [Evidenztabelle](../evidenz-tabelle.js) · [Wissen](Wissen.md) · [Fachprüfung](Fachpruefung-036.md) | 225 Zuordnungen, 118 bewertet, 76 offen, 31 entfallen. Risiko und Schwelle getrennt. T-EVIDENZ |
 | L13 | [Kontakt](../frage.js) · [Themenverzeichnis](../wegweiser.js) · [Analyse](../vorlage.html) | Nur eingegebener Fragetext im E-Mail-Entwurf. Getrennte Ziele für Analyse, Vergleich und Wissen. Position der Legende. T-KONTAKT |
 
 ## Calcium, Magnesium und Orientierung in 0.12.0
@@ -470,8 +470,8 @@ Abgleich am 23.12.2026. Gesunde Erwachsene außerhalb von Schwangerschaft und St
 
 | ID | Beleg | Geltungsbereich und Gegenprobe |
 |---|---|---|
-| H04 | [Internationale Vergleiche](Zeitvergleich.md#was-zeigen-die-anderen-länder) · [DGE/ÖGE, Kapitelstände](https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2) · [Katalog und Fundstellen](Zeitvergleich.md) | 45 Themen, Gruppen, Typen, Einheiten, Veränderungen, Spannen und offene Angaben. T-ZEIT und T-ZEITPROFIL |
-| H05 | [Frühere Materia-Stände](../zeitarchiv.json) · [Protokolle](Protokoll.md) | Versionen, unveränderte Eingaben, alte Dateien, Messlücken, Sicherheitssperren und Berechnungswege. T-ARCHIV |
+| H04 | [Internationale Vergleiche](Zeitvergleich.md#was-zeigen-die-anderen-länder) · [DGE/ÖGE, Kapitelstände](https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2) · [Katalog und Fundstellen](Zeitvergleich.md) | [45 Themen](Fachpruefung-036.md), 39 Paare, sechs Einordnungen, Magnesium ab 2015, historische Fettsäuregruppen ohne Deckungsquote. T-ZEIT und T-ZEITPROFIL |
+| H05 | [Frühere Materia-Stände](../zeitarchiv.json) · [Protokolle](Protokoll.md) | 18 Versionen mit Namen und 0.35.0 mit vollständiger Prüfsumme, unveränderte Eingaben, alte Dateien, Messlücken, Sicherheitssperren und Berechnungswege. T-ARCHIV |
 | H06 | [Max Rubner-Institut · Errata (Korrekturen)](https://blsdb.de/bls) · [BLS 4.0 mit Berichtigungen vom August 2026](BLS-Korrekturen.md) | Gehalte, gemeldete Nullwerte, abgeleitete und unvollständige Angaben. T-ERRATA |
 | H07 | [Quellenpflege](Quellenpflege.md) | Freiwilliger Hinweis mit öffentlicher Fundstelle, Fassung und lokaler Vorschau. T-MELDUNG |
 | H08 | [Schätzung und eigene Einträge](Protokoll.md) | Modellanteil der erfassten Portionen und ihrer Zufuhr im Beispiel, getrennte eigene Liste, Vorschau und Wochenmittel. T-ANTEIL |

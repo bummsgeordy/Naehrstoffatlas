@@ -1,5 +1,11 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
+## Zurückgestellt · Atlas 0.36.0
+
+Die aktuelle Änderung betrifft ausschließlich den [Vergleichskatalog im Atlas](Vergleich.md). Materia 0.8.2-local trennt die Katalogfassung `2026-12-27.1` von der Rechenregel und dem Stand der Lebensmittel. Ein Abgleich mit der laufenden Foodie-Aktualisierung wurde auf Wunsch zurückgestellt. Der folgende Befund gilt für die damaligen Dateien.
+
+Nach Abschluss der Aktualisierung zuerst die beiden Manifeste und die Bezugsgrößen prüfen. Danach den vollständigen Abgleich mit identischen Profilen und Lebensmitteln durchführen. Insbesondere Natrium, Mangan, die qualitativen Felder, fehlende Werte und die zuletzt berichtigten Lebensmittel einzeln prüfen.
+
 ## Übergang am 27. Dezember 2026 · Atlas 0.35.0
 
 Im geprüften Foodie-Auszug steckt Materia 0.8.0-local. Der Atlas verarbeitet die identische Rohdatei des Bundeslebensmittelschlüssels (BLS) jetzt mit Materia 0.8.1-local und den [Berichtigungen](BLS-Korrekturen.md). Die Regeln bleiben gleich. Im Referenzkatalog wurde der gemeinsame Link zur Fetttabelle für beide Geschlechter berichtigt. Beide Projekte arbeiten lokal. Es werden keine Profile oder Mahlzeiten übertragen.

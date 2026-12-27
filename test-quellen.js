@@ -12,6 +12,12 @@
    const file=structuredClone(source)
    const [,minor,patch]=atlas.split('.').map(Number)
    file.atlas=atlas
+   file.references='2026-12-23.1'
+   if(atlas==='0.35.0'){
+    file.materia='0.8.1-local'
+    file.basis.catalog='05157e7aa61b7809cf18a8ca72fe29ecf61fc12096f3e62716242f548374299f'
+    return file
+   }
    file.materia='0.8.0-local'
    delete file.basis
    if(minor<27)for(const k of ['trimester','exclusive','gdm'])delete file.profile[k]
@@ -332,16 +338,29 @@
  })
  check('T-DDG', () => {
    const guide=pages.ddg()
-   const pagesInPrint=[260,260,260,261,261,261,262,262,262,263,263,263,263,264,264,265,265,265,265,266,266,266,266,267,267,268,268,269,269,269,269,270,270,270,271]
+   const pdfPages=[2,3,3,3,4,4,4,5,5,5,5,6,6,6,7,7,7,8,8,8,8,9,9,9,10,10,11,11,11,11,12,12,12,13,14]
    const topics=ddgGroups.flatMap(([,items])=>items).sort(([a],[b])=>a-b)
    assert.equal(topics.length,35)
    topics.forEach(([id,page,title,body],index)=>{
      assert.equal(id,index+1)
-     assert.equal(page,pagesInPrint[index])
+     assert.equal(page,pdfPages[index])
      assert.ok(guide.includes(title)&&guide.includes(body))
-     assert.ok(ddgTopic(topics[index]).includes('#page='+(page-257)+'"'))
+     assert.ok(ddgTopic(topics[index]).includes('PDF-S. '+page))
+     assert.ok(ddgTopic(topics[index]).includes('10.1055/a-2874-4254'))
    })
-   assert.match(guide,/GLP-1.*Volltext 2026/)
+   assert.match(guide,/Ausgabe 2026.*Begleittext/)
+   assert.match(guide,/GLP-1.*GIP.*100 % der empfohlenen Tageszufuhr/s)
+   assert.match(guide,/keine Schwelle mehr/)
+   for(const page of [guide,pages[qualityExamples[6][0]]()]){
+    assert.match(page,/beide Quellen zusammen/)
+    for(const k of ['ddg','whoTransOrigin','dgeTrans'])assert.ok(page.includes(src[k][1]))
+   }
+   assert.match(guide,/PDF-S. 13–14/)
+   assert.doesNotMatch(guide,/konnte ich noch nicht prüfen|Abgleich mit dem Volltext 2026 steht aus/)
+   assert.doesNotMatch(ddgIncretins(),/0,8\s*g|1,5\s*g|25–30/)
+   const incretin=proteinSituations().split('id="incretinProtein"')[1].split('<h3>')[0]
+   assert.match(incretin,/sehr wenig isst.*und.*rasch abnimmst.*EASO und ESPEN.*1,0–1,5 g pro kg angepasstem Körpergewicht.*60 g/s)
+   assert.doesNotMatch(incretin,/100 %|0,8 g|fettfreie Masse/)
    assert.match(guide,/60 bleibt im Kasten offen/)
    assert.match(guide,/Metformin/)
    assert.match(topics[17][3],/30 g am Tag.*15 g je 1.000 kcal.*Evidenz gering.*20 auf 35 g/)
@@ -375,9 +394,9 @@
      assert.equal(fmtRef(ddg,7),'30 g')
      assert.match(lessonChart(7,scenario),/DDG · Beratungswert/)
      assert.match(evidence(ddg,7),/geringe Evidenz/)
-     assert.match(sourceLink(7,ddg),/#page=8/)
+     assert.match(sourceLink(7,ddg),/10\.1055\/a-2874-4254.*PDF-S\. 8.*27\.12\.2026/)
    }
-   assert.match(refstr(7,2500),/DDG 30 g \(Beratungswert\).*15 g je 1.000 kcal.*37,5 g.*S265/)
+   assert.match(refstr(7,2500),/DDG 30 g \(Beratungswert\).*15 g je 1.000 kcal.*37,5 g.*PDF-S\. 8/)
    assert.match(refstr(7,0),/Umrechnung offen/)
    assert.doesNotMatch(refstr(7,0),/ADA |rechnerisch 0 g/)
    const items=totals(),values={...sum(items,1),items}
@@ -622,6 +641,21 @@
  })
  check('T-REF',()=>{
    assert.equal(Object.keys(readingNotes).length,40)
+   for(const sex of [0,1]){
+    p={...defaults(),sex,phytate:2}
+    for(const [i,id,table,page] of [[11,'magnesium',sex?5:7,sex?45:47],[38,'vitc',sex?9:11,sex?72:74],[54,'selenium',sex?5:7,sex?45:47],[43,'vite',sex?9:11,sex?72:74]]){
+     const ref=refs(i).find(o=>o.a==='E')
+     const at='Tabelle '+table+', S. '+page
+     for(const html of [sourceLink(i,ref),comparisonRead(id,sex),refstr(i)]){
+      assert.ok(html.includes('2017_09_DRVs_summary_report.pdf#page='+page)&&html.includes(at),id+' · '+at)
+     }
+    }
+   }
+   const chloride=comparisonRead('chloride',0)
+   assert.ok(chloride.includes(materiaIndex.urls.R_protein)&&chloride.includes(src.auNutrients[1]))
+   assert.equal((chloride.match(/Im Vergleich offen/g)||[]).length,2)
+   assert.equal(referenceUrl('https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47',0),'https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47')
+   p=defaults()
    for(const id in materiaIndex.rows)for(const sex of [0,1])for(const show of [true,false]){
     const html=comparisonRead(id,sex,show)
     assert.doesNotMatch(html,/undefined|NaN|Infinity/)
@@ -668,8 +702,8 @@
    const answers=topics.flatMap(([,t])=>t.answers)
    assert.equal(topics.length,45)
    assert.equal(answers.length,225)
-   assert.equal(answers.filter(x=>x.marked).length,10)
-   assert.deepEqual(knowledgeQuestions.map((_,i)=>knowledgeCount(i)),[[9,22,14],[33,0,12],[29,15,1],[15,26,4],[22,19,4]])
+   assert.equal(answers.filter(x=>x.marked).length,13)
+   assert.deepEqual(knowledgeQuestions.map((_,i)=>knowledgeCount(i)),[[9,23,13],[33,1,11],[29,15,1],[15,26,4],[32,11,2]])
    const used=new Set([5,10,11,14,105,106,145,209,210,211,212,213,216,217,218,219,220])
    const checkRefs=t=>{
     assert.ok(t.refs.length>0)
@@ -1508,7 +1542,7 @@
    }
  })
  check('T-EVIDENZ',()=>{
-   assert.deepEqual(knowledgeCount(-1),[108,82,35])
+   assert.deepEqual(knowledgeCount(-1),[118,76,31])
    assert.equal(new Set(evidenceRows.map(r=>r.id+':'+r.j)).size,225)
    for(const row of evidenceRows){
     assert.ok(evidenceReason(row).includes(row.answer.text))
@@ -1523,11 +1557,44 @@
      assert.deepEqual(evidencePath(url),{j,s})
      assert.ok(evidenceSummary(j).includes('#'+url))
      assert.equal((list.match(/<tr data-topic/g)||[]).length,evidenceFor(j,s).length)
+     if(j===-1&&s===-1)for(const {answer:a} of evidenceFor(j,s))if(a.at)assert.ok(list.includes(a.at))
      assert.doesNotMatch(list,/undefined|NaN/)
     }
    }
    assert.equal(evidencePath('evidenz-9-offen'),null)
-   assert.match(evidenceList({j:1,s:1}),/kein Thema/)
+   assert.deepEqual(evidenceFor(1,1).map(r=>r.id),['chromium'])
+   const answer=(id,j)=>knowledgeTopics[id].answers[j]
+   for(const {answer:a,id,j} of evidenceRows){
+    if(a.grade==='Offen'||a.marked||a.special)assert.ok(a.at?.length>20,id+' #'+j)
+    if(a.at)assert.ok(knowledgeReading(a.refs,'Belege',a).includes(a.at))
+    if(a.special)assert.ok(knowledgePage(id).includes(a.special))
+   }
+   for(const key of ['energy','fat','sugar','fiber','fiberTypes','sat','trans','water','sodium','chromium'])
+    assert.equal(stateIndex(answer(key,4)),0,key)
+   for(const key of ['potassium','vitk']){
+    assert.equal(answer(key,4).grade,'Offen')
+    assert.ok(answer(key,4).special)
+    assert.ok(evidenceList({j:4,s:1}).includes(answer(key,4).special))
+   }
+   assert.equal(answer('salt',4).grade,'Entfällt')
+   assert.match(answer('salt',4).text,/Natrium/)
+   assert.equal(answer('chromium',0).grade,'Offen')
+   assert.equal(answer('chromium',4).grade,'Gering')
+   assert.doesNotMatch(answer('chromium',4).text+answer('chromium',4).at,/\d+\s*(?:mg|µg)/)
+   assert.match(answer('chromium',1).text,/30 bis 100/)
+   assert.equal(answer('vitk',2).grade,'Offen')
+   assert.match(answer('vitk',2).text,/Knochenbrüche.*unsicher/)
+   assert.equal(answer('selenium',3).grade,'Offen')
+   assert.match(answer('selenium',3).text,/Messwerte.*uneinheitlich/)
+   assert.equal(answer('b12',4).grade,'Offen')
+   assert.doesNotMatch(answer('b12',4).text,/Krebs|Folsäure/i)
+   const bp=knowledgeStudies.find(s=>s.id==='bproof')
+   assert.ok(bp&&bp.refs.includes(70))
+   for(const html of [evidenceList({j:4,s:1}),knowledgePage('b12'),knowledgePage('folate'),knowledgeSupplementPage()]){
+    const where=html.indexOf(bp.result)
+    assert.ok(where>0&&html.lastIndexOf('<details',where)>html.lastIndexOf('</details>',where))
+    assert.equal(html.split(bp.result).length,2)
+   }
  })
  check('T-KONTAKT',()=>{
    const q='Wofür steht µg? & mehr #1\nBcc: Test'
@@ -2452,6 +2519,18 @@
    for(const invalid of [['protein',2],['protein',1,64],['protein',0,96],['protein',0,40,0],['b12',0,51],['toString']])assert.equal(timeRules(...invalid),null)
    const vitd=timePage('zeit-vitd')
    assert.match(vitd,/200\sI\.E\./);assert.match(vitd,/800\sI\.E\./)
+   assert.match(timePage('zeit-magnesium'),/2015.*310 mg.*400 mg.*page=131/s)
+   assert.match(timePage('zeit-fluoride'),/3,5 mg.*3,3 mg.*page=3/s)
+   assert.match(timePage('zeit-protein'),/0,45 g Eiweiß.*1993|1993.*0,45 g Eiweiß/s)
+   assert.doesNotMatch(analysis(),/0,45 g Eiweiß/)
+   for(const id of ['la','ala']){
+    const m=timeCompare(id)
+    assert.equal(m.foods[0].ratios[0],null)
+    assert.ok(Number.isFinite(m.foods[0].ratios[1]))
+    const doc=timePage('zeit-'+id)
+    assert.match(doc,/Anteil heute.*damalige Gruppe/s)
+    assert.doesNotMatch(doc,/Beide Marker|Anteil am früheren/)
+   }
    assert.equal(timeRules('magnesium',0).then.type,'Empfohlene Zufuhr')
    assert.equal(timeRules('magnesium',0).now.type,'Schätzwert')
    for(const id of ['biotin','vitd','vita','vite','zinc','sodium','chloride','potassium','copper','sat','salt','carb','energy'])
@@ -2521,6 +2600,7 @@
    timeReset()
  })
  check('T-ARCHIV',()=>{
+   for(const id of ['proteinPct','choline'])assert.equal(timeRules(id).now,null)
    assert.equal(timeArchive.history.length,7)
    assert.equal(new Set(timeArchive.history.map(x=>x.foods)).size,1)
    const [first,second]=timeArchive.history
@@ -2538,8 +2618,20 @@
    const legacy={...snapshot}
    delete legacy.basis
    assert.throws(()=>parseFile(JSON.stringify(legacy)))
+   const prev=historicFile(snapshot,'0.35.0')
+   assert.notEqual(prev.basis.catalog,timeBuild.catalog)
+   assert.deepEqual(prev.basis,timeArchive.hashed[prev.atlas].basis)
+   assert.match(filePreview(parseFile(JSON.stringify(prev))),/internationale Vergleich enthält/)
+   restoreFile(prev)
+   assert.deepEqual(fileSnapshot(),snapshot)
+   for(const k of Object.keys(timeBuild)){
+    const copy=structuredClone(prev);copy.basis[k]='fremd'
+    assert.throws(()=>restoreFile(copy));assert.deepEqual(fileSnapshot(),snapshot)
+   }
    const older=historicFile(snapshot,'0.34.0')
-   for(const mismatch of [{...older,materia:Materia.version},{...older,atlas:'0.34.77'},
+   for(const mismatch of [{...prev,references:materiaIndex.version},{...prev,atlas:'0.35.1'},
+     {...prev,basis:timeBuild},{...snapshot,basis:prev.basis},{...prev,materia:Materia.version},
+     {...older,references:materiaIndex.version},{...older,materia:Materia.version},{...older,atlas:'0.34.77'},
      {...older,basis:timeBuild},{...snapshot,atlas:'0.34.0'},{...snapshot,atlas:'0.18.0'}]){
     assert.throws(()=>restoreFile(mismatch))
     assert.deepEqual(fileSnapshot(),snapshot)
@@ -2820,6 +2912,14 @@
    assert.match(evidenceGrade({k:'b2Iom'}),/keinen eigenen Empfehlungsgrad/)
    assert.match(evidenceGrade({k:'unbekannt'}),/noch nicht bewertet/)
    assert.match(evidenceGrade({k:'senior'}),/Grad B/)
+   assert.match(evidenceGrade({k:'whosalt'}),/starke Empfehlung/)
+   assert.match(evidence({k:'whosalt',basis:{}},28),/Blutdruck als hochwertig.*NBK133292/s)
+   assert.match(evidenceGrade({k:'atlas_neu'}),/noch nicht bewertet/)
+   assert.match(evidenceGrade({k:'phase_neu',phase:true}),/noch nicht bewertet/)
+   for(const k of ['efEnergy','efZn','efSalt','ca','vitc','efMg','iomFe','efNa','efVitD','atlas_58_D','phase_Diron','phase_E74']){
+    assert.match(evidenceGrade({k,phase:k.startsWith('phase_')}),/keinen eigenen Empfehlungsgrad/,k)
+   }
+   for(const k of ['efUL','phase_Ecaffeine'])assert.match(evidenceGrade({k,phase:k.startsWith('phase_')}),/Sicherheitsbewertung.*kein Zufuhrziel/)
    assert.match(evidenceGrade({k:'ada'}),/Evidenzgrad B/)
  })
  check('T-SIM',()=>{

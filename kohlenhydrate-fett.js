@@ -116,7 +116,7 @@ function carbGuide(){
  <div class="diabetesViews">
  <div><h3>Deutsche Diabetes Gesellschaft (DDG)</h3>
  <p>Bevorzuge Vollkorn, Hülsenfrüchte und Nüsse. Für die Beratung nennt die DDG 30 g Ballaststoffe pro Tag. Wenn du abnehmen möchtest, kann es vor allem kurzfristig helfen, die Kohlenhydratmenge moderat zu senken.</p>
- <div class="detailLinks small">${link(ddgPdf+'#page=4','DDG · Kohlenhydratmenge')}${link(src.ddg[1],'DDG · Auswahl und Ballaststoffe')}${jump('ddg','Alle Empfehlungen der DDG')}</div></div>
+ <div class="detailLinks small">${ddgSource('4, 7–9','Kohlenhydrate und Ballaststoffe')}${jump('ddg','Alle Empfehlungen der DDG')}</div></div>
  <div><h3>American Diabetes Association (ADA)</h3>
  <p>Wähle möglichst wenig verarbeitete Lebensmittel. Die ADA empfiehlt mindestens 14 g Ballaststoffe je 1.000 kcal. Ersetze süße Getränke durch Wasser. Manchen Erwachsenen hilft eine geringere Kohlenhydratmenge bei der Blutzuckerkontrolle.</p>
  <div class="detailLinks small">${link(src.ada[1],'ADA 2027 · Empfehlungen 5.14, 5.20 und 5.23')}</div></div>

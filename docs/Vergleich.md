@@ -1,6 +1,6 @@
 # Welche Referenz gilt für wen?
 
-Stand 25. Dezember 2026 · Atlas 0.25.0 · Materia 0.8.0-local · fachliche Freigabe offen
+Stand 27. Dezember 2026 · Atlas 0.36.0 · Materia 0.8.2-local · [Fachprüfung und Fundstellen](Fachpruefung-036.md)
 
 [Vitamin A und E](Vitamin-A-und-E.md) veranschaulichen an derselben Portion, was unterschiedliche Einheiten und Schätzwerte bedeuten.
 
@@ -16,7 +16,11 @@ Für [Vitamin C und B1](Vitamin-C-und-B1.md) ergänzen die Lehrfälle einen Wech
 
 ## Umfang und Datenweg
 
-Der [Katalog](../materia/referenzen.js) bildet 40 Vergleichszeilen ab. Protein und Natrium haben jeweils zwei Fragestellungen. Unter den 240 Feldern gibt es 229 Einträge mit Quellen, darunter qualitative Aussagen und Umrechnungen. Elf Felder sind im Vergleich offen. Für die Vollständigkeit des gesamten Referenzwerks lässt sich daraus nichts ableiten.
+Der [Katalog](../materia/referenzen.js) bildet 40 Vergleichszeilen ab. Protein und Natrium haben jeweils zwei Fragestellungen. Unter 240 Feldern gibt es 226 Zahlen und 12 qualitative Einträge mit Beleg. Für Chlorid fehlen in den [nordischen Tabellen](https://pub.norden.org/nord2023-003/recommendations.html) und dem [australisch-neuseeländischen Verzeichnis](https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients) eigene belegte Angaben. Ein offenes Feld hat keinen Zahlenwert.
+
+- [Nordische Empfehlungen](https://pub.norden.org/nord2023-003/sodium.html) · 1.500 mg Natrium als angemessene Zufuhr. Die 2.300 mg zur Risikosenkung bleiben davon getrennt.
+- [Frankreich, Seite 47](https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47) · 2,5 mg Mangan für Frauen und 2,8 mg für Männer. Schätzwerte auf Grundlage von Verzehrdaten.
+- Sieben weitere Stellen sind als qualitative Aussagen dokumentiert. Ein Verweis auf eine andere Bezugsgröße oder auf ein anderes Referenzwerk wird nie als eigener Zahlenwert übernommen. Die Ausgabe des Katalogs ist `2026-12-27.1`.
 
 Das Beispiel bezieht sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit, Rauchen oder besondere Trainingsziele. Für den weiblichen Eisenvergleich nehmen wir Menstruation mit üblichen Verlusten an. Allein eine Altersangabe klärt die Situation im individuellen Profil nicht.
 

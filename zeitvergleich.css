@@ -73,7 +73,7 @@
 .timeline summary{color:var(--dark);min-height:2rem;padding:.24rem 0;cursor:pointer}
 .timeMethod,.timeResult,.timeEvidence{border-top:1px solid var(--line);padding-top:.56rem;margin-top:.85rem}
 .timeMethod dd{margin:0 0 .55rem;overflow-wrap:anywhere;font-size:.89rem}
-.timeMethod code{white-space:normal;overflow-wrap:anywhere}
+.timeMethod code{display:block;max-width:100%;white-space:normal;hyphens:none;word-break:break-all;overflow-wrap:anywhere}
 .timeLink,.timeMethod,.timeEvidence,.timeline details p,.timeline .timeRefs{font-size:.97rem}
 .timeline .timeIntl{background:#eef3f8}
 .timeEvidence .atlasLinks{margin-bottom:1rem}

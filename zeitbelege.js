@@ -1,5 +1,6 @@
 // Nur öffentlich zugängliche Nachweise. Keine alten Programmdateien oder fremden Datentabellen.
 const timeStudies={
+ efSafe:['Europäische Behörde für Lebensmittelsicherheit · Sicherheitswerte 2025','https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf'],
  eu93:['Wissenschaftlicher Lebensmittelausschuss der Europäischen Gemeinschaft · Bericht 1993','https://ec.europa.eu/food/fs/sc/scf/reports/scf_reports_31.pdf'],
  eu17:['Europäische Behörde für Lebensmittelsicherheit · Zusammenfassung 2017','https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf'],
  errBLS:['Max Rubner-Institut · BLS 4.0, Korrekturen',BLSStand.url],

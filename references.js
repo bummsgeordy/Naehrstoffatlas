@@ -12,10 +12,12 @@ Object.assign(src,{
  efVitD:['EFSA · Vitamin D, angemessene Zufuhr 2016','https://doi.org/10.2903/j.efsa.2016.4547'],
  efUL:['EFSA · Vitamin D, Obergrenze 2023','https://doi.org/10.2903/j.efsa.2023.8145'],
  easd:['DNSG/EASD · Ernährung bei Diabetes 2023','https://doi.org/10.1007/s00125-023-05894-8'],
- ddg:['DDG · Ernährung bei Typ-2-Diabetes 2025, S265','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8'],
+ ddg:['DDG · Ernährung bei Typ-2-Diabetes 2026, PDF-S. 8 · Ballaststoffe','https://doi.org/10.1055/a-2874-4254'],
+ ddg2025:['DDG · frühere Ausgabe 2025, S265','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8'],
  ddgType1Print:['DDG · Typ 1, Nachdruck 2026','https://doi.org/10.1007/s11428-026-01471-w'],
  ddgType2Print:['DDG · Typ 2, Nachdruck 2026','https://doi.org/10.1007/s11428-026-01472-9'],
- ddgUpdate:['DDG · Änderungshinweis 2026','https://doi.org/10.1055/a-2874-4254'],
+ dhsAlcohol:['Deutsche Hauptstelle für Suchtfragen · Risikokommunikation, S. 3','https://www.dhs.de/fileadmin/user_upload/images/headerbilder/suechte/2026-02-03_Ergebnispapier_AG_Umgang_mit_Alkohol_final_NEU.pdf#page=3'],
+ ddgMuscle:['Europäischer Konsens zur Beurteilung von Muskelkraft und Muskelabbau · 2019','https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/'],
  dgeMeat:['DGE · Fleisch und Wurst','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/'],
  dgeAlcohol:['DGE · Position zu Alkohol','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/alkohol/'],
  ada:['ADA · Standards of Care 2027, 5.19 und 5.23','https://doi.org/10.2337/dc27-S005']
@@ -33,6 +35,8 @@ const editorialSources={
  b12Met:['MHRA · Metformin und Vitamin B12','https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk'],
  dgeB12FAQ:['DGE · Vitamin B12, Fragen und Antworten','https://www.dge.de/gesunde-ernaehrung/faq/vitamin-b12/'],
  iomB12:['Institute of Medicine (IOM) · Vitamin B12, Summary (1998)','https://www.ncbi.nlm.nih.gov/books/NBK114302/?report=printable'],
+ auNutrients:['Australien und Neuseeland · Verzeichnis der Nährstoffreferenzen','https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients'],
+ whoSodiumGuide:['WHO · Natrium, Empfehlung und Begründung 2012','https://www.ncbi.nlm.nih.gov/sites/books/NBK133292/'],
  whoDiet:['WHO · Healthy diet','https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
  dgeSugar:['DGE, DAG und DDG · Freie Zucker','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/quantitative-empfehlung-zur-zuckerzufuhr-in-deutschland/'],
  efSugar:['EFSA · Bewertung von Zucker','https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible'],
@@ -55,7 +59,7 @@ const agencies={
  W:['WHO','▲','#98620f','Weltgesundheitsorganisation','Das bevölkerungsbezogene Ziel für Natrium dient der Blutdruck- und Herz-Kreislauf-Prävention. Unter 2 g Natrium entsprechen weniger als 5 g Salz. Die WHO gibt eine starke Empfehlung für Erwachsene.','whosalt'],
  N:['IOM','■','#206d68','Institute of Medicine · USA und Kanada','Die Recommended Dietary Allowance (RDA) ist eine Referenz für gesunde Bevölkerungsgruppen. Für Eisen folgt der Atlas den physiologischen Gruppen im IOM-Bericht. Für Vitamin B12 fasst das NIH die Werte zusammen.','iomFe'],
  G:['EASD','✦','#18605c','Europäische Diabetesgesellschaft · DNSG 2023','Die Arbeitsgruppe bewertet die Evidenz je Empfehlung. Für mindestens 35 g Ballaststoffe pro Tag stuft sie die Evidenz als moderat ein. Für die bedingten Proteinbereiche ist die Evidenz gering.','easd'],
- B:['DDG','■','#835013','Deutsche Diabetes Gesellschaft · 2025','Die DDG nennt bei Typ-2-Diabetes eine Beratungsgröße. Für die genaue Ballaststoffmenge bewertet sie die Evidenz als gering.','ddg'],
+ B:['DDG','■','#835013','Deutsche Diabetes Gesellschaft · 2026','Die DDG nennt bei Typ-2-Diabetes eine Beratungsgröße. Für die genaue Ballaststoffmenge bewertet sie die Evidenz als gering.','ddg'],
  A:['ADA','▼','#864368','American Diabetes Association · 2027','Kapitel 5 bewertet die Empfehlungen zu Ballaststoffen (5.23) und Natrium (5.19) jeweils mit B. Das ist die eigene Einstufung der ADA und nicht direkt mit einer GRADE-Stufe vergleichbar. Die Natriumempfehlung steht unter dem Vorbehalt der klinischen Eignung.','ada']
 }
 const moreRows=new Set()
@@ -104,6 +108,6 @@ const fmtRef=(o,i)=>o.t==='adjusted'?'≈ '+fmt(o.x,0)+' g':o.t==='interval'?o.
 // Einige Quellen liefern Kontext, ohne den Balken oder seine Skala zu verändern.
 const hasMark=o=>!['ul','group','context','equiv'].includes(o.t)&&!(o.k==='iomFe'&&!o.basis.sex&&o.basis.iron===1)
 const ref=i=>refs(i)[0]?.x??null
-const refstr=(i,cal)=>conflictFor(i)?conflictEvidence(i,true):i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':goalSources(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+src[o.k][1]+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
+const refstr=(i,cal)=>conflictFor(i)?conflictEvidence(i,true):i===4&&clash()?'Protein individuell planen · Bitte ärztlich klären · Hintergrund KDIGO 2024 und ESPEN 2022 (ältere Menschen)':goalSources(i,cal).map(o=>(o.agency||agencies[o.a][0])+' '+fmtRef(o,i)+' ('+kind[o.t]+')'+(originText(i,o)?' ('+originText(i,o)+')':'')+' · '+locator(i,o)+' · '+referenceUrl(src[o.k][1],o.basis?.sex)+(o.t==='adjusted'?' · Gewichtsmodell '+src.omniWeight[1]:'')).join(' | ')||scope(i)||(p.stage?phaseReason(i,p):'offen')
 const label=i=>scope(i)||kind[refs(i)[0]?.t]||'Offen'
 const badge=(a,title=agencies[a][0])=>`<span aria-hidden="true" style="color:${agencies[a][2]}">${agencies[a][1]}</span> ${title}`

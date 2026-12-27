@@ -1,10 +1,18 @@
 // Vergleich für gesunde, normalgewichtige 40-Jährige. Felddefinitionen in README.md.
 // Keine automatische Profilzuordnung. Nur die geprüften Auswahlregeln in vergleich.js dürfen Werte übertragen.
 const materiaIndex={
- version:'2026-12-23.1',review:'offen',age:40,
+ version:'2026-12-27.1',review:'offen',age:40,
  model:{period:'day',healthy:true,normalWeight:true,pregnancy:false,lactation:false,smoker:false,trainingGoal:false,menstrualLoss:'usual'},
  systems:{"D":"DGE/ÖGE","E":"EFSA","R":"NNR 2023","N":"DRI USA/Kanada","F":"ANSES","U":"Australien/Neuseeland"},
  urls:{
+  D_proteinPct:"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/",
+  E_proteinPct:"https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=24",
+  U_satTogether:"https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/macronutrient-balance",
+  D_chapters:"https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2",
+  R_sodium:"https://pub.norden.org/nord2023-003/sodium.html",
+  F_manganese:"https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47",
+  R_chromium:"https://pub.norden.org/nord2023-003/chromium.html",
+  F_water:"https://www.anses.fr/sites/default/files/NUT2012SA0103Ra-1.pdf#page=150",
   D_protein:"https://www.dge.de/wissenschaft/referenzwerte/protein/",
   R_protein:"https://pub.norden.org/nord2023-003/recommendations.html",
   N_protein:"https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html",
@@ -99,8 +107,8 @@ const materiaIndex={
    U:{"src":"U_protein","at":"31 bis 50 Jahre","type":"RDI","female":0.75,"male":0.84}
   }},
   proteinPct:{"label":"Proteinanteil","section":0,"unit":"E%","bls":["PROT625"],refs:{
-   D:{"text":"Kein entsprechender Eintrag","type":"offen"},
-   E:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   D:{"src":"D_proteinPct","at":"Frage 8 · Anteil an der Energie","type":"Hinweis","text":"Gramm je kg Körpergewicht, kein festes Prozentziel"},
+   E:{"src":"E_proteinPct","at":"Tabelle 3 · ab 18 Jahren","type":"Hinweis","text":"Tabelle gibt Gramm je kg Körpergewicht an"},
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Bereich","range":[10,20]},
    N:{"src":"N_protein","at":"AMDR ab 19 Jahren","type":"AMDR","range":[10,35]},
    F:{"src":"F_proteinPct","at":"Tabelle 4, Erwachsene","type":"IR","range":[10,20]},
@@ -136,7 +144,7 @@ const materiaIndex={
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Begrenzung","op":"<","value":10},
    N:{"src":"N_protein","at":"31 bis 50 Jahre","text":"So wenig wie möglich","type":"Hinweis"},
    F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Begrenzung","op":"≤","value":12},
-   U:{"text":"Kein entsprechender Eintrag","type":"offen"}
+   U:{"src":"U_satTogether","at":"Begründung zum Fettanteil","type":"Hinweis","text":"Gemeinsame Grenze für gesättigte und Transfettsäuren"}
   }},
   la:{"label":"Linolsäure (LA)","section":0,"unit":"E%","bls":["F18:2CN6"],"additional":{"R":["F18:3CN3"]},refs:{
    D:{"src":"D_sat","at":"Fett und essenzielle Fettsäuren, Erwachsene","type":"Empfohlene Zufuhr","value":2.5,"unit":"E%"},
@@ -158,7 +166,7 @@ const materiaIndex={
    D:{"src":"D_sat","at":"Fett und essenzielle Fettsäuren, Erwachsene","type":"Richtwert","value":250},
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","type":"AI","value":250},
    R:{"src":"R_protein","at":"Fisch und Meeresfrüchte","text":"Empfehlung zu Fisch","type":"Hinweis"},
-   N:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   N:{"src":"N_protein","at":"Tabelle 2 · Fußnote zu Omega-3","type":"Hinweis","text":"Teil der Omega-3-Spanne, kein separates Tagesziel für EPA und DHA"},
    F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Orientierung","form":"EPA und DHA je zur Hälfte","value":500},
    U:{"src":"U_la","at":"ab 19 Jahren","type":"AI","form":"einschließlich DPA","female":90,"male":160}
   }},
@@ -167,7 +175,7 @@ const materiaIndex={
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","type":"AI","female":2,"male":2.5},
    R:{"src":"R_water","at":"Flüssigkeitsbilanz, Erwachsene","type":"AI","female":2,"male":2.5},
    N:{"src":"N_protein","at":"31 bis 50 Jahre","type":"AI","female":2.7,"male":3.7},
-   F:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   F:{"src":"F_water","at":"Abschnitt 2.2.7 · S. 64","type":"Hinweis","text":"Der Bericht nennt die EFSA-Werte für Wasser aus Speisen und Getränken"},
    U:{"src":"U_water","at":"31 bis 50 Jahre","type":"AI","female":2.8,"male":3.4}
   }},
   vita:{"label":"Vitamin A","section":1,"unit":"µg","bls":["VITAA","VITA"],"forms":{"µg RAE":"VITAA","µg RE":"VITA"},refs:{
@@ -275,7 +283,7 @@ const materiaIndex={
    U:{"src":"U_vitc","at":"31 bis 50 Jahre","type":"RDI","value":45}
   }},
   choline:{"label":"Cholin","section":1,"unit":"mg","bls":[],refs:{
-   D:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   D:{"src":"D_chapters","at":"3. Auflage 2025 · S. 2","type":"Hinweis","text":"Kein eigenes Kapitel in der Übersicht"},
    E:{"src":"E_vita","at":"Tabellen 9 und 11 · Erwachsene","type":"AI","value":400},
    R:{"src":"R_protein","at":"Tabelle 13 · 25 bis 50 Jahre","type":"AI","value":400},
    N:{"src":"N_vita","at":"31 bis 50 Jahre","type":"AI","female":425,"male":550},
@@ -293,7 +301,7 @@ const materiaIndex={
   sodium:{"label":"Natrium · Zufuhr","section":2,"unit":"mg","bls":["NA"],refs:{
    D:{"src":"D_sodium","at":"25 bis unter 51 Jahre","type":"Schätzwert","value":1500},
    E:{"src":"E_salt","at":"Abstract, Erwachsene","type":"Sicher und angemessen","value":2000},
-   R:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   R:{"src":"R_sodium","at":"Erwachsene · Schätzwert für die Zufuhr","type":"AI","value":1500},
    N:{"src":"N_salt","at":"31 bis 50 Jahre","type":"AI","value":1500},
    F:{"src":"F_vita","at":"ab 18 Jahren","type":"AS","value":1500},
    U:{"src":"U_salt","at":"30 bis unter 50 Jahre","type":"AI","value":920}
@@ -309,10 +317,10 @@ const materiaIndex={
   chloride:{"label":"Chlorid","section":2,"unit":"mg","bls":["CLD"],refs:{
    D:{"src":"D_chloride","at":"25 bis unter 51 Jahre","type":"Schätzwert","value":2300},
    E:{"src":"E_chloride","at":"Abstract, Erwachsene","type":"Sicher und angemessen","value":3100},
-   R:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   R:{"text":"Eigener Wert für Chlorid noch nicht belegt","type":"offen"},
    N:{"src":"N_salt","at":"31 bis 50 Jahre","type":"AI","value":2300},
    F:{"src":"F_vita","at":"ab 18 Jahren","type":"AS","value":2300},
-   U:{"text":"Kein entsprechender Eintrag","type":"offen"}
+   U:{"text":"Eigener Wert für Chlorid noch nicht belegt","type":"offen"}
   }},
   potassium:{"label":"Kalium","section":2,"unit":"mg","bls":["K"],refs:{
    D:{"src":"D_potassium","at":"25 bis unter 51 Jahre","type":"Schätzwert","value":4000},
@@ -391,7 +399,7 @@ const materiaIndex={
    E:{"src":"E_potassium","at":"Tabellen 5 und 7 · Erwachsene","type":"AI","value":3},
    R:{"src":"R_protein","at":"Tabelle 15 · 25 bis 50 Jahre","type":"AI","value":3},
    N:{"src":"N_salt","at":"31 bis 50 Jahre","type":"AI","female":1.8,"male":2.3},
-   F:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   F:{"src":"F_manganese","at":"S. 47 · Erwachsene über 18 Jahren","type":"AS","female":2.5,"male":2.8},
    U:{"src":"U_manganese","at":"31 bis 50 Jahre","type":"AI","female":5,"male":5.5}
   }},
   molybdenum:{"label":"Molybdän","section":3,"unit":"µg","bls":["MO"],refs:{
@@ -405,7 +413,7 @@ const materiaIndex={
   chromium:{"label":"Chrom","section":3,"unit":"µg","bls":["CR"],refs:{
    D:{"src":"D_copper","at":"Jugendliche und Erwachsene","type":"Schätzwert","range":[30,100]},
    E:{"src":"E_chromium","at":"Abstract, Erwachsene","text":"Keine Referenz abgeleitet","type":"Hinweis"},
-   R:{"text":"Kein entsprechender Eintrag","type":"offen"},
+   R:{"src":"R_chromium","at":"Abschnitt zu Referenzwerten","type":"Hinweis","text":"Kein Referenzwert ableitbar"},
    N:{"src":"N_salt","at":"31 bis 50 Jahre","type":"AI","female":25,"male":35},
    F:{"src":"F_vita","at":"ab 18 Jahren","text":"Keine Referenz abgeleitet","type":"Hinweis"},
    U:{"src":"U_chromium","at":"31 bis 50 Jahre","type":"AI","female":25,"male":35}

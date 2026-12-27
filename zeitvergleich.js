@@ -28,7 +28,7 @@ function timeRules(id,sex=0,age=40,weight=70){
     !Number.isInteger(age)||!((age>=25&&age<51)||(id==='protein'&&age>=65&&age<=95)))return null
  const entry=timeExamples[id],old=entry.old
  const c=materiaCell(id,'D',sex)
- let now=entry.latest?{...entry.latest,value:timeOf(entry.latest.value,sex)}:c?.src?{
+ let now=entry.latest?{...entry.latest,value:timeOf(entry.latest.value,sex)}:c?.src&&!c.text&&(c.range||Number.isFinite(c.value))?{
   type:c.type,value:c.range?{range:c.range}:c.value,op:c.op||'',unit:id==='folate'?'µg FÄ':c.unit,source:timeCite(c.src,c.at)
  }:null
  if(id==='protein'&&age>=65)now={...now,value:Materia.protein(1,age).dge,type:'Schätzwert',source:timeCite('D_protein','Ab 65 Jahren')}
@@ -165,7 +165,7 @@ function timeCompare(id,{sex=0,age=40,record=false}={}){
  foods.push(current)
  for(const basis of foods)basis.ratios=[then,now].map(r=>{
   // Verschiedene Stoffformen, Grenzen, Spannen und andere Fragestellungen bleiben getrennt.
-  if(!basis.complete||!Number.isFinite(basis.amount)||![then,now].every(v=>Number.isFinite(v.value)&&v.value>0&&!v.op)||
+  if((r===then&&rules.entry.oldGroup)||!basis.complete||!Number.isFinite(basis.amount)||![then,now].every(v=>Number.isFinite(v.value)&&v.value>0&&!v.op)||
      then.unit!==now.unit||['sodium','chloride','potassium','vitd','energy','zinc'].includes(id))return null
   return basis.amount/r.value
  })

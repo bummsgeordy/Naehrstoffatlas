@@ -1,6 +1,6 @@
 # Gleiche Portionen, andere Referenzwerte
 
-**Prüfstand 27. Dezember 2026 · Atlas 0.35.0** · [Zeitvergleich öffnen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Berichtigte Lebensmittel](https://naehrstoffatlas.engert.me/#zeitdaten) · [Abnahmefall 7](Projektplan.md#29-ursprüngliche-abnahmefälle)
+**Prüfstand 27. Dezember 2026 · Atlas 0.36.0** · [Zeitvergleich öffnen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Berichtigte Lebensmittel](https://naehrstoffatlas.engert.me/#zeitdaten) · [Abnahmefall 7](Projektplan.md#29-ursprüngliche-abnahmefälle)
 
 ## Was du selbst prüfen kannst
 
@@ -36,6 +36,8 @@ Die [frühere Tabelle des Bundesinstituts für Risikobewertung, S. 206](https://
 
 **Alle 45 Themen** wurden geprüft. 39 haben ein Zahlenpaar. Bei 40-jährigen Frauen ändern sich bei acht Themen die Mengen auf vergleichbarer Grundlage, 17 bleiben gleich, 14 wechseln die Grundlage oder den Referenztyp. Für Männer sind es sieben, 18 und 14. Bei Riboflavin unterscheidet sich die Entwicklung. Sechs Themen bleiben ohne Zahlenpaar.
 
+[Belege zu allen 45 Themen](Fachpruefung-036.md) · Bei Magnesium gilt die nachgewiesene Ausgangsfassung 2015. Der abweichende Bericht von 2004 bleibt mit Begründung sichtbar. Für frühere Omega-6- und Omega-3-Gruppen wird keine prozentuale Deckung einzelner Fettsäuren berechnet. Bei Chrom gibt es trotz des Schätzbereichs kein Urteil zur Bedarfsdeckung. Das Beispiel zur europäischen Eiweiß-Untergrenze von 1993 ist eine fachliche Erläuterung ohne zusätzlichen Marker.
+
 | Thema ohne Zahlenpaar | Begründung |
 |---|---|
 | Anteil aus Protein | Der tägliche Energieanteil hängt von der Tagesenergie ab. Der Vergleich je Kilogramm gehört zum Protein. |
@@ -65,5 +67,5 @@ Bei 18 Themen stelle ich den 1993 veröffentlichten Bericht des damaligen wissen
 - Der [Themenkatalog](../zeitdaten.js) enthält den historischen Betrag oder Bereich, Richtung, Bezugsgröße, Einheit, Art, Fundstelle und Einordnung. Die [Quellen](../zeitbelege.js) einschließlich Tabellen- und Seitenangaben sind auf der jeweiligen Detailseite erreichbar. Einige frühere Werte wurden aus damaligen Veröffentlichungen von Fachgesellschaften und öffentlichen Instituten rekonstruiert. Die Herkunft ist sichtbar. Es gibt keine lückenlose Jahresreihe.
 - [Die Rechnung](../zeitvergleich.js) hält Profil und Portionen fest. Ein Quotient ist nur bei numerisch passenden Punktwerten möglich. Bei Vitamin B12 dient er allein dem arithmetischen Mengenvergleich. Für Grenzen, Intervalle, wechselnde Einheiten, unterschiedliche Voraussetzungen und unvollständige Angaben entfällt er. Die beiden Dimensionen lassen sich dort wechseln, wo für beide eine belegte Alternative existiert.
 - Mit deinem [Protokoll](Protokoll.md) kannst du passende Vergleiche für 25 bis unter 51 Jahre sowie bei Protein ab 65 Jahren ansehen. Das aktuelle Profil muss zum historischen Paar und zu einer heute anwendbaren Regel passen. Für spezielle Zielsetzungen und medizinische Einschränkungen bleiben die neutralen Lehrbeispiele getrennt. Bei laufender Simulation und unzulässigen Angaben ist kein persönlicher Vergleich möglich. Manuelle Tageswerte enthalten keine Lebensmittelhistorie.
-- Das [Git-Archiv](../zeitarchiv.json) dokumentiert sieben unterschiedliche Manifeststände bis 0.34.0 und alle 18 Atlas-Fassungen mit Protokollexport von 0.19.0 bis 0.34.0. Alle enthalten dieselbe BLS-Rohdatei. Prüfen mit `python3 zeitarchiv.py` in einem vollständigen Checkout. Das Skript liest feste Git-Objekte ohne historischen Code auszuführen. Beim Seitenaufruf sind weder Git noch Netz erforderlich.
+- Das [Git-Archiv](../zeitarchiv.json) dokumentiert sieben unterschiedliche Manifeststände bis 0.34.0 und alle 18 Atlas-Fassungen mit Protokollexport von 0.19.0 bis 0.34.0. Dazu kommt 0.35.0 als erste Ausgabe mit vollständiger Kennung der Datenbasis. Alle enthalten dieselbe BLS-Rohdatei. Der gesonderte Referenzkatalog von 0.36.0 wird separat geprüft. Prüfen mit `python3 zeitarchiv.py` in einem vollständigen Checkout. Das Skript liest feste Git-Objekte ohne historischen Code auszuführen. Beim Seitenaufruf sind weder Git noch Netz erforderlich.
 - Eine neue Ausgabe benötigt eine Quellenprüfung pro Stoff und Gruppe, den Abgleich der Einheiten und den Test beider Vergleichsrichtungen. Ein Datum oder eine Versionsnummer allein reicht nicht. Die [Testgruppen](../test-quellen.js) T-ZEIT, T-ARCHIV und T-ERRATA und die [Browserprüfung](../test-zeitvergleich.cjs) sichern Auswahl, Lücken, Schutzhinweise und die unveränderte heutige Analyse ab.

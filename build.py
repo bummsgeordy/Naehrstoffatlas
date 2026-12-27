@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from xml.etree import ElementTree
+from zeitarchiv import protocol_basis
 
 root = Path(__file__).parent
 
@@ -42,11 +43,12 @@ template = read("vorlage.html")
 html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
 # Identität der tatsächlich eingebetteten Dateien, unabhängig vom Stand des Vergleichskatalogs.
 materia = json.loads(read("materia/manifest.json"))
-basis = {"corrections": materia["corrections"]["id"], "erratum": materia["corrections"]["sha256"],
-         "rules": materia["rules"], "data": materia["sha256"]["bls.js"],
-         "projection": materia["sha256"]["lebensmittel.js"],
-         "ruleFile": materia["sha256"]["regeln.js"], "catalog": materia["sha256"]["referenzen.js"]}
+basis = protocol_basis(materia)
 archive = json.loads(read("zeitarchiv.json"))
+# Die bisher bestätigte Übernahme aus 0.35.0 betrifft nur einen Katalogwechsel.
+for version, record in archive["hashed"].items():
+    if {**record["basis"], "catalog": basis["catalog"]} != basis:
+        sys.exit(f"Geänderte Berechnung · Übernahme aus {version} prüfen")
 if any(row["foods"] != basis["data"] for row in archive["history"]):
     sys.exit("BLS-Wechsel · Zeitvergleich und Zuordnungen vor der Veröffentlichung prüfen")
 html = html.replace("%%zeitarchiv%%", json.dumps(archive)).replace("%%zeitstand%%", json.dumps(basis))

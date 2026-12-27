@@ -2,6 +2,8 @@
 
 **Grundlagen abgenommen · 24. Dezember 2026 · Atlas 0.23.0 · Ölvergleich geprüft am 27. Dezember 2026**
 
+**Ergänzung am 27. Dezember 2026** · Die [Deutsche Diabetes Gesellschaft, PDF-S. 5](https://doi.org/10.1055/a-2874-4254) hält natürliche Transfettsäuren bei Typ-2-Diabetes für wahrscheinlich unproblematisch. Die [Deutsche Gesellschaft für Ernährung](https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/) sieht die Unterschiede im Risiko als nicht abschließend geklärt. Der [WHO-Wert von höchstens 1 % der Nahrungsenergie](https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/) zählt Quellen aus Milch und Fleisch mit. Die Analyse zieht sie nicht ab.
+
 Die beiden Beispiele zeigen, wie sich die Zusammensetzung einer Mahlzeit auf die Einordnung auswirkt. Sie rechnen mit festgelegten Lebensmitteln für gesunde Erwachsene. Die Tagesenergie lässt sich unabhängig davon ändern. Persönliche Angaben und Protokolle bleiben unverändert.
 
 ## [Zucker · Was zählt als frei oder zugesetzt?](https://naehrstoffatlas.engert.me/#zucker)

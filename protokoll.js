@@ -45,9 +45,12 @@ function checkFile(x){
  // Die beiden lokalen Entwürfe haben einen dokumentierten Weg zur Ergänzung fehlender Felder.
  // Alte, vor Einführung der Prüfsummen erstellte Dateien dürfen keinen späteren Rechenstand behaupten.
  const legacy=Object.hasOwn(timeArchive.versions,x.atlas)||['0.28.0','0.29.0'].includes(x.atlas)
- const compatible=legacy?x.materia===timeArchive.history.at(-1).materia&&!Object.hasOwn(x,'basis'):
-  parts[0]===0&&parts[1]>=35&&x.materia===Materia.version&&Object.hasOwn(x,'basis')
- fileCheck(x.bls===BLS.version&&compatible&&x.references===materiaIndex.version,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
+ const archived=Object.hasOwn(timeArchive.hashed,x.atlas)?timeArchive.hashed[x.atlas]:null
+ const hasBasis=Object.hasOwn(x,'basis')
+ const compatible=legacy?x.materia===timeArchive.history.at(-1).materia&&x.references===timeArchive.legacyReferences&&!hasBasis:
+  archived?x.materia===archived.materia&&x.references===archived.references&&hasBasis:
+  x.atlas===atlasVersion&&x.materia===Materia.version&&x.references===materiaIndex.version&&hasBasis
+ fileCheck(x.bls===BLS.version&&compatible,'Die Lebensmittel-, Rechen- oder Referenzdaten haben eine andere Fassung. Eine sichere Übernahme ist derzeit nicht möglich.')
  fileCheck([x.profileChanged,x.grouped,x.expert].every(b=>typeof b==='boolean'))
  const a=x.profile,base=defaults(),entry=x.entry
  const len=entry?.mode==='values'?1:entry?.days?.length
@@ -56,9 +59,10 @@ function checkFile(x){
  if(parts[0]===0&&(parts[1]<29||parts[1]===29&&parts[2]===0)&&!Object.hasOwn(x,'completeOnly'))x.completeOnly=false
  fileCheck(typeof x.completeOnly==='boolean'&&(!x.completeOnly||len===7))
  // Vor 0.35 gab es nur Versionsnamen. Nie ungeprüfte Hashes aus einer Datei zur Auswahl von Code verwenden.
- if(Object.hasOwn(x,'basis')){
+ if(hasBasis){
+  const expected=archived?.basis||timeBuild
   fileKeys(x.basis,Object.keys(timeBuild))
-  fileCheck(Object.keys(timeBuild).every(k=>x.basis[k]===timeBuild[k]),'Die Datenbasis oder der Rechenweg hat sich geändert. Eine sichere Übernahme ist derzeit nicht möglich.')
+  fileCheck(Object.keys(timeBuild).every(k=>x.basis[k]===expected[k]),'Die Datenbasis oder der Rechenweg hat sich geändert. Eine sichere Übernahme ist derzeit nicht möglich.')
  }
  fileKeys(x,[...(Object.hasOwn(x,'basis')?['basis']:[]),'format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry','partial','completeOnly'])
  fileCheck(Array.isArray(x.partial)&&x.partial.length===len&&x.partial.every(b=>typeof b==='boolean'))
@@ -133,7 +137,7 @@ function filePreview(x){
  return `<p><b>${what}</b>${x.completeOnly?' · Auswertung nur für vollständige Tage':x.partial.some(Boolean)?' · unvollständig erfasst':''}</p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
  ${a.lowIntake?'<p class="intakeAlert">Ungewollter Gewichtsverlust oder längere Nahrungspause ausgewählt. Persönliche Ziele bleiben ausgesetzt.</p>':''}
  <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Vergleichskatalog ${x.references}</p>
- <p class="small">${x.basis?'Daten, Rechenregeln und Lebensmittelberechnung stimmen mit dieser App überein.':legacyFileNotice(x)}</p>
+ <p class="small">${!x.basis?legacyFileNotice(x):x.references!==materiaIndex.version?'Lebensmitteldaten und Rechenregeln stimmen überein. Der internationale Vergleich enthält inzwischen weitere Quellen.':'Daten, Rechenregeln und Lebensmittelberechnung stimmen mit dieser App überein.'}</p>
  ${x.atlas!==atlasVersion?'<p class="hint">Andere Atlas-Version. Die Analyse wird mit der aktuellen App neu berechnet.</p>':''}`
 }
 const filePrivacy='<p class="hint note"><b>Enthält dein Profil einschließlich Gesundheitsangaben.</b> Die Datei ist unverschlüsselt. Wähle einen privaten Speicherort und achte darauf, ob dein Gerät ihn mit einer Cloud synchronisiert.</p>'

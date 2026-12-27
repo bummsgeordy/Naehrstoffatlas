@@ -8,11 +8,16 @@ const knowledgeFAQ=`<p>Für viele Nährstoffe gibt es keinen einzelnen Laborwert
  <p>Einzelne Werte können täuschen. So kann Ferritin bei einer Entzündung erhöht sein und die Methylmalonsäure bei eingeschränkter Nierenfunktion.</p>
  <p>Der Nährstoffatlas schätzt deine Zufuhr über Lebensmittel. Er wertet keine Laborbefunde aus und stellt keine Diagnosen. Welche Untersuchungen für dich sinnvoll sind und wie die Ergebnisse einzuordnen sind, besprich bitte mit deiner Ärztin oder deinem Arzt.</p>`
 const knowledgeRefs=ids=>`<span class="kRefs">${ids.map(i=>link(knowledgeSources[i].url,knowledgeSources[i].label)).join('')}</span>`
-const knowledgeReading=(ids,title='Quellen')=>`<details class="kCites"><summary>${title} (${ids.length})</summary>${knowledgeRefs(ids)}</details>`
+const knowledgeCaution=a=>a.special?`<p class="kCaution"><b>Besonders wichtig</b> · ${a.special}</p>`:''
+function knowledgeReading(ids,title='Quellen',answer=null){
+ const study=answer?.study&&knowledgeStudies.find(s=>s.id===answer.study)
+ const sources=study?[...new Set([...ids,...study.refs])]:ids
+ return `<details class="kCites"><summary>${title} (${sources.length})</summary>${answer?.at?`<p>${answer.at}</p>`:''}${study?studyNote(study):''}${knowledgeRefs(sources)}</details>`
+}
 const knowledgeScope='Orientierung für gesunde, normalgewichtige Erwachsene am Beispiel von 40 Jahren, ohne Rauchen, Schwangerschaft oder Stillzeit. Abweichende Studiengruppen sind angegeben. Die Beispiele sind unabhängig von deinen Eingaben.'
 const knowledgeGuide=()=>fold('Wie lese ich die Evidenzstufen?',`<p>Die Stufe beschreibt, wie sicher die jeweilige Aussage ist. Ein gut belegtes Ergebnis kann auch heißen, dass eine Zusatzgabe kaum hilft. Für Nutzen und Schaden können unterschiedliche Stufen gelten.</p>
  <p><b>Hoch</b> steht für eine recht verlässliche Aussage. Bei <b>moderat</b> gibt es Einschränkungen. <b>Gering</b> und <b>sehr gering</b> bedeuten zunehmende Unsicherheit, etwa bei kleinen Studien oder nur indirekten Belegen.</p>
- <p><b>Offen</b> heißt, dass sich die Mengenfrage nicht zuverlässig beantworten lässt. Ein Risiko kann dennoch bestehen. <b>Entfällt</b> heißt, dass die Frage hier nicht passt, etwa nach einem Mindestbedarf an freien Zuckern.</p>
+ <p><b>Offen</b> heißt, dass für die konkrete Frage und Gruppe keine verlässliche Antwort vorliegt. Ein belegtes Risiko zählt bereits als bewertet, auch wenn eine genaue Grenze fehlt. <b>Entfällt</b> heißt, dass die Frage hier nicht passt, etwa nach einem Mindestbedarf an freien Zuckern.</p>
  <p>Die Einstufungen stammen aus einer gezielten redaktionellen Literaturübersicht. Der Atlas hat keine eigene systematische Bewertung nach GRADE durchgeführt. Das Zeichen ★ verweist auf eine in der Übersicht zitierte Bewertung aus der jeweiligen Quelle. Sie bezieht sich auf den dort untersuchten Endpunkt.</p>
  ${knowledgeReading([105,106],'Grundlagen der Referenzwerte')}`)
 const knowledgeLimits=()=>fold('Was bedeuten Obergrenze, sichere Aufnahme und ADI?',`<p>Die <b>Obergrenze</b> gibt an, bei welcher langfristigen täglichen Aufnahme für die meisten Gesunden kein Schaden erwartet wird. Je nach Stoff zählen alle Quellen oder nur bestimmte Formen. Sie ist kein Einnahmeziel.</p>
@@ -21,7 +26,7 @@ const knowledgeLimits=()=>fold('Was bedeuten Obergrenze, sichere Aufnahme und AD
  <p>Das <b>Bundesinstitut für Risikobewertung (BfR)</b> macht vorsorgliche Vorschläge für die Tagesportion eines einzelnen Nahrungsergänzungsmittels. Diese Werte sind weder gesetzliche Höchstmengen noch persönliche Dosierungen.</p>${knowledgeReading([5,10,11])}`)
 function knowledgeAnswers(answers){
  return `<p class="small">Redaktionelle Einschätzung je Frage. „Hoch“ kann auch einen gut belegten fehlenden Zusatznutzen beschreiben. ★ bezeichnet eine in der Übersicht zitierte Originalbewertung.</p>${knowledgeGuide()}
- <ol class="kAnswers">${answers.map((a,i)=>`<li><div class="spread"><h3>${i+1} · ${knowledgeQuestions[i]}</h3><span class="kGrade ${['Offen','Entfällt'].includes(a.grade)?'kNeutral':''}">${a.grade}${a.marked?' ★':''}</span></div><p>${a.text}</p>${knowledgeReading(a.refs)}</li>`).join('')}</ol>`
+ <ol class="kAnswers">${answers.map((a,i)=>`<li><div class="spread"><h3>${i+1} · ${knowledgeQuestions[i]}</h3><span class="kGrade ${['Offen','Entfällt'].includes(a.grade)?'kNeutral':''}">${a.grade}${a.marked?' ★':''}</span></div><p>${a.text}</p>${knowledgeCaution(a)}${knowledgeReading(a.refs,'Belege',a)}</li>`).join('')}</ol>`
 }
 // Die Mengen sind feste Beispiele, keine Komponenten des Verzehrsprotokolls.
 const supplementExamples={
@@ -51,13 +56,16 @@ function supplementExample(id){
  <div class="small">Die Obergrenze bezieht sich auf die regelmäßige Zufuhr. Dieses Beispiel prüft weder ein Produkt noch deine persönliche Versorgung.</div>${knowledgeReading([5,id==='b6'?12:14])}</section>`
 }
 
+function studyNote(t){
+ return `<div class="kStudy"><strong>${t.title}</strong><p>${t.design}</p><p>${t.result}</p><p>${t.scope}</p></div>`
+}
 function knowledgeCases(id){
  const relevant=item=>!id||item.ids.includes(id)
  const warnings=knowledgePrecautions.filter(relevant)
- const studies=knowledgeStudies.filter(relevant)
+ const studies=knowledgeStudies.filter(t=>relevant(t)&&!(id&&knowledgeTopics[id]?.answers.some(a=>a.study&&a.study===t.id)))
  return (warnings.length?`<h2 class="gap">Worauf bei Kombinationen achten?</h2>${warnings.map(t=>textBlock(t.title,`<p>${t.note}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')+
  (studies.length?`<h2 class="gap">Was wurde untersucht?</h2><p class="small">Ein beobachteter Zusammenhang oder eine Verdachtsmeldung allein belegt keine Ursache. HR vergleicht die Ereignisraten über die Zeit, KI steht für Konfidenzintervall. Die genannten Mengen beschreiben Studien.</p>
- ${studies.map(t=>textBlock(t.title,`<p>${t.design}</p><p><strong>${t.result}</strong></p><p>${t.scope}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')
+ ${studies.map(t=>t.id==='bproof'?`<details class="kCites"><summary>Fachbeleg · Kombination aus Folsäure und Vitamin B12</summary>${studyNote(t)}${knowledgeRefs(t.refs)}</details>`:textBlock(t.title,`<p>${t.design}</p><p><strong>${t.result}</strong></p><p>${t.scope}</p>${knowledgeRefs(t.refs)}`)).join('')}`:'')
 }
 function knowledgeSupplementPage(heading=true){
  return `${heading?'<h1>'+faqTopics[4][1]+'</h1>':''}

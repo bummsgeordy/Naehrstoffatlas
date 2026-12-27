@@ -15,10 +15,10 @@
 
 ## Verbleibender Nachweis
 
-Der [Verlag der Deutschen Diabetes Gesellschaft (DDG)](https://doi.org/10.1055/a-2874-4254) nennt in der Zusammenfassung eine Ergänzung zur Ernährung bei inkretinbasierter Therapie. Der Volltext erforderte am Prüftag eine Anmeldung. Im [öffentlichen Verzeichnis der DDG](https://www.ddg.info/behandlung-leitlinien/leitlinien-praxisempfehlungen) war die gesuchte Ernährungsempfehlung von Dezember 2026 am Prüftag nicht frei als Volltext verfügbar. Die [35 Kästen von 2025](https://naehrstoffatlas.engert.me/#ddg) bleiben mit ihrem tatsächlichen Jahr sichtbar. Aus dem Änderungshinweis folgt keine neue Mengenregel.
+Am damaligen Prüftag war nur die Zusammenfassung der [Deutschen Diabetes Gesellschaft (DDG)](https://doi.org/10.1055/a-2874-4254) verfügbar. Daraus folgte keine neue Mengenregel. **Nachtrag vom 27. Dezember 2026** · [Volltext mit den 35 Kästen und dem Begleittext geprüft](Fachpruefung-036.md).
 
 Sobald der Volltext vorliegt, jeden Kasten auf Zielgruppe, Zahlen, Einschränkungen, Evidenz und Fundstelle vergleichen. Die Betreuungsfragen zur Gewichtsabnahme unter Inkretinen separat abgleichen. Erst nach dokumentierter Entscheidung Änderungen an Regeln, Texten, Testfällen und Matrix gemeinsam vornehmen.
 
 ## Einordnung
 
-Gezielte Recherche zu Referenztabellen, Vitamin-K-Antagonisten, Cholin, korrigiertem Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure, Riboflavin, Salz sowie zur DDG-Ausgabe 2026. Vororientierung in StatPearls zu Vitamin K und Folsäure. Keine systematische Übersichtsarbeit. Die [Quellenmatrix](Quellenmatrix.md) verknüpft Fundstellen mit Prüfungen. Die 82 offenen Fragen der Evidenzübersicht sind eine eigene redaktionelle Aufgabe. Ein fehlender Originalgrad ist von einer noch offenen Bewertung zu unterscheiden.
+Gezielte Recherche zu Referenztabellen, Vitamin-K-Antagonisten, Cholin, korrigiertem Bezugsgewicht, Nierenkrankheit und Sarkopenie, Jod, Folsäure, Riboflavin, Salz sowie zur DDG-Ausgabe 2026. Vororientierung in StatPearls zu Vitamin K und Folsäure. Keine systematische Übersichtsarbeit. Die [Quellenmatrix](Quellenmatrix.md) verknüpft Fundstellen mit Prüfungen. Die damals 82 offenen Fragen sind inzwischen [einzeln durchgesehen](Fachpruefung-036.md). Ein fehlender Originalgrad ist von einer noch offenen Bewertung zu unterscheiden.

@@ -54,6 +54,7 @@ document.addEventListener('click',event=>{
   else if(next.getBoundingClientRect().top>innerHeight-35)window.scrollBy(0,next.getBoundingClientRect().top-top)
  }
  if(d.ddgRead&&p.diabetes&&!unavailable()&&ddgRows[+d.ddgRead])showDialog(ddgReading(+d.ddgRead))
+ if('evidenceClear'in d){$('evidenceSearch').value='';filterEvidence('');$('evidenceSearch').focus()}
  if('ddgClear'in d){$('ddgSearch').value='';filterDdg('');$('ddgSearch').focus()}
  if('lesson'in d)explore(+d.lesson)
  if('saltExtra'in d||'vitD'in d){

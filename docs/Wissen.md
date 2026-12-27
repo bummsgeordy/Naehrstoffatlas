@@ -2,7 +2,7 @@
 
 [Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
 
-**23. Dezember 2026 · Atlas 0.16.0 · Redaktioneller Entwurf.** Die Texte fassen eine bereitgestellte Evidenzübersicht in eigenen Worten zusammen. Die Beispiele beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Eine Übernahme von Zahlen als persönliche Empfehlungen im Atlas oder in Foodie bedarf eines eigenen fachlichen Abgleichs.
+**27. Dezember 2026 · Atlas 0.36.0** · [Fachprüfung und Entscheidungen](Fachpruefung-036.md). Die Fragen beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Für die Übernahme als persönliche Empfehlung ist eine eigene Prüfung erforderlich.
 
 ## Von der Übersicht zur Einzelfrage
 
@@ -16,19 +16,19 @@ Die Einträge zu [Kalium](https://naehrstoffatlas.engert.me/#wissen-potassium) u
 
 ## Fünf verschiedene Fragen
 
-| Frage pro Thema | Mit Evidenzstufe | Menge offen | Frage entfällt |
+| Frage pro Thema | Mit Evidenzstufe | Frage offen | Frage entfällt |
 |---|---:|---:|---:|
-| Mangel vermeiden | 9 | 22 | 14 |
-| Bedarf decken | 33 | 0 | 12 |
+| Mangel vermeiden | 9 | 23 | 13 |
+| Bedarf decken | 33 | 1 | 11 |
 | Krankheiten vorbeugen | 29 | 15 | 1 |
 | Funktion verbessern | 15 | 26 | 4 |
-| Übermaß und Risiken | 22 | 19 | 4 |
-| **Summe** | **108** | **82** | **35** |
+| Übermaß und Risiken | 32 | 11 | 2 |
+| **Summe** | **118** | **76** | **31** |
 
 Eine Einstufung von sehr gering bis hoch bezieht sich jeweils auf die konkrete Aussage. Zum Beispiel ergab eine [Übersicht randomisierter Studien](https://www.bmj.com/content/393/bmj-2025-088050) für Vitamin D allein kaum einen Unterschied bei Frakturen. Dieser Befund zur Vorbeugung ist mit hoher Sicherheit vereinbar. Er beantwortet keine Therapiefrage.
 
-- Die 225 Zuordnungen sind eine gezielte Literaturauswahl. „Offen“ bezeichnet fehlende belastbare Mengenangaben. „Entfällt“ bedeutet, dass die Mengenfrage für diesen Zweck nicht passt.
-- Die zehn Sternchen folgen den in der Vorlage bezeichneten Originalbewertungen. Sie sind keine Bestätigung, dass sich jede dort verwendete Bewertungsmethode direkt in eine gemeinsame Skala überführen lässt. Keine eigenständige GRADE-Auswertung.
+- „Bewertet“ betrifft die konkrete Aussage. Ein belegtes Risiko kann ohne feste Schwelle bewertbar sein. „Offen“ bezeichnet fehlende belastbare Antworten für die genannte Gruppe. Ein geänderter Laborwert allein belegt noch keinen gesundheitlichen Zusatznutzen. „Entfällt“ gilt, wenn die Frage sachlich nicht passt oder dieselbe Wirkung bereits an anderer Stelle zählt.
+- Ein Stern bezeichnet bei 13 Antworten eine Bewertung aus der jeweiligen Quelle. Die übrigen Einordnungen stammen aus der Redaktion. Die Quellen verwenden unterschiedliche Methoden. Der Atlas erstellt keine eigene systematische GRADE-Bewertung.
 - Der gemeinsame Abschnitt zu neun Aminosäurepositionen hat fünf weitere Einordnungen außerhalb dieser Zählung. [WHO/FAO/UNU, Tabelle 23](https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164) und [IOM, Kapitel 10](https://doi.org/10.17226/10490) liefern mittlere Bedarfe. Die weitere IOM-Spalte enthält die empfohlene Zufuhr. Isolierte Stoffe haben einen anderen Geltungsbereich, etwa in der [BfR-Bewertung verzweigtkettiger Aminosäuren](https://www.bfr.bund.de/cm/343/nahrungsergaenzungsmittel-isolierte-verzweigtkettige-aminosaeuren-koennen-bei-hoher-aufnahme-die-gesundheit-beeintraechtigen.pdf).
 
 ## Was zählt bei Sicherheitswerten?
@@ -75,4 +75,4 @@ Beide Präparatebeispiele stehen direkt unter „Fragen & Antworten“ bei `#wis
 
 [Wissensdaten](../wissensdaten.js) verwenden die Stoffschlüssel von Materia. Beide Natriumfragen führen zum selben Wissensartikel. Sechs eigenständige Ergänzungen behandeln Energie, Stärke, freie Zucker, Faserarten, Transfette und Fluorid. Die [Darstellung](../wissen.js) ist von der Berechnung getrennt. Nur die beiden festen Beispiele summieren ausgewählte Mengen. Das [Register](quellen.json) wird im Build nach URL mit den bisherigen Quellen zusammengeführt. Mehrere Fundstellen können sich auf dieselbe Veröffentlichung beziehen.
 
-Der Test T-WISSEN kontrolliert alle Quellenschlüssel, Zuordnungen, Mengen der Rechenbeispiele und die Abgrenzung zur persönlichen Auswertung. Er prüft keine externen Seiten auf Erreichbarkeit oder inhaltliche Richtigkeit. Gezielt abgeglichen wurden insbesondere die europäischen Sicherheitswerte, die BfR-Tabelle, die zehn Sicherheitsbefunde, die Aminosäuretabellen und die FAQ. Nicht alle 217 Literaturverweise der Vorlage wurden einzeln im Volltext überprüft. Die nächste Prüfung muss Aussage, Quelle, Population, Endpunkt, Unsicherheit und Interessenkonflikte jeweils gemeinsam bewerten. Änderungen der Referenzregeln erfordern zusätzlich eine versionierte Prüfung in Materia.
+T-WISSEN und T-EVIDENZ prüfen Zuordnung, Fundstellen, Mengen und die Abgrenzung zur persönlichen Auswertung. Für die [Prüfung zu 0.36.0](Fachpruefung-036.md) wurden die 82 zuvor offenen Fragen, vier weitere Zuordnungen und der Geltungsbereich der markierten Bewertungen durchgesehen. Die verbleibenden 76 offenen Fragen enthalten eine Begründung und ihre Fundstelle. Die Auswahl ist keine vollständige systematische Recherche. Eine unabhängige Prüfung sämtlicher Literaturverweise, Studienmethoden und Interessenkonflikte bleibt eine separate Aufgabe.

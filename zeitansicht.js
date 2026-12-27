@@ -59,6 +59,7 @@ function timeProvenance(){
  <p>In allen ${a.length} geprüften Materia-Fassungen bis Atlas 0.34.0 ist die Lebensmitteldatei identisch. Bei den ersten beiden änderte sich die Berechnung von Salz, obwohl die Regelkennung gleich blieb. ${link(timeHashURL+'compare/'+a[0].commit+'...'+a[1].commit,'Änderung im Quellcode')}</p>
  <ul>${a.map(v=>`<li>${link(timeHashURL+'blob/'+v.commit+'/materia/manifest.json',v.commit.slice(0,7))} · Materia ${v.materia} · ${v.rules}</li>`).join('')}</ul>
  <p>Für ${Object.keys(timeArchive.versions).length} Atlas-Versionen von 0.19.0 bis 0.34.0 mit Protokollexport ist derselbe Materia-Stand belegt. Die damaligen Dateien enthalten nur Versionsnamen. Beim Öffnen berechne ich die erfassten Mengen neu.</p>
+ <p>Seit Atlas 0.35.0 enthält das Protokoll zusätzlich Prüfsummen. Gegenüber ${link(timeHashURL+'blob/'+timeArchive.hashed['0.35.0'].commit+'/materia/manifest.json','0.35.0')} ist der Vergleichskatalog ergänzt. Die Lebensmittelwerte und persönlichen Rechenregeln sind gleich geblieben.</p>
  <p>Atlas ${atlasVersion} · Materia ${Materia.version} · Vergleichskatalog ${materiaIndex.version} · Regelstand ${timeBuild.rules} · ${timeBuild.corrections}</p>
  <p>Die Prüfsummen (SHA-256) beziehen sich jeweils auf eine Datei. Sie zeigen, ob deren Inhalt übereinstimmt.</p>
  <dl>${[['Ausgangsdatei laut BLS-Metadaten',BLS.sha256],['Lebensmitteldatei im Atlas',timeBuild.data],['Berechnung je Lebensmittel',timeBuild.projection],['Korrekturliste August 2026',timeBuild.erratum],['Regeldatei',timeBuild.ruleFile],['Vergleichskatalog',timeBuild.catalog]].map(([k,v])=>`<dt>${k}</dt><dd><code>${v}</code></dd>`).join('')}</dl>
@@ -122,7 +123,7 @@ function timeResult(m,rule,basis){
  const {id,foods,input,now,then}=m
  if(!foods.length)return ''
  const f=foods[basis],r=[then,now][rule],amount=timeNumber(f.amount,id,f.variant==='re'?then.unit:now.unit)
- const ratio=f.ratios[rule],markers=ratio==null?[]:[then,now]
+ const ratio=f.ratios[rule],markers=ratio==null||m.entry.oldGroup?[]:[then,now]
  const axis=markers.length?Math.max(...foods.map(z=>z.amount||0),then.value,now.value)*1.12:null
  const same=then.value===now.value
  const intro=input.record?'':({
@@ -139,6 +140,8 @@ function timeResult(m,rule,basis){
  const explanation=input.partial?'Der Zeitraum enthält unvollständige Tage. Deshalb zeige ich keinen prozentualen Anteil.':
   oldCalculation?'Die frühere Rechnung zählte auch den Salzbeitrag der Himbeeren. Ihr Natriumgehalt lag unter der Bestimmungsgrenze. Daraus lässt sich kein verlässlicher Salzgehalt berechnen.':
   !f.complete?'Mindestens eine Angabe fehlt. Es gibt keinen gesicherten Gesamtwert und keinen prozentualen Vergleich.':
+  m.entry.oldGroup?'Der Anteil bezieht sich nur auf die heutige Einzelfettsäure. Für die damalige Gruppe berechne ich keinen Prozentsatz.':
+  id==='chromium'?'Die Menge im Essen lässt sich schätzen. Ob sie einen Bedarf deckt, bleibt offen.':
   ratio!==null?'Der Anteil ist ein Mengenvergleich. Er zeigt weder einen Mangel noch die tatsächliche Aufnahme im Körper.':
   id==='vita'?'Zu jeder Einheit gehört ein eigener Lebensmittelwert. Beide beschreiben dasselbe Vitamin. Bitte nicht addieren.':
   then.unit!==now.unit?'Die Zufuhr gilt für die heutige Einheit. Die beiden Fassungen lassen sich nicht direkt gegeneinander aufrechnen.':
@@ -175,7 +178,11 @@ function timeEvidence(m){
  ${entry.international?`<aside class="timeIntl"><h2>${['b6','selenium'].includes(id)?'Sicherheit · keine Zielmenge':'Internationaler Blick'}</h2><p>${entry.international[1]}</p></aside>`:''}
  ${timeEurope[id]?`<aside class="timeIntl"><h2>Europa · 1993 und 2017</h2><p>${timeEurope[id][2]}</p><small>Die Jahreszahlen bezeichnen die beiden Berichte. Die Angaben gelten für Erwachsene.</small></aside>`:''}
  <div class="atlasLinks">${jump('wissen-'+id,'Wissen zu '+knowledgeTopics[id].title)}${materiaIndex.rows[id]?jump('vergleich-'+id,'Internationaler Vergleich'):''}${entry.related?jump('zeit-'+entry.related,'Zeitvergleich · '+knowledgeTopics[entry.related].title):''}</div>
+ ${id==='protein'?`<details><summary>Ist der frühere untere Wert eine Mangelgrenze?</summary>
+ <p>Die europäische Tabelle von 1993 nennt neben dem Referenzwert auch 0,45 g Eiweiß je Kilogramm Körpergewicht und Tag. Wer auf Dauer darunter liegt, ist sehr wahrscheinlich unzureichend versorgt. Diese historische Untergrenze ist kein Ziel. An welchem Punkt bei dir ein Mangel eintritt, kann ich daraus nicht ablesen.</p>
+ <p>${link(timeStudies.eu93[1]+'#page=242','Europäischer Ausschuss · Tabelle 37.1')} · ${link(timeStudies.eu17[1]+'#page=9','EFSA · Definition und Anwendung, S. 9–10')}</p></details>`:''}
  <h2>Was ist belegt?</h2>
+ ${entry.sourceNote?`<p>${entry.sourceNote}</p>`:''}
  <p class="timeFine">${entry.year?'Fachlicher Stand '+entry.year+' · ':''}Quellen geprüft am ${timeChecked.split('-').reverse().join('.')}. ${id==='sugar'?'Die deutsche Position steht außerhalb der Referenzwerttabelle.':'Der Kapitelstand kann vom ersten Veröffentlichungsjahr einer Zahl abweichen.'}</p>
  <ul class="timeRefs">${evidence.map(({title,at,url})=>`<li>${link(url,title)}<small>${at}</small>${sourceReportButton(url,title,at)}</li>`).join('')}</ul>
  ${timeGroupNote()}${timeProvenance()}</section>`

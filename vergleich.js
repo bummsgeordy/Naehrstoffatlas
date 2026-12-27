@@ -36,9 +36,9 @@ const readingNotes={
  folate:'DFE steht für Folatäquivalente. Nahrungsfolat zählt eins zu eins. Bei synthetischer Folsäure hängen die Faktoren vom Referenzsystem und der Einnahme ab.',
  b12:'Die 4 µg sind bei DGE/ÖGE und EFSA Schätzungen einer angemessenen Zufuhr. Die 2,4 µg der nordamerikanischen RDA beruhen auf einer anderen Ableitung. Eine gestörte Aufnahme lässt sich aus keiner dieser Zahlen erkennen.',
  vitc:'Das Beispiel gilt für Nichtrauchende. Die DGE/ÖGE unterscheidet zusätzlich nach Rauchstatus.',
- choline:'Die DGE/ÖGE-Spalte ist im Vergleich offen. Für die Zufuhrrechnung fehlt eine geeignete BLS-Komponente. Ein fehlender Wert zählt niemals als null.',
+ choline:'In der Kapitelübersicht der DGE/ÖGE fehlt ein eigener Cholinwert. Für die Zufuhrrechnung fehlt eine geeignete BLS-Komponente. Ein fehlender Wert zählt niemals als null.',
  salt:'Nur die DGE gibt hier direkt ein Salzziel an. Alle weiteren Zahlen sind Rechenäquivalente aus Natrium. Der Faktor beträgt 2,5. Die EFSA nennt keine Salzobergrenze.',
- sodium:'Die EFSA bewertet Bedarfsdeckung und gesundheitliches Risiko gemeinsam. Für die Prävention gibt es eine eigene Zeile mit anders definierten Werten.',
+ sodium:'Die nordischen Empfehlungen nennen 1.500 mg als Schätzwert. Bei mehr als 2.300 mg kann eine Verringerung das Risiko für chronische Krankheiten senken. Das siehst du in der Zeile zur Prävention. Die EFSA betrachtet Versorgung und Risiko gemeinsam.',
  sodiumPrevent:'CDRR kennzeichnet eine Zufuhr, oberhalb derer eine Reduktion das Risiko chronischer Erkrankungen senken kann. LSS ist die französische obere Sicherheitsgrenze. Der EFSA-Wert ist keine Höchstmenge.',
  chloride:'Chlorid ist neben Natrium ein Bestandteil von Kochsalz. Der Umrechnungsfaktor für Natrium passt hier nicht.',
  potassium:'Die DGE/ÖGE und die EFSA verwenden unterschiedliche Schätzwerte. Bei eingeschränkter Nierenfunktion braucht die Zufuhr eine individuelle Einordnung.',
@@ -50,7 +50,7 @@ const readingNotes={
  zinc:'Phytat bindet Zink und kann seine Aufnahme verringern. Die Modelle für eine mittlere Phytatzufuhr unterscheiden sich. Die mg-Angabe beim Zinkwert beschreibt die jeweilige Modellannahme.',
  selenium:'Die Werke verwenden verschiedene Kriterien für die Versorgung. Für die Erfassung steht im verwendeten BLS keine geeignete Selenkomponente zur Verfügung.',
  copper:'DGE/ÖGE gibt einen Schätzbereich an. Die Endpunkte begrenzen keine individuell sichere Spanne.',
- manganese:'Der Schätzbereich der DGE/ÖGE beruht auf einer weniger genauen Bedarfsableitung. Seine Oberkante ist keine toxikologische Grenze.',
+ manganese:'Der Schätzbereich der DGE/ÖGE beruht auf einer weniger genauen Bedarfsableitung. Seine Oberkante ist keine toxikologische Grenze. Frankreich orientiert sich am mittleren Verzehr Erwachsener.',
  molybdenum:'Die DGE/ÖGE fasst die Orientierung als Bereich zusammen. Andere Tabellen verwenden dafür einen Einzelwert.',
  chromium:'Die EFSA sieht keine ausreichende Grundlage, um für Gesunde einen Bedarf abzuleiten. Schätzwerte anderer Werke sind keine Begründung für eine Supplementierung.'
 }
@@ -62,8 +62,8 @@ function cellText(r){
 function cellNote(r){
  return [r.type==='offen'?'':r.type,r.form,r.phytateMg&&fmt(r.phytateMg)+' mg Phytat'].filter(Boolean).join(' · ')
 }
-function cellSource(r){
- return r.src?link(materiaIndex.urls[r.src],r.at):'Im Vergleich offen'
+function cellSource(r,sex){
+ return r.src?link(referenceUrl(materiaIndex.urls[r.src],sex),referenceAt(r.at,sex)):'Im Vergleich offen'
 }
 const northOrigin=id=>['iron','b2','calcium','magnesium','phosphorus','zinc','selenium','b12'].includes(id)?'IOM · ':id==='potassium'?'NASEM · ':''
 const systemName=a=>materiaIndex.systems[a]
@@ -73,6 +73,7 @@ const preventionTopics={
  sat:'Die WHO empfiehlt höchstens 10 E% aus gesättigten Fettsäuren und höchstens 1 E% aus Transfettsäuren.'
 }
 function additionalContext(id){
+ if(id==='chloride')return `<p>In den ${link(materiaIndex.urls.R_protein,'nordischen Tabellen')} und im ${link(src.auNutrients[1],'Verzeichnis für Australien und Neuseeland')} habe ich keinen eigenen Chloridwert für Erwachsene gefunden. Deshalb lasse ich beide Mengen offen.</p>`
  if(preventionTopics[id])return `<p>${preventionTopics[id]} ${cite('whoDiet')}</p>`
  if(id==='salt'||id==='sodiumPrevent')return `<p>Das Präventionsziel der WHO liegt bei weniger als 5 g Salz beziehungsweise 2.000 mg Natrium pro Tag. ${cite('whosalt')}</p>`
  if(id==='carb')return fold('Wie viel Zucker ist gemeint?',`<p>Die WHO und die deutschen Fachgesellschaften empfehlen weniger als 10 E% aus freien Zuckern. Dazu zählen auch Zucker in Honig und Fruchtsaft. Die EFSA rät zu einer möglichst geringen Zufuhr im Rahmen einer ausgewogenen Ernährung. ${cite('dgeSugar')} · ${cite('whoDiet')} · ${cite('efSugar')}</p><p>Die US-Leitlinie bezieht sich auf zugesetzten Zucker und nennt höchstens 10 g pro Mahlzeit. Der Gesamtzucker eines Lebensmittels reicht für beide Berechnungen nicht aus. ${cite('dgaSugar')}</p>`)
@@ -121,7 +122,7 @@ function comparisonRead(id,sex,show=true){
  const max=comparable?Math.max(...items.map(r=>r.unit===row.unit?r.value||0:0)):0
  const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${r.a==='N'?northOrigin(id):''}${id==='protein'&&r.a==='N'?'USA/Kanada · RDA für Bedarfsdeckung':systemName(r.a)}</strong><b>${cellText(r)}</b></div>
  ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>${axis(max,row.unit)}`:''}
- <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r)}</div></div>`
+ <div class="spread small"><span>${cellNote(r)}</span>${cellSource(r,sex)}</div></div>`
  const lesson=({protein:4,iron:36,vitd:31,salt:28,fiber:7})[id]
  return `<h2 class="gap">${row.label}</h2><p class="small">40 Jahre · ${sex?'männlich':'weiblich'}${!sex&&id==='iron'?' · Menstruation mit üblichen Verlusten':''}${id==='vitc'?' · Nichtrauchergruppe':''}</p>
  <p class="timeLink">${jump('zeit-'+knowledgeId(id),'Zeitvergleich · '+knowledgeTopics[knowledgeId(id)].title+' früher und heute')}</p>

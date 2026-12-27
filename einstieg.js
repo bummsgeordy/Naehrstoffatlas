@@ -47,7 +47,7 @@ const guidance={
  evidenz:'Hier kannst du nachvollziehen, wie ich die Studienlage zu den Nährstoffen einordne.',
  vergleich:'Vergleiche Empfehlungen für das gleiche Beispielprofil mit 40 Jahren.',
  usa:'Ordne die US-Ernährungsleitlinie und die Referenzwerte im Atlas ein.',
- ddg:'Sieh nach, wie Diabetes die Empfehlungen in der Analyse verändert.',
+ ddg:'Hier findest du die Ernährungsempfehlungen der Deutschen Diabetes Gesellschaft für Typ 2 und Hinweise zur Behandlung mit Inkretinen.',
  'vitamin-d':'Erfahre, wann bei Vitamin D besondere Empfehlungen gelten.',
  deutschland:'Ordne deine Zufuhr mit der deutschen Verzehrsstudie von 2005 bis 2007 ein.',
  materia:'So rechnen der Nährstoffatlas und Foodie mit denselben Lebensmitteldaten.',

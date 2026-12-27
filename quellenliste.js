@@ -9,7 +9,7 @@ for(const x of [defaults(),{...defaults(),training:1},{...defaults(),iron:1,phyt
   if(!z.includes(name(i)))z.push(name(i))
  }
 }
-for(const id of [...Object.keys(vitDSources),'ddgUpdate','ddgType1Print','ddgType2Print','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','diaas','who','bls','blsdoc','study']){
+for(const id of [...Object.keys(vitDSources),'ddg2025','dhsAlcohol','ddgMuscle','ddgType1Print','ddgType2Print','dgeMeat','dgeAlcohol','nvs','nvsRecall','rbvd','coplant','method','vegan','eisenInfo','ckd','senior','diaas','who','bls','blsdoc','study']){
  register.set(id,{id,titel:src[id][0],url:src[id][1],zeilen:Object.hasOwn(vitDSources,id)?['Vitamin D · Besondere Risiken']:id==='senior'?['Protein · Lehrbeispiel und klinische Einordnung']:[]})
 }
 for(const [id,[titel,url]] of Object.entries(modelSources)){
@@ -59,7 +59,7 @@ for(const [id,[titel,url]] of Object.entries(kpSources))register.set(id,{id,tite
 for(const [id,[titel,url]] of Object.entries(mineralSources))register.set(id,{id,titel,url,zeilen:id==='mineralLimits'?['Calcium','Magnesium']:id.startsWith('ca')?['Calcium']:['Magnesium']})
 for(const [id,[titel,url]] of Object.entries(seleniumSources))register.set(id,{id,titel,url,zeilen:id==='iomElements'?['Zink','Selen','Calcium','Magnesium','Kalium','Phosphor']:id==='znNIH'?['Zink']:['Selen']})
 for(const [id,[titel,url]] of Object.entries(editorialSources)){
- if(!register.has(id))register.set(id,{id,titel,url,zeilen:['Vergleich und Hintergrund']})
+ if(!register.has(id))register.set(id,{id,titel,url,zeilen:id==='whoSodiumGuide'?['Natrium','Kochsalz']:id==='auNutrients'?['Chlorid · geprüftes Verzeichnis']:['Vergleich und Hintergrund']})
 }
 for(const row of Object.values(materiaIndex.rows))for(const [a,r] of Object.entries(row.refs)){
  if(!r.src)continue
@@ -82,7 +82,7 @@ for(const [key,{label:titel,url}] of Object.entries(knowledgeSources)){
  if(+key===219)entry.zeilen.push('Magenoperationen')
  if(+key===5)entry.zeilen.push(...Object.keys(fullLimits).map(i=>name(+i)+' · Einordnung der Gesamtzufuhr'))
  const areas=Object.values(knowledgeTopics).filter(t=>t.refs.includes(+key)||t.answers.some(a=>a.refs.includes(+key))).map(t=>t.title)
- const label=+key>=209&&+key<=217?'Aminosäuren':+key>=218?'FAQ · Nährstoffversorgung':'Evidenz und Risiken'
+ const label=+key>=209&&+key<=217?'Aminosäuren':+key>=218&&+key<=220?'FAQ · Nährstoffversorgung':'Evidenz und Risiken'
  for(const z of [label,...areas])if(!entry.zeilen.includes(z))entry.zeilen.push(z)
 }
 // Gleiches Ziel mit gleicher Fundstelle einmal registrieren. Bestehende Regel-IDs bleiben stabil.

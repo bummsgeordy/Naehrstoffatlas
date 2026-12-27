@@ -1,4 +1,12 @@
-# Prüfbuch · 0.35.0 · 27. Dezember 2026
+# Prüfbuch · 0.36.0 · 27. Dezember 2026
+
+## Prüfung von 0.36.0
+
+- [Fachprüfung](Fachpruefung-036.md) mit den [16 Entscheidungen](Quellenmatrix.md), 35 DDG-Kästen, einem zusätzlichen Begleittext, 45 Themen im Zeitvergleich und den 82 zuvor offenen Evidenzfragen. Von 225 Fragen sind 118 bewertet, 76 offen und 31 entfallen. Zu allen offenen Fragen gehören jetzt eine begründete Einordnung und eine Fundstelle.
+- `python3 build.py --test --quellen` prüft 215 Regelkennungen und 73 Testgruppen. Das Register enthält 632 öffentliche Quellenschlüssel mit 569 unterschiedlichen URLs. Mehrere Fundstellen können sich auf dieselbe Veröffentlichung beziehen.
+- `python3 zeitarchiv.py` verifiziert 18 frühere Exportversionen über die Namen und zusätzlich 0.35.0 über die vollständige Prüfsumme. Die bekannten Dokumente öffnen, unbekannte Kombinationen werden abgewiesen. Der Katalog im Atlas ist getrennt von Lebensmittelbasis und Regelstand versioniert. Die Prüfung mit Foodie bleibt zurückgestellt.
+- `node test-zeitvergleich.cjs` prüft die 45 Themen, den Wechsel der Fassungen, die neuen Fachbelege, DDG-Suche, Dateiwiederherstellung, Tastatur und große Schrift bei Breiten von 320 bis 1.280 Pixeln. Chromium und WebKit bestehen 116 bzw. 38 Prüfungen mit axe-core. In Chromium funktionieren Suche, Evidenz, Vergleiche, lokale Dateien, Analyse und Neuladen auch ohne Netz.
+- `node test-zugang.cjs` besteht 34 Prüfungen bei 390 Pixeln und 79 bei 1.280 Pixeln mit axe-core 4.12.1. Die automatisierten Prüfungen ersetzen weder VoiceOver auf einem echten iPhone noch die unabhängige fachliche Einzelprüfung.
 
 ## Prüfung von 0.35.0
 

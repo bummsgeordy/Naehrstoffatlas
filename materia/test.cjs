@@ -5,6 +5,8 @@ const script=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('
 const {Materia:M, rules,lesson,db,BLS,BLSIndex,index,more,cell}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,lesson:materiaLessonRules,index:materiaIndex,more:materiaMore,cell:materiaCell,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
 const manifest=require('./manifest.json')
 assert.equal(M.version,manifest.version)
+assert.equal(index.version,manifest.references)
+assert.equal(index.version,'2026-12-27.1')
 assert.equal(BLS.version,manifest.dataVersion)
 assert.equal(db.component('F110100','ENERCC').unit,'kcal')
 assert.equal(db.component('F110100','VITD').unit,'µg')
@@ -104,6 +106,23 @@ assert.equal(cell('vita','E',1).components.join(','),'VITA')
 assert.equal(cell('epa','U',1).components.length,3)
 assert.equal(cell('la','R',1).components.length,2)
 assert.equal(cell('choline','E',1).components.length,0)
+const cells=Object.values(index.rows).flatMap(row=>Object.values(row.refs))
+assert.equal(cells.filter(v=>!v.text).length,226)
+assert.equal(cells.filter(v=>v.type==='Hinweis').length,12)
+assert.equal(cells.filter(v=>v.type==='offen').length,2)
+for(const sex of [0,1]){
+ assert.equal(cell('sodium','R',sex).value,1500)
+ assert.equal(cell('sodium','R',sex).type,'AI')
+ assert.equal(cell('sodiumPrevent','R',sex).value,2300)
+ assert.equal(cell('sodiumPrevent','R',sex).type,'CDRR')
+ assert.equal(cell('manganese','F',sex).value,[2.5,2.8][sex])
+ assert.equal(cell('manganese','F',sex).type,'AS')
+ for(const [id,a] of [['water','F'],['proteinPct','D'],['proteinPct','E'],['choline','D'],['epa','N'],['sat','U'],['chromium','R'],['chloride','R'],['chloride','U']]){
+  const item=cell(id,a,sex)
+  assert.equal(item.value,undefined)
+  assert.equal(item.type,id==='chloride'?'offen':'Hinweis')
+ }
+}
 assert.equal(cell('sodiumPrevent','D',0).value,2400)
 assert.equal(cell('salt','E',1).value,5)
 assert.equal(cell('salt','N',0).value,5.75)
@@ -115,6 +134,7 @@ for(const age of [19,24,25,30,31,40,50,51,64,65,70,71,74,75,79,80,95])for(const 
  const person={...base,age,sex,iron:1,phytate:2}
  const extra=(i,a)=>more(i,person).find(r=>r.a===a)?.value
  assert.equal(rules(10,2000,person)[1].x,age<25?1000:950)
+ assert.equal(extra(40,'R'),1500)
  assert.equal(extra(31,'R'),age<75?10:20)
  assert.equal(extra(31,'N'),age<71?15:20)
  assert.equal(extra(31,'U'),age<51?5:age<71?10:15)

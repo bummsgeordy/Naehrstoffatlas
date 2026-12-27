@@ -1,4 +1,4 @@
-# Materia · Entwicklungsstand 0.8.1-local
+# Materia · Entwicklungsstand 0.8.2-local
 
 Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
@@ -11,6 +11,14 @@
 - Materia.form(profil, praefix) unterstützt ein optionales ID-Präfix je Instanz. Materia.result(profil, gesperrt) ist die Ausgabe der Atlas-Fassung. Im Produktionsbetrieb ist die Anwendung für die Prüfung von Risiken und die korrekte Auswahl des Modells verantwortlich.
 - Materia.protein und Materia.contribution enthalten ausschließlich Rechenoperationen. Für klinische Schutzregeln ist der Aufruf von materiaRules im Modul regeln.js mit vollständigem Atlasprofil erforderlich. Eine leere Regelliste ist kein Zahlenwert. Die medizinische Auswahl und die Kommunikation von Konflikten sind im Atlas weiter zu prüfen.
 - Der vollständige BLS liegt in bls.js. Zur Erzeugung des lokalen Suchindexes dienen lebensmittel.js und auswahl.js. Die Datei enthält auch Herkunft und jeweilige Referenz je Komponente. Gesamtgröße und Ladezeit vor einer Integration in Foodie prüfen. Die Tabelle kann zur Buildzeit auf eine freigegebene Auswahl reduziert werden.
+
+## Vergleichskatalog 2026-12-27.1 · Materia 0.8.2-local im Atlas 0.36.0
+
+Das Manifest führt die Kennung `references` des Vergleichskatalogs getrennt von `rules`, dem Lebensmittelstand und den Berichtigungen. In `rechner.js` ändert sich nur die Versionskennung. Es gibt keine Änderung der Zielberechnung. Der Abgleich mit Foodie folgt separat.
+
+- Die [nordischen Referenzwerte](https://pub.norden.org/nord2023-003/sodium.html) unterscheiden 1.500 mg Natrium als Schätzwert von 2.300 mg für die Risikosenkung. Nur die erste Zahl steht in der Zufuhrzeile.
+- [ANSES, S. 47](https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47) leitet für Mangan aus dem mittleren Verzehr Schätzwerte von 2,5 mg für Frauen und 2,8 mg für Männer über 18 Jahren ab.
+- Die 240 Felder umfassen 226 Mengen oder Bereiche, 12 Quellenhinweise und zwei offene Zuordnungen für Chlorid. Ein Hinweis oder eine Lücke erzeugt keine Zahl. Die Herleitungen stehen unter [Vergleich](../docs/Vergleich.md).
 
 ## Korrekturstand 0.8.1-local
 

@@ -16,25 +16,24 @@ const evidenceMissing=[
  'Die passende Zufuhr ist unklar.',
  'Für die Vorbeugung fehlt ein gesichertes Mengenziel.',
  'Eine Zusatzmenge für bessere Funktion ist nicht gesichert.',
- 'Eine allgemeine sichere Obergrenze ist nicht ableitbar.'
+ 'Das Risiko bei gesunden Erwachsenen lässt sich noch nicht zuverlässig einordnen.'
 ]
 // Bei „Entfällt“ fehlt der sachliche Bezug der Frage. Ein offener Grenzwert allein reicht dafür nicht.
 const evidenceScope={
- energy:{0:'Entscheidend ist die persönliche Energiebilanz.',4:'Energie wird am Verbrauch gemessen.'},
+ energy:{0:'Entscheidend ist die persönliche Energiebilanz.'},
  proteinPct:{0:'Ein Prozentanteil ist keine absolute Zufuhr.',1:'Der Anteil dient der Mahlzeitenplanung.',2:'Der Anteil hängt von der Gesamtenergie ab.',3:'Eine Verteilungsregel misst keine Funktion.',4:'Ein Planungsbereich ist keine Sicherheitsgrenze.'},
  carb:{0:'Die Summe der Kohlenhydrate ist kein Mangelkriterium.',1:'Planungsanteile und Glukosebedarf sind verschiedene Größen.'},
  starch:{0:'Stärke hat kein eigenes Mangelsyndrom.',1:'Für diese Untergruppe gilt kein eigener Tagesbedarf.'},
  sugar:{0:'Freie Zucker sind nicht essenziell.',1:'Für freie Zucker gilt ein Begrenzungsziel.'},
  fiber:{0:'Die Wirkung betrifft die Darmfunktion.',1:'Die Richtwerte beziehen sich auf Funktion und Vorbeugung.'},
  fiberTypes:{0:'Es gibt kein eigenes Mangelsyndrom je Faserart.',1:'Die Richtwerte beziehen sich auf die Gesamtheit der Fasern.'},
- fat:{1:'Der Gesamtanteil ist eine Planungsgröße.',4:'Die Empfehlung zur Gewichtsentwicklung beantwortet eine Präventionsfrage.'},
+ fat:{1:'Der Gesamtanteil ist eine Planungsgröße.'},
  sat:{0:'Gesättigte Fettsäuren sind nicht essenziell.',1:'Hier geht es um Begrenzung, nicht um Bedarfsdeckung.'},
  trans:{0:'Eine Zufuhr ist nicht erforderlich.',1:'Ziel ist eine möglichst geringe Aufnahme.'},
  epa:{0:'Für EPA und DHA zusammen gibt es kein eigenes Mangelkriterium.'},
  water:{0:'Die Bilanz aus Zufuhr und Verlusten entscheidet.'},
  salt:{0:'Der Bedarf betrifft die einzelnen Elektrolyte.',1:'Der Bedarf wird für Natrium und Chlorid beschrieben.',3:'Der mögliche Nutzen des Jodzusatzes gehört zur Jodfrage.',4:'Das Risiko wird bereits unter Natrium betrachtet.'},
  b3:{3:'Medikamentendosen gehören nicht zur Ernährungsplanung.'},
- chromium:{0:'Die Notwendigkeit der Zufuhr selbst ist ungeklärt.',1:'Ein eigenständiger Bedarf ist umstritten.'},
  fluoride:{0:'Die betrachtete Erkrankung ist kein spezifischer Mangel.',1:'Der Richtwert betrifft die Vorbeugung.',3:'Die Wirkung wird bereits bei der Kariesvorbeugung eingeordnet.'}
 }
 // Die Einstufung gilt der Aussage in der jeweiligen Quelle, auch ohne exakten Schwellenwert.
@@ -43,7 +42,7 @@ const evidenceBasis=[
  'Die Quellen nennen eine Orientierung für die Versorgung.',
  'Die Quellen untersuchen das Erkrankungsrisiko.',
  'Es gibt Befunde zur Wirkung.',
- 'Die Quellen bewerten mögliche Schäden.'
+ 'Ein Risiko kann belegt sein, auch wenn keine genaue Grenze bekannt ist.'
 ]
 function evidenceReason({id,j,answer,state},shared=false){
  if(shared)return answer.text
@@ -65,18 +64,18 @@ function evidenceList({j,s}){
  const shared=j>=0&&s>=0&&s<2&&rows.length>0
  const intro=shared?(s===0?evidenceBasis[j]:evidenceMissing[j]):''
  const options=[-1,0,1,2].map(n=>`<a href="#${evidenceHash(j,n)}" ${n===s?'aria-current="true"':''}>${stateTitles[n]||'Alle'} (${evidenceFor(j,n).length})</a>`).join('')
- return `<section class="evResult" id="evidenceResult">
+ return `<section class="evResult" id="evidenceResult" data-question="${j}">
  <a href="#evidenz" class="small">↑ Zur Übersicht der fünf Fragen</a>
  <h2>${title}</h2>
  <div class="evFilter" role="group" aria-label="Einordnung auswählen">${options}</div>
  ${intro?`<p><b>${intro}</b></p>`:''}
  ${rows.some(r=>r.state===0)?'<p class="small">Die Stufe zeigt, wie sicher die jeweilige Aussage ist. Auch ein fehlender Nutzen kann gut belegt sein. ★ kennzeichnet eine Bewertung aus der Originalquelle.</p>':''}
  ${rows.length?`<label class="evSearch">Thema suchen<input id="evidenceSearch" type="search" placeholder="z. B. Vitamin D" autocomplete="off"></label>`:''}
- <p class="small" role="status" id="evidenceFound">${rows.length?rows.length+' Einträge':'Für diese Frage ist kein Thema so eingeordnet.'}</p>
+ <div class="spread small"><p role="status" id="evidenceFound">${rows.length?evidenceHits(rows.length):'Für diese Frage ist kein Thema so eingeordnet.'}</p><button class="none" data-evidence-clear hidden>Suche löschen</button></div>
  ${rows.length?`<table class="evTable" aria-label="${title} · ${stateTitles[s]||'Alle Einordnungen'}"><thead><tr><th scope="col">Thema und Frage</th><th scope="col">Einordnung</th><th scope="col">Warum?</th></tr></thead><tbody>
  ${rows.map(r=>`<tr data-topic="${r.id}"><th scope="row">${knowledgeLink(r.id,r.title)}<small>${knowledgeQuestions[r.j]}</small></th>
  <td><span class="evState ev${r.state}">${stateTitles[r.state]}</span>${r.state?'':`<small>${r.answer.grade}${r.answer.marked?' ★':''}</small>`}</td>
- <td>${evidenceReason(r,shared)}${knowledgeReading(r.answer.refs,'Belege')}</td></tr>`).join('')}
+ <td>${evidenceReason(r,shared)}${knowledgeCaution(r.answer)}${knowledgeReading(r.answer.refs,'Belege',r.answer)}</td></tr>`).join('')}
  </tbody></table>`:''}<p>${jump('evidenz','↑ Zur Übersicht der fünf Fragen')}</p></section>`
 }
 function knowledgeIndex(selected=null){
@@ -85,15 +84,17 @@ function knowledgeIndex(selected=null){
  <p class="small"><b>Bewertet</b> · Aussage möglich &nbsp; <b>Offen</b> · Daten reichen nicht aus &nbsp; <b>Entfällt</b> · Frage passt nicht</p>
  <div class="evSummary">${[-1,...knowledgeQuestions.keys()].map(j=>evidenceSummary(j,selected)).join('')}</div>
  <h3>Welche Fragen prüfe ich?</h3>
- <ol class="evQuestions"><li>Welche Menge schützt vor einem Mangel?</li><li>Welche Zufuhr deckt den Bedarf der meisten Gesunden?</li><li>Kann eine bestimmte Menge Krankheiten vorbeugen?</li><li>Verbessert eine zusätzliche Menge eine Körperfunktion?</li><li>Ab welcher Menge können Schäden auftreten?</li></ol>
+ <ol class="evQuestions"><li>Welche Menge schützt vor einem Mangel?</li><li>Welche Zufuhr deckt den Bedarf der meisten Gesunden?</li><li>Kann eine bestimmte Menge Krankheiten vorbeugen?</li><li>Hilft eine zusätzliche Menge bei guter Versorgung?</li><li>Welche Risiken hat zu viel davon und ist eine Grenze bekannt?</li></ol>
  <p>In der ${jump('analyse','Analyse')} vergleiche ich deine Zufuhr mit veröffentlichten ${jump('vergleich','Referenzwerten')}. Für die Einordnung von Nutzen und Risiken schaue ich zusätzlich auf Studien und Bewertungen der Fachgesellschaften. ${knowledgeScope}</p>
  <h3>Wie beurteile ich die Belege?</h3>
  <p><b>Bewertet</b> heißt, dass sich eine Aussage treffen lässt. Bei <b>hoher</b> Sicherheit halte ich das Ergebnis für recht verlässlich. Bei <b>moderater</b> gibt es Einschränkungen. Kleine Studien oder nur indirekt passende Daten können die Sicherheit auf <b>gering</b> oder <b>sehr gering</b> senken. Auch ein fehlender Zusatznutzen kann gut belegt sein.</p>
- <p><b>Offen</b> bleibt eine Frage, wenn die Daten für eine Aussage zur Menge nicht reichen. <b>Entfällt</b> bedeutet, dass die Frage sachlich nicht passt, etwa ein Mindestbedarf an freien Zuckern.</p>
+ <p><b>Offen</b> bleibt eine Frage, wenn die Daten für die untersuchte Gruppe oder das Ziel nicht ausreichen. Ändert sich nur ein Messwert, bleibt ein spürbarer Zusatznutzen oft unklar. <b>Entfällt</b> bedeutet, dass die Frage nicht passt oder schon an anderer Stelle zählt, etwa das Risiko von Kochsalz bei Natrium.</p>
+ <p>Bei Risiken trenne ich zwei Fragen. Freie Zucker erhöhen zum Beispiel das Kariesrisiko. Deshalb zählt das Risiko als bewertet. Eine risikofreie Menge ist damit noch nicht bekannt. Besondere Risiken bei bestimmten Medikamenten oder Erkrankungen nenne ich gesondert.</p>
  <p class="small">Ich stütze mich auf eine gezielte Literaturübersicht ohne eigene systematische GRADE-Bewertung. Ein ★ bezeichnet die Einstufung der Originalquelle für das jeweils untersuchte Ergebnis.</p>
  <p class="small">Beispiel ${knowledgeLink('b6','Vitamin B6')} · Ich kann den Tagesbedarf einer Gruppe einordnen. Ab welcher Zufuhr du persönlich einen Mangel entwickelst, bleibt offen.</p>
  ${knowledgeReading([105,106],'Grundlagen der Referenzwerte')}${selected?evidenceList(selected):''}`
 }
+const evidenceHits=count=>count===0?'Kein passendes Thema.':count===1?'1 Eintrag':count+' Einträge'
 function filterEvidence(value){
  const query=value.trim().toLocaleLowerCase('de')
  let count=0
@@ -101,5 +102,6 @@ function filterEvidence(value){
   tr.hidden=!knowledgeTopics[tr.dataset.topic].title.toLocaleLowerCase('de').includes(query)
   if(!tr.hidden)count++
  }
- $('evidenceFound').textContent=count===0?'Kein passendes Thema.':count===1?'1 Eintrag':count+' Einträge'
+ $('evidenceFound').textContent=evidenceHits(count)
+ document.querySelector('[data-evidence-clear]').hidden=!value
 }

@@ -44,15 +44,28 @@ function originText(i,o){
  default:return ''
  }
 }
+// Im EFSA-Bericht liegen die Tabellen für Frauen jeweils zwei Seiten weiter.
+// Nur die beiden expliziten Anker ändern, nie andere Berichte mit derselben Seitenzahl.
+function referenceUrl(url,sex){
+ if(sex!==0)return url
+ if(url===materiaIndex.urls.E_potassium)return url.replace('#page=45','#page=47')
+ if(url===materiaIndex.urls.E_vita)return url.replace('#page=72','#page=74')
+ return url
+}
+function referenceAt(at,sex){
+ if(sex!==0&&sex!==1)return at
+ return at.replace('Tabellen 5 und 7',sex?'Tabelle 5, S. 45':'Tabelle 7, S. 47')
+          .replace('Tabellen 9 und 11',sex?'Tabelle 9, S. 72':'Tabelle 11, S. 74')
+}
 function locator(i,o){
- if(o.at)return o.at
+ if(o.at)return referenceAt(o.at,o.basis?.sex)
  const {age,sex}=o.basis
  const a=ageLine(age)
  const table=title=>`Tabelle „${title}“ · Erwachsene · ${a} · ${sexes[sex].toLowerCase()}`
  if(atlasCells[o.k]){
   const [n,a]=atlasCells[o.k],row=materiaIndex.rows[materiaRows[n]]
   const at=({dgeFat:'Tabelle Fett · Erwachsene, Aktivität beachten',efZn:(sex?'Tabelle 5, S. 45':'Tabelle 7, S. 47')+' · '+originText(i,o),efFe:'Abstract · PRI · '+originText(i,o)})[o.k]||row.refs[a].at
-  return materiaIndex.systems[a]+' · '+row.label+' · '+at
+  return materiaIndex.systems[a]+' · '+row.label+' · '+referenceAt(at,sex)
  }
  return ({
  efEnergy:'EFSA · DRV Summary Report · Tabelle 1 · '+originText(i,o),
@@ -65,7 +78,7 @@ function locator(i,o){
  fat:'EFSA Journal 2010, 1461 · Abstract · total fat, adults',
  fiber:'FAQ Ballaststoffe · Frage 5 · Richtwert für Erwachsene',
  efFiber:'EFSA Journal 2010, 1462 · Abstract · dietary fibre, normal laxation in adults',
- ddg:'DDG 2025 · Typ-2-Diabetes · S265 · Ballaststoffe allgemein · geringe Evidenz für die Menge',
+ ddg:'DDG 2026 · Typ-2-Diabetes · PDF-S. 8 · Ballaststoffe allgemein · geringe Evidenz für die Menge',
  easd:'DNSG/EASD 2023 · Carbohydrates · Empfehlung zur Ballaststoffzufuhr bei Diabetes',
  ada:`Standards of Care 2027 · Kapitel 5 · Tabelle 5.1 · ${i===7?'Empfehlung 5.23 zu Ballaststoffen':'Empfehlung 5.19 zu Natrium'}`,
  salt:'FAQ Speisesalz · Frage 5 · Orientierungswert für die Speisesalzzufuhr',
@@ -88,8 +101,8 @@ function sourceLink(i,o){
  const [title,url]=src[o.k]
  // Text fragments contain only published table labels. All links work without fragment support.
  const fragment=o.k==='protein'?ageLine(o.basis.age):o.k==='fiber'?'Wie hoch ist der Richtwert für die Zufuhr von Ballaststoffen':o.k==='salt'?'Gibt es einen Orientierungswert für die Speisesalzzufuhr':''
- const target=o.k==='efZn'&&o.basis.sex===0?url.replace('#page=45','#page=47'):fragment?url+'#:~:text='+encodeURIComponent(fragment):url
- return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich am ${o.phase?'25.12.2026':'23.12.2026'}</small></div>`
+ const target=fragment?url+'#:~:text='+encodeURIComponent(fragment):referenceUrl(url,o.basis?.sex)
+ return `<div class="location"><strong>Fundstelle</strong><br>${locator(i,o)}<br>${link(target,title)}<small>Quellenabgleich am ${o.k==='ddg'?'27.12.2026':o.phase?'25.12.2026':'23.12.2026'}</small></div>`
 }
 function modelNotice(){
  if(!example||manual)return ''

@@ -10,6 +10,7 @@ function macroTopicLinks(id){
  return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}${id==='fat'?jump(...omegaRoute):''}</div>`
 }
 Object.assign(src,{
+ whoTransOrigin:['WHO · Transfettsäuren aus beiden Quellen, 2023','https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/'],
  dgeTrans:['DGE · Transfettsäuren und Zutatenliste','https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/'],
  whoFree:['WHO · Freie Zucker und Karies','https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children'],
  dgeAcids:['DGE/ÖGE · Fettsäuren, Fußnote ag',materiaIndex.urls.D_sat],
@@ -18,7 +19,7 @@ Object.assign(src,{
 })
 const qualitySources={
  Zucker:['dgeSugar','whoFree','efSugar','dgaSugar','energy'],
- Fettsäuren:['dgeAcids','dgeTrans','whoDiet','efAcids','usAcids','energy']
+ Fettsäuren:['dgeAcids','dgeTrans','whoTransOrigin','whoDiet','efAcids','usAcids','energy']
 }
 const exampleEnergy=k=>choices('Tagesenergie im Beispiel (kcal)',k,[1600,2000,2400].map(n=>[n,fmt(n)]),2000)
 const gramChoices=(title,key,list,value)=>choices(title,key,list.map(n=>[n,n+' g']),value)
@@ -114,6 +115,7 @@ function fattyLesson(){
  ${oilExample()}
  <h2>Wo stecken Transfettsäuren?</h2>
  <p>Sie kommen natürlich in Milch und Fleisch von Wiederkäuern vor und können bei der industriellen Teilhärtung von Fetten entstehen. Die WHO rät, industrielle Transfette zu vermeiden. Achte bei verpackten Produkten auf den Hinweis „teilweise gehärtet“ in der Zutatenliste.</p>
+ <p>Die WHO zählt für die Grenze von höchstens 1 % der Energie beide Quellen zusammen. Die DDG hält natürliche Transfette bei Typ-2-Diabetes für wahrscheinlich unproblematisch. Laut DGE ist der Unterschied im Risiko noch nicht abschließend geklärt. ${ddgSource(5,'Transfette')}</p>
  <p><b>Der Gesamtgehalt an Transfettsäuren bleibt offen.</b> Die Datenbasis des Atlas enthält dafür keinen Summenwert. Auch aus den übrigen Fettsäuren lässt er sich nicht berechnen.</p>
  <p>Die EFSA empfiehlt, gesättigte Fettsäuren und Transfettsäuren im Rahmen einer ausgewogenen Ernährung möglichst gering zu halten. Die Prozentangaben dienen der Vorbeugung. Sie markieren keine Schwelle, ab der das Risiko plötzlich steigt.</p>
  ${qualityEnd(6)}</article>`

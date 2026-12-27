@@ -58,6 +58,7 @@ async function test(engine,offline){
  }
  const init=async()=>{
   page=await context.newPage()
+  if(!offline)await page.addInitScript({path:require.resolve('axe-core/axe.min.js')})
   page.on('pageerror',err=>errors.push(err.message))
   page.setDefaultTimeout(7500)
   await page.setViewportSize({width:390,height:844})
@@ -74,6 +75,77 @@ async function test(engine,offline){
   await el('#filePicker').setInputFiles({name:'Beispiel.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
   if(apply){await click('#fileApply');assert.match(await text('#fileResult'),/geöffnet/)}
   else{await page.waitForFunction(()=>document.querySelector('#fileStatus')?.innerText.includes('erhalten'));await page.keyboard.press('Escape')}
+ }
+ const review=async()=>{
+  await go('ddg')
+  const search=el('#ddgSearch')
+  assert.equal(await page.locator('#ddgTopics .ddg-topic:visible').count(),35)
+  assert.ok(!await el('#ddgSpecialist[open]').count())
+  await search.fill('100 %')
+  assert.match(await text('#ddgResults'),/Begleittext/)
+  assert.ok(await el('#ddgSpecialist[open]').isVisible())
+  assert.match(await text('#ddgUpdate'),/Tageszufuhr/)
+  await search.fill('Suchtfragen')
+  assert.ok(await el('#ddgAlcohol[open]').isVisible())
+  assert.match(await text('#ddgAlcohol'),/keine Schwelle mehr/)
+  await search.fill('KeinBeispiel')
+  assert.match(await text('#ddgResults'),/Kein Treffer/)
+  await click('[data-ddg-clear]')
+  assert.ok(await active('#ddgSearch'))
+  assert.ok(await el('#ddgAlcohol').isVisible())
+  assert.equal(await page.locator('#ddgTopics .ddg-topic:visible').count(),35)
+  await search.fill('Metformin')
+  assert.equal(await page.locator('#ddgTopics .ddg-topic:visible').count(),1)
+  await go('evidenz-5-offen')
+  assert.equal(await page.locator('.evTable tbody tr').count(),11)
+  const b12='.evTable [data-topic="b12"]'
+  assert.doesNotMatch(await text(b12),/Darmkrebs/)
+  await el(b12+' summary').focus()
+  await page.keyboard.press('Enter')
+  assert.match(await text(b12),/Darmkrebs/)
+  assert.equal(await page.locator('.evTable .kCaution:visible').count(),2)
+  await audit('Risiken · B12 und Sondergruppen',!offline)
+  await el('#evidenceSearch').fill('Kalium')
+  assert.equal(await text('#evidenceFound'),'1 Eintrag')
+  assert.match(await text('.evTable [data-topic="potassium"]'),/Nierenproblemen/)
+  await go('evidenz-5-alle')
+  assert.equal(await el('#evidenceSearch').inputValue(),'Kalium')
+  await click('[data-evidence-clear]')
+  assert.ok(await active('#evidenceSearch'))
+  assert.equal(await text('#evidenceFound'),'45 Einträge')
+  await el('#evidenceSearch').fill('Kalium')
+  await go('evidenz-2-offen')
+  assert.equal(await el('#evidenceSearch').inputValue(),'')
+  assert.equal(await text('#evidenceFound'),'1 Eintrag')
+  assert.match(await text('.evTable'),/Chrom.*30 bis 100/s)
+  await go('evidenz-5-bewertet')
+  assert.equal(await page.locator('.evTable tbody tr').count(),32)
+  assert.match(await text('.evTable [data-topic="sugar"]'),/Karies/)
+  assert.match(await text('.evTable [data-topic="chromium"]'),/Tierversuchen/)
+  await go('vergleich-sodium')
+  assert.match(await text('#compareRead .benchR b'),/1[.]?500/)
+  await go('vergleich-sodiumPrevent')
+  assert.match(await text('#compareRead .benchR b'),/2[.]?300/)
+  await go('vergleich-manganese')
+  await click('#compareSex input[value="0"]+span')
+  assert.match(await text('#compareRead .benchF b'),/2,5/)
+  await click('#compareSex input[value="1"]+span')
+  assert.match(await text('#compareRead .benchF b'),/2,8/)
+  await click('#compareSex input[value="0"]+span')
+  if(offline)return
+  for(const [width,zoom] of [[320,false],[1280,true]]){
+   await page.setViewportSize({width,height:800})
+   for(const route of ['ddg','evidenz-2-offen','evidenz-5-bewertet','wissen-vitk','vergleich-manganese','vergleich-proteinPct']){
+    await go(route)
+    await page.evaluate(large=>{
+     document.documentElement.style.fontSize=large?'200%':''
+     document.querySelectorAll('#ddgUpdate details,#ddgTopics details,.evTable details,.kCites').forEach(el=>{el.open=true})
+    },zoom)
+    await audit(width+' · '+route,true)
+    await page.evaluate(()=>document.documentElement.style.fontSize='')
+   }
+  }
+  await page.setViewportSize({width:390,height:844})
  }
  try{
   await init()
@@ -103,10 +175,10 @@ async function test(engine,offline){
    assert.match(await text('#nut3'),/2.075/)
    await page.reload()
    assert.match(await text('#nut3'),/2.075/)
-   console.log(engine+' · Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
+   await review()
+   console.log(engine+' · DDG, Evidenz, Vergleich, Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
    return
   }
-  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
   const list=await page.locator('[data-time-id]').evaluateAll(nodes=>nodes.map(e=>e.dataset.timeId))
   assert.equal(list.length,45)
   await audit('Übersicht',true)
@@ -146,6 +218,12 @@ async function test(engine,offline){
   assert.match(await quantity(),/196/)
   await click('#timeTech summary')
   await audit('Vier Kombinationen und Details',true)
+  for(const width of [320,375,429]){
+   await page.setViewportSize({width,height:844})
+   await audit('Prüfsummen · '+width)
+   assert.ok(await el('#timeTech dl').evaluate(l=>[...l.querySelectorAll('code')].every(e=>/^[a-f0-9]{64}$/.test(e.textContent)&&e.scrollWidth<=e.parentElement.clientWidth+1)))
+  }
+  await page.setViewportSize({width:390,height:844})
   await choose('record',1)
   assert.ok(await active(option('record',1)))
   assert.match(await text('main'),/Dein Protokoll/)
@@ -214,7 +292,15 @@ async function test(engine,offline){
   altered.basis.data='f'.repeat(64)
   await open(altered,false)
   await open(original)
+  const before=structuredClone(original)
+  before.atlas='0.35.0';before.materia='0.8.1-local';before.references='2026-12-23.1'
+  await open(before,false)
+  before.basis.catalog='05157e7aa61b7809cf18a8ca72fe29ecf61fc12096f3e62716242f548374299f'
+  await open(before)
+  assert.equal(page.url(),start+'#erfassen')
+  assert.deepEqual(await download(),original)
   const old=structuredClone(original)
+  old.references='2026-12-23.1'
   old.atlas='0.34.0';old.materia='0.8.0-local';delete old.basis
   await open(old)
   await go('zeit-b12')
@@ -228,6 +314,7 @@ async function test(engine,offline){
   await click('#nut29 .nm')
   assert.match(await text('#nut29'),/Zugesetzte Folsäure/)
   await audit('Formen',true)
+  await review()
   for(const width of [320,1280]){
    await page.setViewportSize({width,height:width===320?740:870})
    for(const id of ['zeitvergleich','zeitdaten',...list.map(id=>'zeit-'+id)]){

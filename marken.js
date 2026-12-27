@@ -61,7 +61,7 @@ function extraDialog(i,key){
 function compactGoal(i,o,old,short=false){
  const [label,,color]=colorKey(o)
  const agency=o.k==='strength'?'Meine Einschätzung · unsicher':o.k==='opinionEPA'?'Meine Einschätzung':label
- const own=o.a==='J',context=o.t==='group'?' · Gruppe':o.t==='equiv'?' · Äquivalent':o.t==='context'?' · bis PAL 1,7':o.k==='iomFe'&&o.basis.iron===1?' · bedingt':o.noMark?' · separat':''
+ const own=o.a==='J',context=i===58&&o.a==='D'?' · Schätzung':o.t==='group'?' · Gruppe':o.t==='equiv'?' · Äquivalent':o.t==='context'?' · bis PAL 1,7':o.k==='iomFe'&&o.basis.iron===1?' · bedingt':o.noMark?' · separat':''
  const shown=o.k==='strength'?strengthAmount():i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,i):markText(o,i)
  const action=own?`data-opinion="${o.k==='strength'?'strength':i===4?1:i}"`:o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
  const details=o.k==='opinionEPA'?'Meine Einschätzung zur Gesamtzufuhr':own?'Meine persönliche Empfehlung':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)

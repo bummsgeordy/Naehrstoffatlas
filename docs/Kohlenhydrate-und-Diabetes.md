@@ -10,7 +10,7 @@ Einfach- und Zweifachzucker und die langen Ketten der Stärke unterscheiden sich
 
 | Quelle | Geltungsbereich und Aussage |
 |---|---|
-| [Deutsche Diabetes Gesellschaft (DDG), 2025, S261, S265–267](https://doi.org/10.1055/a-2592-8207) | Vollkorn, Hülsenfrüchte und Nüsse. Moderate Reduktion der Kohlenhydrate als kurzfristige Möglichkeit zur Gewichtsabnahme. 30 g Ballaststoffe täglich als Beratungswert mit unsicherer genauer Dosis. |
+| [Deutsche Diabetes Gesellschaft (DDG), Dezember 2026, PDF-S. 4 und 7–10](https://doi.org/10.1055/a-2874-4254) | Vollkorn, Hülsenfrüchte und Nüsse. Moderate Reduktion der Kohlenhydrate als kurzfristige Möglichkeit zur Gewichtsabnahme. 30 g Ballaststoffe täglich als Beratungswert mit unsicherer genauer Dosis. |
 | [American Diabetes Association (ADA), Standards 2027, Kapitel 5](https://doi.org/10.2337/dc27-S005) | 5.14, 5.20 und 5.23. Weniger Kohlenhydrate können für einzelne Erwachsene die Glukosekontrolle erleichtern (B). Wasser als Ersatz für süße Getränke (A). Mindestens 14 g Ballaststoffe je 1.000 Kilokalorien (B). |
 
 Die Ziele Gewichtsabnahme und Blutzuckerkontrolle sind getrennt. Es gibt keine neue pauschale Prozentvorgabe. Bei Medikamenten mit Unterzuckerungsrisiko ist eine vorherige Abstimmung wichtig.

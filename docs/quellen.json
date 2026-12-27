@@ -784,8 +784,8 @@
     },
     {
       "id": "ddg",
-      "titel": "DDG · Ernährung bei Typ-2-Diabetes 2025, S265",
-      "url": "https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8",
+      "titel": "DDG · Ernährung bei Typ-2-Diabetes 2026, PDF-S. 8 · Ballaststoffe",
+      "url": "https://doi.org/10.1055/a-2874-4254",
       "zeilen": [
         "Ballaststoffe",
         "Kohlenhydrate"
@@ -875,9 +875,21 @@
       ]
     },
     {
-      "id": "ddgUpdate",
-      "titel": "DDG · Änderungshinweis 2026",
-      "url": "https://doi.org/10.1055/a-2874-4254",
+      "id": "ddg2025",
+      "titel": "DDG · frühere Ausgabe 2025, S265",
+      "url": "https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Praxisempfehlungen/2025/PE_Empfehlungen_zur_Ernaehrungs_fuer_Personen_mit_Typ-2-Diabetes_mellitus_2025.pdf#page=8",
+      "zeilen": []
+    },
+    {
+      "id": "dhsAlcohol",
+      "titel": "Deutsche Hauptstelle für Suchtfragen · Risikokommunikation, S. 3",
+      "url": "https://www.dhs.de/fileadmin/user_upload/images/headerbilder/suechte/2026-02-03_Ergebnispapier_AG_Umgang_mit_Alkohol_final_NEU.pdf#page=3",
+      "zeilen": []
+    },
+    {
+      "id": "ddgMuscle",
+      "titel": "Europäischer Konsens zur Beurteilung von Muskelkraft und Muskelabbau · 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/",
       "zeilen": []
     },
     {
@@ -1122,7 +1134,7 @@
       "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3660",
       "zeilen": [
         "Jod · Lehrbeispiel",
-        "FAQ · Nährstoffversorgung",
+        "Evidenz und Risiken",
         "Jod"
       ]
     },
@@ -1917,6 +1929,14 @@
         "Evidenz und Risiken",
         "Transfettsäuren",
         "Zeitvergleich · Transfettsäuren"
+      ]
+    },
+    {
+      "id": "whoTransOrigin",
+      "titel": "WHO · Transfettsäuren aus beiden Quellen, 2023",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/",
+      "zeilen": [
+        "Fettsäuren"
       ]
     },
     {
@@ -2745,6 +2765,23 @@
       ]
     },
     {
+      "id": "auNutrients",
+      "titel": "Australien und Neuseeland · Verzeichnis der Nährstoffreferenzen",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients",
+      "zeilen": [
+        "Chlorid · geprüftes Verzeichnis"
+      ]
+    },
+    {
+      "id": "whoSodiumGuide",
+      "titel": "WHO · Natrium, Empfehlung und Begründung 2012",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK133292/",
+      "zeilen": [
+        "Natrium",
+        "Kochsalz"
+      ]
+    },
+    {
       "id": "dgeFluoride",
       "titel": "DGE · Fluoridgesamtzufuhr",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/fluorid",
@@ -2787,9 +2824,9 @@
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/",
       "zeilen": [
         "Vergleich und Hintergrund",
+        "Proteinanteil",
         "Evidenz und Risiken",
         "Protein",
-        "Proteinanteil",
         "Zeitvergleich · Protein",
         "Zeitvergleich · Proteinanteil"
       ]
@@ -2865,6 +2902,7 @@
         "Gesättigte Fettsäuren",
         "Linolsäure (LA)",
         "α-Linolensäure (ALA)",
+        "EPA und DHA",
         "Wasser aus Speisen und Getränken",
         "Evidenz und Risiken",
         "Kohlenhydrate gesamt"
@@ -2884,6 +2922,15 @@
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/protein",
       "zeilen": [
         "Protein je kg Körpergewicht"
+      ]
+    },
+    {
+      "id": "atlas_E_proteinPct",
+      "titel": "EFSA · Proteinanteil",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=24",
+      "zeilen": [
+        "Proteinanteil",
+        "Zeitvergleich · Protein"
       ]
     },
     {
@@ -2929,6 +2976,14 @@
       ]
     },
     {
+      "id": "atlas_U_satTogether",
+      "titel": "Australien/Neuseeland · Gesättigte Fettsäuren",
+      "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/macronutrient-balance",
+      "zeilen": [
+        "Gesättigte Fettsäuren"
+      ]
+    },
+    {
       "id": "atlas_U_la",
       "titel": "Australien/Neuseeland · Linolsäure (LA)",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/fats-total-fat-fatty-acids",
@@ -2946,6 +3001,14 @@
         "Wasser aus Speisen und Getränken",
         "Evidenz und Risiken",
         "Wasser"
+      ]
+    },
+    {
+      "id": "atlas_F_water",
+      "titel": "ANSES · Wasser aus Speisen und Getränken",
+      "url": "https://www.anses.fr/sites/default/files/NUT2012SA0103Ra-1.pdf#page=150",
+      "zeilen": [
+        "Wasser aus Speisen und Getränken"
       ]
     },
     {
@@ -3127,6 +3190,59 @@
       ]
     },
     {
+      "id": "atlas_D_chapters",
+      "titel": "DGE/ÖGE · Cholin",
+      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2",
+      "zeilen": [
+        "Cholin",
+        "Zeitvergleich · Energie",
+        "Zeitvergleich · Protein",
+        "Zeitvergleich · Proteinanteil",
+        "Zeitvergleich · Kohlenhydrate gesamt",
+        "Zeitvergleich · Stärke",
+        "Zeitvergleich · Freie Zucker",
+        "Zeitvergleich · Ballaststoffe",
+        "Zeitvergleich · Lösliche und unlösliche Fasern",
+        "Zeitvergleich · Gesamtfett",
+        "Zeitvergleich · Gesättigte Fettsäuren",
+        "Zeitvergleich · Transfettsäuren",
+        "Zeitvergleich · Linolsäure · LA",
+        "Zeitvergleich · α-Linolensäure · ALA",
+        "Zeitvergleich · EPA und DHA",
+        "Zeitvergleich · Wasser",
+        "Zeitvergleich · Natrium",
+        "Zeitvergleich · Kochsalz",
+        "Zeitvergleich · Chlorid",
+        "Zeitvergleich · Kalium",
+        "Zeitvergleich · Vitamin A",
+        "Zeitvergleich · Vitamin D",
+        "Zeitvergleich · Vitamin E",
+        "Zeitvergleich · Vitamin K",
+        "Zeitvergleich · Vitamin B1 · Thiamin",
+        "Zeitvergleich · Vitamin B2 · Riboflavin",
+        "Zeitvergleich · Vitamin B3 · Niacin",
+        "Zeitvergleich · Vitamin B5 · Pantothensäure",
+        "Zeitvergleich · Vitamin B6",
+        "Zeitvergleich · Biotin · B7",
+        "Zeitvergleich · Folat · B9",
+        "Zeitvergleich · Vitamin B12",
+        "Zeitvergleich · Vitamin C",
+        "Zeitvergleich · Cholin",
+        "Zeitvergleich · Calcium",
+        "Zeitvergleich · Magnesium",
+        "Zeitvergleich · Phosphor",
+        "Zeitvergleich · Eisen",
+        "Zeitvergleich · Jod",
+        "Zeitvergleich · Zink",
+        "Zeitvergleich · Selen",
+        "Zeitvergleich · Kupfer",
+        "Zeitvergleich · Mangan",
+        "Zeitvergleich · Molybdän",
+        "Zeitvergleich · Chrom(III)",
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
       "id": "atlas_U_choline",
       "titel": "Australien/Neuseeland · Cholin",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/choline",
@@ -3142,6 +3258,16 @@
         "Kochsalz",
         "Natrium · Zufuhr",
         "Natrium · Prävention und Grenzen"
+      ]
+    },
+    {
+      "id": "atlas_R_sodium",
+      "titel": "NNR 2023 · Natrium · Zufuhr",
+      "url": "https://pub.norden.org/nord2023-003/sodium.html",
+      "zeilen": [
+        "Natrium · Zufuhr",
+        "Evidenz und Risiken",
+        "Natrium"
       ]
     },
     {
@@ -3217,6 +3343,14 @@
       ]
     },
     {
+      "id": "atlas_F_manganese",
+      "titel": "ANSES · Mangan",
+      "url": "https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47",
+      "zeilen": [
+        "Mangan"
+      ]
+    },
+    {
       "id": "atlas_U_manganese",
       "titel": "Australien/Neuseeland · Mangan",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/manganese",
@@ -3244,6 +3378,16 @@
       ]
     },
     {
+      "id": "atlas_R_chromium",
+      "titel": "NNR 2023 · Chrom",
+      "url": "https://pub.norden.org/nord2023-003/chromium.html",
+      "zeilen": [
+        "Chrom",
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
       "id": "atlas_U_chromium",
       "titel": "Australien/Neuseeland · Chrom",
       "url": "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/chromium",
@@ -3253,7 +3397,7 @@
     },
     {
       "id": "wissen_2",
-      "titel": "EFSA · Dietary Reference Values for nutrients, Summary report 2017, Protein S. 19",
+      "titel": "EFSA · Referenzwerte 2017, Übersicht zu allen Nährstoffen",
       "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
       "zeilen": [
         "Evidenz und Risiken",
@@ -3262,10 +3406,30 @@
         "Kohlenhydrate gesamt",
         "Stärke",
         "Gesamtfett",
+        "Gesättigte Fettsäuren",
         "Transfettsäuren",
+        "Linolsäure · LA",
+        "α-Linolensäure · ALA",
         "EPA und DHA",
         "Wasser",
-        "Calcium"
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin K",
+        "Vitamin B1 · Thiamin",
+        "Vitamin B5 · Pantothensäure",
+        "Vitamin B6",
+        "Biotin · B7",
+        "Calcium",
+        "Magnesium",
+        "Phosphor",
+        "Eisen",
+        "Jod",
+        "Zink",
+        "Selen",
+        "Kupfer",
+        "Mangan",
+        "Molybdän"
       ]
     },
     {
@@ -3279,7 +3443,7 @@
     },
     {
       "id": "wissen_5",
-      "titel": "EFSA/SCF · Overview on Tolerable Upper Intake Levels, Version 11, August 2025, Tabellen 1–3",
+      "titel": "EFSA · Europäische Übersicht zu Obergrenzen, August 2025, Tabellen 1–4",
       "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf",
       "zeilen": [
         "Calcium · Einordnung der Gesamtzufuhr",
@@ -3428,7 +3592,7 @@
     },
     {
       "id": "wissen_21",
-      "titel": "WHO · Zucker",
+      "titel": "WHO · Freie Zucker und Karies, 2015",
       "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK285525/",
       "zeilen": [
         "Evidenz und Risiken",
@@ -3437,7 +3601,7 @@
     },
     {
       "id": "wissen_22",
-      "titel": "EFSA · Zucker",
+      "titel": "EFSA · Zucker, Fachgutachten 2022",
       "url": "https://doi.org/10.2903/j.efsa.2022.7074",
       "zeilen": [
         "Evidenz und Risiken",
@@ -3446,7 +3610,7 @@
     },
     {
       "id": "wissen_24",
-      "titel": "Nordic Nutrition Recommendations 2023 · Dietary fibre",
+      "titel": "Nordische Empfehlungen 2023 · Ballaststoffe",
       "url": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
       "zeilen": [
         "Evidenz und Risiken",
@@ -3497,7 +3661,7 @@
     },
     {
       "id": "wissen_30",
-      "titel": "Cochrane · Fett",
+      "titel": "Cochrane · Weniger gesättigte Fettsäuren und Herz-Kreislauf-Erkrankungen",
       "url": "https://www.cochrane.org/evidence/CD011737_effect-cutting-down-saturated-fat-we-eat-our-risk-heart-disease",
       "zeilen": [
         "Evidenz und Risiken",
@@ -3752,8 +3916,8 @@
     },
     {
       "id": "wissen_70",
-      "titel": "Oliai Araghi et al., Cancer Epidemiol Biomarkers Prev 2019 · B-PROOF, Krebsinzidenz",
-      "url": "https://aacrjournals.org/cebp/article/28/2/275/71897/Folic-Acid-and-Vitamin-B12-Supplementation-and-the",
+      "titel": "Oliai Araghi et al. · B-PROOF, Nachbeobachtung zu Krebsfällen, 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30341095/",
       "zeilen": [
         "Evidenz und Risiken",
         "Folat · B9",
@@ -3995,7 +4159,7 @@
     },
     {
       "id": "wissen_109",
-      "titel": "Rand et al.",
+      "titel": "Rand et al. · Stickstoffbilanz und Proteinbedarf",
       "url": "https://pubmed.ncbi.nlm.nih.gov/12499330/",
       "zeilen": [
         "Evidenz und Risiken",
@@ -4031,7 +4195,7 @@
     },
     {
       "id": "wissen_115",
-      "titel": "Reynolds et al.",
+      "titel": "Reynolds et al. · Ballaststoffe, Vollkorn und Gesundheit",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
       "zeilen": [
         "Evidenz und Risiken",
@@ -4086,15 +4250,6 @@
       ]
     },
     {
-      "id": "wissen_127",
-      "titel": "Nordic Nutrition Recommendations 2023 · Sodium",
-      "url": "https://pub.norden.org/nord2023-003/sodium.html",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Natrium"
-      ]
-    },
-    {
       "id": "wissen_129",
       "titel": "NASEM 2019 · Natrium und Kalium",
       "url": "https://nap.nationalacademies.org/resource/25353/030519DRISodiumPotassium.pdf#page=2",
@@ -4141,7 +4296,7 @@
     },
     {
       "id": "wissen_136",
-      "titel": "Aburto et al.",
+      "titel": "Aburto et al. · Kalium, Blutdruck und Herz-Kreislauf-Risiko",
       "url": "https://www.bmj.com/content/346/bmj.f1378.long",
       "zeilen": [
         "Evidenz und Risiken",
@@ -4384,8 +4539,8 @@
     },
     {
       "id": "wissen_180",
-      "titel": "Fischer et al.",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2435503/",
+      "titel": "Fischer et al. · Folgen sehr cholinarmer Ernährung in einer kontrollierten Studie",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17490963/",
       "zeilen": [
         "Evidenz und Risiken",
         "Cholin"
@@ -4519,7 +4674,7 @@
     },
     {
       "id": "wissen_202",
-      "titel": "Cochrane · Selen",
+      "titel": "Cochrane · Selen zur Krebsvorbeugung",
       "url": "https://www.cochrane.org/evidence/CD005195_selenium-preventing-cancer",
       "zeilen": [
         "Evidenz und Risiken",
@@ -4551,15 +4706,6 @@
       "zeilen": [
         "Evidenz und Risiken",
         "Molybdän"
-      ]
-    },
-    {
-      "id": "wissen_207",
-      "titel": "Nordic Nutrition Recommendations 2023 · Chromium",
-      "url": "https://pub.norden.org/nord2023-003/chromium.html",
-      "zeilen": [
-        "Evidenz und Risiken",
-        "Chrom(III)"
       ]
     },
     {
@@ -4653,6 +4799,319 @@
       ]
     },
     {
+      "id": "wissen_222",
+      "titel": "WHO 2023 · Austausch gesättigter Fettsäuren und Transfettsäuren, Blutfette",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK594779/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Gesamtfett",
+        "Gesättigte Fettsäuren",
+        "Transfettsäuren"
+      ]
+    },
+    {
+      "id": "wissen_223",
+      "titel": "Wasservergiftung bei Erwachsenen · systematische Übersicht, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34887267/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Wasser"
+      ]
+    },
+    {
+      "id": "wissen_224",
+      "titel": "Almond et al. · Wasserhaushalt beim Boston-Marathon, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15829535/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Wasser"
+      ]
+    },
+    {
+      "id": "wissen_225",
+      "titel": "Bonnema et al. · Verträglichkeit von Inulin und Oligofruktose, 2010",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20497775/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Ballaststoffe",
+        "Lösliche und unlösliche Fasern"
+      ]
+    },
+    {
+      "id": "wissen_226",
+      "titel": "Huang et al. · Natrium und Blutdruck, 133 randomisierte Studien, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32094151/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium"
+      ]
+    },
+    {
+      "id": "wissen_227",
+      "titel": "Baker et al. · Schweiß und Natriumverluste beim Sport, 2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26070030/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium"
+      ]
+    },
+    {
+      "id": "wissen_228",
+      "titel": "Vitamin K und Gerinnungshemmer · Dosisstudie, 2004",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15231565/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "wissen_229",
+      "titel": "Vitamin K und Knochenbrüche · Auswertung randomisierter Studien, 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31076817/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin K"
+      ]
+    },
+    {
+      "id": "wissen_230",
+      "titel": "Clinical Methods · Chloridverluste bei anhaltendem Erbrechen",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK309/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chlorid"
+      ]
+    },
+    {
+      "id": "wissen_231",
+      "titel": "Vitamin B12 und Krebs · Übersicht zur Frage der Ursächlichkeit, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36364737/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B12"
+      ]
+    },
+    {
+      "id": "wissen_232",
+      "titel": "Zusätzliches Selen und Immunabwehr · neun Studien, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36789948/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Selen"
+      ]
+    },
+    {
+      "id": "wissen_233",
+      "titel": "Zusätzliches Selen und Schilddrüsenfunktion · dänische Studie, 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25740851/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Selen"
+      ]
+    },
+    {
+      "id": "wissen_234",
+      "titel": "Cholin und Leistung · kontrollierter Versuch mit 13 Männern",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12502178/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "wissen_235",
+      "titel": "US-Gesundheitsinstitute · Vitamin B6, Folgen eines Mangels",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6"
+      ]
+    },
+    {
+      "id": "wissen_236",
+      "titel": "Helms et al. · Energieüberschuss im Krafttraining, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37914977/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Energie"
+      ]
+    },
+    {
+      "id": "wissen_237",
+      "titel": "Ernährung und sportliche Leistung · Positionspapier, 2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26917108/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt"
+      ]
+    },
+    {
+      "id": "wissen_238",
+      "titel": "Vaucher et al. · Eisen bei Müdigkeit und niedrigen Speichern, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22777991/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Eisen"
+      ]
+    },
+    {
+      "id": "wissen_239",
+      "titel": "EFSA · Chrom in der Ernährung, Fachgutachten 2014, Zusammenfassung",
+      "url": "https://backend.orbit.dtu.dk/ws/files/103005307/DRV_Chromium.pdf#page=2",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chrom(III)",
+        "Zeitvergleich · Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_240",
+      "titel": "WHO · Salzersatz mit weniger Natrium, Geltungsbereich der Empfehlung",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK612027/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kalium"
+      ]
+    },
+    {
+      "id": "wissen_241",
+      "titel": "EFSA · Freie und zugesetzte Zucker, Bewertung der Risiken 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884083/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt",
+        "Freie Zucker"
+      ]
+    },
+    {
+      "id": "wissen_242",
+      "titel": "Stärkehaltige Lebensmittel und Blutzuckeranstieg · internationale Tabellen 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34258626/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Stärke"
+      ]
+    },
+    {
+      "id": "wissen_243",
+      "titel": "Ausdauerbelastung und Kohlenhydrate · Studienübersicht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41885724/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Kohlenhydrate gesamt",
+        "Freie Zucker"
+      ]
+    },
+    {
+      "id": "wissen_244",
+      "titel": "Umwandlung von α-Linolensäure · Versuch bei jungen Männern",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12323085/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "α-Linolensäure · ALA"
+      ]
+    },
+    {
+      "id": "wissen_245",
+      "titel": "Umwandlung von α-Linolensäure · Versuch bei jungen Frauen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12323090/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "α-Linolensäure · ALA"
+      ]
+    },
+    {
+      "id": "wissen_246",
+      "titel": "Calcium und Knochenmasse · Übersicht bei Menschen unter 35 Jahren",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36164828/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Calcium"
+      ]
+    },
+    {
+      "id": "wissen_247",
+      "titel": "Cochrane · Vitamine und geistige Leistung bei gesunden Erwachsenen",
+      "url": "https://www.cochrane.org/evidence/CD011906_vitamin-and-mineral-supplementation-preventing-cognitive-deterioration-cognitively-healthy-people",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Vitamin B6",
+        "Folat · B9"
+      ]
+    },
+    {
+      "id": "wissen_248",
+      "titel": "Chrom bei erhöhtem Risiko für Typ-2-Diabetes · randomisierter Versuch",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20634174/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_249",
+      "titel": "Cholin aus der Nahrung und Herz-Kreislauf-Erkrankungen · Kohortenstudien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28686188/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Cholin"
+      ]
+    },
+    {
+      "id": "wissen_250",
+      "titel": "EFSA · Toxikologische Bewertung von Chrom in Lebensmitteln und Trinkwasser, 2014",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2014.3595",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_251",
+      "titel": "BfR · Chrom in Lebensmitteln und Nahrungsergänzungsmitteln",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-chrom-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=1",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chrom(III)"
+      ]
+    },
+    {
+      "id": "wissen_252",
+      "titel": "EFSA · Natrium, Referenzwert und Grenzen der Daten, 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009309/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Natrium"
+      ]
+    },
+    {
+      "id": "wissen_253",
+      "titel": "EFSA · Chlorid, Herleitung aus den Daten für Natrium, 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009052/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Chlorid"
+      ]
+    },
+    {
+      "id": "wissen_254",
+      "titel": "Bray et al. · Kontrollierte Überernährung und Körperfett, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22215165/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Energie"
+      ]
+    },
+    {
+      "id": "wissen_255",
+      "titel": "Cochrane · Fettanteil der Kost und Körpergewicht bei Erwachsenen, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32476140/",
+      "zeilen": [
+        "Evidenz und Risiken",
+        "Gesamtfett"
+      ]
+    },
+    {
       "id": "zeit_fam_4",
       "titel": "Eidgenössische Forschungsanstalt für Milchwirtschaft · Energie nach D-A-CH, 2002",
       "url": "https://ira.agroscope.ch/de-CH/Page/Einzelpublikation/Download?einzelpublikationId=17804#page=4",
@@ -4683,61 +5142,17 @@
       ]
     },
     {
-      "id": "zeit_chronik_2",
-      "titel": "DGE/ÖGE · 3. Auflage 2025, Kapitelstände auf Seite 2",
-      "url": "https://www.dge.de/fileadmin/dok/wissenschaft/referenzwerte/DGE_Referenzwerte_Erlaeuterungen_zur_3._Auflage_2025.pdf#page=2",
-      "zeilen": [
-        "Zeitvergleich · Energie",
-        "Zeitvergleich · Protein",
-        "Zeitvergleich · Proteinanteil",
-        "Zeitvergleich · Kohlenhydrate gesamt",
-        "Zeitvergleich · Stärke",
-        "Zeitvergleich · Freie Zucker",
-        "Zeitvergleich · Ballaststoffe",
-        "Zeitvergleich · Lösliche und unlösliche Fasern",
-        "Zeitvergleich · Gesamtfett",
-        "Zeitvergleich · Gesättigte Fettsäuren",
-        "Zeitvergleich · Transfettsäuren",
-        "Zeitvergleich · Linolsäure · LA",
-        "Zeitvergleich · α-Linolensäure · ALA",
-        "Zeitvergleich · EPA und DHA",
-        "Zeitvergleich · Wasser",
-        "Zeitvergleich · Natrium",
-        "Zeitvergleich · Kochsalz",
-        "Zeitvergleich · Chlorid",
-        "Zeitvergleich · Kalium",
-        "Zeitvergleich · Vitamin A",
-        "Zeitvergleich · Vitamin D",
-        "Zeitvergleich · Vitamin E",
-        "Zeitvergleich · Vitamin K",
-        "Zeitvergleich · Vitamin B1 · Thiamin",
-        "Zeitvergleich · Vitamin B2 · Riboflavin",
-        "Zeitvergleich · Vitamin B3 · Niacin",
-        "Zeitvergleich · Vitamin B5 · Pantothensäure",
-        "Zeitvergleich · Vitamin B6",
-        "Zeitvergleich · Biotin · B7",
-        "Zeitvergleich · Folat · B9",
-        "Zeitvergleich · Vitamin B12",
-        "Zeitvergleich · Vitamin C",
-        "Zeitvergleich · Cholin",
-        "Zeitvergleich · Calcium",
-        "Zeitvergleich · Magnesium",
-        "Zeitvergleich · Phosphor",
-        "Zeitvergleich · Eisen",
-        "Zeitvergleich · Jod",
-        "Zeitvergleich · Zink",
-        "Zeitvergleich · Selen",
-        "Zeitvergleich · Kupfer",
-        "Zeitvergleich · Mangan",
-        "Zeitvergleich · Molybdän",
-        "Zeitvergleich · Chrom(III)",
-        "Zeitvergleich · Fluorid"
-      ]
-    },
-    {
       "id": "zeit_pr17_2",
       "titel": "DGE · Neuberechnung für Ältere 2017",
       "url": "https://www.dge.de/fileadmin/dok/presse/meldungen/2011-2018/DGE-Pressemeldung-aktuell-08-2017-Referenzwert-Protein.pdf#page=2",
+      "zeilen": [
+        "Zeitvergleich · Protein"
+      ]
+    },
+    {
+      "id": "zeit_eu17_9",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Zusammenfassung 2017",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=9",
       "zeilen": [
         "Zeitvergleich · Protein"
       ]
@@ -4754,14 +5169,6 @@
         "Zeitvergleich · Folat · B9",
         "Zeitvergleich · Vitamin B12",
         "Zeitvergleich · Vitamin C"
-      ]
-    },
-    {
-      "id": "zeit_eu17_24",
-      "titel": "Europäische Behörde für Lebensmittelsicherheit · Zusammenfassung 2017",
-      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=24",
-      "zeilen": [
-        "Zeitvergleich · Protein"
       ]
     },
     {
@@ -5196,6 +5603,14 @@
       ]
     },
     {
+      "id": "zeit_min_131",
+      "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
+      "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=131",
+      "zeilen": [
+        "Zeitvergleich · Magnesium"
+      ]
+    },
+    {
       "id": "zeit_min_117",
       "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
       "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=117",
@@ -5302,14 +5717,6 @@
       ]
     },
     {
-      "id": "zeit_chrome",
-      "titel": "Europäische Behörde für Lebensmittelsicherheit · Chrom 2014",
-      "url": "https://backend.orbit.dtu.dk/ws/files/103005307/DRV_Chromium.pdf#page=2",
-      "zeilen": [
-        "Zeitvergleich · Chrom(III)"
-      ]
-    },
-    {
       "id": "zeit_min_244",
       "titel": "Bundesinstitut für Risikobewertung · Mineralstoffe 2004",
       "url": "https://www.bfr.bund.de/cm/350/verwendung_von_mineralstoffen_in_lebensmitteln_bfr_wissenschaft_4_2004.pdf#page=244",
@@ -5329,6 +5736,14 @@
       "id": "zeit_fluoride",
       "titel": "DGE · Gesamtfluorid und Referenzkörpergewicht",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/fluorid/",
+      "zeilen": [
+        "Zeitvergleich · Fluorid"
+      ]
+    },
+    {
+      "id": "zeit_efSafe_3",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Sicherheitswerte 2025",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=3",
       "zeilen": [
         "Zeitvergleich · Fluorid"
       ]
