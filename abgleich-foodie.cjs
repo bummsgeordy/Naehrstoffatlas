@@ -14,7 +14,7 @@ const changed=[],target=JSON.parse(read(atlas,'materia/manifest.json'))
 const stand=read(foodie,'src/materia/stand/manifest.json')
 for(const [file,hash] of Object.entries(target.sha256))assert.equal(sha(read(atlas,'materia/'+file)),hash,file)
 assert.equal(target.references,'2026-12-28.1')
-assert.equal(target.version,'0.8.3-local')
+assert.equal(target.version,'0.9.0-local')
 const stagedIndex=staged?require('node:vm').runInNewContext(read(atlas,'materia/lebensmittel.js')+'\n;BLSIndex(raw)',{raw:JSON.parse(read(foodie,'src/materia/stand/bls.json'))}):null
 if(staged){
  assert.equal(manifest.version,'0.8.0-local')
@@ -23,9 +23,9 @@ if(staged){
  assert.equal(manifest.rules,'2026-12-23-prototyp-r6')
  assert.equal(target.rules,'2026-12-28-prototyp-r7')
  // Die Katalogversion ist inzwischen separat. Geprüfte Übergangsstände fest binden.
- assert.equal(sha(read(atlas,'materia/manifest.json')),'6059e6c3c4819bd5d71ccd873b70bedc2f1355d13da0ef15100825a494f77d48')
+ assert.equal(sha(read(atlas,'materia/manifest.json')),'d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc')
  for(const name of ['bls.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
-}else for(const file of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs'])
+}else for(const file of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs','bereiche.cjs','agribalyse.js','agribalyse.json','zuordnung-fr.json'])
  assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
 if(!staged){
  const {umwelt,auswahl}=require(path.join(foodie,'src/materia/daten.cjs'))
@@ -47,10 +47,31 @@ function fixture(html,url,script,marker,probe){
 }
 const html=read(atlas,'index.html')
 const a=fixture(html,'https://atlas.invalid/#erfassen',html.split('<script>')[1].split('</script>')[0],
- '\nrender()\n','Materia,materiaCell,materiaIndex,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
+ '\nrender()\n','Materia,materiaCell,materiaIndex,environmentExample,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
 const f=fixture(read(foodie,'grundlagen-eiweiss.html'),'https://foodie.invalid/grundlagen-eiweiss.html',
- read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find')
+ read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find'+(staged?'':',agFR,foodDomains,pfData'))
 const A=a.probe,F=f.probe
+if(!staged){
+ const e=A.environmentExample
+ assert.ok(!html.includes('agribalyse-4-synthese/raw'),'Vollständiger Auszug ist nur für Foodie nötig')
+ assert.deepEqual({...e.versions},{...F.foodDomains})
+ const fr=F.agFR,pair=fr.compare(38205,e.grams,'carbon')
+ assert.equal(fr.get(38205).bls,'G561100')
+ assert.equal(fr.current,target.domains.environment.active)
+ assert.equal(pair.newer.total,e.total)
+ assert.equal(pair.older.total,e.previous)
+ assert.equal(pair.newer.shares[0],e.farming)
+ const mapping=JSON.parse(read(atlas,'materia/zuordnung-fr.json'))
+ for(const {food:id,status} of mapping.links){
+  const r=F.pfData(id,100)
+  assert.equal(fr.get(id).status,status)
+  for(const key of ['carbon','water','mj','eut','marine']){
+   assert.equal(r[key],status==='detail'?null:fr.portion(id,100,key,'4.0').total)
+   assert.equal(fr.compare(id,100,key)===null,status==='detail')
+  }
+ }
+ console.log('Umwelt · drei identische Bereichsstände, Tomaten in beiden Ausgaben, 54 Zuordnungen und 270 Portionsfelder')
+}
 const send=(w,el,v)=>{
  assert.ok(el)
  if(el.type==='radio')el.checked=true

@@ -1,6 +1,12 @@
-# Prüfbuch · 0.38.0 · 28. Dezember 2026
+# Prüfbuch · 0.39.0 · 28. Dezember 2026
 
-**Fassung 0.38.0 vom 28. Dezember 2026** · [Gemeinsame Fachprüfung von Materia 0.8.3 mit Foodie](Materia-Fachpruefung.md). Die Einzelentscheidungen sind vom Freigabestatus des Gesamtpakets getrennt.
+**Fassung 0.39.0 vom 28. Dezember 2026** · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+
+## Prüfung von 0.39.0
+
+- Beide Ausgaben aus vier geprüften ADEME-Dateien rekonstruiert. 53 Modelle je Ausgabe, 16 Wirkungen und je sechs Phasen. Portionsverdoppelung, negative Zahlen, Zuordnungsfehler und unbekannte Werte getestet.
+- Beide Websites gegen identische Bereichsstände geprüft. Ein Protokoll aus 0.38.0 hat dieselbe Nährstoffbasis. Die neue Gegenprobe prüft die Tomatenrechnung in beiden Apps und in beiden Ausgaben sowie 270 französische Portionsfelder.
+- Atlas mit Quellenmatrix und Offline-Test. Foodie mit 75 Seiten, 35 Rezepten, 201 Offline-Dateien, Tastatur, 320 bis 1.280 Pixeln, normaler und großer Schrift, Chromium und WebKit. Der lokale Browsertest ersetzt keine Prüfung an einem physischen iPhone.
 
 ## Ergänzung vom 28. Dezember 2026 · Umweltwerte bei Foodie
 

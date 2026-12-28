@@ -4,6 +4,7 @@ const files=['rechner.js','referenzen.js','vergleich.js','regeln.js','bls.js','a
 const script=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')
 const {Materia:M, rules,lesson,db,BLS,BLSIndex,index,more,cell}=vm.runInNewContext(script+'\n;({Materia,rules:materiaRules,lesson:materiaLessonRules,index:materiaIndex,more:materiaMore,cell:materiaCell,db:BLSIndex(BLS,quick),BLS,BLSIndex})')
 const manifest=require('./manifest.json')
+require('./test-umwelt.cjs')
 assert.equal(M.version,manifest.version)
 assert.equal(index.version,manifest.references)
 assert.equal(index.version,'2026-12-28.1')

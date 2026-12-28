@@ -26,3 +26,12 @@
  .materiaPair{grid-template-columns:minmax(0,1fr);gap:.45rem}
  .clinicalNote{padding:.8rem}
 }
+
+.materiaParts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.5rem;margin:.5rem 0}
+.materiaParts div,.materiaTomato{border-radius:.65rem;background:#eef6f3;padding:.7rem .85rem}
+.materiaParts dt{font-weight:700;color:#1d574a}
+.materiaParts dd{margin:0;font-size:.925rem}
+.materiaParts small{display:block;color:#435e56;margin-top:.18rem}
+.materiaTomato{background:#f1f6fa;margin:.7rem 0 1rem}
+#materiaProfile .materiaTomato h3{margin:0}
+#materiaProfile .materiaTomato p{margin:.35rem 0 0}

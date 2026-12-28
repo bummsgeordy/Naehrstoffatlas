@@ -6,7 +6,7 @@ Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Refe
 
 [Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [Ziele und verbleibende Schritte](docs/Projektplan.md)
 
-**Version 0.38.0 · [Fachprüfung](docs/Materia-Fachpruefung.md) · [Materia in Atlas und Foodie](docs/Materia-Abgleich.md) · [Zwei Podcastfragen mit Fachbelegen](docs/Podcast-Einordnung.md) · [Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) · [Samenöle](https://naehrstoffatlas.engert.me/#faq-samenoele)**
+**Version 0.39.0 · [Umweltwirkungen und Versionsvergleich](docs/Umwelt.md) · [Fachprüfung](docs/Materia-Fachpruefung.md) · [Materia in Atlas und Foodie](docs/Materia-Abgleich.md) · [Zwei Podcastfragen mit Fachbelegen](docs/Podcast-Einordnung.md) · [Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) · [Samenöle](https://naehrstoffatlas.engert.me/#faq-samenoele)**
 
 **[Fachprüfung zu DDG, Evidenz und Zeitvergleich](docs/Fachpruefung-036.md) · [Quellen und Barrierefreiheit](docs/Standardansicht.md) · [Persönliche Ziele](docs/Persoenliche-Ziele.md) · 27. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md), [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md), [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md), [Pantothensäure und Biotin](docs/Vitamin-B5-und-Biotin.md), [Vitamin A und E](docs/Vitamin-A-und-E.md), [Vitamin K und Cholin](docs/Vitamin-K-und-Cholin.md), [Kupfer und Mangan](docs/Kupfer-und-Mangan.md), [Chlorid, Molybdän und Chrom](docs/Chlorid-Molybdaen-Chrom.md), [Kohlenhydrate und Fett](docs/Kohlenhydrate-und-Fett.md), [Diabetesergänzungen](docs/Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](docs/Zucker-und-Fettsaeuren.md) und [Omega-3](docs/Omega-3.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
@@ -87,7 +87,7 @@ Die belegten Zeitvergleiche und Prüfsummen gehören zum Quellcode. Das frühere
 
 Die Erfassung bietet Beispielpläne, eigene Lebensmittel und manuelle Nährwerte. Ein einzelner Tag oder ein bereits berechneter Tagesdurchschnitt lässt sich direkt aus einer App übertragen. Lasse unbekannte Angaben leer. Eine Null ist ein bekannter Wert. Die Lebensmittel bleiben getrennt im Tab. Für einen Austausch einzelner Zutaten zur Lebensmittelliste wechseln. Weder der Seitenwechsel noch die Wahl eines Referenzwerks überträgt das Profil an andere Projekte.
 
-Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.8.3-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marker nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
+Die [Erweiterung der Analyse](erweiterung.js) greift auf Materia 0.9.0-local zu. 38 Zeilen umfassen auch unterschiedliche Bezugsgrößen wie RAE und RE für Vitamin A. Die Zufuhr von Cholin und Selen bleibt im Lebensmittelmodell offen. Für die neu zugeordneten Zeilen gibt es zusätzliche internationale Marker nur bei passendem Beispielprofil. [Die neun neuen Einträge in der Quellenmatrix](docs/Quellenmatrix.md#weitere-analysezeilen-und-eingabe-in-090) erläutern diese Entscheidungen.
 
 Künftige Ansichten zeigen die wesentlichen Einstellungen, Erläuterungen und Alternativen von Anfang an. Eingeklappte Bereiche sind für Quellen, Rechenschritte und weitere Einzelheiten gedacht. Der Atlas zeigt die Analysewerte kompakt. Die Herkunft in Klammern öffnet im Alltag eine Kurzerklärung mit Wechsel zur Fachansicht. Dort sind Rechenweg, Originalbelege, Evidenz und der internationale Vergleich direkt erreichbar. Die Zusatznamen und Sicherheitsinformationen bleiben in beiden Ansichten sichtbar. Die [Seitenübersicht](navigation.js) wird aus den vorhandenen Verzeichnissen erstellt.
 
@@ -122,7 +122,9 @@ Die Module materia/rechner.js und materia/rechner.css enthalten Darstellung, Ein
 
 materia/bls.js enthält die öffentliche Lebensmittelbasis, materia/auswahl.js die 34 Kurzbezeichnungen und materia/lebensmittel.js den Suchindex sowie eine Projektion für die Analyse. Identität über Datenversion und BLS-Code sichern. Lokale Zahlen-IDs können sich bei einer Neuauflage ändern. Trenne produktspezifische Daten und Foodie-Preise von generischen BLS-Angaben. materia/regeln.js enthält den vorläufigen Regelsatz. references.js und evidenz.js enthalten die Beschriftung, Zuordnung und Einordnung der Belege. Vor Freigabe müssen Originalstelle, Geltungsbereich, Aktualität und Evidenz jeder Regel unabhängig geprüft werden.
 
-## Materia 0.8.3-local
+## Materia 0.9.0-local
+
+Ernährung, Referenzwerte und Umwelt haben eigene Versionskennungen und Prüfsummen. Das [Beispiel mit 150 g Tomaten](https://naehrstoffatlas.engert.me/#materia) stammt aus demselben Auszug wie der [interaktive Vergleich in Foodie](https://foodie.engert.me/umwelt.html#chain). Beide Anwendungen rechnen offline. Aktuelle Nährwerte und persönliche Referenzwerte sind vom Wechsel der Umweltausgabe unabhängig.
 
 Der [Vergleich](docs/Vergleich.md) hat die Katalogfassung `2026-12-28.1`. Der [Regelstand](materia/manifest.json) ist r7. Die Verarbeitung einzelner Werte hat sich bei gleicher Rohdatei geändert. Von 240 Vergleichsfeldern sind 226 numerisch und 12 qualitativ belegt. Zwei Felder für Chlorid sind offen.
 
@@ -134,7 +136,7 @@ Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet 
 
 ## Projektgrenzen
 
-Der [strenge Abgleich](docs/Materia-Abgleich.md) mit Foodie prüft beide lokalen Kopien von Materia 0.8.3-local, Profile, Einheiten, Portionen und offene Werte. Beide Anwendungen funktionieren unabhängig voneinander.
+Der [strenge Abgleich](docs/Materia-Abgleich.md) mit Foodie prüft beide lokalen Kopien von Materia 0.9.0-local, Profile, Einheiten, Portionen und offene Werte. Beide Anwendungen funktionieren unabhängig voneinander.
 
 ## Veröffentlichung auf GitHub Pages
 

@@ -1,12 +1,19 @@
 # Wie weit ist der Nährstoffatlas?
 
-**Fassung 0.38.0 vom 28. Dezember 2026** · [Gemeinsame Fachprüfung von Materia 0.8.3 mit Foodie](Materia-Fachpruefung.md). Die Einzelentscheidungen sind vom Freigabestatus des Gesamtpakets getrennt.
+**Fassung 0.39.0 vom 28. Dezember 2026** · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+
+### Umwelt und gemeinsamer Datenstand
+
+1. **Umgesetzt** · Gemeinsame Schnittstelle 0.9.0-local, Ernährung, Referenzwerte und Umwelt getrennt versioniert. Die persönlichen Berechnungen und Nährstoffprofile bleiben unverändert.
+2. **Umgesetzt** · Foodie zeigt die sechs Schritte bis zum Verzehr, die fünf Wirkungen im Portionsvergleich und alle 16 in der Phasenansicht. Die deutsche ifeu-Auswahl bleibt getrennt.
+3. **Umgesetzt** · Alle französischen Rechner verwenden 4.0. Der Rückblick auf 3.2 gilt für dieselbe Auswahl und Menge. Der Atlas zeigt das Beispiel mit Tomaten und führt direkt in Foodie zum Vergleich.
+4. **Zurückgestellt** · 43 Lebensmittel ohne verwendbare deutsche oder französische Zuordnung. Erst neue belastbare Ergebnisse oder Entscheidungen können diese Lücken schließen. Keine pauschalen Ersatzwerte.
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
 **Prüfumfang** · Ich prüfe neue oder geänderte Referenzwerte an ihren Originalquellen und gehe konkreten Widersprüchen nach. Eine zweite, flächendeckende Einzelprüfung aller 240 internationalen Quellenfelder gehört nicht zum Projekt. Die beiden offenen Chloridfelder bleiben sichtbar.
 
-**28. Dezember 2026 · [Atlas 0.38.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**28. Dezember 2026 · [Atlas 0.39.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 **[Zwei Fragen aus Podcasts](Podcast-Einordnung.md)** · Die Vergleiche zu Aminosäuren und Samenölen sind im Wissensbereich ergänzt. Sie helfen, Blutwerte von der aufgenommenen Menge und die Zusammensetzung eines Lebensmittels von möglichen Langzeiteffekten zu unterscheiden. Die persönlichen Ziele bleiben gleich.
 

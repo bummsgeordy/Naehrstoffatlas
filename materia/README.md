@@ -1,12 +1,26 @@
-# Materia · Entwicklungsstand 0.8.3-local
+# Materia · Entwicklungsstand 0.9.0-local
 
 Fachprüfung vom 28.12.2026 · Regelstand r7, Katalog 2026-12-28.1. Die Rohdatei bleibt unverändert. Zwei ungeklärte Nullwerte bei Aminosäuren, davon abhängige Summen und 13 widersprüchliche Fettsäureprofile sowie 16 Ballaststoffaufteilungen werden vorsorglich ausgenommen. Eigene Prüfhinweise haben keine Kapitelnummer der amtlichen Korrekturliste. BMI unter 18,5, ab 65 Jahren unter 20 oder über 60 in jedem Alter pausiert persönliche Ziele. Das sind Modellgrenzen. Die Grundformel dient weiterhin auch isolierten Rechentests.
 
 Gemeinsame lokale Rechen- und Datenbasis für Nährstoffatlas und Foodie. Bei 128 nur eingeschränkt nachrechenbaren Aminosäurensummen markiert limitedSum den unveränderten Rohwert. Er ersetzt kein Einzelprofil. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
+## Drei unabhängig versionierte Bereiche
+
+Im [Manifest](manifest.json) hat jeder Bereich eine Version, eine Liste der zugehörigen Dateien und eine eigene SHA-256-Prüfsumme. Die übergeordnete Version 0.9.0-local kennzeichnet die gemeinsame Schnittstelle. Der Namenszusatz steht für die offene fachliche Gesamtfreigabe. Die zehn Einzelentscheidungen und die Zuordnungen sind gesondert dokumentiert.
+
+| Bereich | Was kann sich ändern? | Was wird geprüft? |
+|---|---|---|
+| Ernährung · nutrition | Lebensmittel, Berichtigungen und Projektion | Originaltabelle, Index und Auswahl |
+| Referenzwerte · references | Katalog, persönliche Regeln und Rechner | Referenzgruppen und zulässige Bezugsgrößen |
+| Umwelt · environment | Zuordnungen, Indikatoren und Rechenweg | Zwei französische Ausgaben und die Schnittstelle zum Foodie-eigenen ifeu-Auszug |
+
+Die Paketversion bezeichnet die gemeinsame Schnittstelle. Bei reinen Datenänderungen bleibt sie bestehen. Nur den betroffenen Bereich und seine Prüfsumme fortschreiben. Der Umweltbereich enthält auch Stand und Prüfsumme des getrennten deutschen Auszugs. Die deutschen Nutzdaten selbst liegen ausschließlich in Foodie.
+
+Mit `node bereiche.cjs` die Prüfsummen prüfen. Nach einer fachlichen Änderung die betreffende Versionskennung anheben, dann `node bereiche.cjs --write` und `node test.cjs` ausführen. Die Prüfsumme über das vollständige Manifest ist zusätzlich im Zielprojekt festgelegt. Eine reine Umweltaktualisierung lässt die beiden anderen Bereiche und den Bezug alter Ernährungsprotokolle unverändert. Die Nummer der Rechner-Schnittstelle ist selbst Teil des Referenzbereichs. Beim aktuellen Wechsel wurde ausschließlich ihre Kennung angehoben.
+
 ## Einbau und Schnittstellen
 
-- Das lokale Beispiel beispiel.html zeigt den Rechner mit rechner.js und rechner.css. Die öffentliche Foodie-Seite wurde nicht geändert.
+- Das lokale Beispiel beispiel.html zeigt den Rechner mit rechner.js und rechner.css. Das Anwendungspaket für Foodie wird über einen geprüften Import synchronisiert.
 - Materia.calculate nimmt ageYears, heightCm, weightKg, referenceGroup als female oder male, activity als seated, mixed, standing oder heavy, training und activityIncludesTraining entgegen. Die Eingrenzung des Erwachsenenprototyps umfasst 19–95 Jahre, 130–220 cm, 35–220 kg. Diese Eingabegrenzen sind technische Festlegungen für den Entwurf. Die Übernahme in die weiteren Bereiche von Foodie muss einzeln geprüft werden.
 - Bei Gesamtaktivität gilt activityIncludesTraining gleich true und training gleich included. Bei gesonderter Angabe steht false zusammen mit none, example oder unquantified. Das Wochenbeispiel example bildet den bisherigen Foodie-Sonderfall ab und ist kein allgemeiner Zuschlag. Bei unquantified gilt die Ausgabe nur für den Alltag ohne Training.
 - Das Ergebnis enthält ok, version und entweder reason oder bmi, rest, raw, kcal, unit, scope. raw und rest sind ungerundet. Die Anzeige kcal ist auf 10 gerundet. Materia.normalized übersetzt das vereinfachte Profil mit age, cm, kg, sex und activity aus dem Entwurf. Beim zweiten Parameter foodie erwartet die Zuordnung zusätzlich den numerischen Trainingscode des bisherigen Foodie-Formulars. Niemals den Namen einer Formularoption mit der Reihenfolge gleichsetzen.
@@ -79,10 +93,18 @@ Die Grundregeln vom 23.12.2026 wurden am 28.12.2026 um die gemeinsamen Profilgre
 
 Datenquelle der Lebensmittel ist das Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, Karlsruhe, DOI 10.25826/Data20251217-134202-0. https://blsdb.de/download · https://creativecommons.org/licenses/by/4.0/ . Die Originaltabelle wurde nach JavaScript konvertiert. Wiederholte Herkunftsangaben wurden zusammengefasst. Für die Vorauswahl gibt es Kurzbezeichnungen. Die Lizenzangabe bezieht sich auf den BLS.
 
-## Umweltwerte für Foodie · Zusatzmodul 1.0.0
+## Umweltwerte für Foodie · Bereich 1.1.0
 
-Das separat versionierte [Umweltmodul](umwelt.cjs) wird beim Erstellen von Foodie ausgeführt. Es verändert weder den Nährstoffrechner noch die Kompatibilität der gespeicherten Atlas-Profile. Der Atlas liefert den geprüften Programmcode mit seinem Manifest. Die freigegebenen Werte und Zuordnungen liegen ausschließlich im Materia-Verzeichnis von Foodie. Eine allgemeine Lizenz für die Verteilung der Tabelle im Atlas ist damit nicht verbunden.
+Das separat versionierte [Umweltmodul](umwelt.cjs) wird beim Erstellen von Foodie ausgeführt. Es verändert weder den Nährstoffrechner noch die Kompatibilität der gespeicherten Atlas-Profile. Der Atlas liefert den geprüften Programmcode mit seinem Manifest. Die freigegebenen deutschen ifeu-Werte und Zuordnungen liegen ausschließlich im Materia-Verzeichnis von Foodie. Eine allgemeine Lizenz für die Verteilung der Tabelle im Atlas ist damit nicht verbunden.
 
 `environment(data,foods)` verknüpft ausschließlich ausgewählte Lebensmittel nach ID, Bezeichnung, gegebenenfalls BLS-Code und Gewichtseinheit. `lookup(id)` liefert Fundstelle, Modelljahr, Zuordnungsstatus und Faktoren oder `null`. `portion(id,grams,key)` multipliziert mit dem Einkaufsgewicht in kg. Ein fehlender Faktor bleibt auch für eine kleine Menge unbekannt. Die zusätzliche Zuordnung zu Tabelle 7 ist pro Lebensmittel ausdrücklich anzugeben. Das Modul überträgt sie nicht auf andere Produkte derselben Kategorie.
 
 Grundlage für Foodie ist [Reinhardt, Gärtner und Wagner (2020), Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland, ifeu Heidelberg](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf). Die Werte bis zur Kasse beziehen sich auf Deutschland 2019. Eine Übersicht und die Einzelnachweise bietet [Foodie](https://foodie.engert.me/quellen.html). Französische Modellwerte aus AGRIBALYSE gehören nicht zu diesem Datenbestand. Die Tests im Atlas verwenden nur synthetische Daten.
+
+### Französische Ergebnisse und Zuordnung
+
+[ADEME · AGRIBALYSE® 4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) ist die aktive Ausgabe. [3.2, 2024](https://www.data.gouv.fr/datasets/agribalyse-synthese) dient dem historischen Vergleich. Es gelten die [Bedingungen der Licence Ouverte 2.0](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). Eigene Bearbeitung umfasst Auswahl, Übersetzung, Zuordnung und Portionsrechnung. Keine Hintergrundprozesse oder auf eine Marke bezogene Aussagen. Die französischen Ergebnisse sind getrennt von der projektspezifischen deutschen Auswahl.
+
+Die vier Originaldateien im [Quellennachweis](agribalyse.json) sind in den Metadaten jeder Ausgabe mit URL und Prüfsumme benannt. Die Dateien lokal als CSV speichern und `python3 agribalyse.py ORDNER` ausführen. Mit `--write` entsteht der kompakte Auszug neu. Der unveränderte Quellbezug gilt je Kilogramm des beschriebenen Modellprodukts. Der erste Wert ist die veröffentlichte Gesamthöhe einer einzelnen Wirkung, danach folgen Landwirtschaft, Verarbeitung, Verpackung, Transport, Handel und Konsum. Erst die gemeinsame Funktion in [agribalyse.js](agribalyse.js) skaliert auf eine Portion. Bei negativen Beiträgen bleiben die absoluten Werte mit Vorzeichen stehen. Sonst beziehen sich Anteile auf die Summe der sechs Phasen. Der gewichtete Sammelwert gehört zu keiner der beiden Ansichten.
+
+[zuordnung-fr.json](zuordnung-fr.json) hält den Foodie-Schlüssel und, wo vorhanden, den BLS-Code getrennt vom französischen Modellcode AGB und dem französischen Lebensmittelcode CIQUAL. 38 normale Modelle, 13 gekennzeichnete Beispiele, 3 reine Detailhinweise. Die zusätzliche gekochte grüne Linse bleibt ein eigenes Lehrmodell ohne Verknüpfung zu roten Linsen. Bei einer neuen Ausgabe alle vier Dateiprüfsummen, Felder, Modellcodes, Produktnamen, Garzustände und Freigaben erneut prüfen. [Die 16 Entscheidungen und Annahmen](../docs/Umwelt.md) erläutern die Auswahl.

@@ -1,6 +1,8 @@
 # Projektstand am 28. Dezember 2026
 
-**Fassung 0.38.0 vom 28. Dezember 2026** · [Gemeinsame Fachprüfung von Materia 0.8.3 mit Foodie](Materia-Fachpruefung.md). Die Einzelentscheidungen sind vom Freigabestatus des Gesamtpakets getrennt.
+**Fassung 0.39.0 vom 28. Dezember 2026** · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+
+Der [Atlas](https://naehrstoffatlas.engert.me/#materia) erklärt die drei Datenbereiche anhand von 150 g Tomaten. [Foodie](https://foodie.engert.me/umwelt.html#chain) übernimmt die interaktive Umweltansicht einschließlich Versionsvergleich. Für 51 von 56 französischen Portionsprofilen sind Vergleiche möglich. Drei dienen ausschließlich der Einordnung im Detail, zwei bleiben offen. Die drei Bereiche ändern weder die Ernährungsprotokolle noch die medizinischen Schutzregeln.
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 

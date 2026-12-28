@@ -1,4 +1,5 @@
 // Eingebettete Grafiken. Nur eine bewusste Auswahl öffnet Foodie.
+const environmentExample=%%umweltprobe%%
 const materiaProfile=()=>`<section class="directory" id="materiaProfile">
  <div class="materiaHeader"><img width="60" height="60" src="%%materia.svg%%" alt=""><div><h2>Materia</h2><strong>Eine Datenbasis für den Nährstoffatlas und Foodie</strong></div></div>
  <div class="materiaPair"><div><h3>Materia · Was steckt im Lebensmittel?</h3>
@@ -8,7 +9,15 @@ const materiaProfile=()=>`<section class="directory" id="materiaProfile">
  <p>So nenne ich die interaktive Verarbeitung hier im Browser. Wählst du ${jump('kalium','160 g Banane')}, wird aus dem Kaliumgehalt je 100 g (${estimate(ensureFood(catalog.codes.F503100)[30],30)}) der Beitrag deiner Portion (${estimate(Materia.contribution(160,ensureFood(catalog.codes.F503100)[30]),30)}). Änderst du die Menge, aktualisiert Mako die Tagessumme und den Balken neben deinen Referenzwerten.</p>
  <p class="small">Im Atlas kannst du 7.140 Lebensmittel durchsuchen. Foodie übernimmt für 97 davon je 38 Nährwerte aus Materia und ergänzt eigene Produkte und Rezepte. Fehlende Werte bleiben offen. Deine Eingaben werden nicht an Foodie übertragen.</p></div>
  <figure><img width="960" height="640" src="%%materia.webp%%" loading="lazy" alt="Eine grüne Kugel über einem Buch und einem Kochtopf. Ein Krebs betrachtet eine Erbse durch eine Lupe."><figcaption><img width="29" height="29" src="%%mako.svg%%" alt=""><span><b>Materia</b> liefert die Daten. <b>Mako</b> macht deine Auswahl in der Analyse sichtbar.</span></figcaption></figure></div>
- <h3>Wo finde ich Umweltwerte?</h3>
+ <h3>Welche Daten verwendet Materia?</h3>
+ <dl class="materiaParts">${[['nutrition','Ernährung','Was steckt in deiner Portion?'],['references','Referenzwerte','Womit vergleiche ich deine Zufuhr?'],['environment','Umwelt','Wie entsteht der Fußabdruck?']].map(([key,title,guide])=>`<div><dt>${title}</dt><dd>${guide}<small>Stand ${environmentExample.versions[key]}</small></dd></div>`).join('')}</dl>
+ <p class="small">Ich aktualisiere die drei Bereiche getrennt. Neue Umweltzahlen verändern deine Nährstoffanalyse also nicht.</p>
+ <div class="materiaTomato"><h3>Wie viel macht der Anbau aus?</h3>
+ <p>Bei <b>${environmentExample.grams} g rohen Tomaten</b> entfallen im französischen Modell rund <b>${Math.round(environmentExample.farming*100)} %</b> der Klimawirkung auf den Anbau. Insgesamt sind es rund ${Math.round(environmentExample.total)} g CO₂-Äquivalente. In dieser Einheit lassen sich verschiedene Treibhausgase zusammenfassen.</p>
+ <p class="small">Das frühere Modell ergab rund ${Math.round(Number(environmentExample.previous.toPrecision(10)))} g für dieselbe Portion. Die Daten und Annahmen haben sich geändert. Daraus kannst du keinen zeitlichen Anstieg der tatsächlichen Emissionen ablesen.</p>
+ <p><b>${link('https://foodie.engert.me/umwelt.html#chain','Die sechs Schritte für diese Tomaten in Foodie vergleichen')}</b></p>
+ <p class="small">Französische Umweltagentur ADEME · AGRIBALYSE ${link('https://www.data.gouv.fr/datasets/agribalyse-4','4.0 (Dezember 2026)')} und ${link('https://www.data.gouv.fr/datasets/agribalyse-synthese','3.2 (2024)')} · Modell 20047_1 bis zum Verzehr, auf eine Portion umgerechnet · ${link('https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage','Licence Ouverte')}</p></div>
+ <h3>Wie weit reicht der deutsche Vergleich?</h3>
  <p>Der Atlas zeigt dir, welche Nährstoffe in deiner Portion stecken. In ${link('https://foodie.engert.me/quellen.html','Foodie')} kannst du auch die Klimawirkung bis zur Ladenkasse vergleichen. Dafür nutzt Materia in Foodie die ${link('https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf','Studie des ifeu')} für Deutschland (Bezugsjahr 2019).</p>
  <p class="small">Für 62 der 119 Lebensmittel in Foodie gibt es einen Klimawert, davon 37 als Näherung. Für 27 sind weitere Angaben wie Fläche und Wasserknappheit verfügbar. Die Freigabe gilt für die Auswahl in Foodie.</p>
  <p class="small">Max Rubner-Institut (2025) · ${link('https://doi.org/10.25826/Data20251217-134202-0','Bundeslebensmittelschlüssel 4.0')} · ${link('https://blsdb.de/download','Offene Daten')} · ${link('https://creativecommons.org/licenses/by/4.0/deed.de','CC BY 4.0')}. Für die Offline-Nutzung habe ich die Daten aufbereitet und die Einheiten vereinheitlicht.</p></section>`

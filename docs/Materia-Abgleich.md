@@ -1,14 +1,18 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
-## Gemeinsamer Stand am 28. Dezember 2026 · Atlas 0.38.0
+## Gemeinsamer Stand am 28. Dezember 2026 · Atlas 0.39.0
 
-Beide Projekte verwenden Materia 0.8.3-local. [Fachentscheidungen, Originale und Grenzen](Materia-Fachpruefung.md). 97 Lebensmittel, 13.386 Komponenten und 3.686 verwendete Felder. Davon sind 147 offen. Die ursprüngliche Rohdatei bleibt unverändert. Seit der letzten Fassung sind bei Hummus und körnigem Frischkäse je ein Einzelwert offen. Der Index sperrt zusätzlich zwei Summen im Foodie-Auszug, die Foodie selbst nicht verwendet. Beim Import zählt der im Foodie-Projekt festgelegte Fingerabdruck des gesamten Manifests.
+Beide Projekte verwenden Materia 0.9.0-local. [Fachentscheidungen, Originale und Grenzen](Materia-Fachpruefung.md). 97 Lebensmittel, 13.386 Komponenten und 3.686 verwendete Felder. Davon sind 147 offen. Die ursprüngliche Rohdatei bleibt unverändert. Seit 0.38.0 sind bei Hummus und körnigem Frischkäse je ein Einzelwert offen. Der Index sperrt zusätzlich zwei Summen im Foodie-Auszug, die Foodie selbst nicht verwendet. Beim Import zählt der im Foodie-Projekt festgelegte Fingerabdruck des gesamten Manifests.
 
 ### Umweltmodul für Foodie · 28. Dezember 2026
 
-Das optionale [Umweltmodul 1.0.0](../materia/umwelt.cjs) liest beim Bau von Foodie den dort freigegebenen ifeu-Auszug. Es prüft die Zuordnung und rechnet Einkaufsgewichte in Umweltwerte um. Die Erlaubnis für das Projekt Foodie erstreckt sich auf 62 Zuordnungen, darunter 27 mit zusätzlichen Ressourcenangaben. Der Atlas liefert die gemeinsame Rechenfunktion und erklärt unter `#materia` den Weg zu den Werten. Die konkrete Tabelle liegt nur in Foodie.
+Das optionale [Umweltmodul 1.1.0](../materia/umwelt.cjs) liest beim Bau von Foodie den dort freigegebenen ifeu-Auszug. Es prüft die Zuordnung und rechnet Einkaufsgewichte in Umweltwerte um. Die Erlaubnis für das Projekt Foodie erstreckt sich auf 62 Zuordnungen, darunter 27 mit zusätzlichen Ressourcenangaben. Der Atlas liefert die gemeinsame Rechenfunktion und erklärt unter `#materia` den Weg zu den Werten. Die konkrete Tabelle liegt nur in Foodie.
 
-Das [Manifest](../materia/manifest.json) mit SHA-256 `6059e6c3c4819bd5d71ccd873b70bedc2f1355d13da0ef15100825a494f77d48` kennzeichnet diesen Stand. Die Kennungen für Profile und Nährwertregeln bleiben unverändert. `node materia/test.cjs` prüft das Modul mit Beispieldaten, `node abgleich-foodie.cjs` zusätzlich die Übereinstimmung der beiden Projekte. Bei Änderungen des Moduls den Import und die Zuordnungen in Foodie erneut prüfen. Keine erweiterten Nutzungsrechte für den Atlas abgeleitet.
+Der [Vergleich von AGRIBALYSE 4.0 und 3.2](Umwelt.md) verwendet dieselben Modellcodes, Einheiten und Portionsrechnungen. Im Atlas werden beim Bauen nur die Tomatenwerte übernommen. Die Foodie-App enthält die Auszüge und die interaktive Ansicht. Beim Erzeugen des Quellenregisters und der CSV gelten dieselben Zuordnungen wie im Rechner.
+
+Das [Manifest](../materia/manifest.json) mit SHA-256 `d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc` hält Ernährung `2026-12-28.1`, Referenzwerte `2026-12-28.1` mit Regelstand r7 und Umwelt `1.1.0` getrennt. Das Datum der ersten beiden ist gleich. Die Inhalte und Prüfsummen sind unabhängig. Die Paketversion bezeichnet die gemeinsame Schnittstelle. Neue Umweltdaten allein dürfen weder Nährstoffsummen noch die Auswertung alter Tage ändern.
+
+Für beide Projekte als Geschwisterordner wird der Import mit `node src/materia/import.cjs ../Naehrstoffatlas/materia` im Foodie-Ordner bewusst angestoßen. Zuvor den Quellstand prüfen und die Manifest-Prüfsumme im Importer festlegen. Danach `npm run build` und `npm test`. Im Atlas `python3 build.py --test --quellen` und `node abgleich-foodie.cjs` ausführen. Die Gegenprobe liest die beiden gebauten Apps. Sie vergleicht die acht Grundprofile, 16 Sportkombinationen, 97 vollständige Rohprofile, alle 3.686 übernommenen Felder, drei Bereichsstände, 270 französische Portionsfelder und das Beispiel in zwei Ausgaben. Die Ausnahme `--uebergang` gehört nur zum dokumentierten alten Stand.
 
 ## Rückblick · Atlas 0.37.1
 

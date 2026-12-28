@@ -39,10 +39,31 @@ def verify_matrix():
     print(f"Quellenmatrix · {len(rows)} Regel-IDs und {len(tests)} Testgruppen verknüpft", flush=True)
 
 
+def environment_example():
+    """Nur die verifizierte Beispielportion gelangt in den Atlas."""
+    source = """
+const data=require('./materia/agribalyse.json'), mapping=require('./materia/zuordnung-fr.json');
+const domains=require('./materia/manifest.json').domains;
+const foods=mapping.links.map(row=>({id:row.food,code:row.bls,n:row.identity,unit:'g'}));
+const fr=require('./materia/agribalyse.js')(data,mapping,foods);
+const grams=150, id=38205;
+if (fr.get(id).agb!=='20047_1'||fr.get(id).bls!=='G561100'||fr.current!==domains.environment.active)
+  throw new Error('Tomatenbeispiel oder Bezug hat sich geändert');
+const {older,newer}=fr.compare(id,grams,'carbon');
+process.stdout.write(JSON.stringify({
+  versions:Object.fromEntries(Object.entries(domains).map(([k,v])=>[k,v.version])),
+  grams, total:newer.total, previous:older.total, farming:newer.shares[0]
+}));
+"""
+    return subprocess.check_output(["node", "-e", source], cwd=root, encoding="utf-8")
+
+
+verify_materia()
 template = read("vorlage.html")
 html = re.sub(r"@@([a-z0-9._/-]+)@@", lambda m: read(m[1]), template)
 # Identität der tatsächlich eingebetteten Dateien, unabhängig vom Stand des Vergleichskatalogs.
 materia = json.loads(read("materia/manifest.json"))
+html = html.replace("%%umweltprobe%%", environment_example())
 basis = protocol_basis(materia)
 archive = json.loads(read("zeitarchiv.json"))
 # Falls nur der Vergleichskatalog wechselt, bleiben die persönlichen Berechnungen kompatibel.
@@ -75,7 +96,6 @@ script = html.split("<script>", 1)[1].split("</script>", 1)[0]
 core = script.split("document.addEventListener(", 1)[0]
 
 if "--test" in sys.argv:
-    verify_materia()
     verify_matrix()
     subprocess.run(["node", str(root / "materia/test.cjs")], check=True)
     subprocess.run(["node", "--check"], input=script, encoding="utf-8", check=True)

@@ -239,7 +239,13 @@ async function test(engine,offline){
    await page.reload()
    assert.match(await text('#nut3'),/2.075/)
    await review()
-   console.log(engine+' · Podcastfragen, DDG, Evidenz, Vergleich, Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
+   await go('materia')
+   assert.equal(await page.locator('#materiaProfile .materiaParts dt').count(),3)
+   assert.match(await text('.materiaTomato'),/150 g rohen Tomaten.*339 g CO₂-Äquivalente/s)
+   assert.match(await text('.materiaTomato'),/113 g für dieselbe Portion/)
+   assert.ok(await el('.materiaTomato a[href="https://foodie.engert.me/umwelt.html#chain"]').isVisible())
+   await audit('Materia · Umweltbeispiel ohne Netz')
+   console.log(engine+' · Materia, Podcastfragen, DDG, Evidenz, Vergleich, Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
    return
   }
   const list=await page.locator('[data-time-id]').evaluateAll(nodes=>nodes.map(e=>e.dataset.timeId))

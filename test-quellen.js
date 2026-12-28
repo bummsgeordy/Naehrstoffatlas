@@ -1841,6 +1841,11 @@
    assert.match(materiaProfile(),/25 g Mandeln.*64 mg Calcium.*Phenylalanin.*97 davon je 38 Nährwerte/s)
    assert.match(materiaProfile(),/Foodie.*534.*7\.140.*CC BY 4\.0/s)
    assert.match(materiaProfile(),/foodie\.engert\.me\/quellen\.html.*ifeu.*2019.*62 der 119.*37 als Näherung.*27.*Wasserknappheit/s)
+   assert.equal(environmentExample.total,339.43566)
+   assert.ok(Math.abs(environmentExample.previous-112.5)<1e-10)
+   assert.deepEqual(Object.keys(environmentExample.versions),['nutrition','references','environment'])
+   assert.match(materiaProfile().split('class="materiaTomato"')[1],/150 g rohen Tomaten.*83 %.*339 g CO₂.*113 g.*foodie\.engert\.me\/umwelt\.html#chain.*20047_1/s)
+   assert.doesNotMatch(materiaProfile(),/agribalyse-4-synthese|impacts.*marine/)
    assert.match(materiaProfile(),/src="data:image\/webp;base64,/)
    assert.match(start(),/alltag-kochbuch\.html.*gesundheit-naehrstoffquellen\.html/s)
    assert.match(pages.calcium(),/<aside class="clinicalNote".*individuelle Planung.*Überfunktion.*Unterfunktion.*<\/aside>/s)
@@ -2707,6 +2712,10 @@
    const legacy={...snapshot}
    delete legacy.basis
    assert.throws(()=>parseFile(JSON.stringify(legacy)))
+   const beforeEnvironment=historicFile(snapshot,'0.38.0')
+   assert.deepEqual(beforeEnvironment.basis,timeBuild)
+   restoreFile(parseFile(JSON.stringify(beforeEnvironment)))
+   assert.deepEqual(fileSnapshot(),snapshot)
    const previousRelease=historicFile(snapshot,'0.37.1')
    assert.deepEqual(previousRelease.basis,timeArchive.hashed['0.37.1'].basis)
    assert.deepEqual(previousRelease.basis,timeArchive.hashed['0.36.0'].basis)
