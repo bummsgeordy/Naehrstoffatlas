@@ -1,8 +1,10 @@
 # Projektstand am 28. Dezember 2026
 
+**Fassung 0.38.0 vom 28. Dezember 2026** · [Gemeinsame Fachprüfung von Materia 0.8.3 mit Foodie](Materia-Fachpruefung.md). Die Einzelentscheidungen sind vom Freigabestatus des Gesamtpakets getrennt.
+
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
-**Atlas 0.37.1 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Rückblick auf Atlas 0.37.1 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
 [Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 215 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
 

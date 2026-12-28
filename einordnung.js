@@ -81,7 +81,7 @@ function betweenMinimums(rs,s,i){
 // Nur für tatsächlich verwendete Zutaten und betroffene Zeilen, unabhängig von Ziel und Quellenwahl.
 function correctionNotice(i,s){
  if(s.manual)return ''
- const field=({3:'ENERCC',4:'PHE',6:'FAT',10:'CA',37:'ID',39:'ZN',41:'VITAA',42:'VITA',60:'F20:5CN3',61:'F22:6CN3'})[i]
+ const field=({3:'ENERCC',4:'PHE',6:'FAT',7:'FIBSOL',10:'CA',37:'ID',39:'ZN',41:'VITAA',42:'VITA',60:'F20:5CN3',61:'F22:6CN3'})[i]
  const energyDependent=[5,6].includes(i)&&s.gaps[3].size
  const energyNote=energyDependent?'Ohne die gesamte Energie bleibt der Energieanteil offen. ':''
  if(!field&&!energyNote)return ''
@@ -90,15 +90,18 @@ function correctionNotice(i,s){
   if(g<=0)continue
   const code=food[k][1]
   if(!catalog.changed(code)||changed.has(code))continue
-  const c=catalog.component(code,field)
-  if(c?.revision)changed.set(code,c)
+  const keys=i===4?['PHE','VAL','CYSTE']:i===6?['FAT','FASAT']:[field]
+  const c=keys.map(k=>catalog.component(code,k)).find(v=>v?.revision)
+  if(c)changed.set(code,c)
  }
  if(!changed.size&&!energyNote)return ''
  const cells=[...changed.values()]
  const pending=cells.some(c=>c.status==='pending')
  if(!expert&&!pending&&!energyNote)return ''
  const notes=[...new Set(cells.map(c=>c.revision.note).filter(Boolean))]
- const reasons=i===4&&pending?'Die genaue Menge an Phenylalanin ist bei einzelnen Lebensmitteln ungeklärt. Die Eiweißmenge bleibt erhalten.':notes.length?notes.join(' · ')+'.':''
+ const aminoNames={PHE:'Phenylalanin',CYSTE:'Cystein',VAL:'Valin'}
+ const names=[...new Set(cells.map(c=>aminoNames[c.field]))].join(', ')
+ const reasons=i===4&&pending?'Ungeklärte Einzelwerte für '+names+'. Die Eiweißmenge bleibt erhalten.':notes.length?notes.join(' · ').replace(/\.$/,'')+'.':''
  const detail=expert&&cells.length?' '+cells.map(c=>c.code).join(', ')+' · '+jump('zeitdaten','Lebensmitteldaten und Korrekturen'):''
  return `<p class="small">${energyNote}${reasons}${detail}</p>`
 }

@@ -5,25 +5,26 @@ const filters={all:'Alle',below:'Unter Orientierung',above:'Über Obergrenze',mi
 function rowReading(i,s){
  const rules=goalSources(i,completeEnergy(s)),r=rules.find(hasMark)
  const band=i===5||i===6
- const missing=!!amount(s,i).status||incompleteLog()||band&&(!completeEnergy(s)||!!amount(s,3).status)
- const v=band&&completeEnergy(s)?share(s.t[i],i,completeEnergy(s)):s.t[i]
+ const missing=i===5&&!!s.polyolsOpen||!!amount(s,i).status||incompleteLog()||band&&(!completeEnergy(s)||!!amount(s,3).status)
+ const v=band&&completeEnergy(s)?share(s.t[i],i,completeEnergy(s),s):s.t[i]
  const conflict=!!conflictFor(i)
- const limit=conflict?null:rules.find(a=>a.t==='ul')?.x??(usable()&&![36,56].includes(i)?fullLimits[i]:null)
+ const limit=conflict?null:rules.find(a=>a.t==='ul')?.x??(limitsAllowed()&&![36,56].includes(i)?fullLimits[i]:null)
  const above=!!limit&&s.t[i]>limit
  const max=r&&['lt','max'].includes(r.t)
  const bounds=Array.isArray(r?.x)?r.x:[r?.x,r?.x]
  const low=bounds[0],high=bounds[1]
- const below=!!r&&!conflict&&!missing&&!max&&i!==3&&i!==31&&(v<low||r.t==='gt'&&v===low)
+ const canCompare=!!r&&!conflict&&!missing&&!max&&![3,31,58].includes(i)
+ const below=canCompare&&(v<low||r.t==='gt'&&v===low)
  const warning=rules.some(o=>o.t==='lt'?v>=o.x:o.t==='max'&&v>o.x)
- const keep=conflict||warning||above||usable()&&[36,56].includes(i)&&s.t[i]>fullLimits[i]||i===4&&clash()
- return {i,r,v,band,missing,low,high,max,below,above,limit,keep}
+ const keep=conflict||warning||above||limitsAllowed()&&[36,56].includes(i)&&s.t[i]>fullLimits[i]||i===4&&clash()
+ return {i,r,v,band,missing,low,high,max,canCompare,below,above,limit,keep}
 }
 function overview(s){
  const rows=phaseIds(p).map(i=>rowReading(i,s))
  const labels=key=>rows.filter(r=>r[key]).map(r=>rowName(r.i))
  const low=labels('below'),high=labels('above'),gaps=labels('missing')
  const count=k=>k==='all'?rows.length:labels(k).length
- const core=s.manual&&s.provided.size===0?'Trage Werte ein, um sie mit den Markern zu vergleichen.':p.lowIntake?'Die persönlichen Ziele sind ausgesetzt.':incompleteLog()?'Es fehlen Mahlzeiten oder Getränke. Ich zeige deshalb keine Unterschreitungen.':low.length?'Unter der ersten Orientierung liegen '+low.slice(0,3).join(', ')+(low.length>3?' und '+(low.length-3)+' weitere Zeilen':'')+'.':'Keine Unterschreitung in den dafür auswertbaren Zeilen.'
+ const core=unavailable()&&!rows.some(x=>x.r)?'Ich zeige nur die Zufuhr. Persönliche Ziele sind ausgesetzt.':s.manual&&s.provided.size===0?'Trage Werte ein, um sie mit den Markern zu vergleichen.':p.lowIntake?'Die persönlichen Ziele sind ausgesetzt.':incompleteLog()?'Es fehlen Mahlzeiten oder Getränke. Ich zeige deshalb keine Unterschreitungen.':low.length?'Unter der ersten Orientierung liegen '+low.slice(0,3).join(', ')+(low.length>3?' und '+(low.length-3)+' weitere Zeilen':'')+'.':rows.some(x=>x.canCompare)?'Keine Unterschreitung in den dafür auswertbaren Zeilen.':'Für die erfassten Angaben ist kein Vergleich mit einer unteren Orientierung möglich.'
  return `<div class="overviewTools"><button class="none" data-brief="1" aria-expanded="${briefOpen}" aria-controls="briefText">${icon('bars')} Kurzüberblick</button><button class="none filterToggle" data-filters="1" aria-expanded="${rowFilter!=='all'}">Filter · ${filters[rowFilter]}</button><div class="filterList" role="group" aria-label="Analyse filtern">${Object.entries(filters).map(([k,t])=>`<button class="pill" data-filter="${k}" aria-pressed="${rowFilter===k}">${t} ${count(k)}</button>`).join('')}</div></div>
  <div id="briefText" class="brief" ${briefOpen?'':'hidden'}><b>${sim?'Vorschau':headline()}</b>
  <p>${core} ${high.length?'Über der Obergrenze · '+high.join(', ')+'. ':''}${gaps.length?'Bei '+gaps.length+' Zeilen fehlen Angaben.':''}</p>
@@ -51,6 +52,7 @@ function applyRowFilter(){
 }
 function intervalNote(state){
  const {r,v,band,missing,low,high,max,i}=state
+ if(i===58&&r)return 'Das ist ein Schätzbereich. Daraus lässt sich keine Aussage zur Bedarfsdeckung ableiten.'
  if(missing)return 'Der Vergleich ist unvollständig.'
  if(!r)return missingGuide(i,[])||'Für diese Situation gibt es hier keinen passenden Marker.'
  const delta=v<low?low-v:v>high?v-high:0

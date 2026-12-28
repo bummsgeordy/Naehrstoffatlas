@@ -1,6 +1,8 @@
-# Materia · Entwicklungsstand 0.8.2-local
+# Materia · Entwicklungsstand 0.8.3-local
 
-Öffentliche Arbeitsprobe für Nährstoffatlas und die spätere Prüfung in Foodie. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
+Fachprüfung vom 28.12.2026 · Regelstand r7, Katalog 2026-12-28.1. Die Rohdatei bleibt unverändert. Zwei ungeklärte Nullwerte bei Aminosäuren, davon abhängige Summen und 13 widersprüchliche Fettsäureprofile sowie 16 Ballaststoffaufteilungen werden vorsorglich ausgenommen. Eigene Prüfhinweise haben keine Kapitelnummer der amtlichen Korrekturliste. BMI unter 18,5, ab 65 Jahren unter 20 oder über 60 in jedem Alter pausiert persönliche Ziele. Das sind Modellgrenzen. Die Grundformel dient weiterhin auch isolierten Rechentests.
+
+Gemeinsame lokale Rechen- und Datenbasis für Nährstoffatlas und Foodie. Bei 128 nur eingeschränkt nachrechenbaren Aminosäurensummen markiert limitedSum den unveränderten Rohwert. Er ersetzt kein Einzelprofil. Kein Datentransfer zwischen den Anwendungen. Kein automatischer Bezug externer Dateien. Nicht für eine eigenständige klinische Entscheidung freigegeben.
 
 ## Einbau und Schnittstellen
 
@@ -73,6 +75,6 @@ Beide Anwendungen können `BLSIndex(BLS, quick).component('F556100', 'NACL')` ve
 
 Führe im Verzeichnis der Bibliothek node test.cjs aus. Getestet werden beide Referenzgruppen und vier Aktivitätsstufen, die Entkopplung von Training, die Eingabegrenzen, die Portionsrechnung und ausgewählte Referenzfälle. Die vorhandenen Formeltests enthalten keine Nutzerdaten. Vor einer produktiven Integration müssen dieselben Fälle auch über die Foodie-Formulare laufen.
 
-Die Daten zu den Referenzregeln sind ein Arbeitsstand vom 23.12.2026. Am 27.12.2026 wurde im Vergleichskatalog nur der DGE-Link zu Fettsäuren auf die Tabelle für beide Geschlechter umgestellt. Die Werte und die Regelkennung blieben gleich. Das Manifest enthält die neue Prüfsumme. Die zugehörigen Quellen und Erklärungen sind im Atlas-Paket in references.js, evidenz.js und vorlage.html hinterlegt. Bei einem separaten Release ist dieses Register mitzugeben. Version und Prüfsummen im Manifest gelten für die beigelegten Dateien.
+Die Grundregeln vom 23.12.2026 wurden am 28.12.2026 um die gemeinsamen Profilgrenzen ergänzt. Am 27.12.2026 wurde im Vergleichskatalog nur der DGE-Link zu Fettsäuren auf die Tabelle für beide Geschlechter umgestellt. Die Werte und die Regelkennung blieben gleich. Das Manifest enthält die neue Prüfsumme. Die zugehörigen Quellen und Erklärungen sind im Atlas-Paket in references.js, evidenz.js und vorlage.html hinterlegt. Bei einem separaten Release ist dieses Register mitzugeben. Version und Prüfsummen im Manifest gelten für die beigelegten Dateien.
 
 Datenquelle der Lebensmittel ist das Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, Karlsruhe, DOI 10.25826/Data20251217-134202-0. https://blsdb.de/download · https://creativecommons.org/licenses/by/4.0/ . Die Originaltabelle wurde nach JavaScript konvertiert. Wiederholte Herkunftsangaben wurden zusammengefasst. Für die Vorauswahl gibt es Kurzbezeichnungen. Die Lizenzangabe bezieht sich auf den BLS.

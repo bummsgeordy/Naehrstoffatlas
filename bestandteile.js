@@ -41,9 +41,9 @@ function subDetails(i,s){
   34:'Unlösliche Fasern wie Cellulose erhöhen das Stuhlvolumen und können die Darmpassage beschleunigen. Achte beim Steigern auf ausreichend Flüssigkeit im Rahmen deiner Trinkempfehlung.'
  }
  const lines=parts.map(k=>{
-  const detail=i===3?`${power[k]} kcal je Gramm ${rowName(k)}.${amount(s,k).status?'':' Erfasst sind '+estimate(s.t[k],k)+'.'}`:
+  const detail=i===3?`${k===5?'Kohlenhydrate liefern 4 kcal je Gramm, die enthaltenen Polyole 2,4.':power[k]+' kcal je Gramm '+rowName(k)+'.'}${amount(s,k).status?'':' Erfasst sind '+estimate(s.t[k],k)+'.'}`:
    (hints[k]||'Teil des Gesamtfetts. '+(k===16?'Auch in der Zeile für mehrfach ungesättigte Fettsäuren enthalten.':'Die Menge ist in der Gesamtmenge bereits enthalten.'))
-  return piece(s,i,[k],rowName(k),s.t[k]*(i===3?power[k]:1),s.t[i],0,detail,i===3?3:k)
+  return piece(s,i,[k],rowName(k),i===3&&k===5?carbEnergy(s.t[k],s):s.t[k]*(i===3?power[k]:1),s.t[i],0,detail,i===3?3:k)
  }).join('')
  const note={
   3:'Die Beiträge sind Näherungen. Rundung und weitere Bestandteile können die Abweichung zur Tagesenergie erklären.',
@@ -52,5 +52,5 @@ function subDetails(i,s){
   7:'Die Gesamtmenge steht separat im BLS. Teilwerte können fehlen oder auf anderen Messmethoden beruhen. Deshalb kann ihre Summe abweichen.'
  }[i]
  const proof=i===3?link('https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011R1169','Energiefaktoren · EU 1169/2011, Anhang XIV'):(i===5?cite('sugar')+' · ':'')+cite('blsdoc')
- return `<div class="pieces"><div class="aaHead"><h3>${title}</h3><span>${amount(s,i).status?'Gesamtmenge offen':'Anteil an '+estimate(s.t[i],i)}</span></div>${lines}<p>${note} ${i===6?oilsLink():''} ${expert?proof:''}</p></div>`
+ return `<div class="pieces"><div class="aaHead"><h3>${title}</h3><span>${amount(s,i).status?'Gesamtmenge offen':'Anteil an '+estimate(s.t[i],i)}</span></div>${lines}<p>${[3,5].includes(i)&&(s.polyolsOpen||s.manual)?'Für unbekannte Anteile an Zuckeralkoholen (Polyolen) rechne ich näherungsweise mit 4 kcal je Gramm. Der Anteil kann dadurch zu hoch erscheinen. ':''}${i===5&&s.polyols?'Die erfassten Zuckeralkohole (Polyole) zählen mit 2,4 kcal pro Gramm. ':''}${note} ${i===6?oilsLink():''} ${expert?proof:''}</p></div>`
 }

@@ -6,7 +6,7 @@ const {Materia:M, rules,lesson,db,BLS,BLSIndex,index,more,cell}=vm.runInNewConte
 const manifest=require('./manifest.json')
 assert.equal(M.version,manifest.version)
 assert.equal(index.version,manifest.references)
-assert.equal(index.version,'2026-12-27.1')
+assert.equal(index.version,'2026-12-28.1')
 assert.equal(BLS.version,manifest.dataVersion)
 assert.equal(db.component('F110100','ENERCC').unit,'kcal')
 assert.equal(db.component('F110100','VITD').unit,'µg')
@@ -101,6 +101,10 @@ for(const [id,row] of Object.entries(index.rows)){
   assert(r.text||r.range?.length===2&&r.range[0]<r.range[1]||r.value>0,id+a)
  }
 }
+for(const a of ['D','E','R','N','F','U'])assert.equal(cell('vitk',a,0).components.join(','),['E','R','F'].includes(a)?'VITK1':'VITK')
+for(const id of ['carb','fat','sat','la','ala','proteinPct'])assert.equal(cell(id,'F',1).energyBasis,'withoutAlcohol')
+assert.equal(cell('carb','R',0).energyBasis,'includingFibre')
+assert.match(cell('vite','U',0).form,/Äquivalente/)
 assert.equal(cell('vita','D',0).components.join(','),'VITAA')
 assert.equal(cell('vita','E',1).components.join(','),'VITA')
 assert.equal(cell('epa','U',1).components.length,3)
@@ -218,9 +222,44 @@ for(const [code,key,raw,value] of [
  const i=db.fields.indexOf(key)
  if(i>=0)assert.equal(db.food[db.codes[code]][i+3],value)
 }
+for(const [age,bmi,hold] of [[64,18.499,true],[64,18.5,false],[65,19.999,true],[65,20,false],[40,60,false],[40,60.001,true]]){
+ const profile={...base,age,cm:160,kg:bmi*2.56}
+ assert.equal(!!M.weightHold(profile),hold)
+ if(hold)for(const i of [3,4,10])assert.equal(rules(i,2000,profile).length,0)
+}
+assert.match(M.weightHold({...base,kg:45}),/ärztlich/)
+for(const flag of ['lowIntake','gdm'])assert.equal(rules(4,2000,{...base,[flag]:true}).length,0)
+for(const [code,key] of [['H960000','VAL'],['M711100','CYSTE']]){
+ assert.equal(get(code,key).raw,0)
+ assert.equal(get(code,key).value,null)
+}
+assert.ok(Number.isFinite(get('M711100','AAE9').value))
+assert.equal(get('H960000','AAE9').value,null)
+assert.equal(get('W161000','FAT').value,26.3)
+assert.equal(get('P560100','ENERCC').value,150)
+for(const sex of [0,1]){
+ const model={...base,sex,cm:160,kg:76.8}
+ const m=M.adjustedProteinWeight(model)
+ assert.ok(Math.abs(m.adjusted-(.6*((sex?52:49)+(sex?1.9:1.7)*7.6/2.54)+.4*76.8))<1e-8)
+ for(const flag of ['lowIntake','gdm','kidney','sarc','stage','absorb','skipModel','diabetes'])assert.equal(M.adjustedProteinWeight({...model,[flag]:true}),null)
+ assert.equal(M.adjustedProteinWeight({...model,kg:76.79}),null)
+}
 const affected=(field,select)=>BLS.rows.map(row=>get(row[0],field)).filter(select)
+for(const field of ['FIBSOL','FIBINS']){
+ const parts=affected(field,c=>c.status==='pending')
+ assert.equal(parts.length,16)
+ assert.ok(parts.every(c=>Number.isFinite(c.raw)&&c.value===null))
+}
+assert.equal(get('G650100','FIBT').value,5)
+assert.equal(get('G650100','FIBSOL').raw,2)
+assert.equal(get('G650100','FIBINS').raw,6.3)
+const limited=affected('AAE9',c=>c.limitedSum)
+assert.equal(limited.length,128)
+assert.equal(limited.filter(c=>c.value===0).length,22)
+assert.ok(limited.every(c=>c.raw===c.value&&Number.isFinite(c.value)&&!c.revision))
+assert.ok(get('R258100','AAE9').limitedSum)
 for(const [chapter,field,count] of [['7.1','VITA',6],['7.1','VITAA',6],['7.1','RETOL',6],
- ['7.2','ID',19],['7.3','CA',132],['7.6','PHE',118],['','PHE',32],
+ ['','AAE9',151],['','FASAT',13],['','FAMS',13],['','FAPU',13],['7.2','ID',19],['7.3','CA',132],['7.6','PHE',118],['','PHE',32],
  ['6.4','FAT',17],['6.4','F20:5CN3',17],['6.4','F18:3CN3',17],['6.4','ENERCC',17]]){
  const uncertain=affected(field,c=>c.revision?.chapter===chapter)
  assert.equal(uncertain.length,count)

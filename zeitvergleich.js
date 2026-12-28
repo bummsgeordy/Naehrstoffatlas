@@ -138,7 +138,7 @@ function timeAmount(id,input,variant='current'){
  const quantity=known===0?null:id==='la'||['initial','rawSalt'].includes(variant)?rawAmount:total.t[i]
  const energy=energyPct?total.t[3]:null
  const complete=known===rows.length&&!partial&&variant!=='rawSalt'&&(!energyPct||energy>0&&!total.gaps[3].size)
- const amount=energyPct?(complete?share(quantity,id==='carb'?5:6,energy):null):quantity
+ const amount=energyPct?(complete?share(quantity,id==='carb'?5:6,energy,total):null):quantity
  const label=variant==='initial'?'BLS vor Korrektur':variant==='re'?'In RE':id==='vita'?'In RAE':adjusted?'BLS berichtigt':
   variant==='rawSalt'?'Frühere Rechnung':variant==='base'?'Nur BLS 4.0':
   id==='b12'&&rows.some(([k])=>b12Products.has(k))?'Mit Produktangaben':id==='salt'&&!input.record?'Heutige Rechnung':'BLS 4.0'

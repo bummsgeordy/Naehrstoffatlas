@@ -13,17 +13,18 @@ const rows=lebensmittel().filter(f=>f.code),{index,manifest}=quelle()
 const changed=[],target=JSON.parse(read(atlas,'materia/manifest.json'))
 const stand=read(foodie,'src/materia/stand/manifest.json')
 for(const [file,hash] of Object.entries(target.sha256))assert.equal(sha(read(atlas,'materia/'+file)),hash,file)
-assert.equal(target.references,'2026-12-27.1')
-assert.equal(target.version,'0.8.2-local')
+assert.equal(target.references,'2026-12-28.1')
+assert.equal(target.version,'0.8.3-local')
 const stagedIndex=staged?require('node:vm').runInNewContext(read(atlas,'materia/lebensmittel.js')+'\n;BLSIndex(raw)',{raw:JSON.parse(read(foodie,'src/materia/stand/bls.json'))}):null
 if(staged){
  assert.equal(manifest.version,'0.8.0-local')
  assert.equal(sha(stand),'82eab6887f9282c4a00245a8adef057cf258cc1f251edb7c35f036272ad15d16')
- assert.equal(read(atlas,'materia/rechner.js').replace(target.version,manifest.version),read(foodie,'src/materia/stand/rechner.js'))
- assert.equal(manifest.rules,target.rules)
+ assert.equal(sha(read(foodie,'src/materia/stand/rechner.js')),manifest.sha256['rechner.js'])
+ assert.equal(manifest.rules,'2026-12-23-prototyp-r6')
+ assert.equal(target.rules,'2026-12-28-prototyp-r7')
  // Die Katalogversion ist inzwischen separat. Geprüfte Übergangsstände fest binden.
- assert.equal(sha(read(atlas,'materia/manifest.json')),'6a795572d6286dac6700b0c455cf60fdf83fed7af42b04f74be25493cd7184e8')
- for(const name of ['bls.js','vergleich.js','regeln.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
+ assert.equal(sha(read(atlas,'materia/manifest.json')),'5627190770a2109bd7414d17740b3c763867456809c5f1e581e10fa43ba5b252')
+ for(const name of ['bls.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
 }else for(const file of ['manifest.json','rechner.js','lebensmittel.js'])
  assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
 const errors=[]
@@ -159,6 +160,34 @@ try{
    if(f.foodieDay)assert.equal(f.foodieDay.get().lo,D.x)
   }
  }
+ if(!staged){
+  for(const [age,cm,kg,training] of [[40,175,45,0],[65,175,60,0],[40,130,220,0],[65,180,64.8,0],[65,175,70,1],[40,160,64,0],[40,160,76.8,0],[65,165,92,0]]){
+   for(const sex of [0,1]){
+    setA('sex',sex);setF('Sex',1-sex)
+    setA('age',age);setF('Age',age)
+    setA(height.id,cm);setF('Height',cm)
+    setA('kg',kg);setF('Mass',kg)
+    setA('training',!!training);setF('Training',!!training)
+    const protein=A.refs(4,2000),text=output(f,'fxProtein')
+    const bmi=kg*10000/(cm*cm)
+    if(bmi<18.5||bmi>60||age>=65&&bmi<20){
+     assert.equal(protein.length,0);assert.equal(shownA(),0);assert.equal(shownF(),0)
+     if(bmi<16)assert.match(text,/zeitnah ärztlich/)
+    }else if(bmi>=30){
+     assert.equal(protein[0].t,'adjusted')
+     assert.ok(text.includes('Atlas-Modell'))
+     for(const r of protein.slice(0,2))assert.ok(text.includes(Math.round(r.x)+' g'),text)
+     assert.equal(shownF(),0)
+    }else if(bmi>=25){
+     assert.equal(protein.length,0);assert.match(text,/kein pauschales/)
+    }else{
+     assert.equal(shownA(),shownF());assert.equal(f.foodieDay.get().lo,Math.round(protein[0].x))
+     assert.equal(f.foodieDay.get().hi,f.foodieDay.get().lo)
+    }
+   }
+  }
+  setA('age',40);setF('Age',40);setA('kg',70);setF('Mass',70);setA(height.id,175);setF('Height',175)
+ }
  setF('Risk',true);assert.equal(shownF(),0);setF('Risk',false)
  setA('kidney',true);setA('sarc',true)
  assert.equal(A.refs(4,2000).length,0)
@@ -174,7 +203,11 @@ try{
    assert.ok(left&&right)
    assert.equal(JSON.stringify(left),JSON.stringify(staged?stagedIndex.component(c,key):right),c+' '+key)
    if(left.revision)changed.push(c+' '+key)
-   if(staged&&JSON.stringify(left)!==JSON.stringify(right)){
+   if(left.limitedSum){
+    assert.equal(c+' '+key,'R258100 AAE9')
+    assert.equal(left.value,left.raw)
+    if(staged)assert.deepEqual(JSON.parse(JSON.stringify({...right,limitedSum:true})),JSON.parse(JSON.stringify(left)))
+   }else if(staged&&JSON.stringify(left)!==JSON.stringify(right)){
     assert.equal(left.raw,right.raw,c+' '+key)
     assert.ok(left.revision,c+' '+key)
     assert.notEqual(left.value,right.value,c+' '+key)
@@ -239,15 +272,20 @@ try{
   assert.equal(F.find(byCode[lettuce[0]]).flags.phe,'pending')
   verify([almonds])
   verify([lettuce])
+  for(const [code,field] of [['H960000','vln'],['M711100','cys']]){
+   assert.equal(total([[code,100]],field),null)
+   assert.equal(F.find(byCode[code]).flags[field],'pending')
+   verify([[code,100]])
+  }
   for(const code of ['B491000','H742100','H742132','H742902','H750100']){
    verify([[code,150],almonds,lettuce])
   }
  }
  assert.deepEqual(errors,[])
- const expected=['H210100 CA','G103100 PHE',...['B491000','H742100','H742132','H742902','H750100'].flatMap(c=>[c+' ENERCJ',c+' ENERCC'])]
+ const expected=['H210100 CA','G103100 PHE','G103100 AAE9','H960000 VAL','H960000 AAE9','M711100 CYSTE',...['B491000','H742100','H742132','H742902','H750100'].flatMap(c=>[c+' ENERCJ',c+' ENERCC'])]
  assert.deepEqual(changed.sort(),expected.sort())
  if(staged){
   console.log('Übergangsprüfung · Foodie verwendet noch Materia '+manifest.version+'. Bestätigte Abweichungen vor Übernahme:',changed.join(', '))
   console.log('Nur im Speicher · nach Projektion mit '+target.version+' sind 97 × 138 Komponenten gleich.')
- }else console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Kombinationen mit und ohne Sport, 8 gesperrte Altwerte, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 3.686 Foodie-Felder mit Portion, 194 B2-/Folatportionen, 12 Korrekturen und 21 Lebensmittelprüfungen in beiden Ansichten und CSV.')
+ }else console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Kombinationen mit und ohne Sport, 8 gesperrte Altwerte, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 3.686 Foodie-Felder mit Portion, 194 B2-/Folatportionen, 12 frühere Korrekturen, 4 zusätzliche Aussetzungen, Pfeffer-Hinweis und 21 Lebensmittelprüfungen in beiden Ansichten und CSV.')
 }finally{a.close();f.close()}

@@ -22,7 +22,7 @@ function trainingProfile(){
 }
 function trainingHint(){
  if(separateEnergy(p))return 'Wähle oben nur deinen Alltag ohne Training. Trage hier den zusätzlichen Verbrauch deiner Einheiten ein. Ich teile die Wochenmenge durch sieben.'
- if(highTraining(p))return 'Wähle oben die Aktivität einschließlich Training. Die Stunden ändern den Proteinvergleich. Für den Energieverbrauch zählt deine Gesamtaktivität.'
+ if(highTraining(p))return 'Wähle oben die Aktivität einschließlich Training. Je nach Alter und Gewicht kann sich der Proteinvergleich ändern. Für den Energieverbrauch zählt deine Gesamtaktivität.'
  return 'Wähle deine durchschnittliche Aktivität mit Beruf, Freizeit und Sport. Bis einschließlich fünf Stunden ist keine weitere Angabe nötig.'
 }
 function syncTraining(){
@@ -39,6 +39,8 @@ function syncTraining(){
 }
 const trainingRange=kg=>[1.2*kg,2*kg]
 function trainingResult(){
+ if(!valid())return Materia.result(p,true)
+ if(Materia.weightHold(p))return '<p class="intakeAlert">'+Materia.weightHold(p)+' '+jump('faq-gewicht','Ernährungszustand und Kostaufbau')+'</p>'
  if(p.lowIntake)return '<p class="small">Energie- und Nährstoffziele sind ausgesetzt. Bitte plane den Kostaufbau ärztlich begleitet.</p>'
  if(p.stage)return `<p class="small">${stageMessage(p)}</p>`
  const v=trainingModel(p)
@@ -48,14 +50,17 @@ function trainingResult(){
  const weight=proteinWeight(p),target=refs(4,0)[0]
  const protein=conflictFor(4)?'<p>⚠ Zielkonflikt bei Protein. Bitte kläre die Menge mit deinem Behandlungsteam.</p>':weight?shortModel(weight):modelEligible(p)&&p.skipModel?`<p>${modelExcluded} ${jump(...weightRoute)}</p>`:
   target?.k==='sport'?`<p><b>Sport · ${fmtRef(target,4)} Protein pro Tag</b><br>1,2–2,0 g/kg je nach Trainingsziel. ${cite('athlete')}</p>`:
-  target?`<p><b>Protein · ${fmtRef(target,4)} pro Tag</b> (DGE/ÖGE)</p>`:'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>'
+  target?`<p><b>Protein · ${fmtRef(target,4)} pro Tag</b> (DGE/ÖGE)</p>${p.age>=65&&highTraining(p)?'<p>'+seniorSportText()+'</p>':''}`:'<p>Die passende Proteinmenge bleibt bei diesem Profil offen.</p>'
  return `<div class="materia-output"><div>${energy}<b>≈ ${fmt(v.kcal??v.baseKcal,0)} kcal/Tag</b></div><div>BMI ${helpButton('bmi')}<b>≈ ${fmt(v.bmi,1)} kg/m²</b></div></div>
  <div class="materia-note">${calculation}. ${v.open?'Gesamtverbrauch offen. Gib positive ganze kcal pro Woche an oder deaktiviere die getrennte Erfassung.':''}${protein}</div>`
+}
+function seniorSportText(){
+ return 'Ab 65 Jahren zeige ich den allgemeinen Schätzwert. Die DGE nennt für intensiven Sport je nach Belastung und Ziel 1,2–2,0 g/kg. Für ältere Sporttreibende gibt es dort keine eigene Spanne. '+cite('athlete')
 }
 function trainingRules(i,person,rs){
  if(!rs.length||![3,4,6].includes(i))return rs
  if(i===4){
-  if(!highTraining(person)||!rs.some(o=>o.k==='protein'))return rs
+  if(person.age>=65||!highTraining(person)||!rs.some(o=>o.k==='protein'))return rs
   return [{a:'D',k:'sport',agency:'DGE · Sport',t:'interval',x:trainingRange(person.kg),basisText:`Über 5 Std. Training pro Woche · 1,2–2,0 g/kg × ${fmt(person.kg,3)} kg`,
    at:'DGE · Position zur Proteinzufuhr im Sport · Trainingsumfang über fünf Stunden pro Woche',
    note:'Die Spanne hängt von Trainingszustand, Belastung und Ziel ab. Die allgemeinen Referenzen dienen der Einordnung.'},...rs]

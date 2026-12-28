@@ -9,7 +9,7 @@ function compactSelection(i,selection,s,base){
     return
    }
    if(incompleteLog()||amount(state,i).status||[5,6].includes(i)&&(!state.t[3]||state.gaps[3].size))return
-   const value=[5,6].includes(i)?share(state.t[i],i,state.t[3]):state.t[i]
+   const value=[5,6].includes(i)?share(state.t[i],i,state.t[3],state):state.t[i]
    const side=r=>Array.isArray(r.x)?value<r.x[0]?-1:value>r.x[1]?1:0:
     ['lt','max'].includes(r.t)?Number(value>r.x||r.t==='lt'&&value===r.x):value<r.x?-1:0
    if(i!==3&&side(first)!==side(o))keep.add(o.k)

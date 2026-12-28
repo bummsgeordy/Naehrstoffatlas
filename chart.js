@@ -16,7 +16,7 @@ function nutrient(i,s,base,parts=null){
  const gapText=gapInfo(i,s)
  function draw(u,old){
   const marks=old?oldrefs:rs
-  const val=u.t[i],ratio=share(val,i,completeEnergy(u)),missing=u.gaps[i].size
+  const val=u.t[i],ratio=share(val,i,completeEnergy(u),u),missing=u.gaps[i].size
   const empty=u.manual&&!u.provided.has(i)||!u.manual&&missing&&!u.items.some(([k,g])=>g>0&&ensureFood(k)[i]!=null)
   const validBar=!empty&&(!band||!missing&&completeEnergy(u)>0)
   const c=missing||partial?'missing':old?'old':sim?'intake':r&&['max','lt'].includes(r.t)&&(val>r.x||r.t==='lt'&&val===r.x)?'above':r&&!band&&i!==31&&!(i===4&&(muscleFocus()||highTraining(p)))&&['point','min','pri'].includes(r.t)&&val>=r.x?'reach':''
@@ -26,7 +26,7 @@ function nutrient(i,s,base,parts=null){
  const showAmount=u=>{
   const text=shownAmount(u,i),{status}=amount(u,i)
   if(status)return text+(status==='Teilsumme'?'<small>Teilsumme</small>':'')
-  return text+(band?'<small>'+(completeEnergy(u)?'≈ '+fmt(share(u.t[i],i,completeEnergy(u)),0)+' E%':'Anteil offen')+'</small>':'')
+  return text+(band?'<small>'+(completeEnergy(u)?'≈ '+fmt(share(u.t[i],i,completeEnergy(u),u),0)+' E%':'Anteil offen')+'</small>':'')
  }
  const note=i===61?'Docosahexaensäure':i===62?'Nur manuelle Angabe':(wider[i]?.[3].join(' + ')||({4:'Aminosäuren',5:'Zucker und Stärke',6:'Fettsäuren',7:'Löslich und unlöslich',29:'Folatäquivalente',31:'aus Lebensmitteln',37:'als Iodid'})[i])||''
  const targets=selection.now.filter(o=>o.t!=='ul')

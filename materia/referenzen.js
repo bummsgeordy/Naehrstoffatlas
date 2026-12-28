@@ -1,7 +1,7 @@
 // Vergleich für gesunde, normalgewichtige 40-Jährige. Felddefinitionen in README.md.
 // Keine automatische Profilzuordnung. Nur die geprüften Auswahlregeln in vergleich.js dürfen Werte übertragen.
 const materiaIndex={
- version:'2026-12-27.1',review:'offen',age:40,
+ version:'2026-12-28.1',review:'offen',age:40,
  model:{period:'day',healthy:true,normalWeight:true,pregnancy:false,lactation:false,smoker:false,trainingGoal:false,menstrualLoss:'usual'},
  systems:{"D":"DGE/ÖGE","E":"EFSA","R":"NNR 2023","N":"DRI USA/Kanada","F":"ANSES","U":"Australien/Neuseeland"},
  urls:{
@@ -16,9 +16,9 @@ const materiaIndex={
   D_protein:"https://www.dge.de/wissenschaft/referenzwerte/protein/",
   R_protein:"https://pub.norden.org/nord2023-003/recommendations.html",
   N_protein:"https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html",
-  F_protein:"https://anses.fr/fr/system/files/NUT2012SA0103Ra-2.pdf#page=96",
+  F_protein:"https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=96",
   U_protein:"https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/protein",
-  F_proteinPct:"https://anses.fr/fr/system/files/NUT2012SA0103Ra-1.pdf#page=27",
+  F_proteinPct:"https://www.anses.fr/system/files/NUT2012SA0103Ra-1.pdf#page=27",
   U_proteinPct:"https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/summary",
   D_carb:"https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/",
   E_carb:"https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=23",
@@ -111,15 +111,15 @@ const materiaIndex={
    E:{"src":"E_proteinPct","at":"Tabelle 3 · ab 18 Jahren","type":"Hinweis","text":"Tabelle gibt Gramm je kg Körpergewicht an"},
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Bereich","range":[10,20]},
    N:{"src":"N_protein","at":"AMDR ab 19 Jahren","type":"AMDR","range":[10,35]},
-   F:{"src":"F_proteinPct","at":"Tabelle 4, Erwachsene","type":"IR","range":[10,20]},
+   F:{"src":"F_proteinPct","at":"Tabelle 4, Erwachsene","type":"IR","range":[10,20],"form":"Anteil an der Energie ohne Alkohol","energyBasis":"withoutAlcohol"},
    U:{"src":"U_proteinPct","at":"AMDR, Erwachsene","type":"AMDR","range":[15,25]}
   }},
   carb:{"label":"Kohlenhydrate","section":0,"unit":"E%","bls":["CHO"],refs:{
    D:{"src":"D_carb","at":"Richtwert für vollwertige Mischkost","type":"Richtwert","op":">","value":50},
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","type":"RI-Bereich","range":[45,60]},
-   R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Bereich","range":[45,60]},
+   R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Bereich","range":[45,60],"form":"einschließlich der Energie aus Ballaststoffen","energyBasis":"includingFibre"},
    N:{"src":"N_protein","at":"AMDR ab 19 Jahren","type":"AMDR","range":[45,65]},
-   F:{"src":"F_proteinPct","at":"Tabelle 4, Erwachsene","type":"IR","range":[40,55]},
+   F:{"src":"F_proteinPct","at":"Tabelle 4, Erwachsene","type":"IR","range":[40,55],"form":"Anteil an der Energie ohne Alkohol","energyBasis":"withoutAlcohol"},
    U:{"src":"U_proteinPct","at":"AMDR, Erwachsene","type":"AMDR","range":[45,65]}
   }},
   fiber:{"label":"Ballaststoffe","section":0,"unit":"g","bls":["FIBT"],refs:{
@@ -135,7 +135,7 @@ const materiaIndex={
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","type":"RI-Bereich","range":[20,35]},
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Bereich","range":[25,40]},
    N:{"src":"N_protein","at":"AMDR ab 19 Jahren","type":"AMDR","range":[20,35]},
-   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"IR","range":[35,40]},
+   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"IR","range":[35,40],"form":"Anteil an der Energie ohne Alkohol","energyBasis":"withoutAlcohol"},
    U:{"src":"U_proteinPct","at":"AMDR, Erwachsene","type":"AMDR","range":[20,35]}
   }},
   sat:{"label":"Gesättigte Fettsäuren","section":0,"unit":"E%","bls":["FASAT"],refs:{
@@ -143,7 +143,7 @@ const materiaIndex={
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","text":"So wenig wie möglich","type":"Hinweis"},
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Begrenzung","op":"<","value":10},
    N:{"src":"N_protein","at":"31 bis 50 Jahre","text":"So wenig wie möglich","type":"Hinweis"},
-   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Begrenzung","op":"≤","value":12},
+   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Begrenzung","op":"≤","value":12,"form":"Anteil an der Energie ohne Alkohol","energyBasis":"withoutAlcohol"},
    U:{"src":"U_satTogether","at":"Begründung zum Fettanteil","type":"Hinweis","text":"Gemeinsame Grenze für gesättigte und Transfettsäuren"}
   }},
   la:{"label":"Linolsäure (LA)","section":0,"unit":"E%","bls":["F18:2CN6"],"additional":{"R":["F18:3CN3"]},refs:{
@@ -151,7 +151,7 @@ const materiaIndex={
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","type":"AI","value":4,"unit":"E%"},
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Orientierung","form":"LA und ALA zusammen","op":"≥","value":3},
    N:{"src":"N_protein","at":"31 bis 50 Jahre","type":"AI","unit":"g","female":12,"male":17},
-   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Orientierung","value":4,"unit":"E%"},
+   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Orientierung","value":4,"unit":"E%","form":"Anteil an der Energie ohne Alkohol","energyBasis":"withoutAlcohol"},
    U:{"src":"U_la","at":"ab 19 Jahren","type":"AI","unit":"g","female":8,"male":13}
   }},
   ala:{"label":"α-Linolensäure (ALA)","section":0,"unit":"E%","bls":["F18:3CN3"],refs:{
@@ -159,7 +159,7 @@ const materiaIndex={
    E:{"src":"E_carb","at":"Tabelle 2 · Erwachsene","type":"AI","value":0.5,"unit":"E%"},
    R:{"src":"R_protein","at":"Makronährstoffe, Erwachsene","type":"Orientierung","op":"≥","value":0.5},
    N:{"src":"N_protein","at":"31 bis 50 Jahre","type":"AI","unit":"g","female":1.1,"male":1.6},
-   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Orientierung","value":1,"unit":"E%"},
+   F:{"src":"F_fat","at":"Lipide, Erwachsene","type":"Orientierung","value":1,"unit":"E%","form":"Anteil an der Energie ohne Alkohol","energyBasis":"withoutAlcohol"},
    U:{"src":"U_la","at":"ab 19 Jahren","type":"AI","unit":"g","female":0.8,"male":1.3}
   }},
   epa:{"label":"EPA und DHA","section":0,"unit":"mg","bls":["F20:5CN3","F22:6CN3"],"additional":{"U":["F22:5CN3"]},refs:{
@@ -200,14 +200,14 @@ const materiaIndex={
    R:{"src":"R_protein","at":"Tabelle 13 · 25 bis 50 Jahre","type":"AI","female":10,"male":11},
    N:{"src":"N_vita","at":"31 bis 50 Jahre","type":"RDA","value":15},
    F:{"src":"F_vita","at":"ab 18 Jahren","type":"AS","female":9,"male":10},
-   U:{"src":"U_vite","at":"31 bis 50 Jahre","type":"AI","female":7,"male":10}
+   U:{"src":"U_vite","at":"31 bis 50 Jahre","type":"AI","female":7,"male":10,"form":"α-Tocopherol-Äquivalente einschließlich weiterer Formen"}
   }},
   vitk:{"label":"Vitamin K","section":1,"unit":"µg","bls":["VITK"],refs:{
    D:{"src":"D_vitk","at":"25 bis unter 51 Jahre","type":"Schätzwert","female":60,"male":70},
-   E:{"src":"E_vita","at":"Tabellen 9 und 11 · Erwachsene","type":"AI","value":70},
-   R:{"src":"R_protein","at":"Tabelle 13 · 25 bis 50 Jahre","type":"AI","female":65,"male":75},
+   E:{"src":"E_vita","at":"Tabellen 9 und 11 · Erwachsene","type":"AI","value":70,"form":"Vitamin K1 (Phyllochinon)","components":["VITK1"]},
+   R:{"src":"R_protein","at":"Tabelle 13 · 25 bis 50 Jahre","type":"AI","female":65,"male":75,"form":"Vitamin K1 (Phyllochinon)","components":["VITK1"]},
    N:{"src":"N_vita","at":"31 bis 50 Jahre","type":"AI","female":90,"male":120},
-   F:{"src":"F_vita","at":"ab 18 Jahren","type":"AS","value":79},
+   F:{"src":"F_vita","at":"ab 18 Jahren","type":"AS","value":79,"form":"Vitamin K1 (Phyllochinon)","components":["VITK1"]},
    U:{"src":"U_vitk","at":"31 bis 50 Jahre","type":"AI","female":60,"male":70}
   }},
   b1:{"label":"Vitamin B1 · Thiamin","section":1,"unit":"mg","bls":["THIA"],refs:{
@@ -296,7 +296,7 @@ const materiaIndex={
    R:{"src":"R_protein","at":"Tabelle 16, Natrium","type":"Salzäquivalent","fromId":"sodiumPrevent"},
    N:{"src":"N_salt","at":"31 bis 50 Jahre","type":"Salzäquivalent","fromId":"sodiumPrevent"},
    F:{"src":"F_vita","at":"ab 18 Jahren","type":"Salzäquivalent","fromId":"sodiumPrevent"},
-   U:{"src":"U_salt","at":"30 bis unter 50 Jahre","type":"Salzäquivalent","fromId":"sodiumPrevent"}
+   U:{"src":"U_salt","at":"ab 18 Jahren","type":"Salzäquivalent","fromId":"sodiumPrevent"}
   }},
   sodium:{"label":"Natrium · Zufuhr","section":2,"unit":"mg","bls":["NA"],refs:{
    D:{"src":"D_sodium","at":"25 bis unter 51 Jahre","type":"Schätzwert","value":1500},
@@ -312,7 +312,7 @@ const materiaIndex={
    R:{"src":"R_protein","at":"Tabelle 16 · 25 bis 50 Jahre","type":"CDRR","value":2300},
    N:{"src":"N_salt","at":"31 bis 50 Jahre","type":"CDRR","value":2300},
    F:{"src":"F_vita","at":"ab 18 Jahren","type":"LSS","value":2300},
-   U:{"src":"U_salt","at":"30 bis unter 50 Jahre","type":"CDRR","value":2000}
+   U:{"src":"U_salt","at":"ab 18 Jahren","type":"CDRR","value":2000}
   }},
   chloride:{"label":"Chlorid","section":2,"unit":"mg","bls":["CLD"],refs:{
    D:{"src":"D_chloride","at":"25 bis unter 51 Jahre","type":"Schätzwert","value":2300},

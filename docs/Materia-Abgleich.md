@@ -1,6 +1,10 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
-## Gemeinsamer Stand am 28. Dezember 2026 · Atlas 0.37.1
+## Gemeinsamer Stand am 28. Dezember 2026 · Atlas 0.38.0
+
+Beide Projekte verwenden Materia 0.8.3-local. [Fachentscheidungen, Originale und Grenzen](Materia-Fachpruefung.md). 97 Lebensmittel, 13.386 Komponenten und 3.686 verwendete Felder. Davon sind 147 offen. Die ursprüngliche Rohdatei bleibt unverändert. Seit der letzten Fassung sind bei Hummus und körnigem Frischkäse je ein Einzelwert offen. Der Index sperrt zusätzlich zwei Summen im Foodie-Auszug, die Foodie selbst nicht verwendet. Beim Import zählt der im Foodie-Projekt festgelegte Fingerabdruck des gesamten Manifests.
+
+## Rückblick · Atlas 0.37.1
 
 Der Atlas liefert das [versionierte Paket](../materia/manifest.json). [Foodie](https://github.com/bummsgeordy/Foodie/tree/main/src/materia) übernimmt den geprüften Auszug beim Import. Beide Anwendungen rechnen lokal und bleiben getrennt nutzbar. Es werden keine Profile übertragen. Der technische Abgleich enthält keine neue medizinische Freigabe.
 

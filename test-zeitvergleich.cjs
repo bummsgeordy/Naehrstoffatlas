@@ -355,17 +355,12 @@ async function test(engine,offline){
   altered.basis.data='f'.repeat(64)
   await open(altered,false)
   await open(original)
-  await open({...original,atlas:'0.36.0'})
-  assert.deepEqual(await download(),original)
-  const last={...original,atlas:'0.37.0'}
-  await open(last)
-  assert.deepEqual(await download(),original)
-  await open({...last,basis:{...original.basis,catalog:'0'.repeat(64)}},false)
-  const before=structuredClone(original)
-  before.atlas='0.35.0';before.materia='0.8.1-local';before.references='2026-12-23.1'
-  await open(before,false)
-  before.basis.catalog='05157e7aa61b7809cf18a8ca72fe29ecf61fc12096f3e62716242f548374299f'
-  await open(before)
+  for(const [atlas,{materia,references,basis}] of Object.entries(require('./zeitarchiv.json').hashed)){
+   await open({...original,atlas},false)
+   await open({...original,atlas,materia,references,basis:{...basis,catalog:'0'.repeat(64)}},false)
+   await open({...original,atlas,materia,references,basis})
+   assert.deepEqual(await download(),original)
+  }
   assert.equal(page.url(),start+'#erfassen')
   assert.deepEqual(await download(),original)
   const old=structuredClone(original)

@@ -80,7 +80,7 @@ function scope(i){
   if([5,6].includes(i))return 'Individuelle Verteilung'
   return 'Allgemeiner Vergleich'
  }
- if(i===4&&p.training===1&&normal())return muscleFocus()?'Sport · über 5 Std./Woche':'Bedarf · allgemeiner Vergleich'
+ if(i===4&&p.age<65&&p.training===1&&normal())return muscleFocus()?'Sport · über 5 Std./Woche':'Bedarf · allgemeiner Vergleich'
  if(i===4&&proteinWeight(p))return 'Korrigiert · ≈ '+fmt(proteinWeight(p).adjusted,1)+' kg'
  if(i===4&&!normal())return 'Bezugsgewicht offen'
  if(i===36&&!refs(36,0).length)return p.iron===4?'Nach Geburt · Zeitraum offen':p.iron===2?'Gruppe offen':'Angabe fehlt'

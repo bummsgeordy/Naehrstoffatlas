@@ -1,6 +1,6 @@
 function materiaRules(i,cal,p){
  const profile=Materia.calc(p)
- const valid=()=>!!profile,unavailable=()=>!!(p.stage||p.absorb||p.kidney||p.sarc)
+ const valid=()=>!!profile,unavailable=()=>Materia.restrictedProfile(p)
  const normal=()=>profile.bmi>=18.5&&profile.bmi<25,energy=()=>profile.kcal
  const key=i=>({3:'energy',4:'protein',5:'carb',6:'fat',7:'fiber',8:'b12',9:'b2',10:'ca',11:'mg',28:'salt',29:'fol',30:'pot',31:'vd',36:'fe',37:'iod',38:'vitc',39:'zinc',40:'sodium'})[i]
  const fmt=(n,d=1)=>n.toLocaleString('de-DE',{maximumFractionDigits:d})
@@ -15,7 +15,7 @@ function materiaRules(i,cal,p){
     const amount=cal*14/1000
     put('A','min',amount,'ada',`Die ADA nennt mindestens 14 g je 1.000 kcal. Aus ${fmt(cal)} kcal in der Nahrung ergeben sich ${fmt(amount)} g. Der geschätzte Energieverbrauch spielt hier keine Rolle.`)
    }
-   // DDG 2025, S265. Die Klammerangabe erläutert dieselbe Empfehlung.
+   // DDG 2026. Die Klammerangabe erläutert dieselbe Empfehlung.
    const per1000=15
    list.push({a:'B',k:'ddg',t:'advice',x:30,per1000,
     densityAmount:withEnergy?cal*per1000/1000:null,

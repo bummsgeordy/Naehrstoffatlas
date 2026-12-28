@@ -1,4 +1,13 @@
-# Prüfbuch · 0.37.1 · 28. Dezember 2026
+# Prüfbuch · 0.38.0 · 28. Dezember 2026
+
+**Fassung 0.38.0 vom 28. Dezember 2026** · [Gemeinsame Fachprüfung von Materia 0.8.3 mit Foodie](Materia-Fachpruefung.md). Die Einzelentscheidungen sind vom Freigabestatus des Gesamtpakets getrennt.
+
+## Prüfung von 0.38.0
+
+- Regelstand r7, Katalog 2026-12-28.1. In beiden Projekten stimmt das Manifest überein. Das unveränderte BLS-Original enthält 7.140 Lebensmittel mit 138 Komponenten. Die Gegenprobe der 97 Foodie-Zeilen schließt Maßeinheiten und Herkunft ein.
+- Neu sind Tests für die Grenzwerte des BMI einschließlich benachbarter Eingaben, den Trainingsvergleich ab 65, die Modellgewichte in beiden Referenzgruppen, medizinische Sperren, offene Aminosäuren und widersprüchliche Teilmengen. Der Übergangstest gegen 0.8.0 ist zusätzlich zum strikten Vergleich ausgeführt.
+- Der Test für Protokolle prüft alle vier mit Prüfsummen gesicherten Vorversionen. Die ursprüngliche Fassung 0.37.1 bleibt im Archiv. Alte Eingaben werden neu ausgewertet. Das frühere Foodie-Profil mit dem BMI-22-Beispiel kann wieder geöffnet werden, ohne das frühere Eiweißziel zu setzen.
+- Chromium und WebKit, lokale Datei, Offline-Start und automatisierte Barrierefreiheitsprüfungen liefen im vorgesehenen Testumfang durch. Foodie wurde zusätzlich bei 320 und 1.280 Pixeln für neun Lebensmitteldialoge samt CSV geprüft. Kein aktueller Test auf einem physischen Telefon.
 
 ## Prüfung von 0.37.1
 

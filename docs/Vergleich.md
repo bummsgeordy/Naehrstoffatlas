@@ -1,6 +1,6 @@
 # Welche Referenz gilt für wen?
 
-Stand 27. Dezember 2026 · Atlas 0.36.0 · Materia 0.8.2-local · [Fachprüfung und Fundstellen](Fachpruefung-036.md)
+Stand 28. Dezember 2026 · Atlas 0.38.0 · Materia 0.8.3-local · [Prüfung der Bezugsgrößen](Materia-Fachpruefung.md) · [Frühere Fundstellen](Fachpruefung-036.md)
 
 [Vitamin A und E](Vitamin-A-und-E.md) veranschaulichen an derselben Portion, was unterschiedliche Einheiten und Schätzwerte bedeuten.
 
@@ -20,7 +20,7 @@ Der [Katalog](../materia/referenzen.js) bildet 40 Vergleichszeilen ab. Protein u
 
 - [Nordische Empfehlungen](https://pub.norden.org/nord2023-003/sodium.html) · 1.500 mg Natrium als angemessene Zufuhr. Die 2.300 mg zur Risikosenkung bleiben davon getrennt.
 - [Frankreich, Seite 47](https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=47) · 2,5 mg Mangan für Frauen und 2,8 mg für Männer. Schätzwerte auf Grundlage von Verzehrdaten.
-- Sieben weitere Stellen sind als qualitative Aussagen dokumentiert. Ein Verweis auf eine andere Bezugsgröße oder auf ein anderes Referenzwerk wird nie als eigener Zahlenwert übernommen. Die Ausgabe des Katalogs ist `2026-12-27.1`.
+- Sieben weitere Stellen sind als qualitative Aussagen dokumentiert. Ein Verweis auf eine andere Bezugsgröße oder auf ein anderes Referenzwerk wird nie als eigener Zahlenwert übernommen. Die Ausgabe des Katalogs ist `2026-12-28.1`.
 
 Das Beispiel bezieht sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit, Rauchen oder besondere Trainingsziele. Für den weiblichen Eisenvergleich nehmen wir Menstruation mit üblichen Verlusten an. Allein eine Altersangabe klärt die Situation im individuellen Profil nicht.
 
@@ -37,7 +37,7 @@ Das Beispiel bezieht sich auf gesunde, normalgewichtige 40-Jährige ohne Schwang
 | [EFSA](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf) | Tabellen 1 bis 3, 5 und 7 sowie 9 und 11. Die beiden Geschlechter stehen teils in verschiedenen Tabellen. Für [Natrium](https://doi.org/10.2903/j.efsa.2019.5778) und [Chlorid](https://doi.org/10.2903/j.efsa.2019.5779) gelten eigene Gutachten von 2019. |
 | [Nordic Nutrition Recommendations 2023](https://pub.norden.org/nord2023-003/recommendations.html) | Tabellen 8 und 11 bis 16 sowie Erläuterungen zu Makronährstoffen. Zahlreiche Ableitungen greifen EFSA-Kriterien auf. Gleiche Werte bedeuten daher keine unabhängige Bestätigung. |
 | USA und Kanada | Health Canada bündelt die DRI für [Makronährstoffe](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html), [Vitamine](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html) und [Mineralstoffe](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html). Für Eisen im Lehrfall gilt die explizite Zuordnung im [IOM-Kapitel](https://www.ncbi.nlm.nih.gov/sites/books/NBK222309/). |
-| Frankreich | ANSES veröffentlicht [Mikronährstoffe](https://www.anses.fr/fr/content/les-references-nutritionnelles-en-vitamines-et-mineraux), [Energieanteile](https://anses.fr/fr/system/files/NUT2012SA0103Ra-1.pdf#page=27), [Protein](https://anses.fr/fr/system/files/NUT2012SA0103Ra-2.pdf#page=96) und [Fettsäuren](https://www.anses.fr/fr/article/lipides) in unterschiedlichen Dokumenten. |
+| Frankreich | ANSES veröffentlicht [Mikronährstoffe](https://www.anses.fr/fr/content/les-references-nutritionnelles-en-vitamines-et-mineraux), [Energieanteile](https://www.anses.fr/system/files/NUT2012SA0103Ra-1.pdf#page=27), [Protein](https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=96) und [Fettsäuren](https://www.anses.fr/fr/article/lipides) in unterschiedlichen Dokumenten. |
 | Australien und Neuseeland | Die [NRV-Kapitel](https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients) trennen altersbezogene Referenzen und [Prävention](https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/summary). Bei [Natrium](https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/sodium) bezeichnet die Fassung 2026 den Präventionswert von 2.000 mg als CDRR. Der AI beträgt 920 mg. |
 
 Ergänzend erläutert der Atlas Präventionsziele der [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) für Ballaststoffe, Fett, freie Zucker, Salz und Kalium. Für freie und zugesetzte Zucker fehlt dem BLS-Gesamtzucker die notwendige Trennschärfe. Die nationale Lebensmittelplanung, Portionsmodelle, Süßstoffe, Salzersatz und ein eigener Alkoholvergleich sind noch keine neuen Analysemodule.

@@ -3071,7 +3071,7 @@
     {
       "id": "atlas_F_protein",
       "titel": "ANSES · Protein je kg Körpergewicht",
-      "url": "https://anses.fr/fr/system/files/NUT2012SA0103Ra-2.pdf#page=96",
+      "url": "https://www.anses.fr/system/files/NUT2012SA0103Ra-2.pdf#page=96",
       "zeilen": [
         "Protein je kg Körpergewicht"
       ]
@@ -3096,7 +3096,7 @@
     {
       "id": "atlas_F_proteinPct",
       "titel": "ANSES · Proteinanteil",
-      "url": "https://anses.fr/fr/system/files/NUT2012SA0103Ra-1.pdf#page=27",
+      "url": "https://www.anses.fr/system/files/NUT2012SA0103Ra-1.pdf#page=27",
       "zeilen": [
         "Proteinanteil",
         "Kohlenhydrate",
@@ -3607,6 +3607,7 @@
       "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf",
       "zeilen": [
         "Calcium · Einordnung der Gesamtzufuhr",
+        "Vitamin D · Einordnung der Gesamtzufuhr",
         "Eisen · Einordnung der Gesamtzufuhr",
         "Jod · Einordnung der Gesamtzufuhr",
         "Zink · Einordnung der Gesamtzufuhr",

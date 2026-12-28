@@ -47,7 +47,15 @@ basis = protocol_basis(materia)
 archive = json.loads(read("zeitarchiv.json"))
 # Falls nur der Vergleichskatalog wechselt, bleiben die persönlichen Berechnungen kompatibel.
 for version, record in archive["hashed"].items():
-    if {**record["basis"], "catalog": basis["catalog"]} != basis:
+    previous = {**record["basis"], "catalog": basis["catalog"]}
+    # 0.38.0 liest nur die Eingaben neu ein. Die alte Projektion wird nicht als aktuelle ausgegeben.
+    reviewed = (previous == {**basis, "rules": "2026-12-23-prototyp-r6",
+                "ruleFile": "dffe7221535227acebc9560a2cbeac02b00ba4c8e6aa042233854c5f8c259ccf",
+                "projection": "40baa095df9d46d8f1b5f2735a586373221fad72ba78886f8c18083358685965"}
+                and basis["rules"] == "2026-12-28-prototyp-r7"
+                and basis["ruleFile"] == "5934c2c43c36fd42a9a6642cd2b198a0502c53493b0b588459d7dbbd5688bdaa"
+                and basis["projection"] == "1b77f08f4c2b0a2f1fa4b29216798e0cba310ec21bfc6aeb4d8cb781edd796e9")
+    if previous != basis and not reviewed:
         sys.exit(f"Geänderte Berechnung · Übernahme aus {version} prüfen")
 if any(row["foods"] != basis["data"] for row in archive["history"]):
     sys.exit("BLS-Wechsel · Zeitvergleich und Zuordnungen vor der Veröffentlichung prüfen")

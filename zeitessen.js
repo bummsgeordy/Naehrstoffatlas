@@ -3,6 +3,8 @@
 const timeFieldsShown={
  CA:['Calcium','calcium'],ID:['Jod','iodine'],VITAA:['Vitamin A · RAE','vita'],VITA:['Vitamin A · RE','vita'],RETOL:['Retinol','vita'],
  ENERCC:['Energie','energy'],ENERCJ:['Energie','energy'],ZN:['Zink','zinc'],PHE:['Phenylalanin','protein'],
+ VAL:['Valin','protein'],CYSTE:['Cystein','protein'],AAE9:['Neun unentbehrliche Aminosäuren','protein'],
+ FIBINS:['Unlösliche Ballaststoffe','fiber'],FIBSOL:['Lösliche Ballaststoffe','fiber'],
  FAT:['Fett','fat'],FASAT:['Gesättigte Fettsäuren','sat']
 }
 const timeFoodGroups={
@@ -71,7 +73,7 @@ function timeFoodCell(c,grams){
  const [title,id]=timeFieldsShown[c.field]
  const n=x=>Number.isFinite(x)?timeNumber(x*grams/100,id,c.unit):'–'
  const after=c.value!=null?n(c.value):c.status==='below-limit'?'Unter Messgrenze':'Offen'
- const before=c.status==='pending'?'Ungeklärt':n(c.raw)
+ const before=c.status==='pending'?(!c.revision.chapter&&Number.isFinite(c.raw)?n(c.raw)+' · ungeklärt':'Ungeklärt'):n(c.raw)
  return `<tr><th scope="row">${jump('zeit-'+id,title)}</th><td>${before}</td><td>${after}</td></tr>`
 }
 function timeFoodRow(row,amounts){
@@ -90,7 +92,7 @@ function timeFoodRow(row,amounts){
  <table class="timeParts timeCells"><caption>${label}</caption>
  <thead><tr><th scope="col">Angabe</th><th scope="col">Ursprünglich</th><th scope="col">Heute</th></tr></thead>
  <tbody>${cells.map(c=>timeFoodCell(c,mass)).join('')}</tbody></table>
- <p class="timeFine">${notes.map(s=>safe(s)+'.').join(' ')} ${place.some(z=>/^\d/.test(z))?'Korrekturliste · ':''}${place.join(' · ')}</p></li>`
+ <p class="timeFine">${notes.map(s=>safe(s.replace(/\.$/,''))+'.').join(' ')} ${place.some(z=>/^\d/.test(z))?'Korrekturliste · ':''}${place.join(' · ')}</p></li>`
 }
 function timeFoodsResult(){
  const {mode,filter,query,limit}=timeFoodState
@@ -119,6 +121,9 @@ function timeFoodPage(){
  <p>Ein Lebensmittel kann mehrere Änderungen haben. Bei Sardellen fasse ich die Fettsäuren zusammen.</p>
  <div class="atlasLinks">${link(BLSStand.url,'Max Rubner-Institut · Reiter „Errata (Korrekturen)“')}${sourceReportButton(BLSStand.url,'Korrekturen des BLS')}</div>
  <p>Bei Zink unterscheide ich fehlende Messwerte und sehr kleine, nicht genau messbare Mengen. Bei Phenylalanin behandle ich zusätzlich 32 ungeklärte Nullangaben bei eiweißhaltigen Lebensmitteln als offen. Das ist meine Vorsichtsentscheidung. Die Korrekturliste selbst nennt 118 Einträge zur Überprüfung.</p>
+ <p>Bei Hummus (Valin) und körnigem Frischkäse (Cystein) ist die Nullangabe ungeklärt. Auch Summen mit fraglichen Werten bleiben offen. Bei weiteren 128 Summen fehlt mindestens ein genauer Einzelwert. In den Lebensmittelangaben kennzeichne ich die Originalsumme als nur eingeschränkt prüfbar.</p>
+ <p>Bei 13 Lebensmitteln übersteigen die Fettsäuregruppen das Gesamtfett um mehr als 1 g und zugleich mehr als 10 % je 100 g. Ich lasse die Aufteilung offen. Das sind eigene Plausibilitätsprüfungen. In der Lebensmittelsuche findest du die Originalwerte.</p>
+ <p>Bei 16 Lebensmitteln ergeben die löslichen und unlöslichen Ballaststoffe zusammen mehr als die Gesamtmenge. Ich verwende die ausgewiesene Gesamtmenge. Die getrennten Anteile lasse ich bei einer Abweichung von mehr als 1 g und zugleich mehr als 10 % je 100 g offen.</p>
  <p>Bei 411 Lebensmitteln enthielt die Energie bestimmte Kohlenhydrate doppelt. Ich ziehe den zusätzlichen Anteil von der veröffentlichten, gerundeten Energie ab. Das Ergebnis ist eine Näherung. Die übrigen Zutaten ändere ich dabei nicht.</p>
  <p>${jump('zeitvergleich','Alle Nährstoffe im Zeitvergleich')} · ${jump('technik','Herkunft der Lebensmitteldaten')}</p></div></article>`
 }

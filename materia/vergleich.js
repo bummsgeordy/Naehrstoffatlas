@@ -4,7 +4,7 @@ function materiaCell(id,a,sex){
  const row=materiaIndex.rows[id],r=row?.refs[a]
  if(!r||![0,1].includes(sex))return null
  const out={id,a,unit:row.unit,...r,value:r.value??(sex?r.male:r.female)}
- out.components=row.forms?[row.forms[out.unit]]:[...row.bls,...(row.additional?.[a]||[])]
+ out.components=r.components?[...r.components]:row.forms?[row.forms[out.unit]]:[...row.bls,...(row.additional?.[a]||[])]
  if(r.fromId||r.sameAs){
   const base=materiaCell(r.fromId||r.sameAs,a,sex)
   out.value=r.sameAs?base.value:id==='salt'?base.value*2.5/1000:base.value*1000/2.5
@@ -29,7 +29,7 @@ function materiaEnergyGroup({age,sex,activity}){
 }
 
 // Zusätzliche Lesewerte. Ausgeschlossen von Bewertung, Simulation und Export.
-// Der Geltungsbereich der persönlichen Marken wird nie erweitert.
+// Der Geltungsbereich der persönlichen Marker wird nie erweitert.
 function materiaMore(i,p){
  if(!materiaRules(i,0,p).some(o=>o.a==='D'))return []
  const {age,sex,iron,phytate,activity}=p
@@ -69,6 +69,8 @@ function materiaMore(i,p){
   }
   if(a==='N'||a==='U'){
    if(![5,6].includes(i))r.at=band+' Jahre'
+   if(a==='U'&&[37,40].includes(i))r.at=age<30?'18 bis unter 30 Jahre':age<50?'30 bis unter 50 Jahre':age<65?'50 bis unter 65 Jahre':age<75?'65 bis unter 75 Jahre':'ab 75 Jahren'
+   if(a==='U'&&i===28)r.at='ab 18 Jahren'
    if(i===4&&a==='U'&&age>70)r.value=[.94,1.07][sex]
    if(i===7&&a==='N'&&age>50)r.value=[21,30][sex]
    if(i===9&&a==='U'&&age>70)r.value=[1.3,1.6][sex]

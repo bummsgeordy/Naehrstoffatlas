@@ -33,7 +33,7 @@ function movement(s,b,i){
   const modified=[...s.gaps[i]].some(k=>!b.gaps[i].has(k))||[...b.gaps[i]].some(k=>!s.gaps[i].has(k))
   return modified||Math.abs(mass)>1e-8?'<small class="moveTag">Vergleich offen</small>':''
  }
- const part=[5,6].includes(i)&&completeEnergy(s)&&completeEnergy(b)?share(s.t[i],i,completeEnergy(s))-share(b.t[i],i,completeEnergy(b)):0
+ const part=[5,6].includes(i)&&completeEnergy(s)&&completeEnergy(b)?share(s.t[i],i,completeEnergy(s),s)-share(b.t[i],i,completeEnergy(b),b):0
  return change(mass,x=>estimate(x,i))+change(part,x=>(x<.1?'< 0,1':'≈ '+fmt(x,1))+' %-Pkt.')
 }
 function missingGuide(i,refs){
@@ -50,7 +50,8 @@ function missingGuide(i,refs){
  return 'Keine passende Referenz für diese Gruppe.'
 }
 // EFSA/SCF, Tabellen 1–3. Nur vergleichbare Gesamtmengen, keine formgebundenen Obergrenzen.
-const fullLimits={10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8}
+const limitsAllowed=()=>usable()||phaseAllowed(p)
+const fullLimits={31:100,10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8}
 const safetyNote={
  11:'Die Obergrenze gilt nur für bestimmte Magnesiumverbindungen aus Zusätzen, Präparaten und Wasser. Diese Anteile kann ich nicht zuverlässig trennen.',
  42:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',
@@ -106,7 +107,7 @@ function limitDistance(i,high,s=currentTotals()){
 }
 const limitTitle=i=>[36,56].includes(i)?'Sichere Aufnahme · keine Obergrenze':'Obergrenze'
 function limitView(i,s,ul){
- if(conflictFor(i)||!ul&&!usable())return ''
+ if(conflictFor(i)||!ul&&!limitsAllowed())return ''
  const high=ul?.x??fullLimits[i]
  if(!high)return ''
  const missing=incompleteLog()||amount(s,i).status
@@ -119,7 +120,8 @@ function limitView(i,s,ul){
 function explainLimit(i){
  const high=fullLimits[i]
  showDialog(`<h2>${name(i)} · ${limitTitle(i)}</h2>
- <p>${show(high,i)} pro Tag aus allen Quellen für gesunde Erwachsene. ${[36,56].includes(i)?'Oberhalb dieser Menge lässt sich das Risiko nicht sicher einschätzen. Die Daten reichen für eine Obergrenze nicht aus.':'Die Obergrenze bezieht sich auf die langfristige Gesamtzufuhr. Eine einzelne Überschreitung belegt keinen Schaden.'}</p>
+ <p>${show(high,i)} pro Tag aus allen Quellen für gesunde Erwachsene, auch in Schwangerschaft und Stillzeit. ${[36,56].includes(i)?'Oberhalb dieser Menge lässt sich das Risiko nicht sicher einschätzen. Die Daten reichen für eine Obergrenze nicht aus.':'Die Obergrenze bezieht sich auf die langfristige Gesamtzufuhr. Eine einzelne Überschreitung belegt keinen Schaden.'}</p>
+ ${i===31?'<p>Die Obergrenze bezieht sich auf Vitamin-D-Äquivalente. Bei Vitamin D₂ und D₃ entsprechen 100 µg insgesamt 4.000 Internationalen Einheiten. Für Calcidiol gelten andere Umrechnungen.</p>':''}
  ${limitDistance(i,high)}
  <p>Die Linie ist kein Einnahmeziel. Das Protokoll kann Quellen wie Präparate auslassen. Aus dem Abstand lässt sich keine Dosis ableiten.</p>
  <p>${knowledgeRefs(i===37?[5,89]:[5])}</p><p>${knowledgeLink(atlasRows[i],'Evidenz und Risiken zu '+name(i))}</p>`)

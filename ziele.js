@@ -13,7 +13,7 @@ function showGoalSource(i,o,j){
  return visibleReference(o,j,moreOpen(i))
 }
 const canCompareProtein=()=>suitable()&&!conflictFor(4)&&refs(4,0).some(o=>o.k==='protein'&&['point','est'].includes(o.t))
-const strengthGuide=()=>muscleFocus()&&regularStrength&&canCompareProtein()
+const strengthGuide=()=>p.age<65&&muscleFocus()&&regularStrength&&canCompareProtein()
 const strengthFactor=1.6
 const strengthAmount=()=>`≈ ${fmt(p.kg*strengthFactor,0)} g`
 function strengthInfo(inRow=false){
@@ -36,14 +36,14 @@ function goalComparison(){
  }
  const card=(id,title,body)=>`<div class="goalOption ${id===focusGoal?'primaryGoal':''}"><strong>${title}</strong><span>${body}</span></div>`
  const base=card('bedarf','Bedarf decken',`${fmtRef(general,4)} Eiweiß am Tag · ${general.t==='est'?'Schätzwert ab 65 Jahren':'allgemeine Empfehlung für deine Altersgruppe'}`)
- const muscle=card('muskel','Muskelaufbau',sport?`${fmtRef(sport,4)} Eiweiß am Tag · Bereich für mehr als fünf Stunden Training pro Woche`:'Bis fünf Stunden Sport pro Woche gilt die allgemeine Empfehlung.')
+ const muscle=card('muskel','Muskelaufbau',p.age>=65?seniorSportText():sport?`${fmtRef(sport,4)} Eiweiß am Tag · Bereich für mehr als fünf Stunden Training pro Woche`:'Bis fünf Stunden Sport pro Woche gilt die allgemeine Empfehlung.')
  return `<div class="goalPair">${base}${muscle}</div><p>${sport?'Wo du im Bereich liegst, hängt von Art und Umfang deines Trainings ab. Die obere Zahl ist kein Ziel für alle.':'Dein Wunsch, Muskeln aufzubauen, erhöht den berechneten Bedarf allein noch nicht.'} ${jump('erfassen','Training angeben')} · ${jump('protein-sport','Warum diese Werte?')}</p>`
 }
 function goalControls(){
  const canPlan=canCompareProtein()
- const strength=muscleFocus()&&canPlan?`<label class="strengthChoice"><input id="regularStrength" type="checkbox" autocomplete="off" ${regularStrength?'checked':''}>Ich mache regelmäßig Krafttraining</label>`:''
+ const strength=p.age<65&&muscleFocus()&&canPlan?`<label class="strengthChoice"><input id="regularStrength" type="checkbox" autocomplete="off" ${regularStrength?'checked':''}>Ich mache regelmäßig Krafttraining</label>`:''
  const hint=strengthGuide()?`<p class="strengthHint">${thumb} <strong>Meine Einschätzung · ${strengthAmount()} Eiweiß am Tag</strong> (1,6 g/kg). Wie viel für dich optimal ist, bleibt unsicher.</p>`:''
- const note=compareGoals||muscleFocus()&&!canPlan?goalComparison():muscleFocus()?
+ const note=p.age>=65&&canPlan&&!compareGoals&&(muscleFocus()||highTraining(p))?'<p>'+seniorSportText()+'</p>':compareGoals||muscleFocus()&&!canPlan?goalComparison():muscleFocus()?
   `<p>${highTraining(p)?'Für dein Training siehst du die Proteinspanne der DGE. Die obere Zahl ist kein Ziel für alle.':'Bis fünf Stunden Sport pro Woche bleibt die allgemeine Proteinempfehlung bestehen.'} ${jump('erfassen','Training angeben')} · ${jump('protein-sport','Mehr erfahren')}</p>`:
   highTraining(p)&&canPlan?'<p>Bei mehr als fünf Stunden Training pro Woche gibt es eine eigene Proteinempfehlung. Wähle „Ziele vergleichen“, um beide zu sehen.</p>':''
  return `<section class="goalChooser" aria-label="Persönliches Ziel">

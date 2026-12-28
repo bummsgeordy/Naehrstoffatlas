@@ -50,7 +50,9 @@ Die Dezimalstellen in der Prüftabelle dokumentieren Rechenwerte. Sie beschreibe
 | Abschnitt 5 und Anhang 7.6 | Für 118 aufgeführte Lebensmittel ist die frühere Null für Phenylalanin zu prüfen. Diese Beiträge bleiben offen. **Zusätzliche Entscheidung im Atlas** · Bei 32 weiteren Lebensmitteln lasse ich null Phenylalanin trotz Eiweiß vorsorglich ebenfalls offen. Diese 32 gehören nicht zur amtlichen Liste. |
 | Abschnitt 6.4 und Anhang 7.7 | Für rohe Sardellen (T104100) fehlt ein sicherer Ersatz für den zurückgezogenen Fettwert. Es wird nur eine Spanne von 2,3 bis 6,3 g je 100 g beschrieben. Auch bei 16 zugehörigen Rezepturen lasse ich Fett, davon abhängige Fettsäuren und Energie offen. Es wird kein Mittelwert erfunden. |
 
-Im Katalog betreffen die Hinweise **778 verschiedene Lebensmittel**. Sechs haben direkt berichtigte Zahlen, 411 eine angepasste Energie und 382 mindestens eine offene Angabe. Die Gruppen überschneiden sich. Die 43 bereits separat behandelten unklaren Salzbeiträge bleiben unverändert.
+Im ursprünglichen Katalog 0.35.0 betrafen die Hinweise **778 verschiedene Lebensmittel**. Sechs haben direkt berichtigte Zahlen, 411 eine angepasste Energie und 382 mindestens eine offene Angabe. Die Gruppen überschneiden sich. Die 43 bereits separat behandelten unklaren Salzbeiträge bleiben unverändert.
+
+Seit [0.38.0](Materia-Fachpruefung.md) sind es 797 Lebensmittel mit Einträgen in der Korrekturliste oder eigenen Vorbehalten. 13 Fettprofile, 16 Ballaststoffaufteilungen und zwei zusätzliche Aminosäureangaben sind ungeklärt. Der Hinweis zum Brennwert des Bitterlikörs ändert den Originalwert nicht und zählt separat.
 
 ### Auswirkung auf ein vorhandenes Protokoll
 

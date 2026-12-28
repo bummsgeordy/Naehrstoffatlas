@@ -91,11 +91,13 @@ function phaseNote(i,x){
   31:'Die Werte setzen fehlende oder geringe Bildung in der Haut voraus. In der Zeile zählt nur die erfasste Zufuhr.',
   36:x.stage===1?'Die DGE/ÖGE berücksichtigt einen Mehrbedarf. Die EFSA geht von einer erhöhten Eisenaufnahme im Darm und vorhandenen Reserven aus. Eisen nur bei ärztlich festgestelltem Mangel ergänzen.':'Die DGE/ÖGE berücksichtigt die Verluste durch Schwangerschaft und Geburt. Das gilt auch für Frauen, die nach der Geburt nicht stillen.',
   37:'Vergleiche die Gesamtzufuhr. Auch Jod in Kombipräparaten zählt mit. Bei Schilddrüsenerkrankungen vorher ärztlich besprechen.',
+  39:'Die europäische Behörde für Lebensmittelsicherheit (EFSA) nennt Zuschläge zur Zufuhr vor Schwangerschaft oder Stillzeit. Der Ausgangswert hängt von der Phytatzufuhr ab. Ich addiere die Zuschläge nicht zu den deutschen Werten. '+cite('phase_E47'),
   51:'Cholin fehlt im Bundeslebensmittelschlüssel. Du kannst einen bekannten Wert manuell eintragen.',
   54:'Selen fehlt im Bundeslebensmittelschlüssel. Du kannst einen bekannten Wert manuell eintragen.',
   59:'Die Menge umfasst Getränke und Speisen. Sie ist kein Trinkziel.',
   60:'Für die deutsche Empfehlung zählt allein die Docosahexaensäure (DHA). Aus der Summe mit Eicosapentaensäure (EPA) lässt sich ihr Anteil nicht bestimmen.',
-  61:'DHA ist bereits in EPA und DHA enthalten. Die DGE/ÖGE nennt im Mittel mindestens 200 mg DHA pro Tag. Ohne regelmäßigen fettreichen Seefisch wird eine Ergänzung empfohlen.',
+  61:'DHA ist bereits in EPA und DHA enthalten. Die DGE/ÖGE nennt im Mittel mindestens 200 mg DHA pro Tag. Ohne regelmäßigen fettreichen Seefisch wird eine Ergänzung empfohlen.'+(expert?' Die EFSA nennt zu täglich 250 mg Eicosapentaensäure (EPA) und DHA zusammen weitere 100–200 mg DHA. Das ist eine eigene Empfehlung mit anderer Bezugsgröße. '+cite('phase_E23'):''),
+
   62:'Die 200 mg sind eine Sicherheitsorientierung aus allen Quellen. Berücksichtige auch Tee, Schokolade und Energydrinks. Die Lebensmitteldaten enthalten keine eigene Koffeinspalte.'
  }
  return [help,info[i]].filter(Boolean).join(' ')

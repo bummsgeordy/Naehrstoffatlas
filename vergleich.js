@@ -26,7 +26,7 @@ const readingNotes={
  vita:'Retinoläquivalente (RE) und Retinolaktivitätsäquivalente (RAE) gewichten pflanzliches β-Carotin unterschiedlich. Für 600 µg β-Carotin aus Lebensmitteln ergeben sich 100 µg RE oder 50 µg RAE.',
  vitd:'Die Annahmen zur Sonnenexposition unterscheiden sich. Bei wenig oder keiner Sonne nennen die NNR 20 µg (800 I.E.). Für Vitamin D₂ und D₃ gilt 1 µg = 40 I.E.',
  vite:'Die Schätzungen beruhen unter anderem auf beobachteter Zufuhr und dem Ausgleich von Verlusten. Die zugrunde gelegte Vitamin-E-Form ist für den Vergleich wichtig.',
- vitk:'Die Werte sind Schätzungen. Je nach Referenzwerk gehen Körpergewicht und Verzehrsdaten unterschiedlich ein.',
+ vitk:'Die EFSA, Frankreich und die nordischen Länder beziehen ihre Werte auf Vitamin K1. Die Analyse zeigt K1 und Vitamin K insgesamt getrennt. Bitte nicht addieren.',
  b1:'Ein Bezug auf Megajoule (MJ) berücksichtigt die Energiemenge. 0,1 mg/MJ ergeben bei 10 MJ täglich 1 mg.',
  b2:'DGE/ÖGE unterscheidet nach Alter und Referenzgruppe. Die EFSA gibt für erwachsene Frauen und Männer denselben Wert an.',
  b3:'NE bedeutet Niacinäquivalente und berücksichtigt die körpereigene Bildung aus Tryptophan. Bei 10 MJ entsprechen 1,6 mg NE/MJ insgesamt 16 mg NE.',
@@ -118,7 +118,7 @@ function comparisonRead(id,sex,show=true){
  const items=Object.keys(materiaIndex.systems).map(a=>materiaCell(id,a,sex))
  const visible=show?items:items.slice(0,2)
  // Keine gemeinsame Skala für unterschiedliche Messgrößen, Definitionen und Richtungen.
- const comparable=!['vita','vite','epa','la','ala','salt','sodiumPrevent','zinc'].includes(id)&&visible.every(r=>Number.isFinite(r.value)&&r.unit===row.unit&&!r.op&&(!r.form||id==='vitd'))
+ const comparable=!['vita','vite','vitk','epa','la','ala','salt','sodiumPrevent','zinc'].includes(id)&&visible.every(r=>Number.isFinite(r.value)&&r.unit===row.unit&&!r.op&&(!r.form||id==='vitd'))
  const max=comparable?Math.max(...items.map(r=>r.unit===row.unit?r.value||0:0)):0
  const cell=r=>`<div class="benchRow bench${r.a}"><div class="spread"><strong>${r.a==='N'?northOrigin(id):''}${id==='protein'&&r.a==='N'?'USA/Kanada · RDA für Bedarfsdeckung':systemName(r.a)}</strong><b>${cellText(r)}</b></div>
  ${max?`<span class="benchLine" aria-hidden="true"><i style="width:${pct(100*r.value/max)}"></i></span>${axis(max,row.unit)}`:''}

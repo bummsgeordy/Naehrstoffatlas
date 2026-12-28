@@ -10,7 +10,7 @@ function comparisonExtras(i,rs){
  // Für die neue Projektion sind die zusätzlichen Länder nur im belegten 40-Jahre-Beispiel zulässig.
  const cells=wider[i]?p.age===40&&normal()&&!special()?['R','N','F','U'].map(a=>materiaCell(id,a,p.sex)).filter(r=>r&&!r.text&&r.src):[]:materiaMore(i,p)
  if(i===54&&p.age!==40&&normal()&&!special())cells.push({...materiaCell('selenium','N',p.sex),at:'Erwachsene ab 19 Jahren'})
- const extra=cells.filter(r=>!hiddenSources.has(r.a)&&!([46,47].includes(i)&&!energy()&&r.unit===unit(i)+'/MJ')).map(r=>{
+ const extra=cells.filter(r=>(i!==44||!r.components.includes('VITK1'))&&(i!==45||r.components.includes('VITK1'))&&!hiddenSources.has(r.a)&&!([46,47].includes(i)&&!energy()&&r.unit===unit(i)+'/MJ')).map(r=>{
   let x=r.range?.slice()??r.value,formula=''
   let fits=r.unit===unit(i)||i===29&&r.unit==='µg DFE'||[5,6].includes(i)&&r.unit==='E%'
   if(i===4&&r.unit==='g/kg'){
@@ -24,7 +24,7 @@ function comparisonExtras(i,rs){
    formula=cellText(r)+' × '+fmt(mj,3)+' MJ aus geschätztem Verbrauch'
    x=r.value*mj;fits=true
   }
-  if(i===45||i===43&&r.form||i===60&&r.form)fits=false
+  if(r.energyBasis||i===44||i===43&&r.form||i===60&&r.form)fits=false
   if(![5,6].includes(i)&&Array.isArray(x)&&!wider[i])fits=false
   const t=Array.isArray(x)?'interval':r.op==='≥'?'min':r.op==='<'?'lt':'extra'
   return {x,a:r.a,k:'int_'+r.a,extra:true,t,r,formula,noMark:!fits||!(Array.isArray(x)?x.every(Number.isFinite):Number.isFinite(x))}
