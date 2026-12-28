@@ -2,6 +2,10 @@
 
 **Fassung 0.38.0 vom 28. Dezember 2026** · [Gemeinsame Fachprüfung von Materia 0.8.3 mit Foodie](Materia-Fachpruefung.md). Die Einzelentscheidungen sind vom Freigabestatus des Gesamtpakets getrennt.
 
+## Ergänzung vom 28. Dezember 2026 · Umweltwerte bei Foodie
+
+Die Materia-Ansicht verlinkt auf die Erläuterung bei Foodie und den ifeu-Bericht. Das [gemeinsame Modul](Materia-Abgleich.md) bringt keine ifeu-Tabelle in die Atlas-App. Geprüft wurden der Build mit Quellenprüfung, der gemeinsame Datenabgleich und die Darstellung von 320 bis 1.220 Pixeln in Chromium und WebKit, auch mit größerer Schrift. Die automatisierten Barrierefreiheitsprüfungen liefen bei 390 und 1.280 Pixeln. Tests mit betroffenen Nutzern stehen aus.
+
 ## Prüfung von 0.38.0
 
 - Regelstand r7, Katalog 2026-12-28.1. In beiden Projekten stimmt das Manifest überein. Das unveränderte BLS-Original enthält 7.140 Lebensmittel mit 138 Komponenten. Die Gegenprobe der 97 Foodie-Zeilen schließt Maßeinheiten und Herkunft ein.

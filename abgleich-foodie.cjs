@@ -23,10 +23,17 @@ if(staged){
  assert.equal(manifest.rules,'2026-12-23-prototyp-r6')
  assert.equal(target.rules,'2026-12-28-prototyp-r7')
  // Die Katalogversion ist inzwischen separat. Geprüfte Übergangsstände fest binden.
- assert.equal(sha(read(atlas,'materia/manifest.json')),'5627190770a2109bd7414d17740b3c763867456809c5f1e581e10fa43ba5b252')
+ assert.equal(sha(read(atlas,'materia/manifest.json')),'6059e6c3c4819bd5d71ccd873b70bedc2f1355d13da0ef15100825a494f77d48')
  for(const name of ['bls.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
-}else for(const file of ['manifest.json','rechner.js','lebensmittel.js'])
+}else for(const file of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs'])
  assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
+if(!staged){
+ const {umwelt,auswahl}=require(path.join(foodie,'src/materia/daten.cjs'))
+ const env=umwelt(auswahl())
+ assert.equal(lebensmittel().filter(f=>env.lookup(f.id)).length,62)
+ assert.equal(lebensmittel().filter(f=>env.lookup(f.id)?.table7).length,27)
+ assert.ok(!read(atlas,'index.html').includes('ifeu-2020-foodie'),'Foodie-Datensatz gehört nicht in die Atlas-App')
+}
 const errors=[]
 function fixture(html,url,script,marker,probe){
  const page=new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true})

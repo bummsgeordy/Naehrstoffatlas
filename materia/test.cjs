@@ -292,3 +292,31 @@ for(const code of Object.keys(mini.codes))for(const h of BLS.headers){
  assert.deepEqual(mini.component(code,field),get(code,field))
 }
 console.log('MRI-Korrekturen · Einzelwerte, Rezepturen, beide Energieeinheiten, offene Beiträge und Teilauszug geprüft.')
+
+// Das Umweltmodul wird mit fiktiven Daten geprüft. Keine ifeu-Tabelle in der Atlas-App.
+{
+ const {environment,version}=require('./umwelt.cjs')
+ assert.equal(manifest.environment.version,version)
+ const food=[{id:101,n:'Test',unit:'g'},{id:102,n:'Ohne Messwert',unit:'g'},{id:103,n:'Mischung',unit:'g'}]
+ const d={id:'test',year:2000,foods:{
+  101:{name:'Test',code:null,reference:'a',table7:1,proxy:''},
+  103:{name:'Mischung',code:null,reference:'mix',table7:null,proxy:'Eigene Mischung'}
+ },climate:{a:{name:'A',page:1,kgCO2e:0},b:{name:'B',page:2,kgCO2e:8},
+  mix:{name:'Beispiel',page:3,kgCO2e:2,shares:{a:.75,b:.25}}},
+  resources:{1:{land:0,water:200,rock:1,prim:4}}}
+ const env=environment(d,food)
+ assert.equal(env.portion(101,50),0)
+ assert.equal(env.portion(101,50,'water'),10)
+ assert.equal(env.lookup(102),null)
+ assert.equal(env.portion(102,50),null)
+ assert.equal(env.lookup(103).status,'proxy')
+ assert.equal(env.portion(103,125),.25)
+ assert.equal(env.portion(103,125,'land'),null)
+ assert.throws(()=>env.portion(101,-1))
+ assert.throws(()=>env.portion(101,100,'protein'))
+ assert.throws(()=>environment(d,food.slice(1)))
+ assert.throws(()=>environment(d,[...food,{...food[0]}]))
+ assert.throws(()=>environment(d,[{...food[0],unit:'ml'},...food.slice(1)]))
+ d.climate.mix.shares.b=.5
+ assert.throws(()=>environment(d,food))
+}

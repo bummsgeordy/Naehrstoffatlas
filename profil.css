@@ -8,6 +8,7 @@
 .materiaHeader{margin-bottom:.75rem}
 .foodieSpot .detailLinks{border:0;padding:0}
 .materiaPair{grid-template-columns:1.1fr 1fr;gap:1.25rem}
+#materiaProfile .materiaPair+h3,#materiaProfile .materiaPair p+h3{margin-top:1.25rem}
 .materiaPair img{display:block;width:100%;height:auto;border-radius:12px}
 .materiaPair figcaption{font-size:.87rem;color:#425c5a;margin-top:.32rem}
 #iomProfile,#materiaProfile,.clinicalNote{scroll-margin-top:5.5rem}
