@@ -82,6 +82,49 @@ if "--quellen" in sys.argv:
     (root / "docs/quellen.json").write_text(result.stdout + "\n", encoding="utf-8")
 
 
+SITE = "https://naehrstoffatlas.engert.me/"
+
+
+def web_page(files):
+    # Die Einzeldatei bleibt unverändert nutzbar. Öffentlich ist der Einstieg
+    # schon vor der großen Lebensmitteltabelle lesbar (auch ohne JavaScript).
+    intro = subprocess.run(["node"], input=core + "\nprocess.stdout.write(start())\n})();",
+                           encoding="utf-8", stdout=subprocess.PIPE, check=True).stdout
+    intro = intro.split('<div class="welcomeActions">', 1)[0]
+    assert "<h1>" in intro and 'class="primer"' in intro and intro.rstrip().endswith("</section>")
+    intro += ('<p class="small">Für die interaktiven Vergleiche müssen JavaScript und die '
+              'Lebensmitteldaten geladen sein. <a href="./">Erneut laden</a></p></div>')
+    page = html.replace('<main id="page" tabindex="-1"></main>',
+                        '<main id="page" tabindex="-1">' + intro + '</main>')
+    raw = read("materia/bls.js")
+    assert raw.startswith("const BLS=") and raw.strip().endswith(";") and raw in page
+    payload = raw.strip()[len("const BLS="):-1]
+    # Das JSON zeichengetreu transportieren. Keine neuen Rundungen oder
+    # geänderte Reihenfolge der Werte. Jede Ressource bleibt unter 2 MB.
+    parts, tags = [], []
+    for pos in range(0, len(payload), 1_300_000):
+        part = payload[pos:pos+1_300_000]
+        literal = json.dumps(part, ensure_ascii=False)
+        parts.append(json.loads(literal))
+        code = f"atlasData.push({literal});\n".encode()
+        assert len(code) < 2_000_000
+        digest = hashlib.sha256(code)
+        name = f"bls-{digest.hexdigest()[:20]}.js"
+        integrity = base64.b64encode(digest.digest()).decode("ascii")
+        files[name] = (code, "text/javascript; charset=utf-8")
+        tags.append(f'<script src="./{name}" integrity="sha256-{integrity}"></script>')
+    assert "".join(parts) == payload
+    page = page.replace(raw, "const BLS=JSON.parse(atlasData.join(''));\natlasData.length=0;\n")
+    scripts = "<script>const atlasData=[];</script>" + "".join(tags)
+    page = page.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")
+    page = page.replace("<script>(()=>", scripts + "<script>(()=>", 1)
+    assert page.count('integrity="sha256-') == len(parts) and len(page.encode()) < 2_000_000
+    assert page.count(f'<link rel="canonical" href="{SITE}">') == 1
+    assert "noindex" not in page.lower() and "nofollow" not in page.split("</head>")[0].lower()
+    assert intro in page and page.index("<h1>") < page.index("<script>")
+    return page.encode()
+
+
 def build_pwa():
     # Nur diese öffentlichen Dateien ins Pages-Paket schreiben.
     dist = root / "dist"
@@ -89,8 +132,8 @@ def build_pwa():
     manifest = json.loads(read("pwa/manifest.webmanifest"))
     assert manifest["id"] == manifest["scope"] == manifest["start_url"] == "./"
     assert set(i["src"] for i in manifest["icons"]) == {"./icons/" + f for f in icons if f != "apple.png"}
-    files = {"index.html": (html.encode(), "text/html; charset=utf-8"),
-             "manifest.webmanifest": (read("pwa/manifest.webmanifest").encode(), "application/manifest+json")}
+    files = {"manifest.webmanifest": (read("pwa/manifest.webmanifest").encode(), "application/manifest+json")}
+    files["index.html"] = (web_page(files), "text/html; charset=utf-8")
     for name, size in icons.items():
         data = (root / "pwa/icons" / name).read_bytes()
         assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[16:24] == size.to_bytes(4, "big") * 2
@@ -100,12 +143,19 @@ def build_pwa():
     worker = read("pwa/worker.js").replace("@@ASSETS@@", json.dumps(assets, indent=2))
     release = hashlib.sha256(worker.encode()).hexdigest()[:20]
     worker = worker.replace("@@RELEASE@@", json.dumps(release))
+    (dist / "icons").mkdir(exist_ok=True, parents=True)
+    for old in dist.glob("bls-*.js"):
+        if re.fullmatch(r"bls-[0-9a-f]{20}\.js", old.name) and old.name not in files:
+            old.unlink()
+    for name, (data, _) in files.items():
+        (dist / name).write_bytes(data)
     if "--test" in sys.argv:
         subprocess.run(["node", "--check"], input=worker, encoding="utf-8", check=True)
         subprocess.run(["node", str(root / "test-pwa.cjs")], input=worker, encoding="utf-8", check=True)
-    (dist / "icons").mkdir(exist_ok=True, parents=True)
-    for name, (data, _) in files.items():
-        (dist / name).write_bytes(data)
+    (dist / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = SITE
+    ElementTree.ElementTree(sitemap).write(dist / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (dist / "sw.js").write_bytes(worker.encode())
     print(f"Web-App · {release} · {len(files)} geprüfte Dateien und Service Worker", flush=True)
 

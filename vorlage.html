@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://naehrstoffatlas.engert.me/">
 <meta name="description" content="Nährstoffatlas für Erwachsene. Interaktive Lehrbeispiele zu Protein, Ballaststoffen, Kochsalz, Vitamin D, Eisen, Vitamin B12, Folat, Vitamin B2, Jod, Zink, Selen, Calcium, Magnesium, Kalium, Phosphor, Natrium und Wasser.">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#205D4B">
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Nährstoffatlas">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple.png">
-<title>Nährstoffatlas</title><link rel="icon" href="%%atlas.svg%%"><style>
+<title>Nährstoffatlas · Nährstoffe in Lebensmitteln und Tagesbedarf vergleichen</title><link rel="icon" href="%%atlas.svg%%"><style>
 *{box-sizing:border-box} :root{--ink:#253536;--muted:#526362;--fog:#F2F7F5;--line:#D7E1DF;--navy:#213F59;--blue:#376B95;--green:#2F795F;--dark:#205D4B;--mint:#73B89A;--gold:#e7a432;--berry:#B54E70}
 body{margin:0;color:var(--ink);font:1.0625rem/1.57 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .wrap{width:min(87%,74rem);margin:auto}h1,h2,h3,p{margin:0}h1,h2,h3,b,strong,summary{font-weight:600}h1,h2,h3{line-height:1.19;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(2rem,3.55vw,2.95rem)}h2{font-size:clamp(1.55rem,2.3vw,1.94rem)}h3{font-size:1.23rem}p+p,h1+p,h2+p,h3+p{margin-top:.73rem}
@@ -593,7 +593,7 @@ function render(){
  if(hub)$('viewGuide').querySelector('span').textContent='Wähle, was du über diesen Nährstoff wissen möchtest.'
  const title=$('page').querySelector('#evidenceResult h2,.faqPage:has(.backHeading)>section:not([hidden]) h2')||$('page').querySelector('h1')
  const questionTitle=target&&$(target)?.querySelector(':scope.proseBlock > h3')
- document.title=((questionTitle||title)?.textContent.trim()||navs[path]||'Start')+' · Nährstoffatlas'
+ document.title=path==='start'?'Nährstoffatlas · Nährstoffe in Lebensmitteln und Tagesbedarf vergleichen':((questionTitle||title)?.textContent.trim()||navs[path]||'Start')+' · Nährstoffatlas'
  visitPage(path)
  if(path==='analyse')updateBulkLabel()
  watchTracks();updateRowInfo()

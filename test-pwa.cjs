@@ -18,7 +18,7 @@ const fetch=async url=>{
  assert.ok(url.startsWith(scope))
  if(offline)throw Error('offline')
  const name=url.slice(scope.length)
- const file=name?'pwa/'+name:'index.html'
+ const file='dist/'+(name||'index.html')
  return new Response(damaged&&!name?'andere Fassung':fs.readFileSync(path.join(__dirname,file)))
 }
 const self={registration:{scope},clients:{claim:async()=>claimed++},skipWaiting:async()=>activated++,addEventListener:(k,cb)=>listeners[k]=cb}
@@ -50,7 +50,9 @@ const load=(url,method='GET')=>event('fetch',{request:{url,method}})
  let info
  await event('message',{data:'STATUS',ports:[{postMessage:x=>info=x}]})
  assert.ok(info.cache&&!info.db)
- for(const name of ['','index.html','?test=1','icons/apple.png','icons/192.png','icons/512.png','icons/maskable.png','manifest.webmanifest']){
+ const dataFiles=fs.readdirSync(path.join(__dirname,'dist')).filter(name=>/^bls-[a-f0-9]+\.js$/.test(name))
+ assert.ok(dataFiles.length>1)
+ for(const name of [...dataFiles,'','index.html','?test=1','icons/apple.png','icons/192.png','icons/512.png','icons/maskable.png','manifest.webmanifest']){
   const res=await load(scope+name)
   assert.equal(res.status,200)
   assert.ok((await res.arrayBuffer()).byteLength>500)
