@@ -1,10 +1,14 @@
-# Projektstand am 27. Dezember 2026
+# Projektstand am 28. Dezember 2026
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
-**Atlas 0.37.0 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
+**Atlas 0.37.1 für Erwachsene. Vitamin B12 und die Grundlagen zu Folat, Vitamin B2, Jod und Zink sowie Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sind abgenommen, die Gesamtprüfung bleibt offen.** Der Atlas vergleicht geschätzte Zufuhr und Referenzwerte. 37 [Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen) stehen bereit. Die übrigen Hauptzeilen, Modellpläne, Portionsgrößen und Sondergruppen benötigen eigene Prüfungen.
 
 [Abstand zum Ziel und Arbeitsplan](Projektplan.md) · [Quellenmatrix mit 215 Einträgen](Quellenmatrix.md) · [Prüfbuch](Pruefstand.md) · [Quellenpflege](Quellenpflege.md) · [Testfälle](../test-quellen.js)
+
+## Version 0.37.1 · Gemeinsame Datenbasis
+
+Der [Abgleich mit Foodie](Materia-Abgleich.md) ist abgeschlossen. Beide Projekte verwenden Materia 0.8.2-local. Die persönlichen Referenzwerte im Atlas bleiben gleich. Die zugänglichen Namen von Bedienelementen folgen den sichtbaren Beschriftungen.
 
 ## Version 0.37.0 · Zwei Podcastfragen
 
@@ -15,7 +19,7 @@
 - [Die 16 Entscheidungen und die historischen Quellen](Fachpruefung-036.md) sind dokumentiert. Bei Magnesium beginnt der Zahlenvergleich 2015. Frühe Omega-Gruppen haben keine Deckungsquote für einzelne Fettsäuren. Der Schätzbereich für Chrom ist kein Bedarfsurteil.
 - [Typ-2-Diabetes](https://naehrstoffatlas.engert.me/#ddg) umfasst alle 35 Kästen vom Dezember 2026 und den Begleittext zu Inkretinen. Die Ausnahme für Multivitamine setzt sehr geringe Essmenge und raschen Gewichtsverlust voraus. Bei Alkohol und Transfetten sind die Unterschiede zwischen den Quellen erklärt.
 - [Evidenz](Wissen.md) unterscheidet ein belegtes Risiko von einer gesicherten Schwelle. Alle 82 zuvor offenen Fragen wurden überprüft. 74 bleiben offen, zwei zu Chrom kommen hinzu.
-- [Materia im Atlas](../materia/README.md) trägt den Stand 0.8.2-local. Die nordische Natriumzufuhr und die französischen Manganwerte ergänzen den Vergleich. Die übrigen Rechenregeln und Lebensmittel bleiben gleich. Die [Prüfung mit Foodie](Materia-Abgleich.md) wartet auf das Ende der laufenden Aktualisierung.
+- [Materia im Atlas](../materia/README.md) trägt den Stand 0.8.2-local. Die nordische Natriumzufuhr und die französischen Manganwerte ergänzen den Vergleich. Die übrigen Rechenregeln und Lebensmittel bleiben gleich. Die [Prüfung mit Foodie](Materia-Abgleich.md) wurde mit 0.37.1 abgeschlossen.
 
 ## Version 0.35.0 · Was hat sich seit früher geändert?
 

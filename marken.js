@@ -65,7 +65,10 @@ function compactGoal(i,o,old,short=false){
  const shown=o.k==='strength'?strengthAmount():i===4&&!o.noMark&&typeof o.x==='number'&&!Number.isInteger(o.x)?'≈ '+fmt(o.x,0)+' g':own?show(o.x,i):markText(o,i)
  const action=own?`data-opinion="${o.k==='strength'?'strength':i===4?1:i}"`:o.extra?`data-extra="${i}" data-ref="${o.k}"`:`data-evidence="${i}" data-ref="${o.k}"`
  const details=o.k==='opinionEPA'?'Meine Einschätzung zur Gesamtzufuhr':own?'Meine persönliche Empfehlung':o.extra?o.r?systemName(o.a)+' · '+cellNote(o.r):'US-Ernährungsleitlinie':kind[o.t]+' · '+originText(i,o)
- if(short)return `<button type="button" class="refline mainGoal" ${action} title="${safe(agency+context+' · '+details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}">${o.a==='D'?'':label+' · '}${shown}${context}</button>`
+ if(short){
+  const text=(o.a==='D'?'':label+' · ')+shown+context
+  return `<button type="button" class="refline mainGoal" ${action} title="${safe(agency+context+' · '+details)}" aria-label="${safe(text+' · '+(o.a==='D'?agency+' · ':'')+details)}">${text}</button>`
+ }
  return `<button type="button" class="refline${own?' pref':''}" ${action} title="${safe(details)}" aria-label="${safe(shown+' ('+agency+context+') · '+details)}"><b aria-hidden="true" style="color:${color}">${glyph(o)}</b> ${old&&sim&&fmtRef(old,i)!==fmtRef(o,i)?fmtRef(old,i)+' → ':''}${shown} <span>(${agency}${o.t==='group'?`<span class="groupContext">${context}</span>`:context})</span></button>`
 }
 // Markierungen derselben Zahl teilen sich eine Linie. Bereiche haben eigene Spuren.

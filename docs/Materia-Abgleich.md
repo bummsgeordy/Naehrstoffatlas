@@ -1,8 +1,20 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
-## Zurückgestellt · Atlas 0.36.0
+## Gemeinsamer Stand am 28. Dezember 2026 · Atlas 0.37.1
 
-Die aktuelle Änderung betrifft ausschließlich den [Vergleichskatalog im Atlas](Vergleich.md). Materia 0.8.2-local trennt die Katalogfassung `2026-12-27.1` von der Rechenregel und dem Stand der Lebensmittel. Ein Abgleich mit der laufenden Foodie-Aktualisierung wurde auf Wunsch zurückgestellt. Der folgende Befund gilt für die damaligen Dateien.
+Der Atlas liefert das [versionierte Paket](../materia/manifest.json). [Foodie](https://github.com/bummsgeordy/Foodie/tree/main/src/materia) übernimmt den geprüften Auszug beim Import. Beide Anwendungen rechnen lokal und bleiben getrennt nutzbar. Es werden keine Profile übertragen. Der technische Abgleich enthält keine neue medizinische Freigabe.
+
+- Materia `0.8.2-local`, Vergleichskatalog `2026-12-27.1`, Manifest SHA-256 `6a795572d6286dac6700b0c455cf60fdf83fed7af42b04f74be25493cd7184e8`. Ausgangspunkt im Atlas [a064ca1](https://github.com/bummsgeordy/Naehrstoffatlas/commit/a064ca1e8166104e43515900285e4b0f2b1319a9). Die Regeln für persönliche Ziele bleiben unverändert.
+- Foodie bezieht alle 38 gemeinsamen Felder der 97 Lebensmittel aus Materia. 145 von 3.686 Feldern bleiben offen. Spuren, Werte unter Bestimmungsgrenzen, ausstehende Prüfungen und echte Nullen bleiben unterscheidbar. Die 22 weiteren Einträge in Foodie bleiben separat.
+- Die [Berichtigungen](BLS-Korrekturen.md) ändern zwölf Felder. Bei fünf Lebensmitteln ändern sich beide Energieeinheiten. 25 g Mandeln liefern rechnerisch 63,5 mg Calcium. Für Phenylalanin in Eisbergsalat ist der Wert offen. Foodie passt die Mengen einer Beispielmahlzeit an. Gespeicherte Eingaben bleiben unangetastet.
+
+### Erneut prüfen
+
+Beide Projekte als Geschwisterordner auschecken, in Foodie `npm run build` und `npm test` ausführen. Im Atlas `python3 build.py --test --quellen` und `node abgleich-foodie.cjs` ausführen. Der [Test](../abgleich-foodie.cjs) vergleicht 8 Grundprofile, 16 Kombinationen mit und ohne Sport, Sperren, Altersgrenzen, 97 × 138 Komponenten samt Herkunft und Status, 3.686 Portionswerte, 194 Einzelportionen für Folat und Vitamin B2 sowie 21 Lebensmittelprüfungen in beiden Ansichten und im CSV-Export. Er prüft auch die Bezugsgrößen für Natrium und Mangan. Nur dieser strenge Lauf zählt als Abnahme.
+
+## Rückblick · Atlas 0.36.0
+
+Die damalige Änderung betraf ausschließlich den [Vergleichskatalog im Atlas](Vergleich.md). Materia 0.8.2-local trennt die Katalogfassung `2026-12-27.1` von der Rechenregel und dem Stand der Lebensmittel. Ein Abgleich mit der laufenden Foodie-Aktualisierung wurde auf Wunsch zurückgestellt. Der folgende Befund gilt für die damaligen Dateien.
 
 Nach Abschluss der Aktualisierung zuerst die beiden Manifeste und die Bezugsgrößen prüfen. Danach den vollständigen Abgleich mit identischen Profilen und Lebensmitteln durchführen. Insbesondere Natrium, Mangan, die qualitativen Felder, fehlende Werte und die zuletzt berichtigten Lebensmittel einzeln prüfen.
 

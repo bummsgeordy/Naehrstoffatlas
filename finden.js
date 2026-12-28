@@ -210,11 +210,11 @@ function visitPage(path){
  if(visit.find!=null)openFinder(visit.find)
 }
 function atlasHeader(){
- $('headTools').innerHTML=`<button class="none" id="openFinder" aria-label="Atlas durchsuchen">${icon('search')}<span>Suche</span></button>`
+ $('headTools').innerHTML=`<button class="none" id="openFinder" aria-label="Suche im Atlas">${icon('search')}<span>Suche</span></button>`
  const mobile={start:['home','Start'],erfassen:['food','Erfassen'],analyse:['bars','Analyse'],fragen:['book','Fragen'],quellen:['source','Quellen'],sitemap:['directory','Übersicht']}
  for(const a of $('nav').children){
   const [ico,label]=mobile[a.hash.slice(1)]
-  a.setAttribute('aria-label',a.textContent)
+  // Der sichtbare Text liefert auch den zugänglichen Namen, je nach Bildschirmbreite.
   a.innerHTML=`<span class="desktopName">${a.innerHTML}</span><span class="mobileName">${icon(ico)}${label}</span>`
  }
 }

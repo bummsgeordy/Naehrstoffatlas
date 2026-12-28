@@ -7,7 +7,9 @@ const http=require('node:http')
 const assert=require('node:assert/strict')
 const pw=require('playwright')
 const root=path.join(__dirname,'dist'),issues=[],requests=[],errors=[]
-const files=['index.html','manifest.webmanifest','sw.js',...['192','512','apple','maskable'].map(i=>'icons/'+i+'.png')]
+const chunks=fs.readdirSync(root).filter(name=>/^bls-[0-9a-f]{20}\.js$/.test(name))
+assert.ok(chunks.length>0,'Die öffentliche Fassung benötigt BLS-Teildateien')
+const files=[...chunks,'index.html','manifest.webmanifest','sw.js',...['192','512','apple','maskable'].map(i=>'icons/'+i+'.png')]
 const host=http.createServer((req,res)=>{
  const file=req.url==='/'?'index.html':req.url.slice(1)
  requests.push([req.method,file])
@@ -353,7 +355,9 @@ async function test(engine,offline){
   altered.basis.data='f'.repeat(64)
   await open(altered,false)
   await open(original)
-  const last={...original,atlas:'0.36.0'}
+  await open({...original,atlas:'0.36.0'})
+  assert.deepEqual(await download(),original)
+  const last={...original,atlas:'0.37.0'}
   await open(last)
   assert.deepEqual(await download(),original)
   await open({...last,basis:{...original.basis,catalog:'0'.repeat(64)}},false)

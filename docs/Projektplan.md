@@ -2,7 +2,7 @@
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
-**27. Dezember 2026 · [Atlas 0.37.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**28. Dezember 2026 · [Atlas 0.37.1](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 **[Zwei Fragen aus Podcasts](Podcast-Einordnung.md)** · Die Vergleiche zu Aminosäuren und Samenölen sind im Wissensbereich ergänzt. Sie helfen, Blutwerte von der aufgenommenen Menge und die Zusammensetzung eines Lebensmittels von möglichen Langzeiteffekten zu unterscheiden. Die persönlichen Ziele bleiben gleich.
 
@@ -29,7 +29,7 @@ Der Atlas erklärt Referenzen, kennzeichnet Unsicherheit und hilft dir, einzelne
 
 Die 40 Zeilen der persönlichen Analyse in Schwangerschaft und Stillzeit und die 40 internationalen Vergleiche für ein festes Beispiel mit 40 Jahren haben unterschiedliche Bezugsgruppen. Die 45 Wissensthemen gehen über beide Ansichten hinaus.
 
-**Materia-Abgleich** · [Gegenprobe mit Foodie](Materia-Abgleich.md). Vor der Übernahme der neuen Berechnung unterscheiden sich zwölf Komponenten bei sieben gemeinsamen Lebensmitteln. Mit demselben Rechenstand stimmen 97 × 138 Komponenten überein. Das separate Foodie-Projekt hat die neue Fassung noch nicht übernommen.
+**Materia-Abgleich** · [Gegenprobe mit Foodie](Materia-Abgleich.md) bestanden. 97 × 138 Komponenten stimmen überein. Bei jeder Aktualisierung beide Projekte erneut mit denselben Profilen und Portionen testen.
 
 Seit 0.9.0 sind die wesentlichen Angaben und die Alternativen zur Eingabe sichtbar. Die [Sitemap](https://naehrstoffatlas.engert.me/#sitemap) zeigt pro Thema getrennte Ziele für Zufuhr, Vergleich und Wissen. Die 20 neuen Zeilen verwenden die vorhandenen BLS-Felder, soweit verfügbar. Die Einzelprüfung der zugrunde liegenden Empfehlungen und ihrer Übertragbarkeit bleibt eine eigene Aufgabe. Die manuelle Übertragung von Tageswerten ersetzt keinen Dateiimport.
 
@@ -98,7 +98,6 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 |---|---|---|
 | P0 | Die unabhängige Freigabe der Regeln für sensible Gruppen und der [Berichtigungen](BLS-Korrekturen.md) dokumentieren. Die [16 Entscheidungen](Fachpruefung-036.md) und die DDG-Prüfung liegen vor. | Personengruppe, Originalfundstelle, Einheit, Grad oder fehlender Grad, Freigabe und Datum sind je Regel belegt. Strittige Änderungen heutiger Ziele vorab abstimmen. |
 | P0 | In der [installierten App](PWA.md) eine synthetische Woche auf einem echten iPhone sichern, die App beenden, offline öffnen und mit VoiceOver bedienen. | Profil, Tage, belegte Null, leere Werte, Sperren, Abbruch, Dialogfokus und eine alte Datei funktionieren. WebKit am Rechner ist nur eine Vorprüfung. |
-| P1 | Den [Materia-Abgleich](Materia-Abgleich.md) bis zum Abschluss der laufenden Foodie-Aktualisierung zurückstellen. | Danach Referenzkatalog, korrigierte Lebensmittel, identische Profile und Mengen prüfen. Der strenge Test muss ohne Übergangsoption bestehen. |
 | P1 | Neue Belege gezielt nachführen. | Die [76 offenen Fragen](https://naehrstoffatlas.engert.me/#evidenz-alle-offen) nur bei passenden Daten neu einstufen. Bei einer Aktualisierung der Tabellen für Chlorid nach eigenen Mengenangaben suchen. |
 | P1 | Verständlichkeit mit drei unabhängigen Personen prüfen. | Ohne Anleitung unterscheiden sie anhand von Jod eine geänderte Empfehlung von einem berichtigten Lebensmittelwert, erklären eine Teilsumme und erkennen eine klinische Sperre. |
 | P1 | Fall 5 nur mit eindeutig erfassten Stoffformen ergänzen. | Die Verbindung und die Quelle stehen je Produkt fest. Nicht passende Beiträge bleiben ausgeklammert. Eine unvollständige Summe kann keine Entwarnung auslösen. |

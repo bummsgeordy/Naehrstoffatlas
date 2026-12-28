@@ -1,4 +1,9 @@
-# Prüfbuch · 0.37.0 · 27. Dezember 2026
+# Prüfbuch · 0.37.1 · 28. Dezember 2026
+
+## Prüfung von 0.37.1
+
+- `python3 build.py --test --quellen`, `python3 zeitarchiv.py` und [strenger Abgleich mit Foodie](Materia-Abgleich.md) ohne Übergangsoption. Bestehende Protokolle einschließlich Version 0.37.0 bleiben zuordenbar.
+- `node test-zeitvergleich.cjs` und `node test-zugang.cjs` umfassen zusammen 283 automatisierte Prüfungen mit axe-core in Chromium und WebKit, einschließlich schmaler und breiter Ansichten. Der Zeitvergleich funktioniert auch offline. Ein Praxistest mit VoiceOver auf dem iPhone steht für diese Fassung aus.
 
 ## Prüfung von 0.37.0
 

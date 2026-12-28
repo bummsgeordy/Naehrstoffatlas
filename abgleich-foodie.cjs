@@ -5,22 +5,24 @@ const args=process.argv.slice(2),staged=args.includes('--uebergang')
 const atlas=__dirname,foodie=path.resolve(args.find(v=>v!=='--uebergang')||path.join(atlas,'../Foodie'))
 const read=(dir,file)=>fs.readFileSync(path.join(dir,file),'utf8')
 const {JSDOM}=require(require.resolve('jsdom',{paths:[foodie]}))
+const sha=data=>require('node:crypto').createHash('sha256').update(data).digest('hex')
 const {quelle,lebensmittel,spalten}=require(path.join(foodie,'src/materia/daten.cjs'))
 const rows=lebensmittel().filter(f=>f.code),{index,manifest}=quelle()
 // Der strikte Abgleich bleibt unverändert. Im Übergang nur den bekannten, gepinnten Altstand zulassen.
 // Der 97er-Rohdatenauszug wird zusätzlich mit dem neuen Reader im Speicher ausgewertet.
 const changed=[],target=JSON.parse(read(atlas,'materia/manifest.json'))
 const stand=read(foodie,'src/materia/stand/manifest.json')
+for(const [file,hash] of Object.entries(target.sha256))assert.equal(sha(read(atlas,'materia/'+file)),hash,file)
+assert.equal(target.references,'2026-12-27.1')
+assert.equal(target.version,'0.8.2-local')
 const stagedIndex=staged?require('node:vm').runInNewContext(read(atlas,'materia/lebensmittel.js')+'\n;BLSIndex(raw)',{raw:JSON.parse(read(foodie,'src/materia/stand/bls.json'))}):null
 if(staged){
  assert.equal(manifest.version,'0.8.0-local')
- assert.equal(target.version,'0.8.1-local')
- assert.equal(require('node:crypto').createHash('sha256').update(stand).digest('hex'),'82eab6887f9282c4a00245a8adef057cf258cc1f251edb7c35f036272ad15d16')
+ assert.equal(sha(stand),'82eab6887f9282c4a00245a8adef057cf258cc1f251edb7c35f036272ad15d16')
  assert.equal(read(atlas,'materia/rechner.js').replace(target.version,manifest.version),read(foodie,'src/materia/stand/rechner.js'))
  assert.equal(manifest.rules,target.rules)
- // Die einzige Änderung am Vergleichskatalog ist der Link zur gemeinsamen DGE-Tabelle.
- const prior=read(atlas,'materia/referenzen.js').replace('https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635','https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635/f/?cHash=90f10efef67be04a70226c50c1696123')
- assert.equal(require('node:crypto').createHash('sha256').update(prior).digest('hex'),manifest.sha256['referenzen.js'])
+ // Die Katalogversion ist inzwischen separat. Geprüfte Übergangsstände fest binden.
+ assert.equal(sha(read(atlas,'materia/manifest.json')),'6a795572d6286dac6700b0c455cf60fdf83fed7af42b04f74be25493cd7184e8')
  for(const name of ['bls.js','vergleich.js','regeln.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
 }else for(const file of ['manifest.json','rechner.js','lebensmittel.js'])
  assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
@@ -37,7 +39,7 @@ function fixture(html,url,script,marker,probe){
 }
 const html=read(atlas,'index.html')
 const a=fixture(html,'https://atlas.invalid/#erfassen',html.split('<script>')[1].split('</script>')[0],
- '\nrender()\n','Materia,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
+ '\nrender()\n','Materia,materiaCell,materiaIndex,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
 const f=fixture(read(foodie,'grundlagen-eiweiss.html'),'https://foodie.invalid/grundlagen-eiweiss.html',
  read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find')
 const A=a.probe,F=f.probe
@@ -71,6 +73,22 @@ try{
  assert.equal(F.Materia.version,manifest.version)
  assert.equal(A.BLS.version,manifest.dataVersion)
  assert.equal(rows.length,97)
+ assert.equal(A.BLS.headers.length,138)
+ assert.equal(A.catalog.revision,target.corrections.id)
+ assert.equal(A.materiaIndex.version,target.references)
+ for(const sex of [0,1]){
+  for(const [id,org,type,v] of [['sodium','R','AI',1500],['sodiumPrevent','R','CDRR',2300],
+    ['manganese','F','AS',sex?2.8:2.5],['chromium','R','Hinweis',undefined],['chloride','R','offen',undefined]]){
+   const cell=A.materiaCell(id,org,sex)
+   assert.equal(cell.type,type)
+   assert.equal(cell.value,v)
+  }
+ }
+ if(!staged){
+  assert.equal(Object.keys(spalten).length,38)
+  assert.equal(index.revision,A.catalog.revision)
+  assert.equal(manifest.references,A.materiaIndex.version)
+ }
  const height=a.document.getElementById('atlasHeightCm')
  assert.ok(height&&height.closest('label').textContent.includes('Körpergröße in cm'))
  for(const cm of [160,150,129,'',221,175]){
@@ -155,10 +173,11 @@ try{
    const key=header.split(' ')[0],left=A.catalog.component(c,key),right=index.component(c,key)
    assert.ok(left&&right)
    assert.equal(JSON.stringify(left),JSON.stringify(staged?stagedIndex.component(c,key):right),c+' '+key)
+   if(left.revision)changed.push(c+' '+key)
    if(staged&&JSON.stringify(left)!==JSON.stringify(right)){
     assert.equal(left.raw,right.raw,c+' '+key)
     assert.ok(left.revision,c+' '+key)
-    changed.push(c+' '+key)
+    assert.notEqual(left.value,right.value,c+' '+key)
    }
   }
   for(const [name,i] of [['b2',9],['fol',29]]){
@@ -167,7 +186,11 @@ try{
    else near(v,A.Materia.contribution(150,value))
   }
   for(const [k,[field]] of Object.entries(spalten)){
-   const value=(staged?index:A.catalog).component(c,field).value
+   const cell=(staged?index:A.catalog).component(c,field)
+   // Die beiden langkettigen Fettsäuren gibt Foodie in Milligramm aus.
+   const omega=['F20:5CN3','F22:6CN3'].includes(field)
+   const value=omega&&cell.value!==null?Number((cell.value*1000).toFixed(6)):cell.value
+   if(!staged&&cell.revision)assert.equal(F.find(row.id).revision[k],cell.revision.chapter)
    assert.equal(F.find(row.id)[k],value,c+' '+k)
    assert.equal(total([[c,150]],k),A.Materia.contribution(150,value))
   }
@@ -184,7 +207,7 @@ try{
    if(base)assert.deepEqual(csv,base)
    base=csv
    if(reason)assert.ok(html.includes(reason))
-   for(const [i,k,label] of [[3,'e','Energie'],[4,'p','Protein'],[28,'s','Kochsalz'],[36,'fe','Eisen'],[9,'b2','Vitamin B2'],[29,'fol','Folat']]){
+   for(const [i,k,label] of [[3,'e','Energie'],[4,'p','Protein'],[28,'s','Kochsalz'],[36,'fe','Eisen'],[10,'ca','Calcium'],[9,'b2','Vitamin B2'],[29,'fol','Folat']]){
     const live=total(list,k)
     // Nur der Eintrag H742132 aus den Salztests hat eine berichtigte Energie.
     const delta=staged&&k==='e'?list.reduce((d,[code,g])=>d+(code==='H742132'?g/100*(126.4-129):0),0):0
@@ -208,11 +231,23 @@ try{
   verify([salt,[code,0]])
   assert.equal(total([salt,[code,0]],'s'),total([salt],'s'))
  }
+ if(!staged){
+  const almonds=['H210100',25],lettuce=['G103100',110]
+  assert.equal(total([almonds],'ca'),63.5)
+  assert.equal(total([lettuce],'phe'),null)
+  assert.equal(A.catalog.component(lettuce[0],'PHE').status,'pending')
+  assert.equal(F.find(byCode[lettuce[0]]).flags.phe,'pending')
+  verify([almonds])
+  verify([lettuce])
+  for(const code of ['B491000','H742100','H742132','H742902','H750100']){
+   verify([[code,150],almonds,lettuce])
+  }
+ }
  assert.deepEqual(errors,[])
+ const expected=['H210100 CA','G103100 PHE',...['B491000','H742100','H742132','H742902','H750100'].flatMap(c=>[c+' ENERCJ',c+' ENERCC'])]
+ assert.deepEqual(changed.sort(),expected.sort())
  if(staged){
-  const expected=['H210100 CA','G103100 PHE',...['B491000','H742100','H742132','H742902','H750100'].flatMap(c=>[c+' ENERCJ',c+' ENERCC'])]
-  assert.deepEqual(changed.sort(),expected.sort())
   console.log('Übergangsprüfung · Foodie verwendet noch Materia '+manifest.version+'. Bestätigte Abweichungen vor Übernahme:',changed.join(', '))
   console.log('Nur im Speicher · nach Projektion mit '+target.version+' sind 97 × 138 Komponenten gleich.')
- }else console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Kombinationen mit und ohne Sport, 8 gesperrte Altwerte, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 679 Hauptfelder, 194 B2-/Folatportionen, 14 Lebensmittelprüfungen in beiden Ansichten und CSV.')
+ }else console.log('OK · zwei Formularmodule, 8 Grundprofile, 16 Kombinationen mit und ohne Sport, 8 gesperrte Altwerte, 2 PAL-Gleichwerte, Alter, Sperren, 97 × 138 Komponenten, 3.686 Foodie-Felder mit Portion, 194 B2-/Folatportionen, 12 Korrekturen und 21 Lebensmittelprüfungen in beiden Ansichten und CSV.')
 }finally{a.close();f.close()}

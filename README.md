@@ -6,7 +6,7 @@ Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Refe
 
 [Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [Ziele und verbleibende Schritte](docs/Projektplan.md)
 
-**Version 0.37.0 · [Zwei Podcastfragen mit Fachbelegen](docs/Podcast-Einordnung.md) · [Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) · [Samenöle](https://naehrstoffatlas.engert.me/#faq-samenoele)**
+**Version 0.37.1 · [Materia in Atlas und Foodie](docs/Materia-Abgleich.md) · [Zwei Podcastfragen mit Fachbelegen](docs/Podcast-Einordnung.md) · [Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) · [Samenöle](https://naehrstoffatlas.engert.me/#faq-samenoele)**
 
 **[Fachprüfung zu DDG, Evidenz und Zeitvergleich](docs/Fachpruefung-036.md) · [Quellen und Barrierefreiheit](docs/Standardansicht.md) · [Persönliche Ziele](docs/Persoenliche-Ziele.md) · 27. Dezember 2026 · [Vitamin B12](docs/Vitamin-B12.md), [Grundlagen zu Folat und Vitamin B2](docs/Folat-und-B2.md), [Jodsalzvergleich](docs/Jod.md), [Zink-Grundlagen](docs/Zink.md), [Calcium und Magnesium](docs/Calcium-und-Magnesium.md), [Kalium und Phosphor](docs/Kalium-und-Phosphor.md), [Natrium und Wasser](docs/Natrium-und-Wasser.md), [Vitamin C und Vitamin B1](docs/Vitamin-C-und-B1.md), [Vitamin B6 und Niacin](docs/Vitamin-B6-und-Niacin.md), [Pantothensäure und Biotin](docs/Vitamin-B5-und-Biotin.md), [Vitamin A und E](docs/Vitamin-A-und-E.md), [Vitamin K und Cholin](docs/Vitamin-K-und-Cholin.md), [Kupfer und Mangan](docs/Kupfer-und-Mangan.md), [Chlorid, Molybdän und Chrom](docs/Chlorid-Molybdaen-Chrom.md), [Kohlenhydrate und Fett](docs/Kohlenhydrate-und-Fett.md), [Diabetesergänzungen](docs/Kohlenhydrate-und-Diabetes.md) sowie [Zucker und Fettsäuren](docs/Zucker-und-Fettsaeuren.md) und [Omega-3](docs/Omega-3.md) fachlich abgenommen, Gesamtprüfung offen.** Ein Ernährungsprotokoll erlaubt keine Mangeldiagnose. Zur Entwicklung ausschließlich synthetische Beispiele verwenden.
 
@@ -134,7 +134,7 @@ Verwende `Materia.calculate` mit benannten Feldern. `Materia.normalized` bildet 
 
 ## Projektgrenzen
 
-Der [Stand des Übergangstests](docs/Materia-Abgleich.md) bezieht sich auf die frühere Fassung. Der erneute Abgleich mit Foodie folgt erst nach Abschluss der dortigen Aktualisierung. Für die Gleichheit beider Projekte muss anschließend der strenge Test ohne Übergangsoption bestehen.
+Der [strenge Abgleich](docs/Materia-Abgleich.md) mit Foodie prüft beide lokalen Kopien von Materia 0.8.2-local, Profile, Einheiten, Portionen und offene Werte. Beide Anwendungen funktionieren unabhängig voneinander.
 
 ## Veröffentlichung auf GitHub Pages
 

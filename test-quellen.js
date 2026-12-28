@@ -12,7 +12,7 @@
    const file=structuredClone(source)
    const [,minor,patch]=atlas.split('.').map(Number)
    file.atlas=atlas
-   if(atlas==='0.36.0'){
+   if(['0.36.0','0.37.0'].includes(atlas)){
     file.materia='0.8.2-local'
     file.references='2026-12-27.1'
     file.basis.catalog='af8e3b52122426cd53930797748b67d67966e2002ccfbb3546569dedd2ef5983'
@@ -1814,6 +1814,7 @@
     assert.ok(allSourcePages().includes('id="'+lessonSections.get(route)[1]+'"'))
    }
    assert.match(iomProfile(),/Institute of Medicine.*2015.*National Academy of Medicine.*NASEM/s)
+   assert.match(materiaProfile(),/25 g Mandeln.*64 mg Calcium.*Phenylalanin.*97 davon je 38 Nährwerte/s)
    assert.match(materiaProfile(),/Foodie.*534.*7\.140.*CC BY 4\.0/s)
    assert.match(materiaProfile(),/src="data:image\/webp;base64,/)
    assert.match(start(),/alltag-kochbuch\.html.*gesundheit-naehrstoffquellen\.html/s)
@@ -2666,7 +2667,8 @@
    const legacy={...snapshot}
    delete legacy.basis
    assert.throws(()=>parseFile(JSON.stringify(legacy)))
-   const previousRelease=historicFile(snapshot,'0.36.0')
+   const previousRelease=historicFile(snapshot,'0.37.0')
+   assert.deepEqual(previousRelease.basis,timeArchive.hashed['0.37.0'].basis)
    assert.deepEqual(previousRelease.basis,timeArchive.hashed['0.36.0'].basis)
    assert.match(filePreview(parseFile(JSON.stringify(previousRelease))),/Rechenregeln und Lebensmittelberechnung stimmen/)
    restoreFile(previousRelease)
