@@ -1,4 +1,8 @@
-# Prüfbuch · 0.39.1 · 31. Dezember 2026
+# Prüfbuch · 0.41.0 · 31. Dezember 2026
+
+[0.41.0 · Fragen, Navigation, Süßstoffe und App-Wechsel](Fragen-und-Suessstoffe.md) · [0.40.0 · Präparate und Protokolle](Pruefbogen-040.md) · [Regelregister](Regelregister-040.md)
+
+## Früherer Stand · 0.39.1
 
 **Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
 

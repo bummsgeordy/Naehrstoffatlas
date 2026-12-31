@@ -488,6 +488,8 @@ const knowledgeStudies=[
   "ids": [
    "vita"
   ],
+  "id": "atbc",
+  "hint": "Hoch dosiertes β-Carotin und Lungenkrebs bei Rauchern.",
   "title": "β-Carotin · ATBC",
   "design": "Randomisierte Studie an 29.133 rauchenden Männern zwischen 50 und 69 Jahren. Die Gruppen mit β-Carotin bekamen fünf bis acht Jahre lang täglich 20 mg.",
   "result": "Lungenkrebs trat mit β-Carotin relativ 18 % häufiger auf (95%-Konfidenzintervall 3 bis 36 %).",
@@ -501,6 +503,8 @@ const knowledgeStudies=[
   "ids": [
    "vite"
   ],
+  "id": "select",
+  "hint": "Was wurde zu Prostatakrebs bei Männern beobachtet?",
   "title": "Vitamin E · SELECT",
   "design": "Ältere Männer erhielten täglich 400 I.E. synthetisches Vitamin E oder Placebo. Hier geht es um die Gruppen ohne zusätzliches Selen.",
   "result": "Unter Vitamin E traten rund 1,6 zusätzliche Fälle von Prostatakrebs je 1.000 Personenjahre auf (HR 1,17, 99%-KI 1,004–1,36).",
@@ -515,6 +519,8 @@ const knowledgeStudies=[
   "ids": [
    "vitd"
   ],
+  "id": "sanders",
+  "hint": "Eine hohe Einzeldosis und Stürze bei älteren Frauen.",
   "title": "Vitamin D₃ als Jahresgabe · Sanders",
   "design": "2.256 Frauen ab 70 mit erhöhtem Frakturrisiko erhielten einmal jährlich 12.500 µg (500.000 I.E.) oder Placebo.",
   "result": "Je 100 Personenjahre wurden 83,4 gegenüber 72,7 Stürzen beobachtet (Ratenverhältnis 1,15, 95%-KI 1,02–1,30).",
@@ -527,6 +533,8 @@ const knowledgeStudies=[
   "ids": [
    "vitd"
   ],
+  "id": "burt",
+  "hint": "Welche Rolle spielt die Tagesmenge für die Knochendichte?",
   "title": "Tägliches Vitamin D₃ · Burt",
   "design": "311 gesunde Personen von 55 bis 70 Jahren erhielten drei Jahre lang täglich 10, 100 oder 250 µg (400, 4.000 oder 10.000 I.E.).",
   "result": "Die volumetrische Knochendichte an der Speiche sank im Mittel um 1,2 %, 2,4 % und 3,5 % in dieser Reihenfolge.",
@@ -541,6 +549,8 @@ const knowledgeStudies=[
    "calcium",
    "vitd"
   ],
+  "id": "whi",
+  "hint": "Harnsteine bei Frauen nach den Wechseljahren.",
   "title": "Calcium und Vitamin D₃ · WHI",
   "design": "36.282 Frauen nach der Menopause erhielten zusätzlich täglich 1.000 mg Calcium und 10 µg Vitamin D₃ (400 I.E.) oder Placebo.",
   "result": "Über durchschnittlich sieben Jahre berichteten 449 von 18.176 gegenüber 381 von 18.106 Frauen Harnsteine. Das sind rund vier zusätzliche Fälle pro 1.000 Frauen (HR 1,17, 95%-KI 1,02–1,34).",
@@ -554,6 +564,8 @@ const knowledgeStudies=[
   "ids": [
    "epa"
   ],
+  "id": "gencer",
+  "hint": "Vorhofflimmern bei unterschiedlichen Mengen.",
   "title": "Marine Omega-3-Präparate · Gencer",
   "design": "Eine Metaanalyse von sieben randomisierten Langzeitstudien untersuchte verschiedene Präparate, häufig bei erhöhtem Herz-Kreislauf-Risiko.",
   "result": "Mit Präparaten trat häufiger Vorhofflimmern auf (HR 1,25, 95%-KI 1,07–1,46). In Studien mit mehr als 1 g pro Tag war der Zusammenhang stärker.",
@@ -570,6 +582,7 @@ const knowledgeStudies=[
    "b12"
   ],
   "id": "bproof",
+  "hint": "Was lässt sich aus einem Kombinationspräparat ableiten?",
   "title": "Folsäure und Vitamin B12 · B-PROOF",
   "design": "Nachbeobachtung einer ausgewählten Gruppe älterer Menschen. In der Studie erhielt eine Gruppe zwei bis drei Jahre zusätzlich täglich 400 µg Folsäure und 500 µg B12.",
   "result": "In der Gruppe mit beiden Vitaminen erkrankten 43 Menschen an Darmkrebs (3,4 %), in der Vergleichsgruppe 25 (2,0 %).",
@@ -586,6 +599,8 @@ const knowledgeStudies=[
   "ids": [
    "vitc"
   ],
+  "id": "ferraro",
+  "hint": "Nierensteine bei Männern und Frauen im Vergleich.",
   "title": "Vitamin C · Ferraro",
   "design": "Drei Beobachtungsstudien verglichen unter anderem mindestens 1.000 mg aus Präparaten pro Tag mit keiner Ergänzung.",
   "result": "Bei Männern waren Nierensteine häufiger (HR 1,19, 95%-KI 1,01–1,40). Bei Frauen und für die übliche Zufuhr aus Lebensmitteln zeigte sich kein entsprechender gesicherter Zusammenhang.",
@@ -599,6 +614,8 @@ const knowledgeStudies=[
   "ids": [
    "b6"
   ],
+  "id": "tga-b6",
+  "hint": "Meldungen über Nervenschäden bei mehreren Präparaten.",
   "title": "Vitamin B6 · Australische Arzneimittelbehörde",
   "design": "Die TGA wertete bis August 2022 insgesamt 32 Verdachtsmeldungen über Nervenschäden unter B6-haltigen Präparaten aus.",
   "result": "In neun Meldungen nahmen die Betroffenen mehrere Produkte ein. In 21 Fällen lagen die berichteten Mengen bei höchstens 50 mg am Tag.",
@@ -612,6 +629,8 @@ const knowledgeStudies=[
   "ids": [
    "biotin"
   ],
+  "id": "zhang",
+  "hint": "Was passiert bei Schilddrüsentests?",
   "title": "Biotin · Zhang und FDA",
   "design": "Eine kleine Untersuchung mit zehn Erwachsenen betrachtete je sieben Tage mit täglich 5 oder 10 mg Biotin.",
   "result": "Die FDA weist auf ein Sicherheitsproblem vor medizinischen Untersuchungen hin.",
@@ -630,6 +649,8 @@ const knowledgePrecautions=[
    "calcium",
    "iron"
   ],
+  "id": "levothyroxin",
+  "hint": "Frage in der Apotheke nach dem passenden Einnahmeabstand.",
   "title": "Calcium oder Eisen und Levothyroxin",
   "note": "Calciumcarbonat und Eisensulfat können die Aufnahme von Levothyroxin im Darm verringern. Für den Einnahmeabstand zählt die Information zum konkreten Arzneimittel. Im Zweifel die Apotheke fragen.",
   "refs": [
@@ -640,6 +661,8 @@ const knowledgePrecautions=[
   "ids": [
    "vitk"
   ],
+  "id": "coumarin",
+  "hint": "Bei bestimmten Blutverdünnern auf eine gleichmäßige Zufuhr achten.",
   "title": "Vitamin K und Gerinnungshemmer",
   "note": "Bei Vitamin-K-Antagonisten wie Phenprocoumon oder Warfarin können sprunghafte Änderungen die Wirkung verändern. Gemüse darf Teil einer gleichmäßigen Kost bleiben.",
   "refs": [
@@ -653,6 +676,8 @@ const knowledgePrecautions=[
    "sodium",
    "chloride"
   ],
+  "id": "kaliumsalz",
+  "hint": "Einen Wechsel zu kaliumhaltigem Salz vorab ärztlich besprechen.",
   "title": "Kaliumsalz und Medikamente",
   "note": "Ein natriumarmes Salz kann Kaliumchlorid enthalten. ACE-Hemmer oder Spironolacton können die Kaliumausscheidung verringern. Den Wechsel zu einem solchen Salz vorab ärztlich besprechen.",
   "refs": [
@@ -664,6 +689,8 @@ const knowledgePrecautions=[
   "ids": [
    "biotin"
   ],
+  "id": "biotin-labor",
+  "hint": "Auch Präparate für Haare und Nägel können Bluttests verfälschen.",
   "title": "Biotin vor Untersuchungen",
   "note": "Auch frei verkäufliche Biotinprodukte bei einem Praxisbesuch angeben. Änderungen der Einnahme mit der Praxis abstimmen.",
   "refs": [
@@ -676,6 +703,8 @@ const knowledgePrecautions=[
    "folate",
    "b12"
   ],
+  "id": "folsaeure-b12",
+  "hint": "Folsäure kann Anzeichen einer B12-Unterversorgung verdecken.",
   "title": "Folsäure und Vitamin B12",
   "note": "Folsäure kann Anzeichen einer B12-Unterversorgung verdecken. Sie schützt in dieser Situation nicht vor einer fortschreitenden Nervenschädigung.",
   "refs": [

@@ -2,6 +2,12 @@
 
 [Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
 
+## Version 0.41.0 · Kürzere Wege zu den Antworten
+
+Die [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) führen direkt zu [Nahrungsergänzungsmitteln](https://naehrstoffatlas.engert.me/#wissen-praeparate) und [Süßstoffen](https://naehrstoffatlas.engert.me/#faq-suessstoffe). Zu beiden Themen gibt es eigene Leseseiten. Die Suche versteht auch E-Nummern. Die 45 Nährstoffthemen sind alphabetisch geordnet.
+
+[Neun fachliche Entscheidungen, Originalquellen, Prüfungen und Grenzen](Fragen-und-Suessstoffe.md) · Die persönlichen Mengen, der Datenstand von Materia und das Dateiformat bleiben unverändert. Die vorangegangene App-Fassung 0.40.0 ist im Versionsarchiv hinterlegt.
+
 ## Version 0.40.0 · Präparate und Fragen aus dem Alltag
 
 [Prüfergebnisse und Grenzen](Pruefbogen-040.md) · [223 Regeln und ihre Belege](Regelregister-040.md) · [Protokolle mit mehreren Präparaten](Protokoll.md)

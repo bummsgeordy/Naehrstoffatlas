@@ -2513,9 +2513,129 @@
       ]
     },
     {
+      "id": "praxis_sLab",
+      "titel": "EU · Zutatenliste und Hinweise zu Phenylalanin und mehrwertigen Alkoholen, Anhang III Nr. 2",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32011R1169",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sZero",
+      "titel": "EU · Wann die Angabe „zuckerfrei“ zulässig ist, Anhang",
+      "url": "https://eur-lex.europa.eu/eli/reg/2006/1924/oj/deu",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sPanel",
+      "titel": "Kinder- und Jugendmedizin, Ernährung, Kinderzahnmedizin und Kardiologie · Getränke von 5 bis 18 Jahren, 2025",
+      "url": "https://healthyeatingresearch.org/tips-for-families/ages-5-beverage-recommendations/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sCycl",
+      "titel": "Wissenschaftlicher Lebensmittelausschuss · Cyclamat als Cyclaminsäure, 2000, Seite 6",
+      "url": "https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out53_en.pdf#page=6",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
       "id": "praxis_skid",
       "titel": "DRINK · Zuckerhaltiges oder zuckerfreies Getränk bei Kindern",
       "url": "https://pubmed.ncbi.nlm.nih.gov/22998340/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sDK",
+      "titel": "Halldorsson und Team · Gesüßte Getränke und Frühgeburten in Dänemark",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20592133/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sUK",
+      "titel": "Born in Bradford · Colagetränke und Frühgeburten in England",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24398641/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sNO",
+      "titel": "Englund-Ögge und Team · Beide Getränkegruppen in Norwegen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22854404/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sPregReview",
+      "titel": "Schwangerschaft und Frühgeburt · systematische Übersicht und Metaanalyse",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38954514/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sLiver",
+      "titel": "Getränke mit Zucker oder Süßstoff und Leberkrebs · elf Langzeitstudien, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13254733/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sGutReview",
+      "titel": "Sucralose und Darmflora · zehn kontrollierte Versuche, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42794802/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sNetD",
+      "titel": "NutriNet-Santé · Süßstoffe und neu auftretender Typ-2-Diabetes, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37490630/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sNetH",
+      "titel": "NutriNet-Santé · Süßstoffe und Herz-Kreislauf-Erkrankungen, 2022",
+      "url": "https://www.bmj.com/content/378/bmj-2022-071204",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sSwap",
+      "titel": "Getränketausch · Übersicht über Langzeitbeobachtungen, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35901272/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sMind",
+      "titel": "Brasilien · Sieben Süßungsmittel und Denkleistungen über acht Jahre, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40902134/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sDementia",
+      "titel": "USA · Gesüßte Getränke ab 65 Jahren und neue Demenzdiagnosen, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12177730/",
       "zeilen": [
         "Süßstoffe und Zuckeraustauschstoffe"
       ]
@@ -2572,6 +2692,30 @@
       "id": "praxis_sfDDGvoll",
       "titel": "Skurk und Team · Deutsche Diabetes Gesellschaft, Ernährung bei Typ-2-Diabetes 2026, Süßstoffe, PDF-Seite 11",
       "url": "https://doi.org/10.1055/a-2874-4254",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sDental",
+      "titel": "Deutsche S3-Leitlinie · Kariesprävention bei bleibenden Zähnen, Empfehlung 6",
+      "url": "https://register.awmf.org/assets/guidelines/083-021l_S3_Kariespraevention-bei-bleibenden-Zaehnen-grundlegende-Empfehlungen_2025-04.pdf#page=36",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sGum",
+      "titel": "Dreijähriger Schulversuch · Vergleich verschiedener Kaugummis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11515642/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sGumReview",
+      "titel": "Xylit in Kaugummis · Vergleich mit anderen Zuckeralkoholen, Übersicht 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40731400/",
       "zeilen": [
         "Süßstoffe und Zuckeraustauschstoffe"
       ]

@@ -13,7 +13,7 @@ document.addEventListener('click',event=>{
  if('amino' in d)selectAmino(b)
  if('aaGrade' in d){
   document.querySelectorAll('[data-aa-grade]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
-  $('aaEvidence').innerHTML=aminoEvidence(d.aaGrade)
+  setAminoEvidence(d.aaGrade)
  }
  if(d.question)questionAction(d.question)
  if('bEdit'in d)b12Dialog(+d.bEdit)

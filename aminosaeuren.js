@@ -3,7 +3,7 @@ const aminoRows=aminoAnswers.map((a,i)=>({a,i}))
 const aminoFilter=grade=>aminoRows.filter(r=>!grade||r.a.grade===grade)
 function aminoEvidence(grade=''){
  const rows=aminoFilter(grade)
- return `<h4>${rows.length} von ${aminoRows.length} Fragen${grade?' · '+grade:''}</h4>
+ return `<h3>${rows.length} von ${aminoRows.length} Fragen${grade?' · '+grade:''}</h3>
  ${rows.map(({i,a})=>`<div class="aaAnswer"><b>${knowledgeQuestions[i]}${i===3?' · Leucin':''}</b><span class="kGrade">${a.grade}</span>
  <p>${a.text}</p>${knowledgeReading(a.refs)}</div>`).join('')}`
 }
@@ -32,12 +32,19 @@ function aminoChart(){
  <div id="aaEvidence" aria-live="polite">${aminoEvidence()}</div>${knowledgeGuide()}
  </section>`
 }
+// Nach dem Filtern die neuen Quellen auch im Sammelschalter erfassen.
+function setAminoEvidence(grade=''){
+ const section=$('aaEvidence')
+ section.innerHTML=aminoEvidence(grade)
+ const root=section.closest('.faqPage')
+ if(root)syncFaqReadings(root)
+}
 function selectAmino(button,move=true){
  const index=Number(button.dataset.amino)
  if(!knowledgeAminos[index])return
  document.querySelectorAll('[data-amino]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
  $('aminoRead').innerHTML=aminoChoice(index)
  document.querySelectorAll('[data-aa-grade]').forEach(b=>b.setAttribute('aria-pressed',String(!b.dataset.aaGrade)))
- $('aaEvidence').innerHTML=aminoEvidence()
+ setAminoEvidence()
  if(move)jumpWithin('aminoRead')
 }

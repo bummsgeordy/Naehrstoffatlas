@@ -768,9 +768,16 @@
    assert.equal(knowledgePage('<unsafe>'),knowledgePage())
    assert.equal(knowledgeStudies.length,10)
    assert.equal(knowledgePrecautions.length,5)
+   assert.equal(new Set(supplementTopics.map(t=>t.id)).size,supplementTopics.length)
    for(const r of [...knowledgeStudies,...knowledgePrecautions]){
     checkRefs(r)
-    for(const id of r.ids)assert.ok(knowledgeTopics[id]&&knowledgePage(id).includes(r.title))
+    assert.ok(r.id&&r.hint)
+    for(const id of r.ids){
+     const page=knowledgePage(id)
+     assert.ok(knowledgeTopics[id]&&page.includes(r.title))
+     for(const text of r.note?[r.note]:[r.design,r.result,r.scope])assert.ok(page.includes(text),id+' / '+r.title)
+     for(const ref of r.refs)assert.ok(page.includes(knowledgeSources[ref].url),id+' / '+ref)
+    }
    }
    assert.deepEqual([...used].sort((a,b)=>a-b),Object.keys(knowledgeSources).map(Number))
    const pageHTML=faq()
@@ -1622,7 +1629,11 @@
    assert.doesNotMatch(answer('b12',4).text,/Krebs|Folsäure/i)
    const bp=knowledgeStudies.find(s=>s.id==='bproof')
    assert.ok(bp&&bp.refs.includes(70))
-   for(const html of [evidenceList({j:4,s:1}),knowledgePage('b12'),knowledgePage('folate'),knowledgeSupplementPage()]){
+   assert.ok(knowledgeSupplementPage().includes('href="#praeparate-studien"'))
+   assert.ok(!knowledgeSupplementPage().includes(bp.result))
+   const bpRoute='praeparat-'+supplementTopics.indexOf(bp)
+   assert.ok(openFaqPart('praeparate-studien').includes('href="#'+bpRoute+'"'))
+   for(const html of [evidenceList({j:4,s:1}),knowledgePage('b12'),knowledgePage('folate'),openFaqPart(bpRoute)]){
     const where=html.indexOf(bp.result)
     assert.ok(where>0&&html.lastIndexOf('<details',where)>html.lastIndexOf('</details>',where))
     assert.equal(html.split(bp.result).length,2)
@@ -1735,6 +1746,46 @@
  })
  check('T-FAQ',()=>{
    const pageHTML=faq()
+   const home=faqHome(),entry=knowledgeSupplementPage(),sweet=sweetenerAnswer()
+   assert.match(home,/href="#wissen-praeparate".*Nahrungsergänzungsmittel.*href="#faq-suessstoffe".*Süßstoffe/s)
+   assert.doesNotMatch(home,/praxisEvidence|class="kStudy"|data-supplement=/)
+   assert.equal(new Set(faqExtras.map(([slug])=>slug)).size,faqExtras.length)
+   const articles={},brief={}
+   for(const [route,title] of faqExtras){
+    const target=openFaqPart(route),hub=sideFor(route)
+    assert.equal(lessonSections.get(route)[1],'faqExtra')
+    assert.ok((hub==='faq-suessstoffe'?sweet:entry).includes('href="#'+route+'"'),route)
+    assert.ok(sitemap().includes('href="#'+route+'"'),route)
+    assert.ok(target.includes('<h1>'+title+'</h1>'),route)
+    assert.doesNotMatch(target,/undefined|NaN|\[object Object\]/)
+    articles[route]=target
+    brief[route]=target.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g,'')
+   }
+   for(const [short,openText,special] of [
+    ['gewicht',/Statt Zucker.*Statt Wasser/s,/1,6 kg/],
+    ['diabetes',/Unterzuckerung.*Traubenzucker.*112/s,/0,29 Prozentpunkte/],
+    ['familie',/Kinder.*Wasser.*Schwangerschaft/s,/641 Kinder.*Frühgeburten.*Bradford/s],
+    ['aspartam',/Phenylketonurie.*951.*962/s,/elf Langzeitstudien/],
+    ['darm',/Darmbakterien.*Blutzuckerreaktion/s,/zehn kleine Sucralose-Studien/],
+    ['zaehne',/Karies.*Säureschaden.*Xylit.*unsicher/s,/Schulversuch/],
+    ['langzeit',/Was kam zuerst.*Gedächtnis.*Demenzdiagnose/s,/NutriNet-Santé.*brasilianische Studie/s],
+    ['polyole',/Zuckeralkohole.*Durchfall.*Meine Einschätzung/s,/0,5 g je Kilogramm/],
+    ['backen',/nach dem Erhitzen.*E 955/s,/Bundesinstitut für Risikobewertung/]
+   ]){
+    const key='suessstoffe-'+short
+    assert.match(brief[key],openText,key)
+    assert.doesNotMatch(brief[key],special,key)
+    assert.match(articles[key],special,key)
+   }
+   assert.deepEqual(sweeteners.map(([code,,value])=>code+' '+value),[
+    '950 15','951 40','952 7 als Cyclaminsäure','954 9 als freie Form','955 15','957 Keine Zahl nötig',
+    '959 20','960 4 als Steviol','961 10','962 Je Bestandteil','969 5'])
+   for(const [num,name,,,ref] of sweeteners){
+    const html=brief['suessstoffe-liste']
+    assert.ok(html.includes('E '+num+' · '+name)&&html.includes(praxisSources['praxis_'+ref][1]),num)
+   }
+   for(const [a,b] of [['Süßstoffe','Suessstoffe'],['B 12','B12'],['Omega-3','Omega 3'],['E 951','e951'],['Nahrungsergänzungsmittel','Nahrungsergaenzungsmittel']])assert.equal(faqNorm(a),faqNorm(b))
+   assert.equal(faqKeywords(faqNorm('Wie viel Vitamin D brauche ich?')),faqNorm('Vitamin D'))
    for(const [route,title,id] of faqTopics){
     assert.ok(faqSections().includes('href="#'+route+'"'))
     assert.equal(pageHTML.split('id="'+id+'"').length,2)
@@ -1764,7 +1815,7 @@
    assert.match(words.BCAA,/Leucin, Isoleucin und Valin/)
    assert.deepEqual(lessonSections.get('faq-bcaa'),['fragen','faqBcaa'])
    for(const html of [knowledgeDetail('protein'),nutrient(4,sum(),sum())])assert.ok(html.includes('href="#faq-bcaa"'))
-   const praxisText=[packAdvice(),sweetenerAnswer(),meatAnswer(),kreatinAnswer(),omegaLesson(),vitDPage(),mineralPage(11)].join('')
+   const praxisText=[packAdvice(),sweetenerAnswer(),...faqExtras.map(item=>item[4]()),meatAnswer(),kreatinAnswer(),omegaLesson(),vitDPage(),mineralPage(11)].join('')
    for(const [topic,group] of questionSources){
     const lib=sourceLibrary()
     for(const [k,[,url]] of Object.entries(group)){
@@ -3134,7 +3185,8 @@
     assert.ok(row.includes('aria-controls="nutBody'+i+'"')&&row.includes('id="nutBody'+i+'"'))
     assert.ok(row.includes('aria-describedby="intake'+i+'"')&&row.includes('id="intake'+i+'"'))
    }
-   assert.match(knowledgeSupplementPage(),/data-supplement="b6".*data-supplement="magnesium"/s)
+   assert.ok(knowledgeSupplementPage().includes('href="#praeparate-mengen"'))
+   assert.match(openFaqPart('praeparate-mengen'),/data-supplement="b6".*data-supplement="magnesium"/s)
    assert.doesNotMatch(knowledgeSupplementPage(),/class="btn"/)
    manual=true;manualDraft={10:'2500',54:'200'}
    assert.match(nutrient(10,sum(),sum()),/≈ 100 %/)

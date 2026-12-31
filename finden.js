@@ -1,22 +1,26 @@
 // Suchbegriffe, Lesepositionen und Verlauf bleiben im Tab.
 const searchNorm=text=>String(text).toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim()
+const faqNorm=s=>searchNorm(String(s).replaceAll('α','alpha')).replace(/([aou])e/g,'$1').replace(/\be *(\d{3})([a-z]?)\b/g,'e$1$2').replace(/\b(omega|b) *(\d{1,2})\b/g,'$1$2').replace(/\bvit(?:amin)? *([acdek])\b/g,'vitamin$1')
 const topicAliases={protein:'Eiweiß Proteine Aminosäuren',epa:'Omega 3 Fischöl Algenöl',ala:'Omega 3 Leinöl',fiber:'Fasern',carb:'Kohlenhydrate Zucker Stärke',vitd:'Sonne',b12:'Cobalamin vegan',b6:'Pyridoxin',calcium:'Kalzium',iodine:'Iod',folate:'Folsäure',sodium:'Salz',salt:'Natrium',sugar:'Zucker zugesetzt',iron:'Ferritin',water:'Trinken',fat:'Fett Fettsäuren'}
 const searchMatch=(q,t)=>q.split(' ').every(w=>w==='eisen'?/(^| )eisen|eisenzufuhr|haemeisen|hameisen/.test(t):t.includes(w))
 const topicWords=id=>searchNorm(knowledgeTopics[id].title+' '+(topicAliases[id]||''))
 const topicNumber=id=>mainIds.filter(i=>(i===3?'energy':atlasRows[i])===id)
+// Jede Gruppe hat eine feste Adresse. Im Suchindex stehen auch die Begriffe von der Packung.
 const guideCards=[
- ['faq-essen','Ernährung verstehen','food','Lebensmittel und Verdauung'],
- ['wissen','Nährstoffe entdecken','fiber','45 Themen von A bis Z'],
- ['faq-protein','Eiweiß & Aminosäuren','protein','Bedarf und Qualität'],
- ['wissen-praeparate','Präparate & Wechselwirkungen','ca','Packung, Menge und Risiken'],
- ['faq-situationen','Besondere Situationen','need','Schwangerschaft und Erkrankungen'],
- ['faq-analyse','Meine Analyse verstehen','bars','Marker und fehlende Angaben']
+ ['wissen-praeparate','Nahrungsergänzungsmittel','capsule','Omega-3, Vitamin D, Magnesium und Kreatin','Präparate NEM Supplemente Kapseln Tabletten Nahrungsergänzung Kombiprodukte'],
+ ['faq-suessstoffe','Süßstoffe','drink','Zero-Getränke, Aspartam, Stevia und Zuckeralkohole','Süßstoff Zuckerersatz Erythrit Xylit Light süssen'],
+ ['faq-essen','Lebensmittel & Verdauung','food','Lebensmittelauswahl, Fette und Darm'],
+ ['faq-protein','Eiweiß & Aminosäuren','protein','Bedarf, Qualität und Krafttraining'],
+ ['faq-situationen','Besondere Situationen','need','Schwangerschaft, Erkrankungen und Bluttests'],
+ ['faq-analyse','Meine Analyse verstehen','bars','Zielwerte, Teilsummen und fehlende Angaben'],
+ ['wissen','Nährstoffe von A bis Z','book','45 Themen mit Empfehlungen und Belegen'],
+ ['praeparate-wechselwirkungen','Wechselwirkungen','swap','Medikamente, Kombinationen und Bluttests','Arzneimittel Tabletten Untersuchung'],
+ ['haeufige-fragen','Alle Fragen nach Thema','directory','Die Fragen im Überblick'],
+ ['frage-stellen','Frage stellen oder Fehler melden','edit','Schreib mir deine Rückmeldung']
 ]
 const searchBox=(id,label)=>`<label class="findInput">${icon('search')}<input type="search" id="${id}" aria-label="${label}" autocomplete="off" placeholder="${label}"></label><div class="findResults" id="${id}Hits" aria-live="polite"></div>`
-const faqStart=()=>`<div class="faqStart">${searchBox('faqFind','Was möchtest du wissen?')}<div class="categoryGrid">${guideCards.map(([route,label,ico,hint])=>jump(route,icon(ico)+'<span><b>'+label+'</b><small>'+hint+'</small></span>','topicCard')).join('')}</div>
- <div class="atlasLinks">${jump(...faqOrigins.faqSweet)}${jump(...faqOrigins.faqMeat)}${jump(...faqOrigins.faqCreatine)}${jump('frage-stellen','Frage stellen oder Fehler melden')}${jump('haeufige-fragen','Alle Fragen')}</div></div>`
 const categories={
- 'faq-essen':['faqDaily','faqDensity','faqOils','faqSweet','faqMeat','faqCreatine','faqDigestion','faqGut','faqB12','faqCalcium','faqMagnesium'],
+ 'faq-essen':['faqDaily','faqMeat','faqSweet','faqOils','faqDensity','faqDigestion','faqGut','faqB12','faqCalcium','faqMagnesium'],
  'faq-situationen':['faqPregnancy','faqWeight','faqStomach','faqAllergy','faqLabor'],
  'faq-analyse':['faqHundred','faqZiele','faqLuecken']
 }
@@ -26,7 +30,14 @@ let publicIndex
 function buildIndex(){
  if(publicIndex)return publicIndex
  const list=[]
- const add=(url,title,group,extra='')=>list.push({url,title,group,name:searchNorm(title),text:searchNorm(title+' '+extra)})
+ const add=(url,title,group,extra='',faq=false)=>list.push({url,title,group,faq:faq||['Frage','Nährstoff','Präparate'].includes(group),name:faqNorm(title),text:faqNorm(title+' '+extra)})
+ for(const [url,title,,hint,terms] of guideCards)add(url,title,'Thema',hint+' '+(terms||''),true)
+ for(const [url,title,hint,terms] of faqExtras){
+  const sweet=sideFor(url)==='faq-suessstoffe'
+  const context=sweet?'Süßstoffe Zuckerersatz Süßungsmittel':'Nahrungsergänzungsmittel Präparate Supplemente'
+  add(url,title,sweet?'Süßstoffe':'Präparate',context+' '+hint+' '+terms,true)
+ }
+ for(const [url,title,hint] of proteinQuestions)add(url,title,'Frage',hint)
  add('zeitvergleich','Empfehlungen im Zeitvergleich','Quellen','Geschichte Lebensmitteldaten frühere Referenzwerte')
  add('zeitdaten','Korrekturen bei Lebensmitteln','Quellen','BLS Korrekturliste Errata Jod Milch Energie Mandeln Sardellen')
  for(const [id,t] of Object.entries(knowledgeTopics))add('thema-'+id,t.title,'Nährstoff',topicAliases[id]||'')
@@ -36,21 +47,22 @@ function buildIndex(){
   add('belege-'+id,t.title+' · Studien und Evidenz','Wissen',knowledgeQuestions.join(' '))
  }
  for(const [route,title,terms] of podcastRoutes)add(route,title,'Frage',terms)
- add('protein-aminosaeuren','Aminosäuren im Vergleich','Bereich',knowledgeAminos.map(row=>row[0]).join(' '))
- supplementTopics.forEach((entry,n)=>add('praeparat-'+n,entry.title,'Präparate',entry.note||entry.design))
+ add('protein-aminosaeuren','Aminosäuren im Vergleich','Frage',knowledgeAminos.map(row=>row[0]).join(' '))
+ supplementTopics.forEach((entry,n)=>add('praeparat-'+n,entry.title,entry.note?'Wechselwirkung':'Fachbeleg',entry.hint+' '+(entry.note||entry.design),true))
  for(const [url,t] of lessonLinks())add(url,t,'Lehrbeispiel')
  const fragment=document.createElement('template')
  fragment.innerHTML=basicAnswers()+basicAnswers('','',true)
  for(const el of fragment.content.querySelectorAll('.proseBlock')){
   const title=el.querySelector('h3').textContent
-  if(el.id!=='faqOils')add(questionTargets[el.id]||'faq-protein',title,'Frage',el.textContent)
+  if(el.id!=='faqOils')add(questionTargets[el.id]||'faq-protein',title,'Frage',(el.id==='faqCreatine'?'Kreatin Creatin Creatine Monohydrat ':'')+el.textContent)
  }
- for(const [url,t] of [...sourcePaths,...sourceFolders,...guideCards,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich')
+ for(const [url,t] of [...sourcePaths,...sourceFolders,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich')
  publicIndex=list
  return list
 }
 function showHits(input){
- const q=searchNorm(input.value),out=$(input.id+'Hits')
+ const q=input.id==='sourceFind'?searchNorm(input.value):faqNorm(input.value),out=$(input.id+'Hits')
+ if(input.id==='faqFind')return faqResults(input,out,q)
  if(!q){out.replaceChildren();return}
  if(input.id==='sourceFind'){
   const topics=Object.keys(knowledgeTopics).filter(id=>searchMatch(q,topicWords(id)))
@@ -60,7 +72,7 @@ function showHits(input){
   out.innerHTML=hits.join('')||'<p>Kein passendes Thema. '+jump('belege','In den Originalquellen suchen')+'</p>'
   return
  }
- const results=buildIndex().filter(r=>searchMatch(q,r.text)).sort((a,b)=>score(b)-score(a))
+ const results=buildIndex().filter(r=>searchMatch(q,r.text)).sort((a,b)=>score(b)-score(a)).filter((r,i,rows)=>rows.findIndex(t=>t.url===r.url)===i)
  function score(r){
   if(r.group==='Nährstoff'&&searchMatch(q,r.text))return r.name===q?15:r.name.startsWith(q)?12:9
   return (r.name===q?10:r.name.startsWith(q)?6:searchMatch(q,r.name)?4:0)+(r.group==='Nährstoff'?2:0)}
@@ -69,56 +81,6 @@ function showHits(input){
 function openFinder(value=''){
  showDialog(`<h2>Im Atlas suchen</h2>${searchBox('atlasFind','Nährstoff, Frage oder Beispiel')}<div class="atlasLinks">${jump('themen','Alle Nährstoffe')}${jump('fragen','Fragen & Antworten')}${jump('erfassen','Lebensmittel erfassen')}</div>`)
  $('atlasFind').value=value;showHits($('atlasFind'));$('atlasFind').focus()
-}
-// Nur die gewählte Kategorie anzeigen. Alte Detail-Links führen weiterhin zur konkreten Antwort.
-function arrangeFAQ(hash,target){
- const root=document.querySelector('.faqPage')
- if(!root)return
- const home=!hash||hash==='fragen'
- const group=Object.keys(categories).find(k=>hash===k||categories[k].includes(target))
- const protein=['protein','qualitaet'].includes(active)||['faqProtein','faqQuality','proteinBausteine','faqBcaa'].includes(target)
- const keep=hash.startsWith('praeparat-')?'faqSupplements':home||group||['faqBasics','faqHundred','faqLuecken'].includes(target)?'faqBasics':protein?'faqProtein':target
- for(const el of root.querySelectorAll(':scope>section,:scope>.faqBasics,:scope>#askQuestion'))el.hidden=el.id!==keep&&!(protein&&el.id==='proteinBausteine')
- if(keep==='faqSupplements'){
-  for(const section of $('faqSupplements').querySelectorAll('.proseBlock')){
-   const n=supplementTopics.findIndex(entry=>entry.title===section.querySelector('h3')?.textContent)
-   if(n>=0)section.id='preparation'+n
-  }
- }
- const basics=$('faqBasics'),label=guideCards.find(a=>a[0]===group)?.[1]
- const single=group==='faq-essen'&&['faqSweet','faqMeat','faqCreatine'].includes(target)
- const visible=home?['faqHundred','faqDaily','faqB12']:single?[target]:categories[group]
- if(visible)for(const el of basics.querySelectorAll('.proseBlock'))el.hidden=!visible.includes(el.id)
- const links=basics.querySelector('.detailLinks')
- if(links){
-  links.hidden=!!visible
-  if(group==='faq-essen'){
-   links.hidden=false
-   links.innerHTML=single?jump('faq-essen','← Alle Fragen zur Ernährung'):inlineLinks(categories[group].map(id=>faqOrigins[id]))
-   if(single)$(target).insertAdjacentHTML('beforeend','<div class="detailLinks">'+jump('faq-essen','Weitere Fragen zur Ernährung')+jump('fragen','Fragen & Antworten')+'</div>')
-  }
- }
- if(label)basics.querySelector('.faqHeading').textContent=label
- root.querySelector('.faqStart').hidden=!home
- root.querySelector(':scope>.shortcuts').hidden=true
- if(!home){
-  root.querySelector('h1').innerHTML=jump('fragen','← Fragen & Antworten')
-  root.querySelector('h1').className='backHeading'
- }
- if(protein)$('faqProtein').querySelector('.faqHeading').insertAdjacentHTML('afterend','<div class="detailLinks">'+jump('protein-aminosaeuren','Zur Grafik der Aminosäuren ↓')+bcaaLink()+'</div>')
- if(keep==='faqKnowledge'){
-  const group=$('faqKnowledge')
-  group.querySelector('p').textContent='Wähle einen Nährstoff für deine Analyse, Lebensmittel, Erklärungen und Belege.'
-  for(const a of group.querySelectorAll('.topicLinks a[href^="#wissen-"]'))a.setAttribute('href','#thema-'+a.hash.slice(8))
- }
- if(keep==='faqTopic'){
-  const id=hash.slice(7)
-  const safety=root.querySelector('#faqTopic .kSafety')
-  if(safety)safety.id='safetyTopic'
-  const science=root.querySelector('#faqTopic .kAnswers')?.previousElementSibling
-  if(science)science.id='scienceTopic'
-  if(knowledgeTopics[id])$('faqTopic').querySelector('.faqTrail')?.insertAdjacentHTML('afterend',jump('thema-'+id,'Alle Wege zu '+knowledgeTopics[id].title+' →'))
- }
 }
 const samplePortion={38192:150,38917:75,38618:30,38437:30,43318:50,38606:150,38587:200,42409:150,45370:150,42704:150,38285:150,38211:100,37929:150,38746:10,37919:75,38581:250,38433:150,37935:150,37922:75,38435:30,90001:1}
 function portionFoods(i,per100=false){
@@ -150,7 +112,7 @@ function topicPage(id){
  ${card('zeit-'+id,'Zeitvergleich','Frühere und heutige Werte','clock')}
  ${card('belege-'+id,'Wissenschaft','Fünf Fragen und ihre Belege','search')}
  ${card('risiken-'+id,'Risiken & Präparate','Einordnung höherer Mengen','ca')}
- </div><div class="atlasLinks">${jump('themen','Alle Nährstoffe')}${jump('wissen-praeparate','Wechselwirkungen')}</div>
+ </div><div class="atlasLinks">${jump('themen','Alle Nährstoffe')}${jump('praeparate-wechselwirkungen','Wechselwirkungen')}</div>
  ${!numbers.length&&!parent?'<p>Für dieses Thema gibt es keine eigene Analysezeile.</p>':''}
  <h2 id="foodListTitle">Lebensmittel im Vergleich${i?' · '+name(i):''}</h2><div id="ranking">${foodRanking(i)}</div></article>`
 }
@@ -161,6 +123,9 @@ let visitNo=0,visit=null
 function savePlace(){
  if(!visit)return
  visit.y=window.scrollY
+ visit.faqFocus=null
+ const exampleFields=document.querySelectorAll('.faqPage [data-supplement]')
+ if(exampleFields.length)visit.exampleFields=Array.from(exampleFields,el=>el.checked)
  saveTimePlace(visit)
  // Beim Rückweg von der Erklärung die Auswahl im Beispiel erhalten.
  if($('fatOutput'))visit.swap=swapControls.map(choice)
@@ -170,7 +135,7 @@ function savePlace(){
  visit.rank=rank?[+rank.dataset.rank,!!+rank.dataset.hundred]:null
  if($('bars')){visit.rows=Array.from(document.querySelectorAll('#bars .row[data-open]'),row=>row.id);visit.filter=rowFilter;visit.brief=briefOpen}
  visit.details=Array.from(document.querySelectorAll('#page details[open][id]'),d=>d.id)
- visit.query=$('sourceFind')?.value||$('directoryQuery')?.value||$('evidenceSearch')?.value||$('ddgSearch')?.value||$('faqFind')?.value||$('mapSearch')?.value||''
+ visit.query=$('sourceFind')?.value||$('directoryQuery')?.value||$('evidenceSearch')?.value||$('ddgSearch')?.value||$('faqFind')?.value||$('nutrientFilter')?.value||$('mapSearch')?.value||''
  visit.find=$('overlay').open?$('atlasFind')?.value:null
 }
 function visitPage(path){
@@ -211,9 +176,21 @@ function visitPage(path){
   if($('evidenceSearch')){$('evidenceSearch').value=visit.query;filterEvidence(visit.query)}
   if($('ddgSearch')){$('ddgSearch').value=visit.query;filterDdg(visit.query)}
   if($('faqFind')){$('faqFind').value=visit.query;showHits($('faqFind'))}
+  if($('nutrientFilter')){$('nutrientFilter').value=visit.query;filterNutrients($('nutrientFilter'))}
   if($('mapSearch')){$('mapSearch').value=visit.query;filterMap(visit.query)}
  }
+ if(visit.exampleFields)document.querySelectorAll('.faqPage [data-supplement]').forEach((el,i)=>{
+  if(el.checked!==visit.exampleFields[i]){
+   el.checked=visit.exampleFields[i]
+   el.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+ })
  for(const id of visit.details)if($(id))$(id).open=true
+ if(visit.faqFocus){
+  const {field,href,index}=visit.faqFocus
+  const el=field?$(field):[...document.querySelectorAll('.faqPage a')].filter(link=>link.hash===href)[index]
+  el?.focus({preventScroll:true})
+ }
  window.scrollTo(0,visit.y)
  if(visit.find!=null)openFinder(visit.find)
 }

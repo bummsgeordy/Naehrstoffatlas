@@ -1,6 +1,6 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.40.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.41.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 
@@ -10,7 +10,9 @@ Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versions
 
 ## Prüfung vom 31. Dezember 2026
 
-Nach der ersten Installation wurde der lokale Testserver abgeschaltet. Chromium und WebKit haben eine neue Seite aus dem gespeicherten Bestand geöffnet und die [Prüfwoche samt Präparaten](Pruefbogen-040.md) erneut geladen. In Chromium war zusätzlich der Offline-Modus aktiv. Die Protokolldatei selbst muss auf dem Gerät verfügbar sein. Eine Datei, die erst aus einem Onlinespeicher geladen werden muss, ist ohne Netz unter Umständen nicht lesbar.
+**0.41.0.** In Chromium und WebKit wurde der Wechsel von 0.40.0 inklusive Aufschieben, erneutem Öffnen einer Protokolldatei mit Präparat und Kaltstart ohne Testserver geprüft. Die Suche nach „E 951“, die Fachtexte zu Langzeitrisiken und die Beispielrechnung waren offline verfügbar. [Prüfablauf und Grenzen](Fragen-und-Suessstoffe.md)
+
+**0.40.0.** Nach der ersten Installation wurde der lokale Testserver abgeschaltet. Chromium und WebKit haben eine neue Seite aus dem gespeicherten Bestand geöffnet und die [Prüfwoche samt Präparaten](Pruefbogen-040.md) erneut geladen. In Chromium war zusätzlich der Offline-Modus aktiv. Die Protokolldatei selbst muss auf dem Gerät verfügbar sein. Eine Datei, die erst aus einem Onlinespeicher geladen werden muss, ist ohne Netz unter Umständen nicht lesbar.
 
 ## Auf dem iPhone
 

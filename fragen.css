@@ -1,0 +1,193 @@
+/* Fragen & Antworten. Wortwahl, Kontrast und Abstand markieren drei Ebenen.
+   Die Einordnung ist offen, die Belege bleiben freiwillig. */
+#page:has(>.faqPage)>.guideLine,#page .faqPage{width:min(94%,49rem);max-width:49rem}
+#page:has(>:is(.faqWide,.faqHome))>.guideLine,#page :is(.faqWide,.faqHome){width:min(94%,67rem);max-width:67rem}
+#page .faqPage{padding-top:.4rem;padding-bottom:1.2rem;line-height:1.49;hyphens:auto;overflow-wrap:anywhere}
+#page .faqPage :is(h1,h2,h3){text-wrap:pretty;line-height:1.2;font-weight:720;hyphens:manual}
+#page .faqPage h1{font-size:clamp(1.48rem,3vw,2.1rem);letter-spacing:-.03em;color:var(--ink);margin:.3rem 0 .58rem}
+#page .faqPage h2{font-size:clamp(1.16rem,2.1vw,1.35rem);margin:1.1rem 0 .38rem;color:var(--navy)}
+#page .faqPage h3{font-size:1.08rem;line-height:1.32}
+#page .faqPage :is(.faqArea,.proseBlock,.faqBasics,.faqPart,.faqBody){border:0;margin:0;padding:0;min-width:0}
+#page .faqPage :is(#faqTopic,#faqProteinDetail){padding:0;margin:0;border-left:0}
+#page .faqBody p{margin-block:.45rem;max-width:none;line-height:1.49}
+#page .faqBody>p:first-of-type:not(.small):not(.hint):not(.nutritionAlert){margin-top:.25rem}
+#page .faqPage [hidden]{display:none!important}
+#page .faqPage .detailLinks{display:flex;align-items:center;gap:.22rem 1.15rem;flex-wrap:wrap;margin:.6rem 0;font-size:.94rem}
+#page .faqPage .detailLinks>a{display:inline-block;padding-block:.28rem;line-height:1.35}
+#page .faqPage .faqPath,#page .faqPage .faqBottom{display:flex;align-items:center;flex-wrap:wrap;gap:.05rem .55rem;line-height:1.3;font-size:.925rem;color:var(--muted)}
+#page .faqPath a,#page .faqBottom a,#page .faqToggle{display:flex;align-items:center;min-height:2.1rem;color:var(--dark);padding:.26rem 0;font-weight:570;text-decoration:underline;text-underline-offset:.2em}
+#page .faqPage .faqBottom{border-top:1px solid var(--line);margin-top:1rem;padding-top:.36rem;column-gap:1.2rem}
+#page .faqToggle{margin-left:auto;font-size:.89rem;min-height:2.1rem}
+#page .faqPage .faqMore,#page .faqSearch button{display:inline-flex;align-items:center;gap:.35rem;text-align:left;min-height:2.6rem;font-weight:630;line-height:1.32}
+.faqSearch .findInput{margin:.45rem 0 .74rem}
+.faqSearch .findInput input[type=search]{border-radius:.58rem;padding-block:.68rem}
+.faqSearch .findResults:not(:empty){max-height:none;overflow:visible;margin:0}
+#page .faqSearch .foundLink{line-height:1.34;min-height:2.9rem}
+.faqSearch .foundLink small{flex-shrink:0}
+#page .faqSearch .faqCount{margin:.38rem 0;font-size:.88rem;color:var(--muted)}
+.faqColumns,.faqFeatures,.faqGrid,.faqAll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.15rem,4vw,2.35rem)}
+.faqAll>h1{grid-column:1/-1}
+.faqPage :is(.faqColumns,.faqFeatures,.faqGrid,.faqAll,.faqList,.faqLayout)>*{min-width:0}
+#page .faqPage .faqRow{display:flex;min-width:0;width:100%;align-items:center;justify-content:space-between;gap:.72rem;min-height:2.95rem;padding:.69rem .18rem;border:0;border-bottom:1px solid var(--line);color:#175747;text-decoration:none;text-align:left;line-height:1.31;letter-spacing:normal}
+#page .faqPage .faqRow span{flex:1;min-width:0}
+#page .faqPage .faqRow b{display:block;font-weight:640;hyphens:manual;overflow-wrap:anywhere}
+#page .faqPage .faqRow small{display:block;margin:.2rem 0 0;font-weight:420;font-size:.93rem;line-height:1.4;color:#405454;hyphens:auto;text-wrap:pretty}
+#page .faqPage .faqRow .ico{flex:none;color:#256a56;width:1.42rem;height:1.42rem}
+#page .faqPage .faqRow .ico:last-child{width:1.1rem;height:1.1rem}
+#page .faqPage .faqRow:is(:hover,:focus-visible){background-color:#edf6f1}
+#page .faqPage .faqRow:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.16em}
+.faqFeatures{gap:.9rem}
+#page .faqPage .faqFeatures .faqRow{border:1px solid #bdded0;background:#e9f6ef;border-radius:.8rem;padding:1.1rem;gap:.85rem}
+#page .faqFeatures .faqRow .ico:first-child{width:2.32rem;height:2.32rem;stroke-width:1.55}
+#page .faqFeatures .faqRow b{font-size:clamp(1.1rem,1.86vw,1.32rem);letter-spacing:-.018em;font-weight:695}
+#page .faqPage .faqFeatures .faqRow:last-child{background:#edf5fa;color:#214e72;border-color:#c1d8e7}
+#page .faqPage .faqFeatures .faqRow:last-child .ico{color:#2d5e83}
+#page .faqPage .faqFeatures .faqRow:is(:hover,:focus-visible){border-color:currentColor}
+#page .faqFoot{margin-top:1rem;background:#f2f7f5;border-radius:.55rem}
+#page .faqFoot .faqRow{padding:.75rem .95rem;border-bottom:0}
+#page .faqPage .faqSample{margin-top:1rem;border-radius:.7rem;background:var(--fog);padding:.8rem 1.05rem}
+#page .faqPage .faqSample h2{margin-top:0}
+#page .faqPage .faqExample{display:flex;align-items:center;gap:.36rem .7rem;flex-wrap:wrap;margin:.64rem 0;color:var(--navy);font-weight:550;line-height:1.32}
+.faqExample>*+*::before{content:'→';padding-right:.66rem;color:#36695c}
+.faqFacts{margin:.55rem 0 1rem}
+.faqFacts>div{display:grid;grid-template-columns:minmax(7rem,25%) 1fr;gap:.2rem .8rem;padding:.65rem .12rem;border-bottom:1px solid var(--line)}
+.faqFacts dt{font-weight:670;color:var(--navy)}
+.faqFacts dd{margin:0}
+.faqLayout:has(.faqRail){display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,29%);gap:clamp(1.55rem,4.4vw,3rem)}
+.faqRail{align-self:start;padding-left:1rem;margin-top:.7rem;border-left:1px solid var(--line)}
+#page .faqPage .faqRail h2{margin-top:.15rem;font-size:1.07rem}
+#page .faqPage .faqRail .faqRow{font-size:.92rem;padding:.62rem 0;gap:.38rem;min-height:2.6rem}
+#page .faqBody .faqRail a b,#page .faqPage .faqRail .faqRow b{font-weight:530}
+#page .faqBody .nutritionAlert{margin:.65rem 0;padding:.6rem .78rem;font-size:.965rem;line-height:1.43}
+#page .faqBody .voice{background:#edf7f1;border-inline-start:3px solid var(--green);padding:.55rem .78rem;margin-block:.72rem}
+#page .faqBody .voice p{margin:.15rem 0}
+#page .faqPage .faqBody details{max-width:100%;margin-block:.42rem}
+#page .faqBody details summary{font-size:.95rem;line-height:1.35;min-height:2.25rem;padding-block:.45rem;cursor:pointer}
+#page .faqBody .praxisEvidence li{margin:.38rem 0;line-height:1.37}
+#page .faqBody .kRefs a,#page .faqBody details a{overflow-wrap:anywhere}
+#page .faqPage .faqBody .kStudy{padding:.7rem;margin-block:.5rem}
+#page .faqPage .faqBody label{line-height:1.4}
+#page .faqPage .tryPair>.kTry h2{margin-top:0}
+#page .faqPage .kAnswers li{margin-block:.5rem}
+#page .faqPage .faqBody:has(.kPage) .gap{padding:0;margin-top:1.1rem}
+#page .faqPage .topicGroup h2{font-size:1.18rem}
+@media(min-width:55rem){
+ .faqHome .faqStart .faqColumns{grid-template-columns:1.12fr 1fr}
+ .faqFeatures{margin-bottom:.28rem}
+ #page .faqHome .faqDirectory small{font-size:.9rem;margin-top:.12rem}
+ #page .faqPage .faqDirectory .faqRow{padding-block:.52rem}
+ #page .faqBody:not(.faqAll)>.faqList:has(>.faqRow:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.8rem}
+}
+@media(max-width:54.99rem){
+ .faqLayout:has(.faqRail),.faqColumns,.faqFeatures,.faqAll{grid-template-columns:minmax(0,1fr)}
+ .faqFeatures{gap:.5rem}
+ .faqRail{margin-top:0;padding-left:0;border:0}
+ .faqLayout:has(.faqRail){gap:.8rem}
+ #page .faqPage .faqFeatures .faqRow{padding:.78rem}
+ #page .faqPage .faqFeatures .faqRow .ico:first-child{width:1.8rem;height:1.8rem}
+ #page .faqPage .faqPath{margin:.1rem 0}
+}
+@media(max-width:46.25rem){
+ #page .faqPage {padding-top:.14rem}
+ #page .faqPage h1{margin:.22rem 0 .4rem}
+ #page .faqPage h2{margin:.95rem 0 .22rem}
+ #page .faqPage .faqRow{padding:.58rem .08rem;gap:.52rem;min-height:2.75rem}
+ #page .faqPage .faqFeatures .faqRow{padding:.68rem .63rem;gap:.58rem}
+ #page .faqPage .faqRow small{font-size:.875rem;line-height:1.33;margin-top:.12rem}
+ #page .faqPage .faqDirectory .faqRow .ico:first-child{width:1.28rem;height:1.28rem}
+ #page .faqPage .faqFeatures .faqRow b{font-size:1.035rem;line-height:1.25}
+ #page .faqPage .faqFeatures .faqRow .ico:first-child{width:1.52rem;height:1.52rem}
+ #page .faqPage .faqPath a,#page .faqPage .faqToggle{min-height:1.88rem;font-size:.89rem}
+ #page .faqPage .faqBody p{margin:.38rem 0;line-height:1.43}
+ #page .faqPage .faqSample{padding:.7rem}
+ #page .faqBody .nutritionAlert{font-size:.925rem}
+ #page .faqSearch .findInput{margin:.33rem 0 .56rem}
+ .faqSearch .findInput input[type=search]{padding-block:.57rem}
+ #page .faqPage .faqBottom{column-gap:.7rem}
+ .faqFacts>div{grid-template-columns:minmax(0,1fr);padding-block:.46rem}
+}
+@media(max-width:23rem){
+ #page .faqPage .faqFeatures .faqRow .ico:first-child{display:none}
+ #page .faqPage .faqRow b,#page .faqPage h1{hyphens:auto}
+ #page .faqSearch .foundLink{flex-wrap:wrap;gap:.18rem}
+ .faqSearch .foundLink small{flex-shrink:1}
+}
+@media(forced-colors:active){
+ #page .faqPage .faqRow{border-color:LinkText}
+ #page .faqPage .faqRow b{text-decoration:underline}
+}
+
+
+.drinkSample{border:1px solid #c9ded8;border-radius:.7rem;background:#f4f9f7;padding:.78rem 1rem}
+#page .drinkSample h2{margin:.06rem 0 .45rem;font-size:1.04rem;letter-spacing:0}
+.drinkAmounts{margin:.35rem 0 .55rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;line-height:1.24}
+.drinkAmounts>div{border-left:.21rem solid #31785e;padding-left:.6rem}
+.drinkAmounts>div:first-child{border-color:#9b6215}
+.drinkAmounts dt{font-size:.92em;color:#435b56}
+.drinkAmounts dd{margin:.1rem 0 0;font-weight:690;font-size:1.2em;color:var(--navy)}
+#page .drinkSample p,.drinkSample a{font-size:.93rem}
+.sweetIndex{margin:.56rem 0}
+.sweetIndex>div{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:.32rem 1.15rem;line-height:1.4;border-bottom:1px solid var(--line);padding:.7rem .16rem}
+.sweetIndex dt{font-weight:600}
+.sweetIndex dd{display:grid;grid-template-columns:minmax(0,25%) 1fr;gap:.24rem .95rem;margin:0}
+.sweetIndex dd b{font-weight:640;color:var(--navy)}
+@media(max-width:46.25rem){
+ .drinkSample{padding:.62rem .72rem}
+ .drinkAmounts{gap:.32rem}
+ .drinkAmounts>div{padding-left:.36rem}
+ .drinkAmounts dd{font-size:1rem}
+ .sweetIndex>div,.sweetIndex dd{grid-template-columns:minmax(0,1fr);gap:.14rem}
+ .sweetIndex>div{font-size:.96rem}
+ #page .drinkSample p,.drinkSample a{font-size:.89rem}
+}
+@media(max-width:21rem){
+ .drinkAmounts{grid-template-columns:1fr}
+ .drinkAmounts>div{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;justify-content:space-between}
+}
+
+/* Vorhandene Artikelabstände zwischen gleichrangigen Spalten zurücknehmen. */
+#page .faqPage .faqColumns>section,#page .faqPage .faqAll>section{padding:0;margin:0;border:0}
+#page .faqPage h1[tabindex="-1"]:focus-visible{outline:0;box-shadow:-.22rem 0 0 #236d56;padding-inline-start:.5rem}
+#page .faqPage .faqRow .faqDest{display:inline-block;font-size:.81rem;font-weight:510;color:#3b5f74;margin-left:.52rem}
+#page .faqPage .faqBody>h2+.faqList{margin-top:0}
+#page .faqPage .kSafety h2:first-child,#page .faqPage .nutritionAlert h2:first-child{margin-top:.1rem}
+#page .mapLinks a{min-height:2.55rem;display:flex;align-items:center;line-height:1.28;padding:.48rem 0}
+#page .mapLinks a:last-child{margin-bottom:.24rem}
+@media (forced-colors:active){
+ #page .faqPage h1[tabindex="-1"]:focus-visible{outline:2px solid Highlight}
+}
+
+
+/* Gefilterte Übersichten behalten die Reihenfolge der ungekürzten Listen. */
+.faqSearchHead{display:flex;gap:.22rem .7rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.faqSearchHead:has(button[hidden]){margin:0}
+#page .faqSearch .faqCount:empty{margin:0}
+#page .faqSearch button[data-faq-clear]{font-size:.95rem;text-decoration:underline;min-height:2.55rem;padding:.28rem .12rem;margin:0}
+.faqAlphabet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem 1.65rem}
+#page .faqPage .faqAlphabet>section{min-width:0;margin:0;padding:0;border:0}
+#page .faqPage .faqAlphabet h2{margin:.5rem 0 .24rem}
+#page .faqPage .faqAlphabet .faqRow{min-height:2.65rem;padding:.52rem .1rem}
+#page .faqPage .faqAlphabet .faqRow b{font-weight:550}
+#page .faqPage [hidden]{display:none!important}
+#page .faqPage .shortcuts{gap:.65rem}
+#page .faqPage .shortcuts a{min-height:2.5rem;line-height:1.32;display:inline-flex;align-items:center}
+#page .faqPage .kQuestionsTitle{scroll-margin-block-start:5.5rem}
+@media(max-width:55rem){
+ .faqAlphabet{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:40rem){
+ .faqAlphabet{grid-template-columns:1fr}
+ #page .faqPage .shortcuts{gap:.12rem .94rem}
+ #page .faqPage .shortcuts a{min-height:2.5rem}
+ #page .faqPage .faqAlphabet .faqRow{min-height:2.7rem}
+}
+
+
+/* Die Fragen sind auch in der Seitenübersicht als Themen erkennbar. */
+#page .mapFaq h3{margin:.8rem 0 .1rem;font-size:1.04rem;line-height:1.3}
+#page .mapFaq h3 a{display:flex;align-items:center;min-height:2.55rem;font-weight:650;color:var(--navy);text-decoration:underline;text-underline-offset:.18rem}
+#page .faqBody :is(.faqRow,p){text-wrap:pretty}
+#page .faqBody :is(.faqRow b,.faqRow small){hyphens:manual}
+#page .faqPage .snackCompare{font-variant-numeric:tabular-nums;width:100%}
+#page .faqPage .snackCompare td{white-space:nowrap}
+#page .faqBody>.nutritionAlert + .detailLinks{margin-top:.7rem}

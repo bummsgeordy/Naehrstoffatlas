@@ -6,9 +6,11 @@ Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln und eing
 
 [Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [Ziele und verbleibende Schritte](docs/Projektplan.md)
 
-**Version 0.40.0 · [Präparate pro Tag erfassen](docs/Protokoll.md) · [Prüfungen und Grenzen](docs/Pruefbogen-040.md) · [Regelregister](docs/Regelregister-040.md)**
+**Version 0.41.0 · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe)**
 
-[Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin) · [Süßungsmittel](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz) · [Produkte in Foodie](https://foodie.engert.me/alltag-etikett.html)
+[Neun fachliche Entscheidungen und Prüfungen](docs/Fragen-und-Suessstoffe.md) · [Präparate pro Tag erfassen](docs/Protokoll.md) · [Prüfungen und Grenzen](docs/Pruefbogen-040.md) · [Regelregister](docs/Regelregister-040.md)
+
+[Wechselwirkungen](https://naehrstoffatlas.engert.me/#praeparate-wechselwirkungen) · [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin) · [Süßstoffe nach E-Nummer](https://naehrstoffatlas.engert.me/#suessstoffe-liste) · [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz) · [Produkte in Foodie](https://foodie.engert.me/alltag-etikett.html)
 
 **Version 0.39.1 · [43 Umweltzuordnungen geprüft](docs/Umwelt-Prioritaet-4.md) · [Umweltwirkungen und Versionsvergleich](docs/Umwelt.md) · [Fachprüfung](docs/Materia-Fachpruefung.md) · [Materia in Atlas und Foodie](docs/Materia-Abgleich.md) · [Zwei Podcastfragen mit Fachbelegen](docs/Podcast-Einordnung.md) · [Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) · [Samenöle](https://naehrstoffatlas.engert.me/#faq-samenoele)**
 
@@ -56,7 +58,7 @@ In der [mobilen Analyse](https://naehrstoffatlas.engert.me/#analyse) steht die L
 
 [Internationaler Vergleich](https://naehrstoffatlas.engert.me/#vergleich) · [Vitamin B12 im Wochenvergleich](https://naehrstoffatlas.engert.me/#beispiel-b12) · [B12-Rechenwege und Prüffälle](docs/Vitamin-B12.md) · [Datenbasis und nächste Prüfungen](docs/Vergleich.md)
 
-[Evidenz zu 45 Themen](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Methodik und Grenzen](docs/Wissen.md)
+[Evidenz zu 45 Themen](https://naehrstoffatlas.engert.me/#wissen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Wechselwirkungen](https://naehrstoffatlas.engert.me/#praeparate-wechselwirkungen) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Methodik und Grenzen](docs/Wissen.md)
 
 ## Lokal starten
 
@@ -78,7 +80,7 @@ Der Testlauf kontrolliert auch das Materia-Manifest und die Fälle der Quellenma
 
 - `python3 zeitarchiv.py` prüft die archivierten Versionsangaben und Dateien mit der lokalen Git-Historie. Der normale Build funktioniert auch ohne Git.
 - [Korrekturen des BLS 4.0 und Lizenzprüfung](docs/BLS-Korrekturen.md) beschreiben Originalwerte, Näherungen und offene Beiträge. Es wird kein älterer BLS 3.02 ausgeliefert.
-- `node test-zeitvergleich.cjs` und `node test-zugang.cjs` prüfen die erzeugte App in einer Testumgebung mit Playwright, Chromium, WebKit und axe-core. Die Werkzeuge gehören nicht zur App. Siehe [Prüfbuch](docs/Pruefstand.md).
+- `node test-fragen.cjs`, `node test-zeitvergleich.cjs` und `node test-zugang.cjs` prüfen die erzeugte App in einer Testumgebung mit Playwright, Chromium, WebKit und axe-core. Die Werkzeuge gehören nicht zur App. Siehe [Prüfbuch](docs/Pruefstand.md).
 - [Lokale Protokolle](docs/Protokoll.md) behalten die eingegebenen Mengen. Vor dem Öffnen einer alten Datei wird die Neuberechnung erklärt.
 
 ## Was wird versioniert?

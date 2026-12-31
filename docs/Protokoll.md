@@ -9,6 +9,10 @@ Unter [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) findest
 
 Die Ergebnistabelle (CSV, Tabelle mit Trennzeichen) dient der Auswertung. Zum Weiterbearbeiten benötigst du die separate Protokolldatei (JSON, JavaScript Object Notation). „Alles zurücksetzen“ verändert keine heruntergeladenen Dateien. Zum Löschen musst du auch den Speicherort und mögliche Sicherungskopien berücksichtigen.
 
+## Wechsel von 0.40.0 auf 0.41.0
+
+Das Dateiformat bleibt unverändert. In einer [Offline-Prüfung](Fragen-und-Suessstoffe.md) ließen sich die eigenen Tageswerte und ein zusätzliches Präparat nach dem Wechsel gemeinsam wieder öffnen. Die Auswahl in den Fragenbeispielen und deine Suchbegriffe sind unabhängig vom Protokoll.
+
 ## Präparate pro Tag · ab 0.40.0
 
 - Gib die Menge **je Kapsel oder Portion** und die tatsächliche Anzahl für den Tag an. Nennt das Etikett bereits die gesamte Tagesmenge, wähle dafür einmal diese Portion. Lege für weitere Präparate eigene Einträge an. Die Menge an reinem Magnesium, die Ölmenge und die jeweils genannten Fettsäuren sind unterschiedliche Angaben.

@@ -27,17 +27,25 @@ function connectFinder(){
   if(a.matches('a[href^="#"]')&&!event.ctrlKey&&!event.metaKey){
    if(active==='erfassen'&&a.hash.startsWith('#analyse')&&!validateEntry(true)){event.preventDefault();event.stopImmediatePropagation();return}
    savePlace()
+   if(visit&&a.closest('.faqPage')){
+    const field=document.activeElement
+    if(field?.matches('#faqFind,#nutrientFilter'))visit.faqFocus={field:field.id}
+    else if(field===a&&a.matches(':focus-visible'))visit.faqFocus={href:a.hash,index:[...document.querySelectorAll('.faqPage a')].filter(link=>link.hash===a.hash).indexOf(a)}
+   }
   }
   if(a.dataset.showFoods)jumpWithin('foodListTitle')
   if(a.id==='openFinder')openFinder()
+  if(a.dataset.faqClear){const field=$(a.dataset.faqClear);field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()}
   if(a.dataset.rank){
    $('ranking').innerHTML=foodRanking(+a.dataset.rank,!!+a.dataset.hundred)
    $('ranking').querySelector('[aria-pressed=true]').focus({preventScroll:true})
   }
  },true)
- document.addEventListener('input',e=>{if(['faqFind','atlasFind','sourceFind'].includes(e.target.id))showHits(e.target)})
+ document.addEventListener('input',e=>{if(e.target.id==='nutrientFilter')filterNutrients(e.target);if(['faqFind','atlasFind','sourceFind'].includes(e.target.id))showHits(e.target)})
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&e.target.id==='faqFind'){e.target.value='';showHits(e.target)}
+  if(e.isComposing)return
+  if(e.key==='Escape'&&e.target.matches('#faqFind,#nutrientFilter')){e.target.value='';e.target.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(e.key==='Enter'&&e.target.id==='nutrientFilter'&&e.target.value.trim())document.querySelector('.faqAlphabet a:not([hidden])')?.click()
   if(e.key==='Enter'&&['faqFind','atlasFind','sourceFind'].includes(e.target.id))$(e.target.id+'Hits').querySelector('a')?.click()
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();openFinder()}
  })

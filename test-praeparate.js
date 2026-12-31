@@ -25,6 +25,15 @@ function testDailyLabels(){
  const alertText=s=>s.supp.records.flatMap(d=>d.alerts).join(' ')
  let s=run({11:'280'},product({mgOx:150}),product({mgOx:120}))
  near(s.t[11],550)
+ // Beim Redesign ändern sich weder das Dateiformat noch die Berechnung.
+ const previousDaily=fileSnapshot()
+ previousDaily.atlas='0.40.0'
+ assert.deepEqual(previousDaily.basis,timeArchive.hashed[previousDaily.atlas].basis)
+ const previousData=JSON.stringify(previousDaily)
+ supplementBook.clear()
+ restoreFile(parseFile(previousData))
+ assert.deepEqual(fileSnapshot().supplements,previousDaily.supplements)
+ near(sum().t[11],550)
  assert.equal(rowReading(11,s).above,true)
  assert.match(overview(s),/Über der Obergrenze · Magnesium/)
  assert.match(excessNotes(s,11)[0],/270 mg/)

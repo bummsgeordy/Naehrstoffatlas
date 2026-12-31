@@ -80,10 +80,10 @@ if(!staged){
  const [plant,animal]=packets.meat.find(row=>row.group==='Aufschnitt').products.map(row=>labels.scale(row.per100,30))
  const rounded=amount=>amount.toFixed(1).replace('.',',')
  const snack=A.meatAnswer()
- assert.ok(snack.includes(rounded(animal.sat)+' auf '+rounded(plant.sat)+' g'))
- assert.ok(snack.includes(rounded(animal.protein)+' auf '+rounded(plant.protein)+' g'))
  assert.equal(plant.salt,animal.salt)
- assert.ok(snack.includes(rounded(plant.salt)+' g Salz'))
+ for(const [key,name] of [['sat','Gesättigtes Fett'],['salt','Salz'],['protein','Eiweiß']]){
+  assert.ok(snack.includes('>'+name+'</th><td>'+rounded(animal[key])+' g</td><td>'+rounded(plant[key])+' g</td>'),name)
+ }
  console.log('Etiketten · EPA und DHA, B6, Vitamin D, Zucker und Aufschnittportion, vier Hin- und Rückwege')
  const e=A.environmentExample
  assert.ok(!html.includes('agribalyse-4-synthese/raw'),'Vollständiger Auszug ist nur für Foodie nötig')

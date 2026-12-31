@@ -31,7 +31,7 @@ const guidance={
  erfassen:'1 · Wähle ein Beispiel oder erfasse deinen Tag.',
  naehrwerte:'1 · Übertrage App-Werte. Leere Felder bleiben in der Analyse offen.',
  analyse:'2 · Vergleiche deine Zufuhr mit den Empfehlungen.',
- fragen:'Hier erkläre ich die Begriffe und Empfehlungen aus der Analyse.',
+ fragen:'Hier findest du Antworten zu Ernährung, Gesundheit und deiner Analyse.',
  herleitung:'So vergleiche ich dein Essen mit den Empfehlungen.',
  beispiele:'Ändere die Mengen im Beispiel. Dein Protokoll bleibt gleich.',
  belege:'Die Links führen direkt zur jeweiligen Veröffentlichung.',
@@ -107,9 +107,19 @@ function placeGuide(path,hash,target){
  if(!head)return
  const html=pageGuide(path,hash)
  const faqPage=page.querySelector('.faqPage')
- if(faqPage)faqPage.insertAdjacentHTML('beforebegin',pageGuide('fragen','fragen'))
- if(point){
-  if(!faqPage)point.insertAdjacentHTML('beforebegin',html)
-  jumpWithin(faqPage&&!['faqTopic','faqBasics','faqKnowledge','faqSupplements','faqProtein'].includes(target)?target:'viewGuide',sectionFocus(point))
- }else if(!faqPage)head.insertAdjacentHTML('beforebegin',html)
+ if(faqPage){
+  faqPage.insertAdjacentHTML('beforebegin',pageGuide('fragen','fragen'))
+  const label=faqIntro(hash)
+  if(label)$('viewGuide').querySelector('span').textContent=label
+  // Nur echte Sprungziele innerhalb des Artikels dürfen den Kopf aus dem Blick schieben.
+  if(point&&['scienceTopic','safetyTopic','sportProtein','surgeryProtein','incretinProtein','modelWeight','faqBack'].includes(target))jumpWithin(target)
+  else{
+   const h=faqPage.querySelector('h1')
+   if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+   window.scrollTo(0,0)
+  }
+  return
+ }
+ head.insertAdjacentHTML('beforebegin',html)
+ if(point)jumpWithin(target,sectionFocus(point))
 }

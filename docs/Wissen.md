@@ -1,6 +1,8 @@
 # Wie ist die Evidenz im Atlas zu lesen?
 
-[Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
+[Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Wechselwirkungen](https://naehrstoffatlas.engert.me/#praeparate-wechselwirkungen) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
+
+**31. Dezember 2026 · Atlas 0.41.0** · [Neue Fragen und Fachbelege](Fragen-und-Suessstoffe.md). Die neun redaktionellen Entscheidungen zu Süßstoffen zählen getrennt von den fünf Bewertungsfragen je Nährstoff. Die 225 bisherigen Einordnungen bleiben bestehen.
 
 **27. Dezember 2026 · Atlas 0.37.0** · [Fachprüfung und Entscheidungen](Fachpruefung-036.md). Die Fragen beziehen sich auf gesunde, normalgewichtige 40-Jährige ohne Schwangerschaft, Stillzeit oder Rauchen. Studien können andere Alters- oder Risikogruppen betreffen. Die Artikel verwenden keine Profil- oder Protokolldaten. Für die Übernahme als persönliche Empfehlung ist eine eigene Prüfung erforderlich.
 
@@ -69,9 +71,9 @@ Die [Antwort zur täglichen Jodzufuhr](https://naehrstoffatlas.engert.me/#wissen
 
 Das [Folat-Thema](https://naehrstoffatlas.engert.me/#wissen-folate) verweist beim allgemeinen Produktvorschlag auf die eigene [Empfehlung bei Kinderwunsch](https://naehrstoffatlas.engert.me/#folsaeure-kinderwunsch). Bei [Vitamin B2](https://naehrstoffatlas.engert.me/#wissen-b2) lässt sich der Frühstücksdrink im Wochenplan direkt vergleichen. Die Bewertung der fünf Fragen je Nährstoff bleibt unverändert.
 
-## Navigation und Grenzwerte in 0.9.1
+## Navigation und Grenzwerte
 
-Beide Präparatebeispiele stehen direkt unter „Fragen & Antworten“ bei `#wissen-praeparate`. Die Auswertung der 225 Fragen ist unter „Quellen“ über `#evidenz` erreichbar. Bei Jod unterscheidet der Artikel den früheren deutschen Wert und die [Einordnung des BfR von 2025](https://doi.org/10.17590/20251219-142600-0). Für Form, Bezugsgröße und Geltungsbereich der Sicherheitsangaben siehe [L06–L09](Quellenmatrix.md).
+Die [Beispielrechnungen für Vitamin B6 und Magnesium](https://naehrstoffatlas.engert.me/#praeparate-mengen) stehen unter „Nahrungsergänzungsmittel“ bei „Welche Mengen zählen zusammen?“. Die Auswertung der 225 Fragen ist unter „Quellen“ über `#evidenz` erreichbar. Bei Jod unterscheidet der Artikel den früheren deutschen Wert und die [Einordnung des BfR von 2025](https://doi.org/10.17590/20251219-142600-0). Für Form, Bezugsgröße und Geltungsbereich der Sicherheitsangaben siehe [L06–L09](Quellenmatrix.md).
 
 ## Datenweg und offene Prüfung
 
