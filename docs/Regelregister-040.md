@@ -1,8 +1,8 @@
-# Regelregister für den Nährstoffatlas 0.40.0
+# Regelregister für den Nährstoffatlas 0.43.0
 
 [Prüfbogen und Grenzen](Pruefbogen-040.md) · [Quellenmatrix](Quellenmatrix.md) · [Testfälle](../test-quellen.js) · [Präparatetests](../test-praeparate.js)
 
-**Technischer Abgleich am 31.12.2026** · Für alle Zeilen gilt Materia 0.9.0-local mit den Regeln vom 28.12.2026 (r7). Verwendet werden die in der Quellenmatrix genannten Ausgaben. Frühere Fassungen sind zum Nachvollziehen dokumentiert. Bei neuer Ausgabe, geänderter Stoffform oder einer abweichenden Beobachtung ist die betroffene Zeile erneut zu prüfen.
+**Technischer Abgleich am 31.12.2026** · Für alle Zeilen gilt Materia 0.9.1-local mit den Regeln vom 28.12.2026 (r7). Verwendet werden die in der Quellenmatrix genannten Ausgaben. Frühere Fassungen sind zum Nachvollziehen dokumentiert. Bei neuer Ausgabe, geänderter Stoffform oder einer abweichenden Beobachtung ist die betroffene Zeile erneut zu prüfen.
 
 **Prüfende Person und Datum der unabhängigen Zweitprüfung** · Für alle Zeilen offen. Die technische Prüfung verbindet Angaben, Fundstellen und Tests. Sie bestätigt keine medizinische Leitlinie. Ein fehlender eigener Empfehlungsgrad sagt nichts über die Güte einzelner Studien aus. Bei Sammelzeilen darf ein Grad nicht auf andere Aussagen übertragen werden.
 

@@ -14,7 +14,7 @@ const changed=[],target=JSON.parse(read(atlas,'materia/manifest.json'))
 const stand=read(foodie,'src/materia/stand/manifest.json')
 for(const [file,hash] of Object.entries(target.sha256))assert.equal(sha(read(atlas,'materia/'+file)),hash,file)
 assert.equal(target.references,'2026-12-28.1')
-assert.equal(target.version,'0.9.0-local')
+assert.equal(target.version,'0.9.1-local')
 const stagedIndex=staged?require('node:vm').runInNewContext(read(atlas,'materia/lebensmittel.js')+'\n;BLSIndex(raw)',{raw:JSON.parse(read(foodie,'src/materia/stand/bls.json'))}):null
 if(staged){
  assert.equal(manifest.version,'0.8.0-local')
@@ -23,7 +23,7 @@ if(staged){
  assert.equal(manifest.rules,'2026-12-23-prototyp-r6')
  assert.equal(target.rules,'2026-12-28-prototyp-r7')
  // Die Katalogversion ist inzwischen separat. Geprüfte Übergangsstände fest binden.
- assert.equal(sha(read(atlas,'materia/manifest.json')),'0885821c8771f82ea892df6a1be2310f770adfabaa9c4f5051f1d19345e8e231')
+ assert.equal(sha(read(atlas,'materia/manifest.json')),'7709372e77b35f3d50543ba62a3c1de16b35d85afe063a37e1731bcbe562606f')
  for(const name of ['bls.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
 }else for(const file of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs','bereiche.cjs','agribalyse.js','agribalyse.json','zuordnung-fr.json'])
  assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
@@ -162,6 +162,57 @@ const shownF=()=>{
 }
 const shownA=()=>digits(output(a,'calc').match(/[\d.]+\s*kcal/)?.[0]||'')
 const near=(x,y)=>assert.ok(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<1e-8,`${x} ≠ ${y}`)
+// Lokale Gegenprobe der in Foodie gebauten Rezepte. Nur BLS-Anteile vergleichen.
+// Andere Zutaten bleiben in Foodie und begründen niemals eine vollständige Atlas-Summe.
+function checkRecipes(){
+ const {index:extra}=require(path.join(foodie,'src/materia/daten.cjs')).rezeptQuelle()
+ const codes=new Map(rows.map(r=>[String(r.id),r.code]))
+ const book=fixture(read(foodie,'alltag-kochbuch.html'),'https://foodie.invalid/alltag-kochbuch.html',
+  read(foodie,'foodie.js'),'window.cookBalance=','recipes,foods,more,balancePortion')
+ try{
+  const {recipes,foods,more,balancePortion}=book.probe
+  const fields={kcal:['ENERCC',3],protein:['PROT625',4],carbs:['CHO',5],fat:['FAT',6],
+   fiber:['FIBT',7],sugar:['SUGAR',12],sat:['FASAT',13],salt:['NACL',28]}
+  const ingredients=Object.entries(more).filter(([,v])=>v.code)
+  assert.equal(ingredients.length,18)
+  for(const [id,item] of ingredients){
+   const c=item.code
+   assert.ok(!codes.has(id)&&!Object.hasOwn(index.codes,c),id)
+   codes.set(id,c)
+   for(const header of A.BLS.headers){
+    const key=header.split(' ')[0]
+    assert.equal(JSON.stringify(A.catalog.component(c,key)),JSON.stringify(extra.component(c,key)),c+' '+key)
+   }
+   for(const [field,[key]] of Object.entries(fields))
+    assert.equal(item[field],A.catalog.component(c,key).value,c+' '+key)
+  }
+  assert.equal(recipes.length,35)
+  let full=0,known=0,other=0,partial=0
+  for(const r of recipes){
+   const lines=r.nodes.flatMap(n=>n.add)
+   const part=lines.filter(([id])=>codes.has(id))
+   known+=part.length
+   other+=lines.length-part.length
+   if(lines.length===part.length)full++
+   for(const factor of [.5,1,2]){
+    const scaled=part.map(([id,g,...rest])=>[id,g*factor,...rest])
+    const food=balancePortion({...r,nodes:[{add:scaled}]})
+    const atlasSum=A.sum(scaled.map(([id,q])=>{
+     assert.equal(foods[id].unit,['whipping','lemonjuice'].includes(id)?'ml':'g')
+     return [A.catalog.codes[codes.get(id)],q,0]
+    }),1)
+    for(const [key,[,column]] of Object.entries(fields)){
+     const gap=atlasSum.gaps[column].size>0
+     assert.equal(gap,food[key]===null,r.id+' '+key)
+     if(gap)partial++
+     near(atlasSum.t[column],gap?food[key+'Part']:food[key])
+    }
+   }
+  }
+  assert.deepEqual({full,known,other,partial},{full:18,known:306,other:37,partial:30})
+  console.log('Kochbuch · 18 × 138 Komponenten, 144 Felder, 306 von 343 Zutatenzeilen. 35 Rezepte × 3 Größen × 8 Werte für die BLS-Anteile, davon',partial,'Teilsummen.')
+ }finally{book.close()}
+}
 const profile={age:40,kg:70,cm:175}
 try{
  assert.equal(A.Materia.version,staged?target.version:manifest.version)
@@ -183,6 +234,7 @@ try{
   assert.equal(Object.keys(spalten).length,38)
   assert.equal(index.revision,A.catalog.revision)
   assert.equal(manifest.references,A.materiaIndex.version)
+  checkRecipes()
  }
  const height=a.document.getElementById('atlasHeightCm')
  assert.ok(height&&height.closest('label').textContent.includes('Körpergröße in cm'))
@@ -242,7 +294,7 @@ try{
    setA('age',age);setF('Age',age)
    if(!age||age>95)assert.equal(shownA(),0)
    if(!age){assert.equal(shownF(),0);continue}
-   assert.equal(output(f,'fxProtein').includes('bisherigen Foodie'),age===96)
+   assert.equal(output(f,'fxProtein').includes(staged?'bisherigen Foodie':'außerhalb des Eingabebereichs des Nährstoffatlas'),age===96)
    if(age===96){assert.ok(shownF()>0);continue}
    assert.equal(shownA(),shownF())
    if(age===40)assert.equal(shownA(),sex?1980:2320)

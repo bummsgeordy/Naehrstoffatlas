@@ -115,6 +115,7 @@ module.exports=async({page,offline,engine,el,go,download,open,audit,click,text,a
  await go('erfassen')
  const old=structuredClone(week)
  old.atlas='0.39.1';delete old.supplements
+ old.materia=require('./zeitarchiv.json').hashed[old.atlas].materia
  await open(old)
  assert.equal((await download()).supplements,undefined)
  await open(two)

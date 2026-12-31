@@ -160,9 +160,9 @@ def register():
         raise ValueError(f'Bewertungsart je Regel prüfen {codes ^ set(grades)}')
     if codes != set(scope) or (grades.keys() | basis.keys()) - codes or len(codes) != len(rows):
         raise ValueError(f'Geltungsbereiche prüfen {codes ^ set(scope)}, Zusatzbelege {(grades.keys() | basis.keys()) - codes}')
-    out = ['# Regelregister für den Nährstoffatlas 0.40.0',
+    out = ['# Regelregister für den Nährstoffatlas 0.43.0',
            '', '[Prüfbogen und Grenzen](Pruefbogen-040.md) · [Quellenmatrix](Quellenmatrix.md) · [Testfälle](../test-quellen.js) · [Präparatetests](../test-praeparate.js)',
-           '', '**Technischer Abgleich am 31.12.2026** · Für alle Zeilen gilt Materia 0.9.0-local mit den Regeln vom 28.12.2026 (r7). Verwendet werden die in der Quellenmatrix genannten Ausgaben. Frühere Fassungen sind zum Nachvollziehen dokumentiert. Bei neuer Ausgabe, geänderter Stoffform oder einer abweichenden Beobachtung ist die betroffene Zeile erneut zu prüfen.',
+           '', '**Technischer Abgleich am 31.12.2026** · Für alle Zeilen gilt Materia 0.9.1-local mit den Regeln vom 28.12.2026 (r7). Verwendet werden die in der Quellenmatrix genannten Ausgaben. Frühere Fassungen sind zum Nachvollziehen dokumentiert. Bei neuer Ausgabe, geänderter Stoffform oder einer abweichenden Beobachtung ist die betroffene Zeile erneut zu prüfen.',
            '', '**Prüfende Person und Datum der unabhängigen Zweitprüfung** · Für alle Zeilen offen. Die technische Prüfung verbindet Angaben, Fundstellen und Tests. Sie bestätigt keine medizinische Leitlinie. Ein fehlender eigener Empfehlungsgrad sagt nichts über die Güte einzelner Studien aus. Bei Sammelzeilen darf ein Grad nicht auf andere Aussagen übertragen werden.',
            '', 'Die letzte Spalte enthält die konkrete Entscheidung im Atlas und die zuständigen Testgruppen. Ein Test zu einem Text überprüft nur die dafür hinterlegten Bedingungen und die Darstellung. Interne Entscheidungen haben eine lokale Fundstelle, externe Aussagen eine Publikation oder eine zugehörige Quellentabelle.']
     previous = ''

@@ -1,4 +1,4 @@
-# Materia · Entwicklungsstand 0.9.0-local
+# Materia · Entwicklungsstand 0.9.1-local
 
 Fachprüfung vom 28.12.2026 · Regelstand r7, Katalog 2026-12-28.1. Die Rohdatei bleibt unverändert. Zwei ungeklärte Nullwerte bei Aminosäuren, davon abhängige Summen und 13 widersprüchliche Fettsäureprofile sowie 16 Ballaststoffaufteilungen werden vorsorglich ausgenommen. Eigene Prüfhinweise haben keine Kapitelnummer der amtlichen Korrekturliste. BMI unter 18,5, ab 65 Jahren unter 20 oder über 60 in jedem Alter pausiert persönliche Ziele. Das sind Modellgrenzen. Die Grundformel dient weiterhin auch isolierten Rechentests.
 
@@ -6,7 +6,7 @@ Gemeinsame lokale Rechen- und Datenbasis für Nährstoffatlas und Foodie. Bei 12
 
 ## Drei unabhängig versionierte Bereiche
 
-Im [Manifest](manifest.json) hat jeder Bereich eine Version, eine Liste der zugehörigen Dateien und eine eigene SHA-256-Prüfsumme. Die übergeordnete Version 0.9.0-local kennzeichnet die gemeinsame Schnittstelle. Der Namenszusatz steht für die offene fachliche Gesamtfreigabe. Die zehn Einzelentscheidungen und die Zuordnungen sind gesondert dokumentiert.
+Im [Manifest](manifest.json) hat jeder Bereich eine Version, eine Liste der zugehörigen Dateien und eine eigene SHA-256-Prüfsumme. Die übergeordnete Version 0.9.1-local kennzeichnet die gemeinsame Schnittstelle. Der Namenszusatz steht für die offene fachliche Gesamtfreigabe. Die zehn Einzelentscheidungen und die Zuordnungen sind gesondert dokumentiert.
 
 | Bereich | Was kann sich ändern? | Was wird geprüft? |
 |---|---|---|
@@ -16,7 +16,13 @@ Im [Manifest](manifest.json) hat jeder Bereich eine Version, eine Liste der zuge
 
 Die Paketversion bezeichnet die gemeinsame Schnittstelle. Bei reinen Datenänderungen bleibt sie bestehen. Nur den betroffenen Bereich und seine Prüfsumme fortschreiben. Der Umweltbereich enthält auch Stand und Prüfsumme des getrennten deutschen Auszugs. Die deutschen Nutzdaten selbst liegen ausschließlich in Foodie.
 
-Mit `node bereiche.cjs` die Prüfsummen prüfen. Nach einer fachlichen Änderung die betreffende Versionskennung anheben, dann `node bereiche.cjs --write` und `node test.cjs` ausführen. Die Prüfsumme über das vollständige Manifest ist zusätzlich im Zielprojekt festgelegt. Eine reine Umweltaktualisierung lässt die beiden anderen Bereiche und den Bezug alter Ernährungsprotokolle unverändert. Die Nummer der Rechner-Schnittstelle ist selbst Teil des Referenzbereichs. Beim aktuellen Wechsel wurde ausschließlich ihre Kennung angehoben.
+Mit `node bereiche.cjs` die Prüfsummen prüfen. Nach einer fachlichen Änderung die betreffende Versionskennung anheben, dann `node bereiche.cjs --write` und `node test.cjs` ausführen. Die Prüfsumme über das vollständige Manifest ist zusätzlich im Zielprojekt festgelegt. Eine reine Umweltaktualisierung lässt die beiden anderen Bereiche und den Bezug alter Ernährungsprotokolle unverändert. Die Nummer der Rechner-Schnittstelle ist selbst Teil des Referenzbereichs. Seit 0.9.1-local bezeichnet `referenceVersion` den Stand des gesamten Referenzbereichs (2026-12-31.1). `references` bleibt die Kennung des unveränderten internationalen Katalogs (2026-12-28.1). So erzeugt eine Änderung am Rechner in alten Protokollen keinen scheinbaren Wechsel der Empfehlungen.
+
+## Gemeinsame Energieformel in 0.9.1-local
+
+`Materia.restingEnergy` berechnet den Ruheenergieverbrauch für Rechenbeispiele. `Materia.calculate` und `Materia.foodieEnergy` nutzen dieselbe Formel und dieselben Aktivitätsfaktoren. Der erste Weg behält die Grenzen des Atlas. Der zweite erwartet die Foodie-Felder age, cm, kg, sex (0 männlich, 1 weiblich), activity und training (0 oder 1). Er prüft den bisherigen Eingabebereich von Foodie (19–110 Jahre, 120–230 cm und 30–300 kg). Sport ist im Aktivitätsfaktor bereits enthalten. Außerhalb des Atlas-Bereichs erhält das Ergebnis die Kennzeichnung `foodie: true`. Bei ungültigen Werten gibt dieser Weg null zurück. Die Anwendung prüft weiterhin die gesundheitlichen Ausschlüsse vor Anzeige und Weitergabe persönlicher Ziele.
+
+Foodie übernimmt für das Kochbuch neben dem Hauptauszug einen separaten, geprüften Auszug aus derselben BLS-Fassung. Beide lesen die Zellwerte über `BLSIndex`. Die persönlichen Ziele, fachlichen Regeln und Originaldaten bleiben unverändert. [Zuordnungen und Abnahmekriterien](../docs/Materia-Abgleich.md)
 
 ## Einbau und Schnittstellen
 

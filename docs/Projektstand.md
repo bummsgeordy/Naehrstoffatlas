@@ -2,9 +2,17 @@
 
 [Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
 
+## Version 0.43.0 · Gemeinsame Energieformel und Kochbuch
+
+Die [technische Prüfung von P0 und P1](Materia-Abgleich.md) umfasst den Wechsel von 0.42.0 mit einer älteren Protokolldatei und alle 35 Grundrezepte. Foodie bezieht 18 weitere Kochbuchzutaten aus Materia 0.9.1-local. Die Empfehlungstabellen und die persönlichen Ziele bleiben gleich. Bei der Übernahme einer gegessenen Portion geht es um einen [optionalen nächsten Schritt](Roadmap-2026-12-31.md#drei-beispiele-für-die-erste-übernahme).
+
+## Ausgangslage vor 0.43.0
+
+Der [Vergleich mit Foodie 10c78b8](Materia-Abgleich.md#rezeptvergleich) umfasst jetzt auch die 35 Grundrezepte. Bei 18 lassen sich bereits alle Zutaten über gemeinsame Codes abbilden. Die übrigen 17 enthalten mindestens eine weitere Zutat, die gesondert behandelt werden muss. Die [Prioritäten](Roadmap-2026-12-31.md#prioritäten-für-die-nächste-runde) trennen die gemeinsame Datenpflege von der optionalen Übernahme einer Portion.
+
 ## Version 0.42.0 · Fleischersatz
 
-[Süßstoffe](Fragen-und-Suessstoffe.md) sind fachlich abgenommen. [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz) ist der dritte Direkteinstieg. Zwei neutrale Portionsvergleiche und zwölf kurze Antworten führen zu [sieben Produktgruppen in Foodie](https://foodie.engert.me/alltag-etikett.html#fleischersatz). Die persönliche Faustregel trägt den Daumen. Zu jeder Antwort gibt es getrennte Fachbelege.
+[Nahrungsergänzungsmittel](Pruefbogen-040.md), [Süßstoffe](Fragen-und-Suessstoffe.md) und [Fleischersatzprodukte](Fleischersatz.md) sind fachlich abgenommen. [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz) ist der dritte Direkteinstieg. Zwei neutrale Portionsvergleiche und zwölf kurze Antworten führen zu [sieben Produktgruppen in Foodie](https://foodie.engert.me/alltag-etikett.html#fleischersatz). Die persönliche Faustregel trägt den Daumen. Zu jeder Antwort gibt es getrennte Fachbelege.
 
 [Entscheidungen, Originalquellen und Gegenbefunde](Fleischersatz.md) · Keine neuen Rechenziele. Die Fassung 0.41.0 ist im Versionsarchiv hinterlegt. Die Produktbeispiele bleiben in Foodie und die Links übergeben nur das Thema.
 

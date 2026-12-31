@@ -2,6 +2,8 @@
 
 **Nährstoffatlas 0.42.0 · 31. Dezember 2026** · [Zwölf Fragen im Atlas](https://naehrstoffatlas.engert.me/#faq-fleischersatz) · [Sieben Produktgruppen in Foodie](https://foodie.engert.me/alltag-etikett.html#fleischersatz)
 
+**Fachlich abgenommen am 31. Dezember 2026.** [Stand der drei Projekte und nächste Prioritäten](Roadmap-2026-12-31.md)
+
 Hier geht es um Produkte im deutschen Handel, die Fleisch oder Wurst direkt ersetzen sollen. Klassischen Tofu und Tempeh betrachte ich hier nicht. Bei einer einzelnen Mahlzeit frage ich zuerst, was auf dem Teller wegfällt und was dazukommt. Die Auswahl der 15 Packungen veranschaulicht Unterschiede. Sie bildet weder Marktanteile noch die gesamte Produktgruppe ab.
 
 ## Die beiden Vergleiche

@@ -20,9 +20,34 @@ for(let sex of [0,1]) for (let activity of [0,1,2,3]){
  assert(atlas.ok&&food.ok)
  assert.equal(atlas.raw,food.raw)
  assert.equal(atlas.kcal,food.kcal)
+ for(const training of [0,1]){
+  const day=M.foodieEnergy({...p,sex:1-sex,training})
+  assert.equal(day.raw,atlas.raw)
+  assert.equal(day.kcal,atlas.kcal)
+  assert.equal(day.foodie,undefined)
+ }
  if(!activity)assert.equal(atlas.kcal,[1980,2320][sex])
  assert.equal(atlas.bmi.toFixed(1),'22.9')
 }
+// Foodie darf nur die Eingabegrenzen seines Rechners erweitern, nie den Bereich des Atlas.
+const foodie={...base,sex:0,training:0}
+for(const [age,cm,kg,kcal] of [[96,175,70,2050],[110,120,30,1350],[40,221,105,2870],[40,129,34,1750],[40,210,221,4690],[40,230,300,5940]]){
+ const p={...foodie,age,cm,kg}
+ const result=M.foodieEnergy(p)
+ assert.equal(result.foodie,true)
+ assert.equal(result.kcal,kcal)
+ assert.equal(M.foodieEnergy({...p,training:1}).raw,result.raw)
+ assert.equal(M.calculate({...M.normalized(p),foodie:true},M.foodieBounds).ok,false)
+ assert.equal(M.calc(p),null)
+ assert.equal(M.adjustedProteinWeight(p),null)
+}
+for(const change of [{age:18},{age:111},{age:96.5},{kg:29.9},{kg:300.1},{cm:119},{cm:231},{age:'96'},{sex:''},{activity:'0'},{activity:4},{training:2}]){
+ assert.equal(M.foodieEnergy({...foodie,...change}),null)
+}
+assert.ok(Object.isFrozen(M.foodieBounds)&&Object.values(M.foodieBounds).every(Object.isFrozen))
+assert.ok(Object.isFrozen(M.activityFactors))
+assert.equal(M.restingEnergy({ageYears:40,weightKg:70,referenceGroup:'female'}),M.calc(base).rest)
+assert.equal(M.restingEnergy({ageYears:40,weightKg:70}),null)
 assert.equal(M.calculate({...M.normalized(base),training:'example'}).ok,false)
 assert.equal(M.calculate(M.normalized({...base,training:1},'foodie')).scope,'Alltag ohne Training')
 assert.equal(M.valid({...base,age:18}),false)

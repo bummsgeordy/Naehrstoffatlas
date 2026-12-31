@@ -25,10 +25,12 @@ function testDailyLabels(){
  const alertText=s=>s.supp.records.flatMap(d=>d.alerts).join(' ')
  let s=run({11:'280'},product({mgOx:150}),product({mgOx:120}))
  near(s.t[11],550)
- // Beim Redesign ändern sich weder das Dateiformat noch die Berechnung.
- for(const version of ['0.40.0','0.41.0']){
+ // Alte Protokolle müssen ihre ursprüngliche Paketkennung und Berechnungsbasis tragen.
+ for(const version of ['0.40.0','0.41.0','0.42.0']){
   const previousDaily=fileSnapshot()
   previousDaily.atlas=version
+  assert.throws(()=>parseFile(JSON.stringify(previousDaily)))
+  previousDaily.materia=timeArchive.hashed[version].materia
   assert.deepEqual(previousDaily.basis,timeArchive.hashed[version].basis)
   const previousData=JSON.stringify(previousDaily)
   supplementBook.clear()
@@ -187,6 +189,7 @@ function testDailyLabels(){
  assert.equal(amount(sum([[37914,100]],1),49).status,'')
  for(const version of ['0.39.0','0.39.1']){
   const old=fileSnapshot();delete old.supplements;old.atlas=version
+  old.materia=timeArchive.hashed[version].materia
   restoreFile(old);assert.equal(supplementBook.size,0)
  }
  function chartSafety(i,s){return limitView(i,s,null)}

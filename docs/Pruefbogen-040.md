@@ -1,6 +1,6 @@
 # Was wurde für die Fassung 0.40.0 geprüft?
 
-**31. Dezember 2026 · Technische Abnahme von P0 und P1** · [Auftrag und Ausgangsstand](Roadmap-2026-12-31.md) · [Regelregister](Regelregister-040.md) · [Zuordnung zu Tests](Quellenmatrix.md) · [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) · [Foodie im Alltag](https://foodie.engert.me/alltag-etikett.html)
+**31. Dezember 2026 · Technische Abnahme von P0 und P1** · [Auftrag und Ausgangsstand](https://github.com/bummsgeordy/Naehrstoffatlas/blob/8fcd0fd037215a6d3272a5cdddda8c84515b746b/docs/Roadmap-2026-12-31.md#ausgangspunkt-vor-der-abnahme) · [Aktuelle Prioritäten](Roadmap-2026-12-31.md) · [Regelregister](Regelregister-040.md) · [Zuordnung zu Tests](Quellenmatrix.md) · [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) · [Foodie im Alltag](https://foodie.engert.me/alltag-etikett.html)
 
 Im vereinbarten Umfang genügt eine technische Prüfung. Es gab für diese Fassung keine unabhängige fachliche Zweitprüfung, keine Beobachtungen mit Testpersonen, keinen Test mit VoiceOver und keine neue Prüfung an einem physischen iPhone. Die neun Entscheidungen zu Inhalt, Prüftiefe und Freigabe sind redaktionell abgestimmt. Eine bestandene Prüfung sagt, dass die Software die festgelegten Regeln in den getesteten Fällen anwendet. Sie belegt weder deren Wirksamkeit noch, wie gut Leser sie verstehen.
 

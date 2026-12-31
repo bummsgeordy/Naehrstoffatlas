@@ -1,4 +1,12 @@
-# Prüfbuch · 0.42.0 · 31. Dezember 2026
+# Prüfbuch · 0.43.0 · 31. Dezember 2026
+
+[Abnahme P0 und P1](Materia-Abgleich.md) · [Roadmap](Roadmap-2026-12-31.md)
+
+- Die Zuordnung von 223 Regelkennungen zu 74 Testgruppen ist vollständig. Die Ernährungstabelle, ihre Berichtigungen, der Vergleichskatalog und die medizinischen Regeln sind unverändert. Die unabhängige Zweitprüfung bleibt offen.
+- Atlas und Foodie in Chromium und WebKit über den vorherigen Offline-Stand aktualisiert. Ein im bisherigen Atlas gespeichertes Testprotokoll mit 280 mg Magnesium und 120 mg aus einem Präparat ergab anschließend ohne Netz wieder 400 mg. Alte Dateien mit unpassender Kennung oder verfälschtem Datenstand wurden abgewiesen.
+- Bei unvollständigen Tagen und gesundheitlichen Einschränkungen wurden Teilsummen, Sperren, Ansicht, Simulation und Export geprüft. Im Zeitvergleich liefen die Tests für 45 Themen, Schriftvergrößerung und Tastatur. Die Kontrolle betraf Testprofile auf dem Rechner. Echte Gerätetests und unabhängige medizinische Prüfungen gehören nicht zu dieser technischen Abnahme.
+
+## Frühere Prüfungen
 
 [0.42.0 · Fleischersatz und sieben Verbindungen zu Foodie](Fleischersatz.md) · [0.41.0 · Fragen, Navigation, Süßstoffe und App-Wechsel](Fragen-und-Suessstoffe.md) · [0.40.0 · Präparate und Protokolle](Pruefbogen-040.md) · [Regelregister](Regelregister-040.md)
 

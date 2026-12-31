@@ -1,6 +1,80 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
-## Gemeinsamer Stand am 31. Dezember 2026 · Atlas 0.39.1
+## Technische Abnahme von P0 und P1 · 31. Dezember 2026
+
+[Atlas 0.43.0](Pruefstand.md) · [Materia 0.9.1-local](../materia/README.md) · [Foodie](https://github.com/bummsgeordy/Foodie/blob/main/src/materia/DATEN.md) · [Roadmap](Roadmap-2026-12-31.md)
+
+### Was gilt nach der Umstellung?
+
+- **Schutzregeln und alte Protokolle.** Der Lebensmittelstand 2026-12-28.1, die Regeln r7, der Vergleichskatalog 2026-12-28.1 und Umwelt 1.2.0 sind unverändert. Die neue Kennung 2026-12-31.1 des Referenzbereichs umfasst auch den Rechner. Der Atlas akzeptiert die bisherige Paketkennung für die zugehörigen alten Protokolle. Der [Archivtest](../zeitarchiv.py) überprüft 18 Versionen mit Versionsnamen und zehn mit Prüfsummen.
+- **Etikett und Rezept.** Ein isolierter Test prüft Auswahl, Menge und Zielrezept. Die vollständige App prüft die Teilbarkeit des Links. 200 ml Sojadrink und 70 g Skyr sind öffentliche Rezeptvorlagen. Beim Skyr weichen die 200 g vom Etikett davon ab. Sie bleiben wie frei eingegebene 85,5 g ausschließlich im aktuellen Rezeptaufruf. Chromium und WebKit bestätigten die Übernahmen.
+- **Datenpflege.** Die 97 Einträge im Hauptauszug bleiben erhalten. Für 18 weitere Zutaten erzeugt der Import einen zweiten Auszug aus derselben Originaltabelle mit 138 Komponenten und 169 Herkunftsangaben. Foodie prüft beide Auszüge vor dem Schreiben. Die 119 Einträge der Hauptauswahl, Preise und Klimadaten haben sich nicht geändert. Die Einheit und die Näherungen stehen beim Rezept. Bei Butter liegt der Ballaststoffwert unter der Nachweisgrenze, bei Ahornsirup fehlt er.
+- **Energie.** Die gemeinsame Formel berechnet auch den bisherigen erweiterten Foodie-Bereich und den Ruheverbrauch im festen Tagesbeispiel. Die beiden Formulare behalten ihre Grenzen. 24.000 Eingabekombinationen im Vorher-nachher-Vergleich ergaben 8.192 gleiche Ergebnisse und 15.808 übereinstimmende Ablehnungen. Die Rechenprobe umfasst auch synthetische Grenzfälle. Die Prüfung persönlicher Ziele und Sperren erfolgt gesondert in den Formularen.
+
+### Zwei verschiedene Rezeptprüfungen
+
+| Prüfung | Umfang und Ergebnis |
+|---|---|
+| Vorher und nachher in Foodie | 35 Grundrezepte × drei Portionsgrößen × acht Nährwerte, Preis und Klimawert ergeben 1.050 Vergleiche. 147 bleiben unvollständig. Sechs Zutaten verwenden jetzt den ausgewiesenen Salzgehalt. Dadurch ändert sich bei sieben Rezepten nur der Salzbeitrag um höchstens 1,2 mg je Grundportion. Bei einer halben Portion Rotkohlsteaks kann die Rundung auf der Anzeige von 1,02 auf 1,03 g springen. |
+| Zwischen den beiden Apps | Der [Abgleich](../abgleich-foodie.cjs) vergleicht aus allen 35 Rezepten die 306 von 343 Zutatenzeilen mit gemeinsamer Kennung, jeweils für eine halbe, eine ganze und zwei Portionen. Alle 840 Nährwertvergleiche stimmen einschließlich 30 Teilsummen überein. 37 weitere Zeilen sind aus dieser Teilrechnung ausgenommen. Die 18 vollständig zuordenbaren Rezepte sind eine Teilmenge dieser Prüfung. |
+
+Die Apps übernehmen derzeit keine persönlichen Mahlzeiten voneinander. Die Rechenprobe verwendet öffentliche Grundrezepte. Sie prüft die Verarbeitung der gemeinsamen Daten. Ob die ursprünglichen Messungen zutreffen, lässt sich damit nicht feststellen.
+
+## Rezeptvergleich
+
+**Ausgangslage vor der Umstellung.** Dieser Abschnitt dokumentiert die damaligen Datenkopien und die Entscheidung für den getrennten Rezeptauszug.
+
+**31. Dezember 2026 · Atlas 0.42.0 und Foodie 10c78b8** · [Gemeinsame Roadmap](Roadmap-2026-12-31.md) · [Atlas-Stand](https://github.com/bummsgeordy/Naehrstoffatlas/tree/8fcd0fd037215a6d3272a5cdddda8c84515b746b) · [Foodie-Stand](https://github.com/bummsgeordy/Foodie/tree/10c78b8638c92fbbfb83a5d807f13f5339812e8f)
+
+Der Abgleich besteht aus zwei verschiedenen Prüfungen. Die erste untersucht jedes gemeinsame Lebensmittel. Die zweite prüft, wie weit die gemeinsame Datenbasis für ganze Rezepte reicht.
+
+### Gemeinsamer Katalog
+
+[Materia](../materia/manifest.json) liegt in beiden Projekten mit derselben Manifest-Prüfsumme vor. Die Version der Bibliothek ist 0.9.0-local. Die Bereiche Ernährung und Referenzwerte tragen jeweils die Fassung 2026-12-28.1, die Regeln den Stand r7 und die Umweltmodelle die Fassung 1.2.0. Das Manifest kennzeichnet die unabhängige Prüfung weiterhin als ausstehend.
+
+- Von 119 Lebensmitteln im Hauptkatalog von Foodie stammen 97 aus dem Bundeslebensmittelschlüssel (BLS) 4.0. 22 haben eine andere Herkunft. Der [automatisierte Abgleich](../abgleich-foodie.cjs) vergleicht 97 × 138 Komponenten einschließlich Herkunft und Status. Pro Lebensmittel verwendet Foodie 38 Felder. Bei 147 von 3.686 Feldern fehlt ein quantifizierbarer Beitrag. Beide Anwendungen bewahren diese Lücken.
+- Acht Grundprofile, 16 Kombinationen mit und ohne Sport, zwei Vergleiche bei gleicher Gesamtaktivität, acht frühere Zuschläge sowie Altersgrenzen und Sperren wurden in den Formularen geprüft. Der gemeinsame Teil stimmt überein. Wer im Atlas einen separaten Trainingsverbrauch eingibt, ändert die Annahmen.
+- Für Eingaben außerhalb der Atlas-Grenzen hat [Foodie](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/erweiterung.js#L539-L552) weiterhin eine eigene Berechnung. Ein Kontrollfall mit 96 Jahren bleibt im Atlas ohne Zahl. Foodie kennzeichnet den bisherigen Rechenweg. Die [gemeinsame Formel](../materia/rechner.js) lässt sich später getrennt von den jeweiligen Eingabegrenzen pflegen.
+
+### Welche Rezepte lassen sich direkt nachrechnen?
+
+Gezählt werden die 35 [Grundrezepte](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/src/kueche/adressen.json) in ihrer Ausgangsfassung. Varianten eines Gerichts können mehrere eigene Rezeptadressen haben. Die 35 Rezepte entsprechen 25 Gerichten. Jeder Einsatz einer Zutat im Rezept zählt als eigene Zeile. Wird Öl in zwei Schritten abgewogen, zählt es zweimal. Beliebige Änderungen durch Nutzende sind hier nicht enthalten.
+
+| Zuordnung im Grundrezept | Verschiedene Zutaten | Zutatenzeilen |
+|---|---:|---:|
+| Bereits im gemeinsamen BLS-Auszug von Foodie | 47 | 269 |
+| BLS-Code in Foodie separat hinterlegt | 16 | 37 |
+| Weitere Zutaten mit eigener Angabe oder Annahme | 15 | 37 |
+| **Insgesamt** | **78** | **343** |
+
+**18 Grundrezepte aus zehn Gerichten** lassen sich direkt nachrechnen. Die Mengen einer halben, einer ganzen und zweier Portionen wurden aus der [Rezeptbilanz](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/src/kueche/kochbuch.js#L72-L88) gegen die [Summenfunktion im Atlas](../vorlage.html#L151-L165) geprüft. Verglichen wurden Energie, Eiweiß, Kohlenhydrate, Fett, gesättigte Fettsäuren, Gesamtzucker, Ballaststoffe und Salz. Als Eingabe dienten dieselben ungerundeten Grammangaben je BLS-Code. Toleranz unter 10⁻⁸ in der jeweiligen Einheit. Bei Lücken mussten sowohl der Status als auch die Teilsumme übereinstimmen.
+
+Ergebnis aus 18 × 3 × 8 Vergleichen waren 429 übereinstimmende Gesamtwerte und drei übereinstimmende Teilsummen. Das sind 432 technische Prüfungen derselben Datenbasis. Die Stichprobe prüft das Zusammenspiel der Rechner. Sie ist keine unabhängige Messung der Zutaten oder Validierung sämtlicher Mikronährstoffe.
+
+- [Linsenreis](https://foodie.engert.me/rezepte/linsenreis-mit-paprika/) ergibt pro Grundportion bei 40 g trockenen Linsen, 40 g trockenem Reis, 150 g Paprika, 40 g Zwiebel und 8 g Rapsöl in beiden Anwendungen rund 409 Kilokalorien und 14,5 g Eiweiß.
+- [Ofenlachs mit Reis](https://foodie.engert.me/rezepte/reis-bowl-mit-ofenlachs/) ergibt rund 10,1 g bekannte Ballaststoffe bei unvollständiger Summe. Der Beitrag für den rohen Lachs bleibt im Datensatz offen. Die drei Teilsummen stammen aus den drei Portionsgrößen dieses einen Rezepts.
+- In den übrigen 17 Rezepten bleibt je mindestens eine weitere Zutat ohne gemeinsamen BLS-Eintrag, selbst wenn alle separat hinterlegten BLS-Werte übernommen werden. Bei sechs Rezepten bleibt dann genau eine Zutat zu klären. Drei davon sind Varianten desselben [Currys](https://foodie.engert.me/alltag-kochbuch.html). Alle drei verwenden dieselbe konkrete Gewürzmischung. Ein allgemeiner Gewürzeintrag würde die Zusammensetzung des Produkts nicht zuverlässig abbilden.
+
+### Welche Werte werden doppelt gepflegt?
+
+Zusätzlich zu den 97 gemeinsamen Einträgen tragen 18 Zutaten im Kochbuch einen eigenen BLS-Quellverweis. 16 kommen direkt in den 35 Grundrezepten vor. Die anderen beiden sind unpolierter Reis und Quinoa. Die 18 Zutaten sind von den 18 vollständig zuordenbaren Rezepten und von den 22 weiteren Einträgen des Hauptkatalogs zu unterscheiden.
+
+| Datei in Foodie | Separat gepflegte Zutaten | Bei der Umstellung beachten |
+|---|---|---|
+| [korn.json](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/src/kueche/korn.json) | Unpolierter Reis, Quinoa | Bezugsgewicht roh beibehalten. |
+| [sesam-zutaten.json](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/src/kueche/sesam-zutaten.json) | Sesam, Sesamöl, Maisstärke, Ahornsirup, Knoblauch | Bei Ahornsirup bleibt der Ballaststoffwert offen. |
+| [zusatz.json](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/src/kueche/zusatz.json) | Rotkohl | Den Zustand roh erhalten. |
+| [suppen-zutaten.json](https://github.com/bummsgeordy/Foodie/blob/10c78b8638c92fbbfb83a5d807f13f5339812e8f/src/kueche/suppen-zutaten.json) | Zucchini, Kartoffel, Schalotte, Pinienkern, Weißbrot, Süßrahmbutter, Olivenöl, Schnittlauch, Schlagsahne, Zitronensaft | Weißbrot ist eine Näherung für Baguette. Bei Butter bleibt der Ballaststoffwert offen. Für Sahne und Zitronensaft nimmt das Rezept vereinfachend 1 g je ml an. |
+
+Von **144 geprüften Feldern** stimmen 136 Zahlen und zwei fehlende Zahlen überein. Sechs Differenzen betreffen ausschließlich Salz. Bei Sesam, Sesamöl, Maisstärke, Rotkohl, Schalotte und Olivenöl entspricht der Foodie-Wert rechnerisch Natrium in Milligramm geteilt durch 400. Materia verwendet den ausgewiesenen Salzgehalt des BLS. Die Differenz beträgt höchstens 0,0005 g je 100 g. Bei sieben Grundrezepten ändert sie die ungerundete Summe der betroffenen Beiträge. Die größte absolute Differenz ergibt sich bei den [Rotkohlsteaks](https://foodie.engert.me/rezepte/rotkohlsteaks/) mit 1,2 mg Salz pro Portion.
+
+**Empfehlung zur Pflege.** Die 18 Datensätze beim Erstellen von Foodie aus dem geprüften Materia-Stand beziehen. Ein eigener Auszug für Rezepte kann die sichtbare Auswahl von 119 Lebensmitteln unverändert lassen. Namen, Verwendung, Bezugsgewicht, zulässige Näherungen und Preise gehören weiterhin ins Kochbuch. Vor einer Übernahme alle 144 Felder und die Ergebnisse der 35 Grundrezepte mit der bisherigen Fassung vergleichen. Geänderte Bezugsgrößen und Rundungen einzeln dokumentieren. Eine größere Zahl angeblich vollständig übertragbarer Rezepte wäre hier das falsche Erfolgskriterium.
+
+### Übergabe und Prüfgrenzen
+
+Eine thematische Verlinkung, ein Rechentest und eine Übertragung eigener Mahlzeiten sind drei verschiedene Dinge. Die beiden Anwendungen teilen gegenwärtig keine persönlichen Protokolle. Der [Vorschlag für eine freiwillige Übernahme](Roadmap-2026-12-31.md#drei-beispiele-für-die-erste-übernahme) setzt eine Vorschau, die tatsächliche Portionsmenge, Herkunft und einen Umgang mit unklaren Zuordnungen voraus. Die vorhandene [Protokolldatei](Protokoll.md) enthält ein vollständiges Profil und eignet sich dafür nicht.
+
+## Rückblick · Atlas 0.39.1
 
 Beide Projekte verwenden Materia 0.9.0-local. [Fachentscheidungen, Originale und Grenzen](Materia-Fachpruefung.md). 97 Lebensmittel, 13.386 Komponenten und 3.686 verwendete Felder. Davon sind 147 offen. Die ursprüngliche Rohdatei bleibt unverändert. Seit 0.38.0 sind bei Hummus und körnigem Frischkäse je ein Einzelwert offen. Der Index sperrt zusätzlich zwei Summen im Foodie-Auszug, die Foodie selbst nicht verwendet. Beim Import zählt der im Foodie-Projekt festgelegte Fingerabdruck des gesamten Manifests.
 
@@ -73,7 +147,9 @@ Die beiden Apps verwenden weiterhin dieselben Grundfunktionen. Der Atlas wählt 
 
 Die Gegenprobe mit [Foodie 669633e](https://github.com/bummsgeordy/Foodie/commit/669633e8b49b75d31452dee8985b27b503404889) bedient die Sportauswahl in beiden Formularen. Der Atlas verwendet weiterhin denselben Materia-Stand. Bei über fünf Stunden Training ist die aktive Wochenenergie optional. Der [Vergleichstest](../abgleich-foodie.cjs) prüft den offenen Fall und 2.100 kcal zusätzlich pro Woche. Die zweite Eingabe ist eine Erweiterung des Atlas. [Energie und Proteinzufuhr](Protein-und-Sport.md).
 
-## Stände und Zuständigkeit
+## Historischer Abgleich 0.9.1 · Stände und Zuständigkeit
+
+Die folgenden Abschnitte halten den damaligen Stand vom 23. Dezember fest. Die Übernahme aller 38 Felder und die heutigen Modellgrenzen sind [oben](#rezeptvergleich) beschrieben.
 
 | Gegenstand | Beleg |
 |---|---|

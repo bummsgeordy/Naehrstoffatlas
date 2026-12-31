@@ -1,6 +1,6 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die Datei quellen.json listet in Version 0.37.0 insgesamt 652 öffentliche Quellenschlüssel mit 589 unterschiedlichen URLs einschließlich Wissensbereich und Hintergrundtexten. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die [Beobachtungsliste](quellen.json) enthält in Version 0.43.0 insgesamt 813 öffentliche Quellenschlüssel mit 739 unterschiedlichen Webadressen einschließlich Sprungmarken. Ohne den Teil hinter dem Rautezeichen bleiben 666 verschiedene Adressen. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
 
 Die [zwei Podcastfragen](Podcast-Einordnung.md) bringen 20 Fachbelege ins Register. Die Hörtipps und der Begleitartikel bleiben als redaktionelle Anlässe außerhalb des wissenschaftlichen Quellenverzeichnisses. Die Neubewertung von Hexan durch die Europäische Behörde für Lebensmittelsicherheit ist bei der nächsten Quellenprüfung zu beachten.
 
@@ -12,6 +12,8 @@ Die [zwei Podcastfragen](Podcast-Einordnung.md) bringen 20 Fachbelege ins Regist
 
 ## Beobachtung nach Themen
 
+Bei [Nahrungsergänzungsmitteln](Pruefbogen-040.md), [Süßstoffen](Fragen-und-Suessstoffe.md) und [Fleischersatz](Fleischersatz.md) die Anlässe für eine erneute Prüfung im jeweiligen Abschnitt beachten. Bei geänderten Etiketten zuerst Produkt, Ausgabestand, Bezugsmenge und Zutaten in Foodie prüfen. Anschließend die zugehörigen neutralen Beispiele im Atlas und die Wege zwischen beiden Anwendungen testen. Die [gemeinsame Roadmap](Roadmap-2026-12-31.md) nennt die Abnahmekriterien.
+
 Bei [Omega-3](Omega-3.md) die beiden Referenzwerte, die BLS-Codes, die Daten zu Vorhofflimmern und die Übertragbarkeit der Ergebnisse von Arzneimittelstudien prüfen.
 
 Bei [Kohlenhydraten und Diabetes](Kohlenhydrate-und-Diabetes.md) bei einer neuen Fassung die [bereits abgeglichene Langfassung 2026](Quellen-und-Zielkonflikte-028.md) zu Messzeiten und Mahlzeiten sowie die Tabelle 15.2 der American Diabetes Association für Gestationsdiabetes ohne Insulin erneut prüfen. Diagnose und Therapie getrennt halten.
@@ -20,7 +22,7 @@ Bei [Zucker und Fettsäuren](Zucker-und-Fettsaeuren.md) die Bezugsgrößen pro M
 
 Bei [Kohlenhydraten und Fett](Kohlenhydrate-und-Fett.md) den strikten Richtwert für Kohlenhydrate, die Aktivitätsfußnote für Fett, beide europäischen Bereiche und die vier Lebensmittelpaare gegenprüfen.
 
-Bei [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) die Natriumbasis, die Obergrenze für Molybdän und den Status von Chrom bei der EFSA prüfen. Die Diabetesempfehlung bei der nächsten zugänglichen Volltextfassung gegenlesen. Bei neuen Lebensmitteldaten die fehlenden Gehalte und berechneten Nullen erneut abgleichen.
+Bei [Chlorid, Molybdän und Chrom](Chlorid-Molybdaen-Chrom.md) die Natriumbasis, die Obergrenze für Molybdän und den Status von Chrom bei der EFSA prüfen. Die Diabetesempfehlung bei einer Aktualisierung der [geprüften Volltextfassung](Fachpruefung-036.md) gegenlesen. Bei neuen Lebensmitteldaten die fehlenden Gehalte und berechneten Nullen erneut abgleichen.
 
 Bei [Kupfer und Mangan](Kupfer-und-Mangan.md) die Schätzbereiche, die Geschlechtsgruppen für Kupfer und die Sicherheitsangaben getrennt prüfen. Bei [Vitamin K und Cholin](Vitamin-K-und-Cholin.md) die getrennten Lebensmittelfelder, Altersgrenzen, amerikanischen Portionen und Datenlücken prüfen. Aktueller [Abgleich der Sonderfälle](Quellenpruefung-019.md). Bei [Vitamin A und E](Vitamin-A-und-E.md) die Einheiten, Form der Vitamine und Anwendungsgrenzen der EFSA-Stellungnahmen getrennt prüfen. Bei [Pantothensäure und Biotin](Vitamin-B5-und-Biotin.md) die Schätzwerte sowie Hinweise der ATA und des BfR auf Messstörungen überprüfen. Bei [Vitamin B6 und Niacin](Vitamin-B6-und-Niacin.md) Gesamtzufuhr und formbezogene Grenzen auseinanderhalten. Bei [Vitamin C und B1](Vitamin-C-und-B1.md) die Fußnote für Rauchende sowie die EFSA-Dichte und Bezugsenergie prüfen. Für [Sport](Protein-und-Sport.md) zwischen Dauer, Energie und Protein unterscheiden.
 
