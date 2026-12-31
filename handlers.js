@@ -3,6 +3,8 @@ document.addEventListener('click',event=>{
  let b=event.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if('suppEdit'in d)return showSupplement(d.suppEdit==='new'?-1:+d.suppEdit)
+ if('suppDelete'in d)return removeSupplement(+d.suppDelete)
  entryAction(b)
  overviewAction(b,event)
  if(d.profileJump)jumpWithin(d.profileJump)

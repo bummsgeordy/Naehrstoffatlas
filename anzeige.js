@@ -53,20 +53,20 @@ function missingGuide(i,refs){
 const limitsAllowed=()=>usable()||phaseAllowed(p)
 const fullLimits={31:100,10:2500,37:600,39:25,49:12,54:255,57:600,36:40,56:8}
 const safetyNote={
- 11:'Die Obergrenze gilt nur für bestimmte Magnesiumverbindungen aus Zusätzen, Präparaten und Wasser. Diese Anteile kann ich nicht zuverlässig trennen.',
+ 11:'Die Obergrenze gilt nur für bestimmte Magnesiumverbindungen aus Zusätzen, Präparaten und Wasser. Für erfasste Präparate zeige ich die bekannten Mengen oben bei „Präparate und Zusätze“. Die Lebensmitteltabelle trennt diese Anteile nicht zuverlässig.',
  42:'Die Obergrenze zählt nur vorgebildetes Vitamin A.',
  43:'Die Obergrenze für α-Tocopherol gilt unter anderem bei Gerinnungshemmern, Plättchenhemmern, kardiovaskulärer Sekundärprävention oder Vitamin-K-Malabsorption nicht.',
- 47:'Die Lebensmitteltabelle trennt die beiden Formen nicht auf. Der Vergleich bleibt offen.',
+ 47:'Erfasste Präparate mit eindeutiger Form prüfe ich gesondert. Die Lebensmitteltabelle trennt beide Formen nicht.',
  55:'Die EFSA beurteilt Kupfer seit 2023 auch nach dem Körpergewicht. Die frühere Obergrenze und der ADI sind unterschiedliche Größen.'
 }
 // Die Form zählt. Die Spalten für Folatäquivalente und Gesamtvitamin A gehen hier nie ein.
 const formLimits={
- 29:{field:'FOLAC',label:'Zugesetzte Folsäure',high:1000,ref:68,scope:'Natürliches Folat zählt hier nicht mit. Bestimmte weitere Formen (5-MTHF-Salze) zählen mit, sind aber nicht getrennt erfasst.'},
+ 29:{field:'FOLAC',label:'Zugesetzte Folsäure',high:1000,ref:68,scope:'Natürliches Folat zählt hier nicht mit. Bestimmte weitere Formen (5-MTHF-Salze) zählen mit. Bei Lebensmitteln können Angaben dazu fehlen.'},
  41:{field:'RETOL',label:'Retinol',high:3000,ref:44,scope:'Nur vorgebildetes Vitamin A zählt, einschließlich Retinylestern. Pflanzliche Vorstufen wie β-Carotin zählen nicht mit.'}
 }
-function recordedForm(i,s){
+function foodForm(i,s){
  const spec=formLimits[i]
- if(!spec||!usable()||conflictFor(i))return null
+ if(!spec)return null
  const gaps=new Set(),sources=[]
  let amount=0
  if(!s.manual)for(const [k,g] of s.items){
@@ -80,12 +80,22 @@ function recordedForm(i,s){
  const known=!s.manual&&s.items.some(([k,g])=>g>0&&!gaps.has(ensureFood(k)[1]))
  return {...spec,amount:known?amount:null,atLimit:known&&amount>=spec.high,gaps,sources}
 }
+function recordedForm(i,s){
+ if(!formLimits[i]||!usable()||conflictFor(i))return null
+ const base=foodForm(i,s)
+ const supplements=s.supp?.records.filter(d=>d.selected&&d.forms[i]?.known)||[]
+ if(!supplements.length)return base
+ const additional=supplements.reduce((total,d)=>total+d.forms[i].additional,0)/(manual?1:dayDivisor())
+ const known=base.amount!=null||additional>0
+ const amount=known?(base.amount||0)+additional:null
+ return {...base,amount,atLimit:known&&amount>=base.high,withProducts:true}
+}
 function formReading(record){
  const {label,amount,atLimit,gaps,high}=record
  const value=amount===null?'Menge offen':amount===0?'0 µg':amount<1?'unter 1 µg':'≈ '+fmt(amount,0)+' µg'
  const missing=gaps.size?' Für '+gaps.size+' Lebensmittel fehlen Mengenangaben.':''
  const highNote=atLimit?' Bereits diese Teilmenge erreicht oder überschreitet die Obergrenze. Ein einzelner Tag belegt keinen Schaden. Lass regelmäßig so hohe Mengen ärztlich einordnen.':''
- return `${label} aus erfassten Lebensmitteln · ${value} pro Tag.${missing} Obergrenze für Erwachsene · ${fmt(high,0)} µg pro Tag.${highNote} ${record.scope} Präparate und weitere Zusätze können fehlen. Die Gesamtmenge für diesen Vergleich bleibt offen.`
+ return `${label} aus ${record.withProducts?'eindeutig zugeordneten Angaben':'erfassten Lebensmitteln'} · ${value} pro Tag.${missing} Obergrenze für Erwachsene · ${fmt(high,0)} µg pro Tag.${highNote} ${record.scope} Präparate und weitere Zusätze können fehlen. Die Gesamtmenge für diesen Vergleich bleibt offen.`
 }
 function formCsvNote(i,s){
  const record=recordedForm(i,s)

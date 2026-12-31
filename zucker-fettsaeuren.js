@@ -27,7 +27,7 @@ const portionGrams=n=>n==null?'offen':n===0?'0 g':'≈ '+fmt(n,1)+' g'
 function qualityEnd(i){
  const sugar=i===5,keys=qualitySources[sugar?'Zucker':'Fettsäuren']
  return `<div class="detailLinks small">${keys.map(k=>k==='energy'?link(src.energy[1],'DGE · Energie je Gramm'):cite(k)).join('')}</div>
- <div class="detailLinks">${jump(...macroExamples[i])}${sugar?'':jump(...omegaRoute)}${sugar?knowledgeLink('sugar','Fragen und Antworten · Freie Zucker'):knowledgeLink('sat','Fragen und Antworten · Gesättigte Fettsäuren')+knowledgeLink('trans','Fragen und Antworten · Transfettsäuren')+jump('vergleich-sat','Gesättigte Fettsäuren im internationalen Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div>`
+ <div class="detailLinks">${jump(...macroExamples[i])}${sugar?jump('faq-suessstoffe','Süßstoffe und Zuckeraustauschstoffe'):jump(...omegaRoute)}${sugar?knowledgeLink('sugar','Fragen und Antworten · Freie Zucker'):knowledgeLink('sat','Fragen und Antworten · Gesättigte Fettsäuren')+knowledgeLink('trans','Fragen und Antworten · Transfettsäuren')+jump('vergleich-sat','Gesättigte Fettsäuren im internationalen Vergleich')}${jump('analyse-'+i,'Zur Analyse · '+name(i))}</div>`
 }
 const sugarFruit=[['F110100','Apfel'],['F110600','Apfelsaft']]
 function breakfastSugar(fruit,grams){

@@ -8,15 +8,15 @@ const guideCards=[
  ['faq-essen','Ernährung verstehen','food','Lebensmittel und Verdauung'],
  ['wissen','Nährstoffe entdecken','fiber','45 Themen von A bis Z'],
  ['faq-protein','Eiweiß & Aminosäuren','protein','Bedarf und Qualität'],
- ['wissen-praeparate','Präparate & Wechselwirkungen','ca','Mengen und Risiken'],
+ ['wissen-praeparate','Präparate & Wechselwirkungen','ca','Packung, Menge und Risiken'],
  ['faq-situationen','Besondere Situationen','need','Schwangerschaft und Erkrankungen'],
  ['faq-analyse','Meine Analyse verstehen','bars','Marker und fehlende Angaben']
 ]
 const searchBox=(id,label)=>`<label class="findInput">${icon('search')}<input type="search" id="${id}" aria-label="${label}" autocomplete="off" placeholder="${label}"></label><div class="findResults" id="${id}Hits" aria-live="polite"></div>`
 const faqStart=()=>`<div class="faqStart">${searchBox('faqFind','Was möchtest du wissen?')}<div class="categoryGrid">${guideCards.map(([route,label,ico,hint])=>jump(route,icon(ico)+'<span><b>'+label+'</b><small>'+hint+'</small></span>','topicCard')).join('')}</div>
- <div class="atlasLinks">${jump('frage-stellen','Frage stellen oder Fehler melden')}${jump('haeufige-fragen','Alle Fragen')}</div></div>`
+ <div class="atlasLinks">${jump(...faqOrigins.faqSweet)}${jump(...faqOrigins.faqMeat)}${jump(...faqOrigins.faqCreatine)}${jump('frage-stellen','Frage stellen oder Fehler melden')}${jump('haeufige-fragen','Alle Fragen')}</div></div>`
 const categories={
- 'faq-essen':['faqDaily','faqDensity','faqOils','faqDigestion','faqGut','faqB12','faqCalcium','faqMagnesium'],
+ 'faq-essen':['faqDaily','faqDensity','faqOils','faqSweet','faqMeat','faqCreatine','faqDigestion','faqGut','faqB12','faqCalcium','faqMagnesium'],
  'faq-situationen':['faqPregnancy','faqWeight','faqStomach','faqAllergy','faqLabor'],
  'faq-analyse':['faqHundred','faqZiele','faqLuecken']
 }
@@ -86,10 +86,18 @@ function arrangeFAQ(hash,target){
   }
  }
  const basics=$('faqBasics'),label=guideCards.find(a=>a[0]===group)?.[1]
- const visible=home?['faqHundred','faqDaily','faqB12']:categories[group]
+ const single=group==='faq-essen'&&['faqSweet','faqMeat','faqCreatine'].includes(target)
+ const visible=home?['faqHundred','faqDaily','faqB12']:single?[target]:categories[group]
  if(visible)for(const el of basics.querySelectorAll('.proseBlock'))el.hidden=!visible.includes(el.id)
  const links=basics.querySelector('.detailLinks')
- if(links)links.hidden=!!visible
+ if(links){
+  links.hidden=!!visible
+  if(group==='faq-essen'){
+   links.hidden=false
+   links.innerHTML=single?jump('faq-essen','← Alle Fragen zur Ernährung'):inlineLinks(categories[group].map(id=>faqOrigins[id]))
+   if(single)$(target).insertAdjacentHTML('beforeend','<div class="detailLinks">'+jump('faq-essen','Weitere Fragen zur Ernährung')+jump('fragen','Fragen & Antworten')+'</div>')
+  }
+ }
  if(label)basics.querySelector('.faqHeading').textContent=label
  root.querySelector('.faqStart').hidden=!home
  root.querySelector(':scope>.shortcuts').hidden=true

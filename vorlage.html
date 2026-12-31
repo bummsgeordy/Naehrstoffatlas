@@ -78,7 +78,7 @@ html{scroll-padding-top:8.6rem}.head{min-height:0}
 @media(min-width:1091px){.panel{scrollbar-width:thin}.panel .spread h2{flex:1}}
 @media(max-width:740px){.group .inside .row{padding-inline:0}.nm small{line-height:1.35}.panel{scroll-margin:0}.comparehead .none{padding:.15rem 0}.comparehead{gap:.4rem}}
 @@materia/rechner.css@@@@extra.css@@@@design.css@@@@kompakt.css@@@@anzeige.css@@@@atlas.css@@@@profil.css@@@@vergleich-portion.css@@@@einstieg.css@@@@analyse.css@@@@erfassung.css@@@@bedienung.css@@
-@@zugang.css@@@@zeitvergleich.css@@</style></head>
+@@zugang.css@@@@zeitvergleich.css@@@@praeparate.css@@</style></head>
 <body><button id="skipMain" type="button">Zum Inhalt</button><header><div class="wrap head"><div class="brandbox"><a class="brand" href="#start"><img alt="" src="%%atlas.svg%%">Nährstoffatlas</a></div><div id="headTools"></div><nav aria-label="Hauptnavigation" id="nav"></nav></div></header>
 <div id="appUpdate" class="band" hidden><div class="wrap updateBox" role="status"><div><b>Eine neue Version ist verfügbar.</b> Beim Neuladen gehen deine Eingaben verloren. Sichere bei Bedarf zuerst dein Protokoll unter „Ernährung erfassen“.</div>
  <div class="flex"><button id="restartApp" class="btn main">Jetzt neu laden</button><button id="laterApp" class="link">Später</button></div></div></div>
@@ -131,7 +131,7 @@ const navs={start:'Startseite',erfassen:'Ernährung erfassen',analyse:'Analyse',
 const diets=['Omnivor','Vegetarisch','Vegan'],days=['Mo','Di','Mi','Do','Fr','Sa','So'],sexes=['Weiblich','Männlich']
 const src={salt:['Speisesalz · DGE','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/stellungnahmen/speisesalzzufuhr-in-deutschland/'],fol:['Folat · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/folat/'],pot:['Kalium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/kalium/'],vd:['Vitamin D · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/'],sugar:['Kohlenhydrate · DGE','https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/'],blsdoc:['BLS 4.0 · Definitionen, S. 8','https://www.openagrar.de/servlets/MCRFileNodeServlet/openagrar_derivate_00069363/BLS_4_0_Dokumentation_DE.pdf#page=8'],foodPro:['Aminosäuren zweier Lebensmittel bei Foodie vergleichen','https://foodie.engert.me/grundlagen-proteinqualitaet.html'],protein:['Protein · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/protein/'],energy:['Energie · DGE, Fragen 6 und 7','https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/'],fiber:['Ballaststoffe · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/ballaststoffe/'],b2:['Riboflavin · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/riboflavin/'],b12:['Vitamin B12 · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/vitamin-b12/'],ca:['Calcium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/calcium/'],mg:['Magnesium · DGE/ÖGE','https://www.dge.de/wissenschaft/referenzwerte/magnesium/'],efsa:['Protein · EFSA','https://www.efsa.europa.eu/en/press/news/120209'],fat:['Fette · EFSA','https://doi.org/10.2903/j.efsa.2010.1461'],carb:['Kohlenhydrate · EFSA','https://doi.org/10.2903/j.efsa.2010.1462'],who:['Aminosäuren · WHO/FAO/UNU, Tabelle 23','https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf#page=164'],diaas:['Proteinqualität · FAO, Bericht 92','https://www.fao.org/4/i3124e/i3124e.pdf'],ckd:['Chronische Nierenkrankheit · KDIGO, Kapitel 3.3','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93'],vegan:['Vegane Ernährung · DGE','https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/'],sport:['Sporternährung · DGE','https://www.dge.de/fileadmin/dok/wissenschaft/positionen/EU07_2020_M406_M413_1.pdf'],study:['Krafttraining · Morton et al.','https://doi.org/10.1136/bjsports-2017-097608'],bls:['Bundeslebensmittelschlüssel 4.0','https://blsdb.de/download'],foodie:['Foodie · Datenauszug','https://github.com/bummsgeordy/Foodie/blob/main/daten.csv']}
 const cite=k=>link(src[k][1],src[k][0])
-const atlasVersion='0.39.1'
+const atlasVersion='0.40.0'
 const defaults=()=>({iron:0,phytate:0,age:40,kg:70,cm:175,sex:0,activity:0,training:0,splitSport:false,netWeek:null,stage:0,trimester:0,exclusive:false,gdm:false,sarc:false,kidney:false,absorb:false,lowIntake:false,diabetes:false,previous:false,skipModel:false})
 // Beim Start und beim Zurücksetzen beginnt die Erfassung mit dem vegetarischen Beispiel.
 const startDiet=1
@@ -142,11 +142,11 @@ function menu(i,d){
 }
 function current(){return menus[customKey()]??=days.map((_,i)=>example?menu(i,diet):[])}
 function dayList(){return week?current():[current()[0]]}
+@@praeparat-felder.js@@@@praeparate.js@@@@praeparate-ui.js@@
 @@einordnung.js@@
 function entries(){const include=includedDays();return dayList().filter((d,n)=>include[n]).flat().filter(x=>x[1]>0)}
 function sum(rows,daysCount=dayDivisor()){
- if(rows===undefined&&manual)return manualTotals()
- rows??=entries()
+ if(rows===undefined)return withSupplements(manual?manualTotals():sum(entries(),daysCount))
  let t=Array(fieldCount).fill(0),gaps=t.map(()=>new Set())
  let polyols=0,polyolsOpen=false
  for(let [key,g] of rows){
@@ -203,7 +203,7 @@ function mealTables(a){
 function foodTable(){
 const a=current()[day]
 return `<div class="entryOptions">${example?pick('Kostform','diet',diets,diet):''}${pick('Zeitraum','period',['Ein Tag','Eine Woche'],+week)}</div>${week?'<div class="days top">'+days.map((v,i)=>`<button data-day="${i}" aria-pressed="${i===day}">${v}</button>`).join('')+'</div>':''}
-<div class="entryLine">${partialChoice()}${example?'<button class="none" data-food-action="sample">Als eigenes Essen kopieren</button>':''}</div>${week?'<p class="small">In der Analyse kannst du zwischen allen erfassten und nur den vollständigen Tagen wechseln. Leere Tage lasse ich immer aus.</p>':''}<div id="entryParts">${modelSummary(true)}</div><h2 class="visuallyHidden">Erfasste Lebensmittel</h2>${mealTables(a)}`
+<div class="entryLine">${partialChoice()}${example?'<button class="none" data-food-action="sample">Als eigenes Essen kopieren</button>':''}</div>${week?'<p class="small">In der Analyse kannst du zwischen allen erfassten und nur den vollständigen Tagen wechseln. Leere Tage lasse ich immer aus.</p>':''}${supplementPanel()}<div id="entryParts">${modelSummary(true)}</div><h2 class="visuallyHidden">Erfasste Lebensmittel</h2>${mealTables(a)}`
 }
 const names=['Energie','Protein','Kohlenhydrate','Fett','Ballaststoffe','Vitamin B12','Vitamin B2','Calcium','Magnesium','Zucker insgesamt','Gesättigte Fettsäuren','Einfach ungesättigt','Mehrfach ungesättigt','Davon α-Linolensäure','Cystein','Histidin','Isoleucin','Leucin','Lysin','Methionin','Phenylalanin','Threonin','Tryptophan','Tyrosin','Valin','Kochsalz','Folat','Kalium','Vitamin D','Stärke','Wasserlöslich','Wasserunlöslich',null,'Eisen','Jod','Vitamin C','Zink','Natrium']
 const key=i=>wider[i]?widerKey(i,wider[i][6][0]):({28:'salt',29:'fol',30:'pot',31:'vd',36:'fe',37:'iod',38:'vitc',39:'zinc',40:'sodium'})[i]||['energy','protein','carb','fat','fiber','b12','b2','ca','mg'][i-3],name=i=>wider[i]?.[0]||names[i-3]
@@ -222,7 +222,7 @@ function show(n,i){
 const completeEnergy=s=>s.gaps[3].size?null:s.t[3]
 function amount(s,i){
  if(s.manual&&!s.provided.has(i))return {text:'Keine Angabe',status:'Keine Angabe'}
- if(!s.manual&&!s.items.some(([k,g])=>g>0&&ensureFood(k)[i]!=null))return {text:'offen',status:'Offen'}
+ if(!s.manual&&!suppInTotals(s,i)&&!s.items.some(([k,g])=>g>0&&ensureFood(k)[i]!=null))return {text:'offen',status:'Offen'}
  const n=s.t[i],status=s.gaps[i].size?'Teilsumme':''
  let text=show(n,i)
  // Eine knapp unter- oder überschrittene Marker darf nicht wie Gleichheit aussehen.
@@ -380,11 +380,11 @@ function highlights(s,b){
 }
 function charts(){
  const focus=phaseAllowed(p)?[29,37,36,61,8,62]:[]
- const base=sum(),s=sim?sum(altered(),1):base
+ const base=sum(),s=sim?previewTotals():base
  const parts=modelParts()
  const rows=arr=>arr.map(i=>nutrient(i,s,base,parts)).join('')
  return `${sim?`<div class="comparehead"><div><b>Vorläufig · Änderung gegenüber der Erfassung</b><div class="small">${description()}</div>${highlights(s,base)}</div><div class="draftActions">${panelOpen?'<button class="none mobileDraft" data-act="toPreview">↑ Weitere Änderung</button>':''}<button class="btn main" data-act="commit">Übernehmen</button><button class="none" data-act="undo">Verwerfen</button></div></div>`:''}
- ${coverageHint()}${parts?`<p class="small modelShare">${sim?'Vorschau · ':''}${modelLabel(parts)}</p>`:''}<div class="analysisTools">${goalControls()}${viewControls()}</div>
+ ${coverageHint()}${suppPanelAnalysis(s)}${parts?`<p class="small modelShare">${sim?'Vorschau · ':''}${modelLabel(parts)}</p>`:''}<div class="analysisTools">${goalControls()}${viewControls()}</div>
 
  <div class="analysisLinks"><div class="sectionLinks" role="navigation" aria-label="Nährstoffgruppen">${focus.length?`<button type="button" class="none" data-jump-group="phaseOverview">${p.stage===1?'Schwangerschaft':'Stillzeit'}</button>`:''}${sections.map(([title],i)=>`<button type="button" class="none" data-jump-group="group${i}"><span class="fullGroup">${title}</span><span class="shortGroup">${['Makros','Vitamine','Mineralstoffe','Spurenelemente'][i]}</span></button>`).join('')}</div>
  ${!expert&&!p.lowIntake?simpleLegend(s):`<div class="info inline legend" role="group" aria-label="Legende"><b>Legende</b>${p.lowIntake?(sim?'Oben erfasst · unten simuliert':'Erfasste Zufuhr')+' · ≈ gerundet · Schraffur bei Teilsummen':`${sim?'<span class="key"><i class="swatch old"></i>Oben · erfasst</span><span class="key"><i class="swatch new"></i>Unten · simuliert</span>':'<span class="key"><i class="swatch"></i>Zufuhr</span>'+(incompleteLog()?'': '<span class="key"><i class="swatch" style="background:var(--green)"></i>Referenz erreicht</span>')}<span>≈ gerundet</span><span class="key"><i class="indicator"></i>Referenz</span><span class="key"><i class="indicator dashed"></i>Schätzung</span>${p.diabetes&&!unavailable()&&!hiddenSources.has('B')?'<span class="key"><i class="indicator advice"></i>Beratungswert</span>':''}<span class="key"><i class="zone"></i>Bereich</span>${sourceOptions()}`}${!p.lowIntake&&(incompleteLog()||phaseIds(p).some(i=>s.gaps[i].size&&amount(s,i).status==='Teilsumme'))?jump('faq-luecken','Schraffur'):''}</div>`}
@@ -397,11 +397,11 @@ function analysis(){
  const s=sum()
  if(manual&&invalidManual().length)return `<div class="read article"><h1>Werte prüfen</h1><p>Bitte korrigiere die Eingaben für ${invalidManual().map(name).join(', ')}. Leere Felder sind zulässig.</p>${jump('erfassen','Zur Erfassung','btn main')}</div>`
  const error=!valid()||!manual&&dayList().some(d=>d.some(x=>x[1]===null||x[1]<0||x[1]>(isSalt(x[0])?100:5000)))
- const empty=!manual&&!dayList().some(hasFood)
+ const empty=!manual&&!dayList().some(suppRecorded)
  if(error||empty)return `<div class="read article"><h1>Angaben prüfen</h1><p>${error?'Bitte prüfe Alter, Größe, Gewicht und Lebensmittelmengen. Möglich sind 0 bis 5.000 g je Zeile, bei Speisesalz bis 100 g.':'Trage mindestens ein Lebensmittel mit einer Menge ein. Leere Tage lasse ich bei der Berechnung aus.'}</p>${jump('erfassen','Zur Erfassung','btn main top')}</div>`
  const health=valid()&&Materia.weightHold(p)?'<b>Nur die Zufuhr.</b> '+Materia.weightHold(p)+' '+jump('faq-gewicht','Ernährungszustand und Kostaufbau'):p.lowIntake?intakeWarning():p.stage?stageMessage(p):clash()?'Protein individuell planen · Bei Nierenkrankheit und Muskelabbau zeige ich nur die Zufuhr. Bitte besprich die passende Proteinmenge mit deinem Behandlungsteam.':p.absorb?'Wie viel dein Körper verwertet, kann ich hier nicht abschätzen. Du siehst die Zufuhr. Plane deine Ziele mit deinem Behandlungsteam.':unavailable()?'Diese Kombination ist noch nicht abgedeckt. Du siehst nur die geschätzte Zufuhr.':p.diabetes?'Typ-2-Diabetes · Eigene Empfehlungen stehen bei Ballaststoffen und Salz bzw. Natrium. Allgemeine Vergleiche sind gekennzeichnet. Bei fehlenden Voraussetzungen bleibt der Marker offen.':!normal()&&!modelEligible(p)?'Die Proteinreferenz gilt für Normalgewicht. Für deine Angaben bleibt sie offen.':''
- const history=week&&!manual?fold('Erfasste Woche nach Tagen',`<p class="small">Energiezufuhr pro Tag. Alle Balken verwenden dieselbe Skala.</p><div class="history top">${dayList().map(d=>completeEnergy(sum(d,1))).map((v,j,arr)=>`<div><span>${days[j]}</span>${hasFood(dayList()[j])?v==null?'<b>Energie offen</b>':`${bar(v,niceEnd(Math.max(...arr,1)),0,false,partialAt(j)?'missing':'','kcal')}<b>${estimate(v,3)}${partialAt(j)?' · bisher':''}</b>`:'<span>Keine Einträge</span>'}</div>`).join('')}</div>`):''
- return `<div class="wrap overview atlasA"><div class="headline"><div class="flag">${headline()}</div><h1>Analyse</h1><p class="context">${p.age} Jahre · ${fmt(p.cm)} cm · ${fmt(p.kg)} kg · ${sexes[p.sex]}${(p.stage||p.absorb||p.kidney||p.sarc||p.diabetes)?' · '+[p.diabetes?'Typ-2-Diabetes':'',p.kidney?'Nierenkrankheit':'',p.sarc?'Sarkopenie':'',p.absorb?'Magen-OP oder Aufnahmestörung des Darms':'',phaseLabel(p),p.gdm?'Schwangerschaftsdiabetes':''].filter(Boolean).join(' · '):''}${trainingContext()} · ${jump('erfassen','Angaben ändern')}</p>${manual?`<p class="small manualInfo">${manualSummary()}. Leere Felder haben keinen Zufuhrbalken. Für eine Lebensmittelsimulation wähle in der Erfassung Lebensmittel aus.</p>`:''}${health?`<p class="hint note top${p.lowIntake?' intakeAlert':''}">${health}${p.absorb?' '+jump('faq-aufnahme','Aufnahmestörungen')+' · '+jump('faq-magenoperation','Nach Magenoperationen'):''}${p.stage?' '+jump('faq-schwangerschaft','Empfehlungen und Präparate'):''}${p.diabetes&&!p.stage?' '+ddgLink('text'):''}${clash()?' <button class="none" data-clinical="1">KDIGO und ESPEN vergleichen</button>':''}</p>`:''}</div>
+ const history=week&&!manual?fold('Erfasste Woche nach Tagen',`<p class="small">Energiezufuhr pro Tag. Alle Balken verwenden dieselbe Skala.</p><div class="history top">${dayList().map(d=>completeEnergy(sum(d,1))).map((v,j,arr)=>`<div><span>${days[j]}</span>${hasFood(dayList()[j])?v==null?'<b>Energie offen</b>':`${bar(v,niceEnd(Math.max(...arr,1)),0,false,partialAt(j)?'missing':'','kcal')}<b>${estimate(v,3)}${partialAt(j)?' · bisher':''}</b>`:`<span>${hasSuppAt(j)?'Nur Präparate oder Zusätze':'Keine Einträge'}</span>`}</div>`).join('')}</div>`):''
+ return `<div class="wrap overview atlasA"><div class="headline"><div class="flag">${headline()}</div><h1>Analyse</h1><p class="context">${p.age} Jahre · ${fmt(p.cm)} cm · ${fmt(p.kg)} kg · ${sexes[p.sex]}${(p.stage||p.absorb||p.kidney||p.sarc||p.diabetes)?' · '+[p.diabetes?'Typ-2-Diabetes':'',p.kidney?'Nierenkrankheit':'',p.sarc?'Sarkopenie':'',p.absorb?'Magen-OP oder Aufnahmestörung des Darms':'',phaseLabel(p),p.gdm?'Schwangerschaftsdiabetes':''].filter(Boolean).join(' · '):''}${trainingContext()} · ${jump('erfassen','Angaben ändern')}</p>${manual?`<p class="small manualInfo">${manualSummary()}. ${hasSuppAt(0)?'Zusätze zählen separat. Leere Angaben bleiben offen.':'Leere Felder haben keinen Zufuhrbalken. Für eine Lebensmittelsimulation wähle in der Erfassung Lebensmittel aus.'}</p>`:''}${health?`<p class="hint note top${p.lowIntake?' intakeAlert':''}">${health}${p.absorb?' '+jump('faq-aufnahme','Aufnahmestörungen')+' · '+jump('faq-magenoperation','Nach Magenoperationen'):''}${p.stage?' '+jump('faq-schwangerschaft','Empfehlungen und Präparate'):''}${p.diabetes&&!p.stage?' '+ddgLink('text'):''}${clash()?' <button class="none" data-clinical="1">KDIGO und ESPEN vergleichen</button>':''}</p>`:''}</div>
 <div class="layout ${panelOpen?'editing':''}" id="layout"><aside class="panel" id="panel" ${panelOpen?'':'hidden'}>${manual?'':side()}</aside><div id="bars">${charts()}</div></div>
  ${modelNotice()}<div class="links top">${expert?jump('quellen','Alle Lehrbeispiele ausprobieren','btn'):''}${jump('deutschland','Deutschland im Vergleich','btn')}</div>
  <div class="small top"><p>Die Mengen beschreiben deine Zufuhr im erfassten Zeitraum. Ob du ausreichend versorgt bist, lässt sich daraus allein nicht bestimmen.</p></div>
@@ -475,6 +475,8 @@ const quality=()=>`<div class="faqInline"><section><h2>Was sagt die Proteinquali
 @@omega-3.js@@
 @@ernaehrungswissen.js@@
 @@podcastfragen.js@@
+@@praxisquellen.js@@
+@@ernaehrungsfragen.js@@
 @@lebensphasen.js@@
 @@alltagswissen.js@@
 @@protokoll.js@@
@@ -494,6 +496,9 @@ const basicAnswers=(open='',detail='',proteinOnly=false)=>[
 ['Wie setze ich die Empfehlungen im Alltag um?',dailyFAQ(),true,'faqDaily'],
 ['Was ist der Unterschied zwischen Energie- und Nährstoffdichte?',densityFAQ(),true,'faqDensity'],
 [oilQuestion,seedOilAnswer(),true,'faqOils'],
+['Sind Süßstoffe eine gute Alternative zu Zucker?',sweetenerAnswer(),true,'faqSweet'],
+['Ist pflanzlicher Fleischersatz gesünder als Fleisch?',meatAnswer(),true,'faqMeat'],
+['Was bringt Kreatin beim Krafttraining?',kreatinAnswer(),true,'faqCreatine'],
 ['Wie viel von meinem Essen nimmt mein Körper auf?',absorptionFAQ(),true,'faqDigestion'],
 ['Was unterscheidet Präbiotika, Probiotika und Synbiotika?',gutFAQ(),true,'faqGut'],
 ['Kann ich trotz höheren Gewichts mangelernährt sein?',weightFAQ(),true,'faqWeight'],
@@ -561,6 +566,7 @@ const lessonSections=new Map([
  ['faq-schwangerschaft',['fragen','faqPregnancy']],
  ['faq-calcium',['fragen','faqCalcium']],
  ['faq-magnesium',['fragen','faqMagnesium']],
+ ['faq-suessstoffe',['fragen','faqSweet']],['faq-fleischersatz',['fragen','faqMeat']],['faq-kreatin',['fragen','faqCreatine']],
  ['faq-qualitaet',['fragen','faqQuality']],
  ['protein-aminosaeuren',['fragen','proteinBausteine']],
  ['wissen-aminosaeuren',['fragen','proteinBausteine']]
@@ -587,6 +593,7 @@ function render(){
  $('nav').innerHTML=Object.entries(navs).map(([id,t])=>`<a href="#${id}" ${id===path||id==='fragen'&&['wissen','protein','qualitaet'].includes(path)||id==='quellen'&&['ddg','usa','vitamin-d','vergleich','beispiel-b12','beispiel-b2','beispiel-folat','beispiel-jod','beispiel-zink','beispiel-selen','calcium','magnesium','kalium','phosphor','kalium-liste','phosphor-liste','natrium','wasser','vitamin-c','vitamin-b1','vitamin-b6','vitamin-b3','vitamin-b5','vitamin-b7','vitamin-a','vitamin-e','vitamin-k','cholin','kupfer','mangan','kohlenhydrate','fett','zucker','fettsaeuren','omega-3','chlorid','molybdaen','chrom','deutschland','evidenz'].includes(path)?'aria-current="page"':''}>${t}</a>`).join('')
  atlasHeader()
  $('page').innerHTML=hub?topicPage(slug):['quellen','evidenz'].includes(path)?sources(selectedEvidence,k):path==='wissen'?faq(topic||''):['protein','qualitaet'].includes(path)?faq('',path):referenceId?comparisonPage(referenceId):pages[path]();if(path==='erfassen'){prepareProfile();syncTraining();showUndo();validateEntry(false)}if(path==='analyse'){restore();applyRowFilter()}
+ if(path==='erfassen')placeEntrySummary()
  if($('timeCount'))timeFilterList()
  if($('renalTable'))updateRenal()
  if($('readerQuestion')){$('readerQuestion').value=questionDraft;connectFAQ(topic)}
@@ -611,10 +618,10 @@ function render(){
  if(lesson)explore(lesson)
 }
 function updateMeal(){ $('meal').innerHTML=table();$('entryEnd').innerHTML=entryEnd();updateEntrySummary();showUndo();$('fileResult').textContent='' }
-function fresh(){timeReset();openedAtlas=null;clearEntryTools();visitBook.clear();visit=null;if(location.hash==='#naehrwerte')history.replaceState(null,'','#erfassen');infoRow=3;regularStrength=false;focusGoal='bedarf';compareGoals=false;completeRequested=false;partlyRecorded.clear();renalPortions.clear();questionDraft='';compareGender=0;manual=false;manualPeriod=0;manualIU=false;manualDraft={};moreRows.clear();b12Clear();$('dialogContent').replaceChildren();expert=false;assigning=false;stack=[];allSources=false;hiddenSources.clear();sim=null;panelOpen=false;grouped=true;expanded.clear();p=defaults();diet=startDiet;day=0;week=profileChanged=false;edited=new Set();example=true;menus={};openRows=[];active='';render()}
+function fresh(){timeReset();openedAtlas=null;clearEntryTools();visitBook.clear();visit=null;if(location.hash==='#naehrwerte')history.replaceState(null,'','#erfassen');infoRow=3;regularStrength=false;focusGoal='bedarf';compareGoals=false;completeRequested=false;partlyRecorded.clear();supplementBook.clear();renalPortions.clear();questionDraft='';compareGender=0;manual=false;manualPeriod=0;manualIU=false;manualDraft={};moreRows.clear();b12Clear();$('dialogContent').replaceChildren();expert=false;assigning=false;stack=[];allSources=false;hiddenSources.clear();sim=null;panelOpen=false;grouped=true;expanded.clear();p=defaults();diet=startDiet;day=0;week=profileChanged=false;edited=new Set();example=true;menus={};openRows=[];active='';render()}
 const customKey=()=>example?diet:3
 function csvRows(){
- const s=sum(),v=sim?sum(altered(),1):null
+ const s=sum(),v=sim?previewTotals():null
  const header=[`Tageswerte · Atlas ${atlasVersion} · Materia ${Materia.version} · ${BLSStand.id} · Regeln ${timeBuild.rules}`,headline(),'Referenzen der Analyse ohne zusätzliche Ländervergleiche','Status']
  if(v)header.push('Simulation · '+descriptions().join(' · '),'Datenlage','Referenz Simulation')
  function value(u,i){
@@ -637,12 +644,14 @@ function csvRows(){
   const row=[name(i),text,refstr(i),conflictFor(i)?[status,'Zielkonflikt · ärztlich klären'].filter(Boolean).join(' · '):i===4&&clash()?[status,'Ärztlich klären'].filter(Boolean).join(' · '):manual&&status?status+(scope(i)?' · '+scope(i):''):status||(ref(i)==null?'Kein Vergleich':label(i))]
   if(i===8)row[3]+=b12CsvNote(s)
   if(formLimits[i])row[3]+=formCsvNote(i,s)
+  if(suppRowText(s,i))row[3]+=' · '+suppRowText(s,i)
+  if(suppNotesFor(s,i))row[3]+=' · '+suppNotesFor(s,i)
   if(v){
    const [other,quality]=value(v,i)
    row.push(other,(quality||'Berechnet')+(conflictFor(i)?' · Zielkonflikt':'')+(i===8?b12CsvNote(v):'')+formCsvNote(i,v),refstr(i,completeEnergy(v)))
   }
   return row
- })]
+ }),...suppCsv(s),...(v?suppCsv(v,true):[])]
 }
 function save(){
 const lines=csvRows()
@@ -722,19 +731,20 @@ document.addEventListener('change',e=>{
  }
  if(k==='compareAge')$('compare').innerHTML=compare(+el.value)
  if(k==='vitaminUnit'){chooseVitaminUnit(!!+el.value);updateMeal();refocusChoice(k)}
- if(k==='manualPeriod'){manualPeriod=+el.value;$('context').textContent=headline()}
+ if(k==='manualPeriod'){manualPeriod=+el.value;updateMeal();refocusChoice(k)}
  if(k==='period'||k==='diet'){completeRequested=false;if(k==='diet')diet=+el.value;else week=!!+el.value;day=0;updateMeal();refocusChoice(k)}
  if('move'in d){assigning=true;current()[day][+d.move][2]=+el.value;edited.add(customKey());updateMeal();$('meal').querySelector('[data-move="'+d.move+'"]').focus()}
 
 })
 $('overlay').addEventListener('close',()=>{
  if(!$('overlay').open&&$('dialogContent').contains($('sourceReport')))closeSourceReport()
- if(!$('overlay').open&&($('bUnit')||$('filePicker')||$('fileDownload')))$('dialogContent').replaceChildren()
+ if(!$('overlay').open&&($('bUnit')||$('filePicker')||$('fileDownload')||$('suppEditor')))$('dialogContent').replaceChildren()
  if(!$('overlay').open&&Object.hasOwn(lessonRoutes,location.hash.slice(1)))history.replaceState(null,'','#quellen')
 })
 connectFinder()
 window.addEventListener('hashchange',render)
 window.addEventListener('resize',positionRenalHeader)
+window.addEventListener('resize',placeEntrySummary)
 window.addEventListener('pageshow',e=>{
  if(e.persisted)fresh()
  // Nach dem Neuladen kann der Browser zunächst die frühere Scrollhöhe wiederherstellen.

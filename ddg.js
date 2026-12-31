@@ -104,7 +104,7 @@ function ddgPage(){
   <div class="spread small"><span id="ddgResults" role="status">${ddgCount} Kästen und ein Begleittext</span><button class="none" data-ddg-clear hidden>Suche löschen</button></div>
   ${ddgIncretins()}
   <div id="ddgTopics">${groups}</div>
-  <div class="links top"><button class="btn main" data-lesson="7">Ballaststoffe ausprobieren</button>${jump('analyse','Zur Analyse','btn')}</div>
+  <div class="links top">${jump('faq-suessstoffe','Süßstoffe und Blutzucker')}<button class="btn main" data-lesson="7">Ballaststoffe ausprobieren</button>${jump('analyse','Zur Analyse','btn')}</div>
   <section class="gap"><h2>Welche Angaben verwendet der Atlas?</h2>
    <p>Im passenden Erwachsenenprofil erscheint die DDG-Menge für Ballaststoffe als Beratungswert. Alle übrigen Themen dienen der Einordnung. Die Übersicht verwendet keine persönlichen Angaben. Bitte ändere Medikamente oder Therapieziele nur mit deinem Behandlungsteam.</p>
    <details><summary>Frühere Ausgaben und Quellenstand</summary>

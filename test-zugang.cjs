@@ -35,7 +35,7 @@ const source=require('node:fs').readFileSync('index.html','utf8')
    const lessons=await page.locator('.sourceList a').evaluateAll(nodes=>nodes.map(a=>a.hash.slice(1)))
    assert.ok(lessons.length>=37)
    const extra=width===390?[]:[...lessons,'vergleich-protein','faq-protein','faq-essen','faq-analyse','belege-iron','risiken-iron','evidenz-alle-alle','themen','deutschland']
-   for(const route of new Set([...extra,'start','erfassen','analyse','naehrwerte','fragen','wissen','wissen-b6','frage-stellen','quellen','evidenz','evidenz-1-offen','vergleich','thema-iron','sitemap','app','info','protein','omega-3','vitamin-c','ddg','kalium-liste','faq-situationen','wissen-praeparate','herleitung','beispiele','materia','technik','belege','leitlinien'])){
+   for(const route of new Set([...extra,'start','erfassen','analyse','naehrwerte','fragen','wissen','wissen-b6','frage-stellen','quellen','evidenz','evidenz-1-offen','vergleich','thema-iron','sitemap','app','info','protein','omega-3','vitamin-c','ddg','kalium-liste','faq-situationen','wissen-praeparate','faq-suessstoffe','faq-fleischersatz','faq-kreatin','vitamin-d','magnesium','herleitung','beispiele','materia','technik','belege','leitlinien'])){
     await go(route)
     await scan(route)
     if(route==='erfassen'){await click('[data-add="0"]');await scan('food');await page.keyboard.press('Escape')}

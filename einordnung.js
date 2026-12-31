@@ -23,18 +23,18 @@ function conflictEvidence(i,plain=false){
 }
 const hasFood=rows=>rows.some(([,g])=>g>0)
 let completeRequested=false
-const onlyComplete=()=>completeRequested&&week&&!manual&&dayList().some((d,n)=>hasFood(d)&&!partialAt(n))&&dayList().some((d,n)=>hasFood(d)&&partialAt(n))
+const onlyComplete=()=>completeRequested&&week&&!manual&&dayList().some((d,n)=>hasFood(d)&&!partialAt(n))&&dayList().some((d,n)=>suppRecorded(d,n)&&partialAt(n))
 function includedDays(){
  const filter=onlyComplete()
- return dayList().map((d,n)=>hasFood(d)&&(!filter||!partialAt(n)))
+ return dayList().map((d,n)=>suppRecorded(d,n)&&(!filter||!partialAt(n)))
 }
 const countedDays=()=>week?includedDays().filter(Boolean).length:1
 const dayDivisor=()=>Math.max(1,countedDays())
 const partlyRecorded=new Set()
 const partialKey=n=>manual?'manual':customKey()+'-'+n
-const partialAt=n=>partlyRecorded.has(partialKey(n))
-const incompleteLog=()=>manual?partialAt(0):!onlyComplete()&&dayList().some((d,n)=>partialAt(n)&&hasFood(d))
-const partialChoice=()=>check('partialLog',manual?'In den Werten fehlen noch Mahlzeiten oder Getränke.':'Tag noch unvollständig',partialAt(day))
+const partialAt=n=>partlyRecorded.has(partialKey(n))||suppOnly(n)
+const incompleteLog=()=>manual?partialAt(0):!onlyComplete()&&dayList().some((d,n)=>partialAt(n)&&suppRecorded(d,n))
+const partialChoice=()=>suppOnly(day)?'<span class="small">Ohne Lebensmittel automatisch unvollständig</span>':check('partialLog',manual?'In den Werten fehlen noch Mahlzeiten oder Getränke.':'Tag noch unvollständig',partialAt(day))
 function periodLabel(){
  const n=manual?1:countedDays()
  if(onlyComplete())return n===1?'1 vollständig erfasster Tag':`Durchschnitt aus ${n} vollständig erfassten Tagen`
@@ -44,7 +44,7 @@ function periodLabel(){
 function coverageHint(){
  const omitted=[],partial=[]
  if(!manual&&week)dayList().forEach((list,n)=>{
-  if(!hasFood(list))omitted.push(days[n])
+  if(!suppRecorded(list,n))omitted.push(days[n])
   else if(partialAt(n))partial.push(days[n])
  })
  const info=[]
@@ -61,6 +61,9 @@ function coverageHint(){
  return info.length?picker+`<p class="hint small">${info.join(' ')} ${jump('erfassen','Angaben ergänzen')}</p>`:''
 }
 function gapInfo(i,s){
+ const supplements=suppNotesFor(s,i)
+ if(supplements)return supplements+(s.gaps[i].size>1?' Auch bei der Ernährung fehlen Angaben.':'')
+ if(s.gaps[i].has('Tag ohne Essen'))return 'An mindestens einem Tag sind nur Präparate oder Zusätze erfasst.'
  if(s.manual)return s.provided.has(i)?'':'Du hast für diesen Nährstoff keinen Wert eingetragen. Das Feld bleibt offen.'
  if(wider[i]&&!wider[i][3].length)return 'Für diesen Nährstoff enthält die Lebensmitteltabelle keine Mengenangaben.'
  if(!s.gaps[i].size)return ''

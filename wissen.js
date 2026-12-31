@@ -69,8 +69,7 @@ function knowledgeCases(id){
 }
 function knowledgeSupplementPage(heading=true){
  return `${heading?'<h1>'+faqTopics[4][1]+'</h1>':''}
- <p>Wer mehrere Präparate kombiniert, kann denselben Stoff unbemerkt mehrfach einnehmen. Entscheidend sind Menge, Form und Dauer. Auch Erkrankungen und Arzneimittel spielen eine Rolle.</p>
- <p><b>Omega-3</b> · Bei Fischöl und Algenöl zählen die Mengen der einzelnen Fettsäuren pro Tagesportion. ${jump('omega-3','Etikett, Nutzen und Risiken')}</p>
+ ${packAdvice()}
  <div class="tryPair">${supplementExample('b6')}${supplementExample('magnesium')}</div>
  ${knowledgeLimits()}${knowledgeCases()}`
 }

@@ -16,7 +16,7 @@ const vitDLink=()=>jump('vitamin-d','Vitamin D bei besonderen Risiken','btn')
 function vitDSafety(o){
  return `<aside class="vitSafety"><strong>EFSA · Tolerierbare Obergrenze</strong>
   <p>${fmt(o.x)} µg Vitamin-D-Äquivalente (VDE) pro Tag entsprechen bei ausschließlicher Zufuhr von D₂ oder D₃ ${fmt(Materia.vitaminDIU(o.x))} I.E.</p>
-  <p>Die Grenze bezieht sich auf die langfristige Gesamtzufuhr über den Mund. Angereicherte Lebensmittel und Präparate zählen mit. Der Atlas erfasst nur Lebensmittel. Die Obergrenze ist kein Zielwert. ${cite(o.k)}</p></aside>`
+  <p>Die Grenze bezieht sich auf die langfristige Gesamtzufuhr über den Mund. Angereicherte Lebensmittel und Präparate zählen mit. Der Regler zeigt nur Lebensmittel. In der persönlichen Erfassung kannst du Vitamin D₂ und D₃ aus Präparaten ergänzen. Die Obergrenze ist kein Zielwert. ${cite(o.k)}</p></aside>`
 }
 function vitDReading(rs){
  const ul=rs.find(o=>o.t==='ul')
@@ -67,6 +67,8 @@ function vitDPage(){
  <p>Wer wenig Vitamin D isst, kann trotzdem gut versorgt sein. Die Haut kann unter UV-B-Licht selbst Vitamin D bilden. Wie viel sie beiträgt und wie gut der Darm Vitamin D aufnimmt, zeigt ein Essensprotokoll nicht.</p>
  <div class="info"><strong>Was bedeuten ${unit20} pro Tag?</strong><p>Bei der DGE/ÖGE ist das die geschätzte Zufuhr bei fehlender Eigenbildung. In einzelnen Empfehlungen für Risikogruppen kann dieselbe Zahl ausdrücklich die Menge eines Präparats bezeichnen. Die beiden Werte werden nicht addiert. ${cite('vd')}</p></div>
  <div class="links top">${jump('beispiel-vitamin-d','Menge im Essen ausprobieren','btn main')}${jump('analyse','Zur Analyse','btn')}</div>
+ <p>In der Allgemeinbevölkerung schützen zusätzliche Präparate kaum vor Knochenbrüchen und Stürzen. Ein ausgeprägter Mangel oder ein hohes Bruchrisiko erfordern eine eigene Beurteilung. Sehr hohe Einmaldosen können schaden. Ein Zusatz von Vitamin K2 macht hohe Vitamin-D-Mengen nicht nachweislich sicherer.</p>
+ ${praxisReading('ddge d6.0 d7.0 k2d','Fachbelege · Brüche, Stürze und Vitamin K2')}
  <h2 class="top">Eigenbildung und Lebensalter</h2>
  ${section('Wenig Zeit im Freien oder weitgehend bedeckte Haut',
  `<p>Wer selten ins Freie kommt oder die Haut fast vollständig bedeckt, bildet unter Umständen wenig Vitamin D. Im Alter sinkt die Bildungsfähigkeit der Haut zusätzlich.</p><p>Die DGE empfiehlt Erwachsenen ein Präparat bei nachgewiesener Unterversorgung, wenn Ernährung und Eigenbildung zur Verbesserung nicht ausreichen. Das Protokoll allein kann diese Voraussetzungen nicht prüfen.</p>`,'dgeVitFAQ')}
@@ -78,7 +80,8 @@ function vitDPage(){
  <h2 class="top">Erkrankungen und Medikamente</h2>
  ${section('Prädiabetes mit hohem Risiko für Typ-2-Diabetes',
  `<p>Die Endocrine Society schlägt Vitamin D zusätzlich zu Lebensstiländerungen vor, um den Übergang zum Typ-2-Diabetes möglicherweise zu verzögern. Das ist eine bedingte Empfehlung bei moderater Evidenz. Untersucht wurden vor allem Menschen mit gestörter Glukosetoleranz oder mehreren erfüllten Prädiabeteskriterien.</p>
- <p>Die ADA betont die unterschiedlichen Studiendosen und die unsichere Nutzen-Risiko-Bilanz einer breiten Anwendung. Daraus folgt weder eine Standarddosis noch eine Empfehlung zur Blutzuckersenkung bei bereits bestehendem Typ-2-Diabetes.</p>`,'endoVitD','adaVitD')}
+ <p>In einer gemeinsamen Auswertung von drei Studien entwickelten innerhalb von drei Jahren rund 33 von 1.000 Menschen weniger einen Diabetes (95-%-Konfidenzintervall 6 bis 60 weniger). Eine große Einzelstudie für sich blieb uneindeutig. Die ADA betont die unterschiedlichen Studiendosen und die unsichere Nutzen-Risiko-Bilanz einer breiten Anwendung. Daraus folgt weder eine Standarddosis noch eine Empfehlung zur Blutzuckersenkung bei bereits bestehendem Typ-2-Diabetes.</p>`,'endoVitD','adaVitD')}
+ ${praxisReading('dEndo d9.0 dvitalrisk.0','Studien und Leitlinie zu Prädiabetes')}
  ${section('Osteoporose und Vorbeugung von Knochenbrüchen',
  `<p>Für Frauen nach der Menopause und Männer ab 50 Jahren nennt der Dachverband Osteologie mindestens ${unit20} täglich über die Ernährung. Vor dem 70. Lebensjahr berücksichtigt die Leitlinie auch die Bildung unter Sonnenlicht. Reicht die Versorgung über beide Wege nicht aus, empfiehlt sie eine Ergänzung.</p>
  <p>Auch die Calciumversorgung gehört zur Frakturprophylaxe. Bei schwerer Niereninsuffizienz ist diese allgemeine Empfehlung nicht ohne Weiteres übertragbar.</p>`,'dvoVitD')}
@@ -90,9 +93,9 @@ function vitDPage(){
  ${section('Orlistat, Glukokortikoide und Thiazide',
  `<p>Orlistat kann die Aufnahme verringern. Systemische Glukokortikoide können den Vitamin-D-Stoffwechsel beeinträchtigen. Bei Thiaziden und eingeschränkter Nierenfunktion ist mit zusätzlichen Vitamin-D-Präparaten besondere Vorsicht geboten. Präparate und Medikamente gemeinsam ärztlich oder in der Apotheke prüfen lassen.</p>`,'odsVitD')}
  <h2 class="top">Schwangerschaft und Kindheit</h2>
- <p class="small">Zur Einordnung außerhalb des Erwachsenenrechners. Für diese Lebensphasen erstellt der Atlas keine persönliche Auswertung mit Zielwerten.</p>
+ <p class="small">Schwangerschaft und Stillzeit kannst du bei ${jump('erfassen','deinen Angaben')} berücksichtigen. Empfehlungen für Säuglinge und Kinder dienen hier nur der Einordnung.</p>
  ${section('Schwangerschaft und Stillzeit',
- `<p><strong>Schwangerschaft.</strong> Bei voraussichtlich geringer Eigenbildung, etwa bei wenig Sonne, weitgehend bedeckter oder dunkler Haut, empfiehlt das Netzwerk Gesund ins Leben täglich ${unit20} als Ergänzung. Die Endocrine Society schlägt eine vorbeugende Ergänzung für Schwangere allgemein vor. Die Empfehlung ist bedingt, die Evidenz für den Nutzen begrenzt.</p>
+ `<p><strong>Schwangerschaft.</strong> Bei voraussichtlich geringer Eigenbildung, etwa bei wenig Sonne, weitgehend bedeckter oder dunkler Haut, empfiehlt das Netzwerk Gesund ins Leben täglich ${unit20} als Ergänzung. Die Endocrine Society schlägt eine vorbeugende Ergänzung für Schwangere allgemein vor. Die Empfehlung ist bedingt. Wie stark eine Ergänzung etwa das Risiko für eine Präeklampsie oder Frühgeburt verändert, bleibt nach einer ${praxisRef('dPregC','Cochrane-Übersicht')} sehr unsicher. Prüfe mit deiner Betreuung auch die bereits enthaltene Menge in Kombipräparaten.</p>
  <p><strong>Stillzeit.</strong> Auch hier beträgt der DGE/ÖGE-Schätzwert bei fehlender Eigenbildung ${unit20} pro Tag. Die Prophylaxe des Säuglings ist davon unabhängig.</p>`,'schwVitD','endoVitD','vd')}
  ${section('Säuglinge, Kinder und Jugendliche',
  `<p><strong>Rachitisprophylaxe in Deutschland.</strong> Für reif geborene Säuglinge nennt die DGKJ 10–12,5 µg (${fmt(Materia.vitaminDIU(10))}–${fmt(Materia.vitaminDIU(12.5))} I.E.) täglich bis zum zweiten erlebten Frühsommer, in der Regel 12 bis 18 Monate. Der Beginn liegt in der ersten Lebenswoche, unabhängig vom Stillen. Das Vorgehen mit der Kinderarztpraxis abstimmen.</p>

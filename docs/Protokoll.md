@@ -9,6 +9,15 @@ Unter [Ernährung erfassen](https://naehrstoffatlas.engert.me/#erfassen) findest
 
 Die Ergebnistabelle (CSV, Tabelle mit Trennzeichen) dient der Auswertung. Zum Weiterbearbeiten benötigst du die separate Protokolldatei (JSON, JavaScript Object Notation). „Alles zurücksetzen“ verändert keine heruntergeladenen Dateien. Zum Löschen musst du auch den Speicherort und mögliche Sicherungskopien berücksichtigen.
 
+## Präparate pro Tag · ab 0.40.0
+
+- Gib die Menge **je Kapsel oder Portion** und die tatsächliche Anzahl für den Tag an. Nennt das Etikett bereits die gesamte Tagesmenge, wähle dafür einmal diese Portion. Lege für weitere Präparate eigene Einträge an. Die Menge an reinem Magnesium, die Ölmenge und die jeweils genannten Fettsäuren sind unterschiedliche Angaben.
+- Wähle je Eintrag, ob die Menge **zusätzlich**, **schon enthalten** oder **unklar** ist. Wenn deine App bereits einen Teil enthält, trage die enthaltenen Stoffe getrennt von den zusätzlichen ein. Bei unklarer Überschneidung bleibt der Eintrag getrennt. Prüfe, ob dieselbe Packung versehentlich zweimal als zusätzlich eingetragen ist.
+- Bei einem eigenen **Tagesmittel** kann ich keine einzelnen Einnahmen zuordnen. Ein vorhandener Einzeltag mit Präparaten bleibt beim Wechsel in diesem Tab. Im Mittel und in dessen Datei lasse ich diese Einträge weg. Speichere den einzelnen Tag bei Bedarf vorher.
+- Ein Tag nur mit Präparaten bleibt unvollständig. Der Mittelwert vollständig erfasster Tage lässt ihn aus. Hohe bekannte Tagesmengen sind gesondert sichtbar, soweit die persönliche Einordnung möglich ist. Die Grenzen beziehen sich je nach Nährstoff auf unterschiedliche Quellen. [Beispiele und Nachweise](Pruefbogen-040.md).
+- Enthalten sind bis zu 50 Einträge pro Tag im optionalen Feld `supplements`. Anzahl, Zuordnung und die Werte in der gewählten Originaleinheit werden gespeichert. Die Datei enthält keine Markennamen. Unbekannte Felder, nicht passende Tage und doppelte Einheiten für denselben Wert führen zum Abbruch. Die ältere Datei ohne dieses Feld bleibt lesbar. Eine Datei mit Präparaten benötigt mindestens 0.40.0.
+- Die Präparate fließen nur mit den angegebenen Stoffen ein. Aus dem Gewicht einer Ölkapsel entstehen keine geschätzten Kalorien. Bei betroffenen Zeilen erläutert der [Zeitvergleich](Zeitvergleich.md), wo ein Vergleich der persönlichen Zufuhr nicht möglich ist.
+
 ## Zwei Ausgaben auseinanderhalten · ab 0.35.0
 
 Eine Protokolldatei beschreibt deine Eingaben. Wenn du sie wieder öffnest, rechnet der Atlas mit seiner jetzigen Fassung. Wenn du auch die frühere Anzeige behalten möchtest, sichere die Ergebnistabelle zusätzlich.

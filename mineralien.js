@@ -96,14 +96,18 @@ function mineralNotes(i){
  ${ca?`<p>Für gesunde Erwachsene gelten 2.500 mg Calcium am Tag aus Essen, Getränken und Präparaten zusammen. Für Nahrungsergänzungsmittel schlägt das BfR höchstens 500 mg Calcium am Tag vor. Bei mehr als 250 mg in der Tagesportion eines Produkts empfiehlt es einen Hinweis, auf weitere calciumhaltige Präparate zu verzichten.</p>
  <p>Die Getränke sind Beispiele aus dem Bundeslebensmittelschlüssel. Beim Einkauf zählt die Angabe auf der Packung. Vergleiche die gleiche Menge und achte auf den Unterschied zwischen Angaben je 100 ml und je Liter. Der Atlas rechnet in Gramm.</p>`:
  `<p>Die europäische Obergrenze von 250 mg Magnesium täglich gilt für leicht lösliche Magnesiumsalze und Verbindungen wie Magnesiumoxid in Präparaten, Wasser und als Zusatz in Lebensmitteln. Natürliches Magnesium etwa in Mandeln zählt dabei nicht mit. Auch das natürlich vorkommende Magnesium in Getränken ist ausgenommen. Die Lebensmitteldaten trennen diese Formen nicht sicher. Deshalb prüft das Beispiel allein den Beitrag des Präparats und setzt keine weiteren relevanten Zusätze voraus.</p>
- <p>Maßgeblich ist die Menge an Magnesium, nicht das Gewicht des Citrats. Höhere Mengen können Durchfall auslösen. Das BfR schlägt für Nahrungsergänzungsmittel maximal 250 mg Magnesium am Tag vor, verteilt auf mindestens zwei Portionen.</p>`}
+ <p>Vom Magnesiumcitrat zählt die angegebene Menge an reinem Magnesium. Die EFSA hat etwa Trimagnesiumdicitrat anhand dieser Obergrenze beurteilt. Höhere Mengen können Durchfall auslösen. Das BfR schlägt für Nahrungsergänzungsmittel maximal 250 mg Magnesium am Tag vor, verteilt auf mindestens zwei Portionen.</p>`}
  <p>Der BfR-Vorschlag ist freiwillig. Aus der Obergrenze folgt keine Empfehlung zur Einnahme.</p>
  ${refs('mineralLimits',ca?'caProduct':'mgProduct')}
  ${ca?`<h2>Schützen zusätzliche Calciumtabletten vor Knochenbrüchen?</h2>
  <p>In elf randomisierten Studien mit rund 9.100 Teilnehmenden verhinderte Calcium allein wahrscheinlich kaum oder keine Knochenbrüche. Die meisten Studien im Überblick betrafen Menschen ohne hohes Frakturrisiko. Bei Frauen nach der Menopause traten in einer großen Studie unter Calcium plus Vitamin D häufiger Harnsteine auf. Das lässt sich nicht direkt auf calciumreiche Lebensmittel übertragen.</p>
  ${knowledgeReading([143,79],'Studien zu Knochenbrüchen und Harnsteinen')}`:`<h2>Hilft Magnesium gegen Wadenkrämpfe?</h2>
  <p>Ältere Menschen mit gewöhnlichen nächtlichen Krämpfen haben durch eine vorbeugende Einnahme wahrscheinlich kaum einen spürbaren Vorteil. Für Krämpfe bei Sport fehlten in der Cochrane-Übersicht passende randomisierte Studien. Ein Krampf allein belegt keinen Magnesiummangel.</p>
- ${refs('mgCramps')}`}
+ ${refs('mgCramps')}
+ <h2>Schlaf, Blutdruck und die Wahl der Verbindung</h2>
+ <p>Einzelne Menschen berichten über besseren Schlaf. Für eine allgemeine Behandlung von Schlafproblemen reicht die Studienlage bisher nicht. Bei Bluthochdruck sank der Blutdruck in Studien im Mittel etwas. Die Ergebnisse streuen stark. Ändere deswegen keine verordnete Behandlung.</p>
+ <p>Citrat kann besser aufgenommen werden als Oxid. Ob deine Beschwerden damit eher nachlassen, ist eine andere Frage. Bei manchen Antibiotika und Osteoporosemitteln kann Magnesium die Aufnahme stören. Erfrage den passenden Einnahmeabstand in der Apotheke.</p>
+ ${praxisReading('mg4.2 mg5.0 mg6.0 mg6.1 mgNIH mgBf mgCit mgCitDE Mgg.0')}`}
  <aside class="clinicalNote" aria-labelledby="individualPlan"><h2 id="individualPlan">Wann ist eine individuelle Planung wichtig?</h2>
  ${ca?`<p>Bei chronischer Nierenkrankheit kann eine Begrenzung der Gesamtzufuhr sinnvoll sein. Auch calciumhaltige Medikamente zählen mit. Bei einer primären Überfunktion der Nebenschilddrüsen wird im Allgemeinen die altersübliche Zufuhr empfohlen. Eine pauschal calciumarme Kost wäre hier ungeeignet.</p>
  <p>Bei chronischer Unterfunktion können Calcium und aktives Vitamin D Teil der Behandlung sein. Scheidet der Körper zu viel Calcium über den Urin aus, kann das Behandlungsteam die Dosis anpassen. Bitte ändere die Behandlung nicht anhand des Beispiels.</p>${refs('caKidney','caHyper','caHypo')}`:

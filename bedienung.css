@@ -98,8 +98,11 @@ body [hidden],#page [hidden],#bars .nutrients .row>.nutHead>button[hidden]{displ
  #nav .mobileName{display:grid;justify-items:center;line-height:1.24;gap:.17rem}
  #nav .mobileName svg{width:1.32rem;height:1.32rem}
  #nav .desktopName{display:none}
- #entryPage .entryFoot{bottom:var(--dock)}
- #entryPage .entryBar{padding-bottom:.35rem}
+ #entryPage .entryFoot{bottom:auto;top:0;background:white;z-index:5;margin-bottom:.3rem}
+ #entryPage .entryBar{padding-block:.25rem;margin:0;border-top:none;box-shadow:none}
+ #entryPage .entryTitle .btn{display:none}
+ #entryPage .entryOrigin{margin:.16rem 0 .24rem}
+ #entryPage .entryGrid :is(input,button,a,summary,select){scroll-margin-top:5.5rem;scroll-margin-bottom:1.55rem}
  .floating,#sourceDock .floating{bottom:calc(var(--dock) + .25rem)}
  html{scroll-padding-bottom:calc(var(--dock) + .45rem);scroll-padding-top:.5rem}
 }

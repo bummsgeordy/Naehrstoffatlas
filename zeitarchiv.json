@@ -93,6 +93,34 @@
   ],
   "legacyReferences": "2026-12-23.1",
   "hashed": {
+    "0.39.1": {
+      "commit": "e02c84c95be720d1a0f7ecbc837d91efc3d6571e",
+      "materia": "0.9.0-local",
+      "references": "2026-12-28.1",
+      "basis": {
+        "corrections": "BLS 4.0 · Korrekturen 08/2026",
+        "erratum": "ae021760436f1b6af09fd1df46e93b64d94e415f0a3b665e1d901cdee4ddd8c3",
+        "rules": "2026-12-28-prototyp-r7",
+        "data": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+        "projection": "1b77f08f4c2b0a2f1fa4b29216798e0cba310ec21bfc6aeb4d8cb781edd796e9",
+        "ruleFile": "5934c2c43c36fd42a9a6642cd2b198a0502c53493b0b588459d7dbbd5688bdaa",
+        "catalog": "2c78ff6cff352cb626deaf472da1e08243a5ea269974193152f027df94c04423"
+      }
+    },
+    "0.39.0": {
+      "commit": "fd048490c81be55845401425ae0d3bcf8b51d096",
+      "materia": "0.9.0-local",
+      "references": "2026-12-28.1",
+      "basis": {
+        "corrections": "BLS 4.0 · Korrekturen 08/2026",
+        "erratum": "ae021760436f1b6af09fd1df46e93b64d94e415f0a3b665e1d901cdee4ddd8c3",
+        "rules": "2026-12-28-prototyp-r7",
+        "data": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+        "projection": "1b77f08f4c2b0a2f1fa4b29216798e0cba310ec21bfc6aeb4d8cb781edd796e9",
+        "ruleFile": "5934c2c43c36fd42a9a6642cd2b198a0502c53493b0b588459d7dbbd5688bdaa",
+        "catalog": "2c78ff6cff352cb626deaf472da1e08243a5ea269974193152f027df94c04423"
+      }
+    },
     "0.38.0": {
       "commit": "77dfcc83e5062771229dac55ff7235432a82ce3a",
       "materia": "0.8.3-local",

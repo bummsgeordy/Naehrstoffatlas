@@ -1,12 +1,16 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.25.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.40.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 
 Beim Einstieg über die Startseite bleibt die Begrüßung frei. Die einmalige Anleitung erscheint beim ersten Seitenwechsel. Beim direkten Aufruf einer Inhaltsseite kann sie bereits dort erscheinen. Ein vom Browser angebotener Installationsdialog wird erst nach Auswahl des Installationsknopfs geöffnet. Mit Escape oder „Im Browser fortfahren“ lässt sich der Hinweis schließen. Die Anleitung bleibt im Fußbereich unter „App & Offlinebetrieb“ erreichbar.
 
 Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versionswechsel hinweg je Browser und Website. Bei blockiertem dauerhaftem Speicher wird der Sitzungsspeicher versucht. Wenn beides gesperrt ist, entfällt der Hinweis. Das Löschen der Websitedaten setzt ihn zurück. Die installierte App, der direkte Aufruf von `#app`, eingebettete Ansichten, ein bereits offener Lehrdialog und die lokale HTML-Datei sind ausgenommen. Ein Browser kann nicht immer erkennen, ob auf demselben Gerät bereits eine separate App installiert wurde.
+
+## Prüfung vom 31. Dezember 2026
+
+Nach der ersten Installation wurde der lokale Testserver abgeschaltet. Chromium und WebKit haben eine neue Seite aus dem gespeicherten Bestand geöffnet und die [Prüfwoche samt Präparaten](Pruefbogen-040.md) erneut geladen. In Chromium war zusätzlich der Offline-Modus aktiv. Die Protokolldatei selbst muss auf dem Gerät verfügbar sein. Eine Datei, die erst aus einem Onlinespeicher geladen werden muss, ist ohne Netz unter Umständen nicht lesbar.
 
 ## Auf dem iPhone
 
@@ -23,7 +27,7 @@ Bei der [Frage an die Redaktion](https://naehrstoffatlas.engert.me/#frage-stelle
 ## Paket und Versionswechsel
 
 - [Build](../build.py) erzeugt die autarke HTML-Datei und zusätzlich das Verzeichnis `dist/`. Es enthält dieselbe Seite, das [Manifest](../pwa/manifest.webmanifest), die Symbole für Browser, iOS und maskierte Startbildschirme sowie den generierten Service Worker. Die Icons verwenden das Atlas-Logo. Die Installation erfordert HTTPS oder einen lokalen Entwicklungsserver.
-- Der [Service Worker](../pwa/worker.js) prüft beim Einrichten die SHA-256-Summen aller sechs statischen Dateien. Der Versionsschlüssel berücksichtigt auch die Programmlogik des Workers. Keine Mischung von Asset-Ständen während der Installation. Ein abgebrochener Wechsel lässt die aktive Fassung bestehen.
+- Der [Service Worker](../pwa/worker.js) prüft beim Einrichten die SHA-256-Summen aller 14 statischen Dateien einschließlich der acht Teile der Lebensmitteldatenbank. Der Versionsschlüssel berücksichtigt auch die Programmlogik des Workers. Keine Mischung von Asset-Ständen während der Installation. Ein abgebrochener Wechsel lässt die aktive Fassung bestehen.
 - Die Dateien liegen nach Möglichkeit in Cache Storage und IndexedDB. Eine vollständige Kopie genügt. Die Startseite und `index.html` nutzen denselben Eintrag. Der Worker liest ausschließlich die öffentlichen Pfade seiner Freigabeliste. Er speichert weder Profilangaben noch CSV, Suchbegriffe, fremde Seiten oder URL-Parameter.
 - Der [Installationscode](../pwa/install.js) zeigt den geprüften Speicherstatus. „Auf Updates prüfen“ versucht bei unvollständigem Speicher auch eine Reparatur. Eine neue Fassung wartet bei geöffneter App auf Zustimmung oder das Schließen der bisherigen Instanzen. „Später“ erlaubt die weitere Arbeit. „Jetzt neu laden“ verwirft den temporären Zustand nur im bestätigenden Tab. Die vorherige Offline-Fassung wird beim Aktivieren entfernt.
 - Ein Versionswechsel setzt ein neues App-Paket voraus. Für eine Rückkehr eine frühere geprüfte HTML-Fassung mit einem passenden Worker ausliefern. Ein bloßer Austausch von `index.html` erreicht bereits installierte Kopien nicht zuverlässig.

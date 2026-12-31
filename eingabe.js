@@ -33,7 +33,7 @@ function manualPanel(){
  return `<h2>Nährwerte aus einer App</h2>
  <p class="small">Übertrage nur, was du kennst. Leere Felder bleiben offen. Eine eingegebene 0 zählt als Wert. Deine Lebensmittelliste bleibt separat erhalten.</p>
  ${pick('Angaben für','manualPeriod',['Einen Tag','Tagesmittel mehrerer Tage'],manualPeriod)}
- ${partialChoice()}
+ ${partialChoice()}${supplementPanel()}
  <p class="small">Beachte die Einheit und gib Zahlen ohne Tausendertrennzeichen ein. Salz und Natrium zähle ich nicht doppelt.</p>
  ${p.stage?'<p class="small">DHA (Docosahexaensäure) nur einzeln angeben, wenn du den Wert kennst. Die Summe aus EPA und DHA reicht dafür nicht aus. Koffein zählt aus allen Quellen.</p>':''}
  ${sections.map(([title,ids])=>`<fieldset class="manualGroup"><legend>${title}</legend>
@@ -105,7 +105,7 @@ function entrySummary(){
  const items=current()[day]
  const label=week?days[day]+' · ':''
  if(items.some(([k,g])=>g==null||g<0||g>(isSalt(k)?100:5000)))return label+'Bitte Mengen prüfen'
- if(!hasFood(items))return label+'Noch keine Lebensmittel'
+ if(!hasFood(items))return label+(hasSuppAt(day)?'Nur Präparate · Essen offen':'Noch keine Lebensmittel')
  const s=sum(items.filter(([,g])=>g>0),1)
  return [3,4,5,6].map(i=>{
   const partial=amount(s,i).status==='Teilsumme'
@@ -118,6 +118,18 @@ function updateEntrySummary(){
  $('context').textContent=headline()
  $('entryTotal').innerHTML=entrySummary()
  if($('entryParts'))$('entryParts').innerHTML=modelSummary(true)
+}
+// Auf kleinen Bildschirmen sitzt die Tagesübersicht oberhalb der Eingabe.
+// So konkurrieren die Aktionsleiste und die Navigation nicht am unteren Bildschirmrand.
+function placeEntrySummary(){
+ const entry=$('entryPage')
+ if(!entry)return
+ const grid=entry.querySelector('.entryGrid'),foot=entry.querySelector('.entryFoot')
+ const compact=matchMedia('(max-width:740px) and (min-height:490px)').matches
+ const focus=foot.contains(document.activeElement)?document.activeElement:null
+ if(compact&&grid.previousElementSibling!==foot)grid.before(foot)
+ if(!compact&&grid.nextElementSibling!==foot)grid.after(foot)
+ if(focus&&document.activeElement!==focus)focus.focus({preventScroll:true})
 }
 function record(){
  const analyse=jump('analyse','Zur Analyse '+icon('go'),'btn main')

@@ -1,5 +1,17 @@
 # Projektstand am 31. Dezember 2026
 
+[Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
+
+## Version 0.40.0 · Präparate und Fragen aus dem Alltag
+
+[Prüfergebnisse und Grenzen](Pruefbogen-040.md) · [223 Regeln und ihre Belege](Regelregister-040.md) · [Protokolle mit mehreren Präparaten](Protokoll.md)
+
+- Im Atlas mehrere Quellen pro Tag erfassen, Doppelzählungen verhindern und die richtige Stoffform für die Obergrenze prüfen. Ein einzelner hoher Tageswert bleibt auch außerhalb des gewählten Mittels sichtbar.
+- [Präparate](https://naehrstoffatlas.engert.me/#wissen-praeparate), [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin), [Süßungsmittel](https://naehrstoffatlas.engert.me/#faq-suessstoffe) und [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz) sind mit den [Packungsbeispielen in Foodie](https://foodie.engert.me/alltag-etikett.html) verbunden. Es werden keine persönlichen Eingaben übertragen.
+- P0 und P1 sind technisch geprüft. Für diese Fassung sind weder eine unabhängige fachliche Zweitprüfung noch Verständnistests mit Personen, ein echtes iPhone oder VoiceOver belegt. Die persönlichen Referenzwerte bleiben unverändert.
+
+## Vorheriger Stand · Umwelt
+
 **Umwelt 1.2.0** · Foodie hat für 93 von 119 Lebensmitteln mindestens einen Klimawert. Von den 65 französischen Vergleichen sind 14 über die Lebensmittelsuche und die Produktionskette hinzugekommen. Die drei neuen deutschen Näherungen gelten nur fürs Klima. 26 Fälle bleiben ohne Vergleichswert.
 
 **Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)

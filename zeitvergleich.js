@@ -80,6 +80,10 @@ function timeReason(id){
  if(['fluoride','trans'].includes(id))return 'Die vorhandenen Lebensmittelangaben decken die Bezugsgröße nicht vollständig ab.'
  if(id==='iron'&&p.sex===0&&p.iron!==1)return 'Für diesen Vergleich muss eine übliche Menstruation angegeben sein.'
  if(id==='zinc'&&p.phytate!==2)return 'Dieser Vergleich ist nur für eine angegebene mittlere Phytatzufuhr belegt.'
+ if((manual?[0]:days.map((_,n)=>n).filter(n=>includedDays()[n])).some(n=>suppFor(n).some(item=>{
+  const {qty,issues}=suppComponents(item)
+  return [parent,...(id==='vita'?[42]:[])].some(id=>id in qty||id in issues)
+ })))return 'In dieser Zeile gibt es separate Präparate oder Zusätze. Ihre Einordnung findest du in der Analyse. Für den Zeitvergleich kannst du das feste Beispiel verwenden.'
  if(sim)return 'Während einer Vorschau bleibt dein Protokoll getrennt. Beende die Vorschau zuerst in der Analyse.'
  if(!manual&&!hasData())return 'Erfasse zuerst Lebensmittel mit vollständigen Mengenangaben.'
  if(manual&&(invalidManual().length||!mainIds.includes(i)||!Number.isFinite(parsedManual(i))))return 'Für diesen Vergleich fehlen passende manuelle Tageswerte.'

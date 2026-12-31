@@ -2,9 +2,13 @@
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](docs/Standardansicht.md)
 
-Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
+Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln und eingetragenen Präparaten mit Referenzwerten. Zu einem Marker lassen sich Bezugsgruppe, Originalquelle und Rechenweg öffnen. Die Alltags- und Fachansicht verwenden denselben Rechenkern.
 
 [Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [Ziele und verbleibende Schritte](docs/Projektplan.md)
+
+**Version 0.40.0 · [Präparate pro Tag erfassen](docs/Protokoll.md) · [Prüfungen und Grenzen](docs/Pruefbogen-040.md) · [Regelregister](docs/Regelregister-040.md)**
+
+[Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin) · [Süßungsmittel](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz) · [Produkte in Foodie](https://foodie.engert.me/alltag-etikett.html)
 
 **Version 0.39.1 · [43 Umweltzuordnungen geprüft](docs/Umwelt-Prioritaet-4.md) · [Umweltwirkungen und Versionsvergleich](docs/Umwelt.md) · [Fachprüfung](docs/Materia-Fachpruefung.md) · [Materia in Atlas und Foodie](docs/Materia-Abgleich.md) · [Zwei Podcastfragen mit Fachbelegen](docs/Podcast-Einordnung.md) · [Aminosäuren und Diabetes](https://naehrstoffatlas.engert.me/#faq-bcaa) · [Samenöle](https://naehrstoffatlas.engert.me/#faq-samenoele)**
 

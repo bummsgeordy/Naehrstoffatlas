@@ -47,11 +47,44 @@ function fixture(html,url,script,marker,probe){
 }
 const html=read(atlas,'index.html')
 const a=fixture(html,'https://atlas.invalid/#erfassen',html.split('<script>')[1].split('</script>')[0],
- '\nrender()\n','Materia,materiaCell,materiaIndex,environmentExample,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
+ '\nrender()\n','Materia,materiaCell,materiaIndex,environmentExample,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,suppComponents,packAdvice,meatAnswer,sweetenerAnswer,kreatinAnswer,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
 const f=fixture(read(foodie,'grundlagen-eiweiss.html'),'https://foodie.invalid/grundlagen-eiweiss.html',
  read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find'+(staged?'':',agFR,foodDomains,pfData'))
 const A=a.probe,F=f.probe
 if(!staged){
+ // Lokaler Abgleich. Keine Markenangaben, Rezepturen oder Nutzereingaben in die andere App kopieren.
+ const packets=JSON.parse(read(foodie,'src/etikett/alltag.json'))
+ const labels=require(path.join(foodie,'src/etikett/rechnen.cjs'))(F.Materia)
+ const generated=read(foodie,'alltag-etikett.html')
+ const portion=(id,option=0)=>packets.supplements.find(x=>x.id===id).portions[option][1]
+ const asEntry=(values,count=1)=>A.suppComponents({count,values,overlap:'add'}).qty
+ const oil=portion('fish'),mg=portion('depot',1),oilEntry=asEntry({oil:oil.oil,epa:oil.epa,dha:oil.dha,b6:oil.b6,folAcid:oil.folic})
+ assert.equal(oilEntry[60],labels.daily([oil]).long)
+ assert.equal(asEntry({oil:oil.oil})[60],undefined)
+ assert.equal(oilEntry[49]*2+asEntry({b6:mg.b6})[49],labels.daily([portion('fish',1),mg]).b6)
+ const combo=labels.daily([portion('liquid',1),portion('d')])
+ const d=asEntry({d:portion('liquid',1).d})[31]+asEntry({iu:1000})[31]
+ assert.equal(d,combo.d)
+ assert.equal(A.Materia.vitaminDIU(d),combo.iu)
+ const examples=[[A.packAdvice(),'praeparate','wissen-praeparate'],[A.kreatinAnswer(),'kreatin','faq-kreatin'],[A.sweetenerAnswer(),'getraenke','faq-suessstoffe'],[A.meatAnswer(),'aufschnitt','faq-fleischersatz']]
+ for(const [text,anchor,back] of examples){
+  assert.ok(text.includes('https://foodie.engert.me/alltag-etikett.html#'+anchor))
+  assert.ok(generated.includes('id="'+anchor+'"'))
+  if(back==='faq-kreatin')assert.ok(read(foodie,'foodie.js').includes("link('faq-kreatin'"))
+  else assert.ok(generated.includes('https://naehrstoffatlas.engert.me/#'+back))
+  assert.ok(html.includes("'"+back+"'"))
+  for(const entry of packets.supplements)assert.ok(!text.includes(entry.name))
+ }
+ const drink=packets.drinks.find(row=>row.id==='cola')
+ assert.ok(A.sweetenerAnswer().includes(labels.scale({sugar:drink.sugar},500).sugar+' g Zucker'))
+ const [plant,animal]=packets.meat.find(row=>row.group==='Aufschnitt').products.map(row=>labels.scale(row.per100,30))
+ const rounded=amount=>amount.toFixed(1).replace('.',',')
+ const snack=A.meatAnswer()
+ assert.ok(snack.includes(rounded(animal.sat)+' auf '+rounded(plant.sat)+' g'))
+ assert.ok(snack.includes(rounded(animal.protein)+' auf '+rounded(plant.protein)+' g'))
+ assert.equal(plant.salt,animal.salt)
+ assert.ok(snack.includes(rounded(plant.salt)+' g Salz'))
+ console.log('Etiketten · EPA und DHA, B6, Vitamin D, Zucker und Aufschnittportion, vier Hin- und Rückwege')
  const e=A.environmentExample
  assert.ok(!html.includes('agribalyse-4-synthese/raw'),'Vollständiger Auszug ist nur für Foodie nötig')
  assert.deepEqual({...e.versions},{...F.foodDomains})

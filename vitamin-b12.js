@@ -83,7 +83,7 @@ function b12AnalysisLink(s,base){
  const own=b12CsvNote(s)||b12CsvNote(base)
  return `<div class="top">
  ${own?'<p class="small">Für mindestens eine Zeile gilt deine Produktangabe zu B12. Die übrigen Nährwerte kommen aus dem BLS. Unter den Lebensmittelbeiträgen siehst du die Herkunft.</p>':''}
- ${!manual&&example&&diet===2?`<p class="hint">Der vegane Modellplan enthält keine Präparate. Die DGE empfiehlt bei veganer Ernährung eine dauerhafte, zuverlässige B12-Ergänzung. ${cite('vegan')}</p>`:''}
+ ${!manual&&example&&diet===2?`<p class="hint">Der vegane Modellplan startet ohne Präparate. Die DGE empfiehlt bei veganer Ernährung eine dauerhafte, zuverlässige B12-Ergänzung. ${cite('vegan')}</p>`:''}
  <div class="links">${b12Link()}${refs(8,s.t[3]).length?'<button class="btn" data-evidence="8">Evidenz &amp; Quellen</button>':''}</div>
  </div>`
 }

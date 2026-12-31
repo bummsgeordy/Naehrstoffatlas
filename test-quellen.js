@@ -28,6 +28,7 @@
  function check(id, run) {
    assert.ok(!tested.has(id), id)
    p=defaults(); menus={}; diet=1; example=true; day=0; week=false
+   supplementBook.clear()
    focusGoal='bedarf';compareGoals=false;completeRequested=false;partlyRecorded.clear();edited.clear(); profileChanged=false; sim=null; stack=[]
    hiddenSources.clear(); allSources=false; expert=false
    manual=false; manualPeriod=0; manualIU=false; manualDraft={}; moreRows.clear()
@@ -42,6 +43,7 @@
    for(const age of [19,64,65,70,95])assert.equal(compare(age),'')
  }
 
+ check('T-PRAEPARATE',testDailyLabels)
  check('T-BLS', () => {
    for(const [code,i,text] of [['H960000',4,/Valin/],['M711100',4,/Cystein/],['W161000',6,/Fettsäuregruppen/]])
     assert.match(correctionNotice(i,sum([[foodId(code),100]],1)),text)
@@ -1762,10 +1764,12 @@
    assert.match(words.BCAA,/Leucin, Isoleucin und Valin/)
    assert.deepEqual(lessonSections.get('faq-bcaa'),['fragen','faqBcaa'])
    for(const html of [knowledgeDetail('protein'),nutrient(4,sum(),sum())])assert.ok(html.includes('href="#faq-bcaa"'))
+   const praxisText=[packAdvice(),sweetenerAnswer(),meatAnswer(),kreatinAnswer(),omegaLesson(),vitDPage(),mineralPage(11)].join('')
    for(const [topic,group] of questionSources){
     const lib=sourceLibrary()
     for(const [k,[,url]] of Object.entries(group)){
-     assert.ok((group===bcaaSources?aa:seedOilAnswer()).includes(url),k)
+     const body=group===bcaaSources?aa:group===seedOilSources?seedOilAnswer():praxisText
+     assert.ok(body.includes(url),k)
      assert.ok(lib.some(r=>r.url===url&&r.terms.has(searchNorm(src[k][0]+' '+topic))),k)
     }
     for(const [,url] of Object.values(listening))assert.ok(!lib.some(r=>r.url===url))

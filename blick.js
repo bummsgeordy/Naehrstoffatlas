@@ -9,7 +9,7 @@ function rowReading(i,s){
  const v=band&&completeEnergy(s)?share(s.t[i],i,completeEnergy(s),s):s.t[i]
  const conflict=!!conflictFor(i)
  const limit=conflict?null:rules.find(a=>a.t==='ul')?.x??(limitsAllowed()&&![36,56].includes(i)?fullLimits[i]:null)
- const above=!!limit&&s.t[i]>limit
+ const above=!!limit&&s.t[i]>limit||excessNotes(s,i).length>0
  const max=r&&['lt','max'].includes(r.t)
  const bounds=Array.isArray(r?.x)?r.x:[r?.x,r?.x]
  const low=bounds[0],high=bounds[1]
@@ -27,9 +27,9 @@ function overview(s){
  const core=unavailable()&&!rows.some(x=>x.r)?'Ich zeige nur die Zufuhr. Persönliche Ziele sind ausgesetzt.':s.manual&&s.provided.size===0?'Trage Werte ein, um sie mit den Markern zu vergleichen.':p.lowIntake?'Die persönlichen Ziele sind ausgesetzt.':incompleteLog()?'Es fehlen Mahlzeiten oder Getränke. Ich zeige deshalb keine Unterschreitungen.':low.length?'Unter der ersten Orientierung liegen '+low.slice(0,3).join(', ')+(low.length>3?' und '+(low.length-3)+' weitere Zeilen':'')+'.':rows.some(x=>x.canCompare)?'Keine Unterschreitung in den dafür auswertbaren Zeilen.':'Für die erfassten Angaben ist kein Vergleich mit einer unteren Orientierung möglich.'
  return `<div class="overviewTools"><button class="none" data-brief="1" aria-expanded="${briefOpen}" aria-controls="briefText">${icon('bars')} Kurzüberblick</button><button class="none filterToggle" data-filters="1" aria-expanded="${rowFilter!=='all'}">Filter · ${filters[rowFilter]}</button><div class="filterList" role="group" aria-label="Analyse filtern">${Object.entries(filters).map(([k,t])=>`<button class="pill" data-filter="${k}" aria-pressed="${rowFilter===k}">${t} ${count(k)}</button>`).join('')}</div></div>
  <div id="briefText" class="brief" ${briefOpen?'':'hidden'}><b>${sim?'Vorschau':headline()}</b>
- <p>${core} ${high.length?'Über der Obergrenze · '+high.join(', ')+'. ':''}${gaps.length?'Bei '+gaps.length+' Zeilen fehlen Angaben.':''}</p>
+ <p>${core} ${high.length?'Über der Obergrenze · '+high.join(', ')+'. '+(week&&!manual?'Auch einzelne Tage außerhalb des Mittels zählen hier. ':''):''}${gaps.length?'Bei '+gaps.length+' Zeilen fehlen Angaben.':''}</p>
  <p>Ich vergleiche die erfassten Mengen. Ein einzelner Tag belegt keinen Mangel. Energie und Vitamin D bewerte ich hier nicht als zu niedrig. Eine Obergrenze ist kein Ziel.</p>${jump('faq-analyse','Wie lese ich die Analyse?')}</div>
- <p class="filterInfo small" role="status" ${rowFilter==='all'?'hidden':''}>${count(rowFilter)?count(rowFilter)+' passende Zeilen.':'Keine passenden Zeilen.'} Wichtige Warnhinweise bleiben sichtbar. <button class="none" data-filter="all">Alle anzeigen</button></p>`
+ <p class="filterInfo small" role="status" ${rowFilter==='all'?'hidden':''}>${count(rowFilter)?count(rowFilter)+' passende Zeilen.':'Keine passenden Zeilen.'} Wichtige Warnhinweise bleiben sichtbar. ${rowFilter==='above'?'Für manche Grenzen zählen nur bestimmte Verbindungen. '+(week&&!manual?'Auch einzelne Tage außerhalb des Mittels zählen hier.':''):''} <button class="none" data-filter="all">Alle anzeigen</button></p>`
 }
 function applyRowFilter(){
  if(!$('bars'))return
@@ -71,6 +71,7 @@ function readBar(i){
  <div>${sim?'Vorschau':'Erfasst'} <b>${shownAmount(s,i)} ${a.band&&!a.missing?' · ≈ '+fmt(a.v,1)+' E%':''}</b></div>
  <div>Orientierung <b>${anchor}</b></div>
  ${a.limit?'<div>Obergrenze <b>'+show(a.limit,i)+'</b></div>':''}</div>
+ ${excessNotes(s,i).map(line=>'<p class="clinical small">'+line+'</p>').join('')}
  <p class="brief">${intervalNote(a)} ${a.band?'E% bedeutet Anteil an der Nahrungsenergie.':''}${i===31?' Die körpereigene Produktion ist variabel.':''}</p>
  ${scope(i)?'<p>'+scope(i)+'</p>':''}${conflictEvidence(i)}
  <p>Der Abstand ist keine Empfehlung zum Auffüllen. Auch die erfassten Mengen sind Näherungen.</p>

@@ -7,6 +7,7 @@ import subprocess
 import sys
 from xml.etree import ElementTree
 from zeitarchiv import protocol_basis
+from pruefbogen import verify_register
 
 root = Path(__file__).parent
 
@@ -97,9 +98,10 @@ core = script.split("document.addEventListener(", 1)[0]
 
 if "--test" in sys.argv:
     verify_matrix()
+    verify_register()
     subprocess.run(["node", str(root / "materia/test.cjs")], check=True)
     subprocess.run(["node", "--check"], input=script, encoding="utf-8", check=True)
-    tests = "\n".join([core, read("tests.js"), read("test-quellen.js"), "})();"])
+    tests = "\n".join([core, read("tests.js"), read("test-praeparate.js"), read("test-quellen.js"), "})();"])
     subprocess.run(["node"], input=tests, encoding="utf-8", check=True)
 
 (root / "index.html").write_text(html, encoding="utf-8")

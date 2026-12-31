@@ -19,6 +19,16 @@ const host=http.createServer((req,res)=>{
  fs.createReadStream(path.join(root,file)).pipe(res)
 })
 let start
+async function startServer(){
+ const port=await new Promise((ok,fail)=>{
+  host.once('error',fail).listen(0,'127.0.0.1',()=>{host.off('error',fail);ok(host.address().port)})
+ })
+ start='http://127.0.0.1:'+port+'/'
+}
+async function stopServer(){
+ if(!host.listening)return
+ await new Promise(ok=>{host.close(ok);host.closeAllConnections()})
+}
 const opt=engine=>engine==='chromium'?{executablePath:process.env.CHROMIUM_PATH||undefined}:{}
 async function test(engine,offline){
  const browser=await pw[engine].launch(opt(engine))
@@ -78,6 +88,7 @@ async function test(engine,offline){
   if(apply){await click('#fileApply');assert.match(await text('#fileResult'),/geöffnet/)}
   else{await page.waitForFunction(()=>document.querySelector('#fileStatus')?.innerText.includes('erhalten'));await page.keyboard.press('Escape')}
  }
+ const practice=()=>require('./test-praxis.cjs')({page,offline,engine,el,go,download,open,audit,click,text,active,settle})
  const podcastQuestions=async()=>{
   for(const [term,route,id,episode] of [['BCAA','faq-bcaa','faqBcaa','1000807442174'],['Samenöle','faq-samenoele','faqOils','1000806645628']]){
    await go('quellen')
@@ -220,11 +231,16 @@ async function test(engine,offline){
     return (await cache.keys()).map(x=>new URL(x.url).pathname).sort()
    })
    assert.deepEqual(cached,files.filter(k=>k!=='sw.js').map(k=>k==='index.html'?'/':'/'+k).sort())
-   await context.setOffline(true)
+   // In WebKit sperrt setOffline auch Anfragen an den Service Worker.
+   // Daher beide Durchläufe ohne HTTP-Server, Chromium zusätzlich im Offline-Modus.
+   if(engine==='chromium')await context.setOffline(true)
+   await stopServer()
+   assert.equal(host.listening,false)
    await page.close()
    await init()
    const response=await page.goto(start+'#zeit-iodine')
-   assert.equal(response.fromServiceWorker(),true)
+   if(engine==='chromium')assert.equal(response.fromServiceWorker(),true)
+   assert.ok(await page.evaluate(()=>!!navigator.serviceWorker.controller))
    await choose('rule',0)
    await choose('basis',0)
    assert.match(await text('.timePanel'),/182/)
@@ -245,9 +261,11 @@ async function test(engine,offline){
    assert.match(await text('.materiaTomato'),/113 g für dieselbe Portion/)
    assert.ok(await el('.materiaTomato a[href="https://foodie.engert.me/umwelt.html#chain"]').isVisible())
    await audit('Materia · Umweltbeispiel ohne Netz')
+   await practice()
    console.log(engine+' · Materia, Podcastfragen, DDG, Evidenz, Vergleich, Start in neuem Tab, Wechsel der Stände, lokale Dateien, Analyse und Neuladen ohne Netz geprüft')
    return
   }
+  if(process.env.ATLAS_PRAXIS)return await practice()
   const list=await page.locator('[data-time-id]').evaluateAll(nodes=>nodes.map(e=>e.dataset.timeId))
   assert.equal(list.length,45)
   await audit('Übersicht',true)
@@ -362,7 +380,9 @@ async function test(engine,offline){
   await open(altered,false)
   await open(original)
   for(const [atlas,{materia,references,basis}] of Object.entries(require('./zeitarchiv.json').hashed)){
-   await open({...original,atlas},false)
+   // Die beiden Umweltstände 0.39.x verwenden dieselbe Lebensmittel- und Referenzbasis.
+   const same=original.materia===materia&&original.references===references&&Object.keys(basis).every(k=>original.basis[k]===basis[k])
+   await open({...original,atlas},same)
    await open({...original,atlas,materia,references,basis:{...basis,catalog:'0'.repeat(64)}},false)
    await open({...original,atlas,materia,references,basis})
    assert.deepEqual(await download(),original)
@@ -399,6 +419,7 @@ async function test(engine,offline){
    await audit('200 Prozent Schrift · '+route)
    await page.evaluate(()=>document.documentElement.style.fontSize='')
   }
+  await practice()
   const stored=await page.evaluate(()=>[Object.keys(localStorage),Object.keys(sessionStorage)])
   assert.deepEqual(stored,[[install],[]])
   console.log(engine+' · 45 Themen, Wechsel der Fassungen, Dateien, Tastatur, 320 bis 1280 px, große Schrift · '+scans+' Prüfungen mit axe-core')
@@ -410,12 +431,12 @@ async function test(engine,offline){
  }
 }
 ;(async()=>{
- await new Promise((ok,fail)=>host.once('error',fail).listen(0,'127.0.0.1',ok))
- start='http://127.0.0.1:'+host.address().port+'/'
  try{
   const args=process.argv.slice(2)
-  for(const engine of args.length?args:['chromium','webkit','offline'])
-   await test(engine==='offline'?'chromium':engine,engine==='offline')
+  for(const engine of args.length?args:['chromium','webkit','offline','webkit-offline']){
+   if(!host.listening)await startServer()
+   await test(engine==='offline'?'chromium':engine.replace(/-offline$/,''),engine==='offline'||engine.endsWith('-offline'))
+  }
   assert.deepEqual(requests.filter(([method,file])=>method!=='GET'||!files.includes(file)&&file!=='favicon.ico'),[])
- }finally{host.close();host.closeAllConnections()}
+ }finally{await stopServer()}
 })().catch(err=>{console.error(err);process.exitCode=1})

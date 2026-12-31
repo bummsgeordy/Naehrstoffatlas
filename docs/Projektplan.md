@@ -1,8 +1,18 @@
 # Wie weit ist der Nährstoffatlas?
 
-**Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+[Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
 
-### Umwelt und gemeinsamer Datenstand
+## Version 0.40.0 · Präparate und Fragen aus dem Alltag
+
+[Prüfergebnisse und Grenzen](Pruefbogen-040.md) · [223 Regeln und ihre Belege](Regelregister-040.md) · [Protokolle mit mehreren Präparaten](Protokoll.md)
+
+- Im Atlas mehrere Quellen pro Tag erfassen, Doppelzählungen verhindern und die richtige Stoffform für die Obergrenze prüfen. Ein einzelner hoher Tageswert bleibt auch außerhalb des gewählten Mittels sichtbar.
+- [Präparate](https://naehrstoffatlas.engert.me/#wissen-praeparate), [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin), [Süßungsmittel](https://naehrstoffatlas.engert.me/#faq-suessstoffe) und [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz) sind mit den [Packungsbeispielen in Foodie](https://foodie.engert.me/alltag-etikett.html) verbunden. Es werden keine persönlichen Eingaben übertragen.
+- P0 und P1 sind technisch geprüft. Für diese Fassung sind weder eine unabhängige fachliche Zweitprüfung noch Verständnistests mit Personen, ein echtes iPhone oder VoiceOver belegt. Die persönlichen Referenzwerte bleiben unverändert.
+
+## Vorheriger Stand · Umwelt
+
+**Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
 
 1. **Umgesetzt** · Gemeinsame Schnittstelle 0.9.0-local, Ernährung, Referenzwerte und Umwelt getrennt versioniert. Die persönlichen Berechnungen und Nährstoffprofile bleiben unverändert.
 2. **Umgesetzt** · Foodie zeigt die sechs Schritte bis zum Verzehr, die fünf Wirkungen im Portionsvergleich und alle 16 in der Phasenansicht. Die deutsche ifeu-Auswahl bleibt getrennt.
@@ -27,7 +37,7 @@ Der Atlas erklärt Referenzen, kennzeichnet Unsicherheit und hilft dir, einzelne
 
 **Abgenommen mit 0.28.1** · [Mangelernährung, Aufnahmestörungen und Ernährung nach Magenoperationen](Ernaehrung-und-Aufnahme.md). Die Schutzfunktion setzt alle persönlichen Zielwerte bei gewähltem Warnhinweis aus.
 
-**Abgenommen mit 0.28.2** · [Protein bei Nierenkrankheit und Muskelabbau sowie Schwangerschaftsdiabetes](Quellen-und-Zielkonflikte-028.md). Von einem Zielkonflikt sprechen wir nur bei gleichzeitig geltenden, unvereinbaren Vorgaben für dieselbe Frage, die sich auch anhand der Leitlinien nicht auflösen lassen. Die DDG-Praxisempfehlung zu Typ 2 vom Dezember 2026 ist nur in der Zusammenfassung zugänglich.
+**Abgenommen mit 0.28.2** · [Protein bei Nierenkrankheit und Muskelabbau sowie Schwangerschaftsdiabetes](Quellen-und-Zielkonflikte-028.md). Von einem Zielkonflikt sprechen wir nur bei gleichzeitig geltenden, unvereinbaren Vorgaben für dieselbe Frage, die sich auch anhand der Leitlinien nicht auflösen lassen. Die Praxisempfehlung der Deutschen Diabetes Gesellschaft zu Typ 2 vom Dezember 2026 wurde inzwischen [im Volltext geprüft](Fachpruefung-036.md).
 
 ## Vier Fragen aus dem ursprünglichen Auftrag
 
@@ -35,7 +45,7 @@ Der Atlas erklärt Referenzen, kennzeichnet Unsicherheit und hilft dir, einzelne
 |---|---|---|
 | Welche Referenz gilt für mich? | [Analyse](https://naehrstoffatlas.engert.me/#analyse) mit 38 Hauptzeilen, in [Schwangerschaft und Stillzeit](Lebensphasen.md) 40 Zeilen mit bis zu 33 passenden Markern, DGE/ÖGE und EFSA, soweit passend, weiteren Quellen auf Wunsch und ausgewählten Sonderfällen | Die 40 internationalen Zeilen gelten für ein festes Beispiel. Für die persönliche Einordnung fehlen weitere Altersgruppen, Lebensphasen, Ziele und klinische Kombinationen. |
 | Wie gut ist das begründet? | [37 Lehrbeispiele](https://naehrstoffatlas.engert.me/#quellen), [40 Vergleichszeilen](https://naehrstoffatlas.engert.me/#vergleich) mit sechs Referenzwerken, [225 Evidenzfragen](Wissen.md), [35 DDG-Kästen und ein Begleittext von Dezember 2026](https://naehrstoffatlas.engert.me/#ddg) sowie [45 Themen im Zeitvergleich](Zeitvergleich.md) | 238 von 240 Vergleichsfeldern haben Belege, darunter 12 qualitative Aussagen. Für Chlorid sind zwei Fundstellen offen. Die unabhängige Freigabe je Regel bleibt eine eigene Aufgabe. |
-| Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App. [Lokale Protokolldatei](Protokoll.md) für Tag, Woche oder manuelle Werte. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten, 34 Schnelleinträgen und [Berichtigungen](BLS-Korrekturen.md) | Produktangaben über B12 bei Pflanzendrinks hinaus ausbauen. Fremdformate nur mit nachvollziehbarer Zuordnung übernehmen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
+| Was nehme ich auf? | [Erfassung](https://naehrstoffatlas.engert.me/#erfassen) mit drei Modellwochen, eigener Lebensmittelliste und manuellen Tageswerten aus einer App sowie Präparaten je Tag. [Lokale Protokolldatei](Protokoll.md) für Tag, Woche oder manuelle Werte. [22 historische Gruppenmediane](https://naehrstoffatlas.engert.me/#deutschland) zum Vergleich. BLS 4.0 mit 7.140 Lebensmitteln, je 138 Komponenten, 34 Schnelleinträgen und [Berichtigungen](BLS-Korrekturen.md) | Produktangaben über B12 bei Pflanzendrinks hinaus ausbauen. Fremdformate nur mit nachvollziehbarer Zuordnung übernehmen. Die Modellwochen sind keine repräsentative deutsche Verzehrsstudie. |
 | Welche Änderung hilft und was verändert sie noch? | Suche, Mengenänderung, Tausch und Entfernen mit gemeinsamer Vorschau, Richtungsanzeige und ausdrücklicher Übernahme | Die Orientierung mit echten Nutzungsaufgaben prüfen. Die Produktoptimierung gehört zu Foodie. |
 
 Die 40 Zeilen der persönlichen Analyse in Schwangerschaft und Stillzeit und die 40 internationalen Vergleiche für ein festes Beispiel mit 40 Jahren haben unterschiedliche Bezugsgruppen. Die 45 Wissensthemen gehen über beide Ansichten hinaus.
@@ -50,12 +60,12 @@ Abgenommen mit 0.29.1 · [Zielkonflikte und unterschiedliche Mindestmengen](Quel
 
 | Einschätzung | Anzahl | Bedeutung |
 |---|---:|---|
-| Im Kern umgesetzt | **24** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
-| Teilweise | **2** | Bei den Fällen 5 und 28 fehlt noch ein Teil der fachlichen oder technischen Absicherung. |
+| Im Kern umgesetzt | **26** | Das wesentliche Verhalten ist im Atlas vorhanden. Die fachliche und geräteübergreifende Abnahme bleibt gesondert. |
+| Teilweise | **0** | Maßstab ist die vereinbarte technische Prüfung. Ihre Grenzen stehen im Prüfbogen. |
 | Offen | **0** | Für alle unverändert vereinbarten Fälle gibt es mindestens einen erprobbaren Ablauf. |
 | Geändert | **3** | Spätere Entscheidungen haben die Vorgaben ersetzt. |
 
-**Was hat sich seit dem [Stand vom 25. Dezember](https://github.com/bummsgeordy/Naehrstoffatlas/blob/46d93fbac1fd39adeb5b4fe7a1654f32125bfe99/docs/Projektplan.md) geändert?** Die Fälle 7, 11, 15 und 25 sind jetzt im Kern umgesetzt. Von den 26 weiter vereinbarten Fällen sind damit 24 im Kern erprobt. Das ist keine Prozentangabe für die medizinische Qualität, den erforderlichen Aufwand oder die Abschlussreife des Projekts.
+**Was hat sich seit dem [Stand vom 25. Dezember](https://github.com/bummsgeordy/Naehrstoffatlas/blob/46d93fbac1fd39adeb5b4fe7a1654f32125bfe99/docs/Projektplan.md) geändert?** Die Fälle 7, 11, 15 und 25 sind seit dem damaligen Stand im Kern umgesetzt. Mit 0.40.0 sind auch die Fälle 5 und 28 technisch geprüft. Das ist keine Prozentangabe für die medizinische Qualität, den erforderlichen Aufwand oder die Abschlussreife des Projekts.
 
 | Nr. | Prüfsituation | Stand | Beleg oder verbleibender Schritt |
 |---:|---|---|---|
@@ -63,7 +73,7 @@ Abgenommen mit 0.29.1 · [Zielkonflikte und unterschiedliche Mindestmengen](Quel
 | 2 | Wechsel von 64 auf 65 Jahre | Im Kern umgesetzt | Menge und Referenztyp wechseln, die Zufuhr bleibt konstant. T-PROT |
 | 3 | 12 mg Zink und unbekannte Phytatzufuhr | Im Kern umgesetzt | Die Auswahl bleibt offen, drei Szenarien sind wählbar. Keine automatische Ableitung aus der Ernährungsform. [Wochenvergleich](Zink.md). T-PLAN · T-ZINK |
 | 4 | Pflanzendrink mit unbekannter Anreicherung | Im Kern umgesetzt | [B12](Vitamin-B12.md) bleibt bei C650000 offen, die Energie zählt. Im neuen Calciumvergleich bleibt der Gehalt ohne Angabe offen. Bei 15 Pflanzendrinks lässt sich B12 für eine Zeile ändern und zurücksetzen. T-ETIKETT |
-| 5 | Obergrenze für bestimmte Verbindungen | Teilweise | Die Analyse hält Gesamtzufuhr und Beiträge von Retinol und zugesetzter Folsäure auseinander. Unkenntliche Formen und fehlende Zusätze bleiben offen, auch im Export. Die Anteile einzelner Magnesiumverbindungen, Niacinformen und Präparate sind aus den vorhandenen Daten nicht vollständig bestimmbar. T-FORM |
+| 5 | Obergrenze für bestimmte Verbindungen | Im Kern umgesetzt | [Mehrere Präparate und Tagesbezug](Pruefbogen-040.md) für Magnesium, Niacin, Retinol und Folat. Unbekannte Form und ungeklärte Überschneidung bleiben offen. T-FORM, T-PRAEPARATE |
 | 6 | Nierenkrankheit und mögliche Sarkopenie | Im Kern umgesetzt | Gezielte Sperre der Proteinempfehlung, beide Quellen und Hinweis auf ärztliche Planung einschließlich Simulation und CSV. T-KLIN |
 | 7 | Frühere und heutige Leitlinien bei gleichem Essen | Im Kern umgesetzt | [Zeitvergleich](Zeitvergleich.md) und [Lebensmitteldaten](BLS-Korrekturen.md) getrennt schaltbar. [39 Zahlenpaare und sechs Einordnungen](Fachpruefung-036.md). Jod bietet vier Kombinationen. Keine unbelegte zweite BLS-Version. T-ZEIT · T-ARCHIV · T-ERRATA |
 | 8 | Beide Ansichten, CSV und Wiederöffnen | Im Kern umgesetzt | CSV für die Auswertung und eigene [Protokolldatei](Protokoll.md) für die Weiterarbeit. Nach dem Öffnen werden Ergebnisse neu berechnet. T-DATEI |
@@ -86,7 +96,7 @@ Abgenommen mit 0.29.1 · [Zielkonflikte und unterschiedliche Mindestmengen](Quel
 | 25 | Fiktive Mindestwerte 25 und 35, Zufuhr 30 | Im Kern umgesetzt | [Rechenbeispiel mit zwei Markern](https://naehrstoffatlas.engert.me/#faq-ziele) und auswählbaren Mengen und Spannen. Unvollständige Protokolle bekommen kein erfundenes Unsicherheitsintervall. T-MINIMUM |
 | 26 | Identische Marker nach Umrechnung | Im Kern umgesetzt | Die berechneten 35 g bei 2.500 kcal teilen sich eine Position mit beiden Quellenzeichen. Herleitung pro Quelle. T-FASER |
 | 27 | Unvereinbare klinische Unter- und Obergrenze | Im Kern umgesetzt | Die individuelle Abwägung bei Protein ist abgesichert. Der allgemeine Test ist für mindestens 35 und höchstens 25 mit fiktiven Vorgaben umgesetzt. |
-| 28 | Kein Evidenzgrad im Original | Teilweise | Der Atlas trennt Originalgrad, Sicherheitsbewertung, Modellannahme und redaktionellen Prüfstand. Bei jeder Einzelregel bleiben Datum und unabhängige Freigabe nachzuweisen. T-PRUEFUNG |
+| 28 | Kein Evidenzgrad im Original | Im Kern umgesetzt | [Regelregister](Regelregister-040.md) mit Fundstellen, Zielgruppe, Stoffform, Einheit, Grad oder fehlender Angabe und technischer Prüfung. Unabhängige Freigabe offen vermerkt. T-PRUEFUNG |
 | 29 | Quellenwechsel und Simulation | Im Kern umgesetzt | Die Quellenauswahl ändert die Zufuhr nicht. Ausgangs- und Vergleichsspur verwenden dieselbe Auswahl. T-REF und T-PLAN |
 
 Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [Matrix](Quellenmatrix.md) und [Prüfbuch](Pruefstand.md). Die Fallnummern beziehen sich auf die Reihenfolge der ursprünglichen Abnahmeliste. Die dokumentierte Einordnung ist eine technische Bestandsaufnahme.
@@ -103,16 +113,12 @@ Nachweise liegen in [Tests](../tests.js), [Prüffällen](../test-quellen.js), [M
 | Medizinische Sonderfälle | Individuelle Ziele werden bei den hinterlegten Einschränkungen gesperrt. Echte Konflikte sind von vereinbaren Mindestangaben getrennt. | Das allgemeine Konfliktmodell hat synthetische Tests. Eine echte, zusätzlich freizugebende Regelkombination erfordert Quellen und fachliche Abwägung. |
 | Entwicklung der Empfehlungen | Frühere und heutige Grundlagen für alle 45 Themen recherchiert. 39 Wertepaare und sechs erklärte Lücken, ergänzt um 27 internationale Einordnungen. | Keine lückenlose Chronik aller Länder und Altersgruppen. BLS 3.02 bleibt mangels Verbreitungsrecht außerhalb des Projekts. |
 
-## Nächste Schritte nach Priorität
+## Was bleibt sinnvoll?
 
-| Rang | Nächster Schritt | Wann der Schritt erledigt ist |
+| Anlass | Nächster Schritt | Wann der Schritt erledigt ist |
 |---|---|---|
-| P0 | Die unabhängige Freigabe der Regeln für sensible Gruppen und der [Berichtigungen](BLS-Korrekturen.md) dokumentieren. Die [16 Entscheidungen](Fachpruefung-036.md) und die DDG-Prüfung liegen vor. | Personengruppe, Originalfundstelle, Einheit, Grad oder fehlender Grad, Freigabe und Datum sind je Regel belegt. Strittige Änderungen heutiger Ziele vorab abstimmen. |
-| P0 | In der [installierten App](PWA.md) eine synthetische Woche auf einem echten iPhone sichern, die App beenden, offline öffnen und mit VoiceOver bedienen. | Profil, Tage, belegte Null, leere Werte, Sperren, Abbruch, Dialogfokus und eine alte Datei funktionieren. WebKit am Rechner ist nur eine Vorprüfung. |
-| P1 | Neue Belege gezielt nachführen. | Die [76 offenen Fragen](https://naehrstoffatlas.engert.me/#evidenz-alle-offen) nur bei passenden Daten neu einstufen. Bei einer Aktualisierung der Tabellen für Chlorid nach eigenen Mengenangaben suchen. |
-| P1 | Verständlichkeit mit drei unabhängigen Personen prüfen. | Ohne Anleitung unterscheiden sie anhand von Jod eine geänderte Empfehlung von einem berichtigten Lebensmittelwert, erklären eine Teilsumme und erkennen eine klinische Sperre. |
-| P1 | Fall 5 nur mit eindeutig erfassten Stoffformen ergänzen. | Die Verbindung und die Quelle stehen je Produkt fest. Nicht passende Beiträge bleiben ausgeklammert. Eine unvollständige Summe kann keine Entwarnung auslösen. |
-| P2 | Ein freiwilliges, profilloses Dateiformat für eine Mahlzeit mit Foodie abstimmen. | BLS-Stand, Codes, essbare Mengen und Herkunft sind eindeutig. Unbekannte Zutaten und Abweichungen sind vor dem Übernehmen sichtbar. Die Foodie-Ergebnisliste in CSV enthält bisher keine persönliche Mahlzeit. |
-| P2 | Eigene Protokolle an verschiedenen Zeitpunkten vergleichen, sofern dieser Verlauf weiter gewünscht ist. | Essensänderungen, Profilwechsel, Regelstand und Lebensmittelstand sind einzeln erklärbar. Die Dateien werden nur bewusst lokal geöffnet. |
+| P0 bei jeder Änderung von Mengen, Status oder Profilregeln | [Abnahmetests](Pruefbogen-040.md) wiederholen und betroffene Originalstelle prüfen. | Die gleiche Eingabe bleibt vor und nach dem lokalen Speichern nachvollziehbar. Änderungen an persönlichen Zielen sind ausdrücklich vereinbart. |
+| P1 bei neuen Studien oder geänderten Verpackungen | Fragestellung, Vergleichsgruppe, Mengen und Belege erneut prüfen. Beispiele in Foodie und Aussagen im Atlas gemeinsam testen. | Geänderte Quelle und Datum sind vermerkt. Fehlende Angaben führen zu keiner Entwarnung. |
+| P2 bei echtem Bedarf | Mahlzeiten freiwillig per Datei austauschen oder selbst gespeicherte Protokolle im Verlauf vergleichen. | Vorschau ohne Profil, sichtbare unbekannte Zutaten, Stand der Lebensmittel und Regeln getrennt. |
 
-**Erledigte Punkte aus der letzten Planung.** Der Ölvergleich verwendet die vier [BLS-Codes](Zucker-und-Fettsaeuren.md) für dieselbe Menge Öl und trennt Linolsäure und Alpha-Linolensäure von EPA und DHA. Das Melden von Quellenfehlern, die Schätzung bei bearbeiteten Kostformen und der Zeitvergleich sind eingebunden. [Die fachlichen Abnahmen der bisherigen Lehrbeispiele](Projektstand.md) bleiben erhalten. Bei neuen Datenausgaben erneut die [Quellenpflege](Quellenpflege.md) anwenden. Wochenplanung, Rezeptoptimierung, Kosten und Umweltaspekte gehören zu Foodie.
+Die [26 Lücken bei den Klimawerten](Umwelt-Prioritaet-4.md) bleiben bewusst offen. Auch die 76 offenen wissenschaftlichen Fragen werden nur bei passenden neuen Belegen anders eingeordnet.

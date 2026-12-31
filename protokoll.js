@@ -12,7 +12,7 @@ function fileRow([id,grams,meal,portion,added]){
   b12:!label?null:label.mode==='unknown'?{mode:'unknown'}:{mode:label.mode,micrograms:label.micrograms,grams:label.grams}}
 }
 function fileSnapshot(){
- return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,basis:{...timeBuild},
+ return {format:fileFormat,atlas:atlasVersion,bls:BLS.version,materia:Materia.version,references:materiaIndex.version,basis:{...timeBuild},...suppSnapshot(),
   profile:{...p},profileChanged,expert,grouped,completeOnly:onlyComplete(),partial:manual?[partialAt(0)]:dayList().map((_,n)=>partialAt(n)),
   entry:manual?{mode:'values',period:manualPeriod,iu:manualIU,values:Object.fromEntries(Object.entries(manualDraft).filter(([k])=>phaseIds(p).includes(+k)))}:
    {mode:'food',sample:example?diet:null,edited:edited.has(customKey()),day,days:dayList().map(list=>list.map(fileRow))}}
@@ -64,7 +64,12 @@ function checkFile(x){
   fileKeys(x.basis,Object.keys(timeBuild))
   fileCheck(Object.keys(timeBuild).every(k=>x.basis[k]===expected[k]),'Die Datenbasis oder der Rechenweg hat sich geändert. Eine sichere Übernahme ist derzeit nicht möglich.')
  }
- fileKeys(x,[...(Object.hasOwn(x,'basis')?['basis']:[]),'format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry','partial','completeOnly'])
+ const withProducts=Object.hasOwn(x,'supplements')
+ if(withProducts){
+  fileCheck(parts[0]>0||parts[1]>=40,'Diese Dateiversion kennt noch keine separaten Präparate.')
+  suppFileCheck(x.supplements,len,entry)
+ }
+ fileKeys(x,[...(withProducts?['supplements']:[]),...(Object.hasOwn(x,'basis')?['basis']:[]),'format','atlas','bls','materia','references','profile','profileChanged','expert','grouped','entry','partial','completeOnly'])
  fileCheck(Array.isArray(x.partial)&&x.partial.length===len&&x.partial.every(b=>typeof b==='boolean'))
  // Bis 0.26 gab es keine Unterteilung der Lebensphase. Keine Zusatzannahmen.
  if(parts[0]===0&&parts[1]<27&&a&&typeof a==='object'&&['trimester','exclusive','gdm'].every(k=>!Object.hasOwn(a,k)))
@@ -112,6 +117,8 @@ function restoreFile(x){
  manual=e.mode==='values';manualDraft=manual?{...e.values}:{};manualIU=manual&&e.iu;manualPeriod=manual?e.period:0
  example=!manual&&e.sample!==null;diet=example?e.sample:1;day=manual?0:e.day;week=!manual&&e.days.length===7
  menus={};edited=new Set()
+ supplementBook.clear()
+ if(x.supplements)structuredClone(x.supplements).forEach((rows,n)=>putSupp(n,rows))
  focusGoal='bedarf';compareGoals=false;regularStrength=false
  completeRequested=x.completeOnly
  partlyRecorded.clear();x.partial.forEach((value,n)=>{if(value)partlyRecorded.add(partialKey(n))})
@@ -134,7 +141,7 @@ function filePreview(x){
  const e=x.entry,a=x.profile
  const what=e.mode==='values'?`${e.period?'Tagesmittel':'Ein Tag'} · ${Object.values(e.values).filter(v=>v.trim()).length} manuelle Nährwerte`:
   `${e.days.length===7?'Eine Woche':'Ein Tag'} · ${e.days.flat().length} Einträge · ${e.sample===null?'Eigene Tabelle':diets[e.sample]}`
- return `<p><b>${what}</b>${x.completeOnly?' · Auswertung nur für vollständige Tage':x.partial.some(Boolean)?' · unvollständig erfasst':''}</p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
+ return `<p><b>${what}</b>${x.supplements?' · Präparate und Zusätze · '+x.supplements.flat().length+' Einträge':''}${x.completeOnly?' · Auswertung nur für vollständige Tage':x.partial.some(Boolean)?' · unvollständig erfasst':''}</p><p>${a.age} Jahre · ${a.cm} cm · ${a.kg} kg · ${sexes[a.sex]}${a.stage?' · '+phaseLabel(a)+(a.gdm?' · Schwangerschaftsdiabetes':''):''} · ${x.expert?'Fachansicht':'Alltag'}</p>
  ${a.lowIntake?'<p class="intakeAlert">Ungewollter Gewichtsverlust oder längere Nahrungspause ausgewählt. Persönliche Ziele bleiben ausgesetzt.</p>':''}
  <p class="small">Atlas ${x.atlas} · ${x.bls} · Materia ${x.materia} · Vergleichskatalog ${x.references}</p>
  <p class="small">${!x.basis?legacyFileNotice(x):x.basis.rules!==timeBuild.rules||x.basis.projection!==timeBuild.projection?'Ich berechne deine Eingaben neu. Gewichtsgrenzen, die Einordnung von Sport ab 65 und die Auswertung einzelner Lebensmittel haben sich geändert. Der internationale Vergleich enthält aktualisierte Quellen.':x.references!==materiaIndex.version?'Lebensmitteldaten und Rechenregeln stimmen überein. Der internationale Vergleich enthält inzwischen weitere Quellen.':'Daten, Rechenregeln und Lebensmittelberechnung stimmen mit dieser App überein.'}</p>

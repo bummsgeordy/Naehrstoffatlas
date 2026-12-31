@@ -1,0 +1,47 @@
+.supPanel,.suppDays{border-left:3px solid var(--green);background:#eff7f3;padding:.45rem .7rem;margin:.5rem 0}
+.supPanel .spread,.suppResult .spread{display:flex;align-items:center;justify-content:space-between;gap:.2rem .55rem;flex-wrap:wrap}
+#entryPage .supPanel h2{margin:0;font-size:1rem}
+.supPanel button,.supChoices button,#suppEditor button{min-height:40px}
+.supItem{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #c2d6cf}
+.supItem button:first-child{text-align:left;overflow-wrap:anywhere;min-width:0}
+.supItem small{display:block;color:#304744;font-weight:400}
+.supItem .removeFood{flex:none}
+.supPanel .small,.suppResult p,#suppEditor p{margin:.32rem 0;line-height:1.42}
+#suppEditor fieldset{margin:.7rem 0;padding:.48rem .6rem;border:1px solid #acc9bd;min-inline-size:0;border-radius:10px}
+#suppEditor legend{font-weight:700;color:#193e37}
+#suppEditor fieldset[hidden]{display:none}
+#suppEditor fieldset[data-supp-section]{scroll-margin-top:2.5rem}
+#suppEditor .check{display:flex;align-items:center;min-height:36px;font-weight:500;line-height:1.25;gap:.4rem}
+#suppEditor .check input{flex:none;min-width:auto}
+.supChoices,.supRadios{display:flex;flex-wrap:wrap;gap:.3rem .6rem}
+.supChoices .pill[aria-expanded=true]{background:#24684f;color:white;border-color:#24684f}
+#suppEditor .supQuantity{display:flex;gap:.35rem;align-items:center;justify-content:space-between;margin:.32rem 0;font-weight:600;flex-wrap:wrap}
+.supQuantity>span{display:flex;gap:.4rem;align-items:center}
+#suppEditor .supQuantity input{width:7.25rem;font-size:max(16px,1rem);height:42px;border:1px solid #6c837b;border-radius:7px;padding:.3rem .5rem}
+#suppOutput,.supLine{padding:.35rem .6rem;border-left:3px solid #35715c;background:#eef6f1}
+#suppFormError,.hasError{color:#8e281e}
+.suppResult{margin:.3rem 0;overflow-wrap:anywhere}
+.suppResult .clinical{margin:.3rem 0;padding:.5rem .7rem}
+.suppResult ul{margin:.28rem 0;padding-left:1.1rem}
+.suppDays>div+div{border-top:1px solid #b5cfc4;padding-top:.32rem;margin-top:.32rem}
+@media(max-width:580px){.supPanel,.suppDays{padding:.26rem .47rem}#entryPage .supPanel h2{font-size:.92rem}#suppEditor fieldset{padding:.3rem .4rem}.supChoices{gap:.22rem}}
+.suppDays summary{font-weight:650;cursor:pointer;color:#215746;padding:.28rem 0}
+#suppEditor .check{min-height:37px;margin:0}
+#suppEditor .supQuantity{line-height:1.28}
+#suppEditor .supQuantity>input{margin-left:auto}
+.suppResult .clinical ul{margin:.12rem 0;padding-left:1rem}
+
+/* Fachbelege und vergleichbare Angaben zu Süßstoffen auf kleinen Bildschirmen. */
+.praxisEvidence ul{margin:.4em 0;padding-left:1.2em}
+.praxisEvidence li{margin:.2em 0;overflow-wrap:anywhere}
+.faqBasics .proseBlock h4{font-size:1.05em;line-height:1.28;margin:1.1em 0 .28em}
+.sweetList{font-size:.92em;margin:.45em 0}
+.sweetList>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.2em 1em;padding:.35em 0;border-bottom:1px solid var(--line,#ccdcd5)}
+.sweetList dt{font-weight:600;overflow-wrap:anywhere}
+.sweetList dd{margin:0}
+@media(max-width:620px){.sweetList>div{display:block}.sweetList dt{margin-bottom:.1em}}
+
+#page .faqBasics .detailLinks>a,#page #faqSupplements .detailLinks>a,#page .praxisEvidence li>a{display:inline-flex;align-items:center;min-height:32px;max-width:100%;overflow-wrap:anywhere}
+#page .faqBasics .proseBlock>h3{hyphens:manual}
+#page #entryPage .supPanel h2{margin:0;font-size:1rem}
+@media(min-width:741px){#page .faqBasics .detailLinks>a:hover{text-decoration-thickness:2px}}

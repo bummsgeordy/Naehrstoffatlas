@@ -55,7 +55,7 @@ function draftPlan(actions=steps()){
    return row
   }))
  }
- return list.every((d,j)=>(!active[j]||hasFood(d))&&d.every(([k,g])=>g<=(isSalt(k)?100:5000)))?list:null
+ return list.every((d,j)=>(!active[j]||hasFood(d)||suppOnly(j))&&d.every(([k,g])=>g<=(isSalt(k)?100:5000)))?list:null
 }
 function commitPlan(){
  if(manual||!steps().length)return false
@@ -128,7 +128,7 @@ function tryAction(action,swap=false){
  if(!action||!validPreview())return
  const before=swap?stack:steps()
  if(!draftPlan([...before,action])){
-  $('response').textContent='Bitte prüfe die Menge. An jedem erfassten Tag muss mindestens ein Lebensmittel übrig bleiben.'
+  $('response').textContent='Bitte prüfe die Menge. Das letzte Lebensmittel eines Tages kannst du unter „Ernährung erfassen“ entfernen.'
   $('response').scrollIntoView({block:'nearest'})
   return
  }

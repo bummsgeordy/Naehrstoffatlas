@@ -30,17 +30,18 @@ function copyRow(row){
 }
 function adoptSample(){
  const n=week?7:1
- const replaced=menus[3]?.slice(0,n).some(d=>d.length)
- showDialog(`<h2>Als eigenes Essen übernehmen?</h2><p>Ich kopiere ${week?'alle sieben Tage':'diesen Tag'} mit Mengen und Etikettangaben. Das Beispiel bleibt erhalten.</p>
+ const replaced=menus[3]?.slice(0,n).some(d=>d.length)||supplementBook.get(3)?.slice(0,n).some(d=>d.length)
+ showDialog(`<h2>Als eigenes Essen übernehmen?</h2><p>Ich kopiere ${week?'alle sieben Tage':'diesen Tag'} mit Mengen, Etikettangaben und eingetragenen Präparaten. Das Beispiel bleibt erhalten.</p>
  ${replaced?'<p class="hint">Achtung, das ersetzt deine bisherigen eigenen Einträge für '+(week?'alle sieben Tage':'Montag (Ein Tag)')+'.</p>':''}
  <button class="btn main" data-food-action="adopt">${replaced?'Eigene Einträge ersetzen':'Kopie erstellen'}</button> <button class="none" data-act="close">Abbrechen</button>`)
 }
 function copySample(){
- const source=dayList(),flags=source.map((_,n)=>partialAt(n))
+ const source=dayList(),flags=source.map((_,n)=>partialAt(n)),supps=source.map((_,n)=>structuredClone(suppFor(n)))
  example=false
  source.forEach((items,n)=>{
   for(const [k] of current()[n])b12Remove(k)
   current()[n]=items.map(copyRow)
+  putSupp(n,supps[n])
   if(flags[n])partlyRecorded.add(partialKey(n));else partlyRecorded.delete(partialKey(n))
  })
  edited.add(customKey());lastRemoval=null;completeRequested=false

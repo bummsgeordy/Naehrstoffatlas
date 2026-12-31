@@ -1943,6 +1943,1000 @@
       ]
     },
     {
+      "id": "praxis_sMgEU02",
+      "titel": "EFSA · Obergrenzen, Tabelle 1, Fußnote g · Magnesiumverbindungen in Präparaten, Wasser und Zusätzen",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf#page=2",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_vitB6",
+      "titel": "BfR · Vitamin B6, Höchstmengen und Nervenschäden",
+      "url": "https://www.bfr.bund.de/cm/343/aktualisierung-2024-hoechstmengenvorschlaege-fuer-vitamin-b6-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=1",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_addB6.0",
+      "titel": "EFSA · Ableitung der Obergrenze für Vitamin B6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37207271/",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_scfNi",
+      "titel": "Wissenschaftlicher Lebensmittelausschuss der EU · Nicotinsäure und Nicotinamid, Abschnitt 5",
+      "url": "https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out80j_en.pdf#page=14",
+      "zeilen": [
+        "Etiketten und Obergrenzen",
+        "Evidenz und Risiken",
+        "Vitamin B3 · Niacin"
+      ]
+    },
+    {
+      "id": "praxis_scfFol",
+      "titel": "EFSA · Obergrenze für ergänzte Folatformen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37965303/",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_scfA",
+      "titel": "EFSA · Vorgebildetes Vitamin A und Beta-Carotin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38846679/",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_dEfA.0",
+      "titel": "EFSA · Obergrenze für Vitamin D einschließlich Vitamin-D-Äquivalente, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37560437/",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_mgB",
+      "titel": "BfR · Fachliche Ableitung der 250 mg zusätzliches Magnesium, Bezugsformen",
+      "url": "https://www.bfr.bund.de/cm/343/hoechstmengenvorschlaege-fuer-magnesium-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln.pdf#page=1",
+      "zeilen": [
+        "Etiketten und Obergrenzen"
+      ]
+    },
+    {
+      "id": "praxis_obfr",
+      "titel": "BfR · Omega-3-Fettsäuren, Umwandlung, Vorhofflimmern und vorsorgliche Gesamtmenge",
+      "url": "https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_deutsch/fragen-und-antworten-omega-3-fettsaeuren-wichtig-aber-in-ma%C3%9Fen.pdf#page=6",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_d13.0",
+      "titel": "EFSA · Ergänztes DHA allein oder überwiegend DHA, Sicherheitsbewertung 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41542352/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_o7.0",
+      "titel": "Aktualisierte Meta-Analyse 2026 · Vorhofflimmern nach Dosis und Ausgangsrisiko",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42517224/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_o9.0",
+      "titel": "PISCES · Fischöl bei dauerhafter Hämodialyse",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41201837/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_PISCES",
+      "titel": "Studienzentrum Toronto · Zusammensetzung der vier Studienkapseln",
+      "url": "https://www.uhn.ca/UHNReferrals/PISCES-info-for-patients.pdf#page=2",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_o4.0",
+      "titel": "VITAL · Omega-3 in der Primärprävention, vorab festgelegte Endpunkte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_o5.0",
+      "titel": "REDUCE-IT · Icosapent-Ethyl bei erhöhten Triglyceriden unter Statintherapie",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30415628/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_o6.0",
+      "titel": "STRENGTH · hoch dosierte EPA-DHA-Mischung bei hohem Risiko",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33190147/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_oAlgae",
+      "titel": "Vergleich von Algen- und Fischöl · Aufnahme im Blut",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41096614/",
+      "zeilen": [
+        "Omega-3 und Herzgesundheit"
+      ]
+    },
+    {
+      "id": "praxis_ddge",
+      "titel": "DGE · Vitamin D bei fehlender körpereigener Produktion",
+      "url": "https://www.dge.de/wissenschaft/referenzwerte/vitamin-d/",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_dEndo",
+      "titel": "Endocrine Society · Prävention, Empfehlungen nach Lebenslage, 2024",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_d6.0",
+      "titel": "69 randomisierte Studien · Vitamin D und Calcium gegen Stürze und Frakturen, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42161415/",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_d9.0",
+      "titel": "Individuelle Studiendaten · Progression bei Prädiabetes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36745886/",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_dvitalrisk.0",
+      "titel": "D2d · einzelne große Studie zur Diabetesprävention",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31173679/",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_dPregC",
+      "titel": "Cochrane · Vitamin D in der Schwangerschaft, erneute Prüfung der Vertrauenswürdigkeit",
+      "url": "https://www.cochrane.org/evidence/CD008873_does-vitamin-d-supplementation-benefit-harm-or-have-no-effects-pregnant-women-or-their-babies",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_d7.0",
+      "titel": "Einmalige sehr hohe Jahresdosis und Stürze bei älteren Frauen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20460620/",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_k2d",
+      "titel": "BfR · hohe Vitamin-D-Dosen und Kombination mit Vitamin K2",
+      "url": "https://www.bfr.bund.de/cm/343/hochdosierte-nahrungsergaenzungsmittel-mit-vitamin-d-koennen-langfristig-die-gesundheit-beeintraechtigen.pdf#page=24",
+      "zeilen": [
+        "Vitamin D nach Lebenslage"
+      ]
+    },
+    {
+      "id": "praxis_mg4.2",
+      "titel": "Cochrane · Magnesium bei Muskelkrämpfen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32956536/",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mg5.0",
+      "titel": "Blutdruck · 38 randomisierte Versuche",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41000008/",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mg6.0",
+      "titel": "Übersicht 2026 · Magnesium und Schlaf",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42661485/",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mg6.1",
+      "titel": "Magnesiumbisglycinat · subjektive Schlafbeschwerden über vier Wochen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40918053/",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mgNIH",
+      "titel": "US-Gesundheitsinstitute · Magnesium, Quellen und Arzneimittel",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mgBf",
+      "titel": "BfR · Höchstmenge in Ergänzungen und Aufteilung",
+      "url": "https://www.bfr.bund.de/cm/343/bfr-bewertet-empfohlene-tageshoechstmenge-fuer-die-aufnahme-von-magnesium-ueber-nahrungsergaenzungsmittel.pdf#page=2",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mgCit",
+      "titel": "EFSA · Trimagnesiumdicitrat und die Obergrenze für zusätzliches Magnesium",
+      "url": "https://doi.org/10.2903/j.efsa.2016.4599",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mgCitDE",
+      "titel": "Verbraucherzentrale · Magnesiumcitrat auf der Packung",
+      "url": "https://www.verbraucherzentrale.de/faq/magnesiumcitrat-22610",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_Mgg.0",
+      "titel": "Magnesiumcitrat und -oxid · Vergleich der Aufnahme und Ausscheidung",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32162607/",
+      "zeilen": [
+        "Magnesium im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_kEU",
+      "titel": "EU-Verordnung 2017/672 · Bedingungen der Aussage für Erwachsene über 55",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32017R0672",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_kNIH",
+      "titel": "US-Gesundheitsinstitute · Kreatin, Sportarten, Nutzen und Grenzen",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k1.0",
+      "titel": "Krafttraining mit Kreatin · 63 Studien, Auswertung 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42765482/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k10.0",
+      "titel": "Änderung der fettfreien Masse in der ersten Woche und beim anschließenden Training",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40292479/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k2.0",
+      "titel": "Nierenfunktion · kontrollierte Versuche und Kreatinin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42035842/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k2.1",
+      "titel": "Kritische Neubewertung der Filtrationsmessungen bei Gesunden, November 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43050022/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k2.2",
+      "titel": "Kreatininabhängige und unabhängige Methoden · Übersicht 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42507286/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k3.3",
+      "titel": "EFSA · Bewertung der Aussage über geistige Leistungsfähigkeit",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39564533/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k8.0",
+      "titel": "Sicherheitsdaten bei Jugendlichen · fünf Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42124755/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_k9.2",
+      "titel": "Cochrane · Schwangerschaft und fetale Neuroprotektion, fehlende damalige Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25523279/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_craL",
+      "titel": "LactMed · Kreatin in der Stillzeit",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK501853/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_cra3.0",
+      "titel": "Hultman und Team · Kreatinspeicher nach vier Wochen mit kleinen täglichen Mengen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8828669/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_krDE",
+      "titel": "DGE · Sicherheitsaspekte bei Nahrungsergänzungsmitteln im Sport",
+      "url": "https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/sicherheitsaspekte-bei-nahrungsergaenzungsmitteln-nem-im-sport/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_kL",
+      "titel": "Kölner Liste · Prüfbereich und Produktdatenbank",
+      "url": "https://www.koelnerliste.com/produkt-datenbank",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_crevegan.0",
+      "titel": "Kreatin bei vegetarisch lebenden Sporttreibenden · systematische Übersicht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32349356/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_creD.0",
+      "titel": "Ältere Erwachsene · elf kontrollierte Studien zu Kraft, Gehen und Muskelmasse",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42712402/",
+      "zeilen": [
+        "Kreatin und Sport"
+      ]
+    },
+    {
+      "id": "praxis_colds",
+      "titel": "Cochrane · Vitamin C bei Erkältungen",
+      "url": "https://www.cochrane.org/de/evidence/CD000980_vitamin-c-preventing-and-treating-common-cold",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_coll1",
+      "titel": "Kollagen und Haut · Auswertung nach Finanzierung und Studienqualität",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40324552/",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_coll2",
+      "titel": "Kollagen bei Kniearthrose · Wirkung auf Schmerz und Funktion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39212129/",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_ash",
+      "titel": "BfR · Mögliche gesundheitliche Risiken von Ashwagandha",
+      "url": "https://www.bfr.bund.de/cm/343/ashwagandha-schlafbeeren-praeparate-mit-moeglichen-gesundheitsrisiken.pdf#page=1",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_ashSleep",
+      "titel": "Ashwagandha und Schlaf · Auswertung kontrollierter Versuche",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34559859/",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_ashLiver",
+      "titel": "Ashwagandha und Leberschäden · Fallserie aus Island und den USA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31991029/",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_nerg",
+      "titel": "DGE · Nahrungsergänzung nach Lebenslage, Folsäure und Jod",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/nahrungsergaenzungsmittel",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_mVeg",
+      "titel": "Deutsche Gesellschaft für Ernährung · vegane Ernährung und Risikogruppen",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_addB12.0",
+      "titel": "Langzeitversuch · Metformin und Vitamin-B12-Mangel",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20488910/",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_addBari.0",
+      "titel": "Nährstoffversorgung und Begleitung nach einer Magenoperation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28718091/",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_addEaso",
+      "titel": "EASO und ESPEN · ungewollte Nährstofflücken bei Medikamenten zur Gewichtsabnahme",
+      "url": "https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf#page=1",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_bioT",
+      "titel": "Bundesinstitut für Arzneimittel und Medizinprodukte · Biotin und Schilddrüsenuntersuchungen",
+      "url": "https://www.bfarm.de/DE/Aktuelles/Publikationen/Bulletin/Ausgaben/2022/4-2022.pdf?__blob=publicationFile#page=35",
+      "zeilen": [
+        "Weitere Ergänzungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_who",
+      "titel": "WHO · Langfristiges Gewichtsmanagement und Geltungsbereich der Empfehlung, 2023",
+      "url": "https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sw",
+      "titel": "Deutsche Gesellschaft für Ernährung · Update Süßstoffe, 2026",
+      "url": "https://www.dge.de/blog/2026/update-suessstoffe/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_efsa",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Stand der Einzelbewertungen",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/sweeteners",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_bfrS",
+      "titel": "Bundesinstitut für Risikobewertung · Süßungsmittel, Getränke, Kennzeichnung und Unverträglichkeiten",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/suessungsmittel-in-lebensmitteln-ausgewaehlte-fragen-und-antworten",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sAMix",
+      "titel": "Bundesinstitut für Risikobewertung · Mischungen mehrerer Süßungsmittel",
+      "url": "https://www.bfr.bund.de/cm/343/fuehren-mischungen-mehrerer-suessungsmittel-zu-gesundheitlichen-risiken-fuer-den-menschen.pdf#page=8",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sb",
+      "titel": "McGlynn und Team · Austausch zuckerhaltiger Getränke in 17 randomisierten Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35285920/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_swe",
+      "titel": "SWEET · Zuckerersatz nach einer Gewichtsabnahme, ein Jahr",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41057614/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_swater",
+      "titel": "Wasser oder süßstoffhaltige Getränke im Gewichtsprogramm, zwei Jahre",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42547487/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_soda",
+      "titel": "SODAS · Wasser statt Diätgetränken bei Typ-2-Diabetes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41369640/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_skid",
+      "titel": "DRINK · Zuckerhaltiges oder zuckerfreies Getränk bei Kindern",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22998340/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_spreg2",
+      "titel": "Schwangerschaft und Entwicklung der Kinder · systematische Übersicht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39344708/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_suez",
+      "titel": "Suez und Team · Darmmikrobiom und Glukosetoleranz nach zwei Wochen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35987213/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sDGE",
+      "titel": "Deutsche Gesellschaft für Ernährung · Am besten Wasser trinken",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/am-besten-wasser-trinken",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sDDG",
+      "titel": "Deutsche Diabetes Gesellschaft · Ernährung bei Typ-2-Diabetes, Patientenausgabe 2026, Empfehlung 1.1",
+      "url": "https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Patientenleitlinien/260430_Patienten_Empfehlungen_Ernaehrung_Typ_2_Diabetes_final.pdf#page=7",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sHyp",
+      "titel": "diabinfo · Wie bei einer Unterzuckerung schnell wirksame Kohlenhydrate helfen",
+      "url": "https://www.diabinfo.de/leben/behandlung/im-notfall.html",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sfAdaOriginal",
+      "titel": "American Diabetes Association · Ausgabe 2027, Kapitel 5, Empfehlungen 5.20 und 5.21",
+      "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S95/173034/5-Facilitating-Positive-Health-Behaviors-and-Well",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sfDDGvoll",
+      "titel": "Skurk und Team · Deutsche Diabetes Gesellschaft, Ernährung bei Typ-2-Diabetes 2026, Süßstoffe, PDF-Seite 11",
+      "url": "https://doi.org/10.1055/a-2874-4254",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sacid",
+      "titel": "Bundeszahnärztekammer · Ernährung, Karies und Säureschäden",
+      "url": "https://www.bzaek.de/service/positionen-statements/einzelansicht/bedeutung-der-ernaehrung-im-rahmen-zahnmedizinischer-erkrankungen.html",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sa10.0",
+      "titel": "Akute Blutzucker- und Hormonreaktion in 36 kontrollierten Versuchen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36839408/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sWHO.0",
+      "titel": "Sucralose bei gesunden Erwachsenen · kontrollierter Versuch über 30 Tage",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40907790/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sMg",
+      "titel": "Kleiner Gegenversuch über vier Wochen bei gesunden Frauen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36470113/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sspons",
+      "titel": "Zweijähriges Gewichtsprogramm · Methodik, bereitgestellte Getränke und Ausfälle",
+      "url": "https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/effect-of-nonnutritive-sweetened-beverages-v-water-on-body-weight-longterm-results-of-a-randomised-controlled-trial/60CB3ACE5AB706DB882C89E8C1B05318",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sm",
+      "titel": "Verbraucherzentrale · Zuckeralkohole, Süßstoffe und Zutatenliste",
+      "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/kennzeichnung-und-inhaltsstoffe/suessungsmittel-was-sind-suessstoffe-und-zuckeraustauschstoffe-81624",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_sMal.0",
+      "titel": "Maltit · ältere direkte Messung der Blutzucker- und Insulinreaktion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3520129/",
+      "zeilen": [
+        "Süßstoffe und Zuckeraustauschstoffe"
+      ]
+    },
+    {
+      "id": "praxis_whoA",
+      "titel": "WHO, IARC und JECFA · Aspartam, mögliche Gefahr und tatsächliche Exposition",
+      "url": "https://www.iarc.who.int/news-events/aspartame-hazard-and-risk-assessment-results-released",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_eface",
+      "titel": "EFSA · Acesulfam K, neue Bewertung 2025",
+      "url": "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-acesulfame-k-e-950-food-additive",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_bfrList",
+      "titel": "BfR · Historische Herleitung speziell für Cyclamat, übrige Zahlen inzwischen teils überholt",
+      "url": "https://www.bfr.bund.de/cm/343/bewertung_von_suessstoffen.pdf#page=3",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_efsac",
+      "titel": "EFSA · Saccharin, neue Bewertung 2024",
+      "url": "https://www.efsa.europa.eu/en/news/saccharin-safety-threshold-increased",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_efsu",
+      "titel": "EFSA · Sucralose bei zugelassenen Anwendungen und Erhitzen, 2026",
+      "url": "https://www.efsa.europa.eu/en/news/efsa-finds-sucralose-safe-when-used-currently-authorised-cannot-confirm-safety-extending-its",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_bfrSu",
+      "titel": "BfR · Vorsorgliche Empfehlung zum Erhitzen von Sucralose",
+      "url": "https://www.bfr.bund.de/mitteilung/sucralose-beim-erhitzen-ueber-120-grad-koennen-sich-gesundheitsschaedliche-stoffe-bilden/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_sa3.0",
+      "titel": "EFSA · Thaumatin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34876926/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_sd",
+      "titel": "EFSA · Neohesperidin DC",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36406883/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_stAd",
+      "titel": "EFSA · Steviolglycoside und Bezugsgröße Steviol",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/full/10.2903/j.efsa.2024.9045",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_sa4.0",
+      "titel": "EFSA · Neubewertung von Neotam",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40626198/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_efsalt",
+      "titel": "EFSA · Aspartam-Acesulfam-Salz und seine Bestandteile",
+      "url": "https://www.efsa.europa.eu/en/news/efsa-concludes-salt-aspartame-acesulfame-e-962-safe-current-exposure-levels",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_adva",
+      "titel": "EFSA · Advantam",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2013.3301",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_efery",
+      "titel": "EFSA · Erythrit, Verträglichkeit und Daten zu Herz und Gefäßen",
+      "url": "https://www.efsa.europa.eu/en/plain-language-summary/re-evaluation-erythritol-e-968-food-additive",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_sera",
+      "titel": "Erythrit im Blut, Gefäßereignisse und experimentelle Gerinnung",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36849732/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_ser",
+      "titel": "Erythrit · kurzfristige Reaktion der Blutplättchen nach 30 g",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39114916/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_sxy",
+      "titel": "Xylit im Blut, Ereignisse und experimentelle Gerinnung",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38842092/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_sReply",
+      "titel": "Basler Gegenversuch zur Blutplättchenreaktion · Vorabveröffentlichung 2026, noch ohne abschließende Begutachtung",
+      "url": "https://doi.org/10.64898/2026.09.25.26364060",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_addQ.0",
+      "titel": "Zuckeralkohole und Reizdarm · systematische Übersicht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28710145/",
+      "zeilen": [
+        "Einzelne Süßungsmittel"
+      ]
+    },
+    {
+      "id": "praxis_mGER2",
+      "titel": "Deutsches Produktmonitoring · 964 Fleisch- und Wurstalternativen, Daten von 2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42039904/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mri",
+      "titel": "Max Rubner-Institut · Produktmonitoring 2024, Ergebnistabelle, Seite 68",
+      "url": "https://www.mri.bund.de/fileadmin/MRI/Pressemitteilungen/PM20250701-Produktmonitoring-Stakeholder/Produktmonitoring_Ergebnisbericht_2024_bfrei.pdf#page=68",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mGER",
+      "titel": "Deutscher Handel · 298 Alternativen und 294 tierische Vergleichsprodukte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41227646/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mSalz",
+      "titel": "Deutsche Gesellschaft für Ernährung · Speisesalz",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/speisesalz",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mDge",
+      "titel": "Deutsche Gesellschaft für Ernährung · Fleisch und Wurst",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_meatMeta",
+      "titel": "Sieben randomisierte Vergleiche · Blutlipide, Blutdruck, Gewicht",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39653176/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mSwap",
+      "titel": "SWAP-MEAT · direkter Wechsel der Ernährungsphasen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32780794/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mspons",
+      "titel": "SWAP-MEAT · Volltext mit Angaben zu Finanzierung und Reihenfolge der Phasen",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7657338/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mAsia",
+      "titel": "Kontrollierter Austausch über acht Wochen in Singapur",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38599522/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mnew",
+      "titel": "Acht Wochen bei Frauen mit niedrigen Eisenspeichern · Stoffwechsel und Gefäßrisiken",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41138758/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mInd.1",
+      "titel": "Mikronährstoffe nach acht Wochen mit angereicherten Alternativen · weitere Auswertung desselben Versuchs in Singapur",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41785660/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mMus",
+      "titel": "Eiweißaufbau im Muskel nach Soja- und Rindfleischbratlingen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39222687/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mSoy",
+      "titel": "Soja, Isoflavone und Sexualhormone bei Männern · 41 Studien",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33383165/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mProc",
+      "titel": "Europäische EPIC-Beobachtungsstudie · Verarbeitungsgrad, Lebensmittelgruppen und Typ-2-Diabetes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39529810/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_m18.0",
+      "titel": "EFSA · Bewertung von Cellulosen einschließlich Methylcellulose E 461",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32625652/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mAll",
+      "titel": "Bundesinstitut für Risikobewertung · Birkenpollen und Soja",
+      "url": "https://www.bfr.bund.de/presseinformation/birkenpollenallergiker-koennen-auf-sojaprodukte-besonders-empfindlich-reagieren/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mGlu",
+      "titel": "Bundesinstitut für Risikobewertung · Gluten und Getreide",
+      "url": "https://www.bfr.bund.de/mitteilung/gluten-und-glutenhaltige-getreide-vorkommen-und-gesundheitliche-relevanz",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mBfR",
+      "titel": "Bundesinstitut für Risikobewertung · alternative Eiweißquellen und Allergien",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lupinen-insekten-oder-fleisch-aus-dem-labor-wie-steht-es-um-die-gesundheitliche-bewertung-alternativer-eiweissquellen/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mRen",
+      "titel": "National Kidney Foundation · Essensplanung bei chronischer Nierenkrankheit",
+      "url": "https://www.kidney.org/kidney-topics/creating-kidney-friendly-plate",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mIarc",
+      "titel": "WHO · Rotes und verarbeitetes Fleisch, Einordnung der Krebsdaten",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat%E2%81%A9",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
       "id": "digestion",
       "titel": "Verdauung · US-Institut für Verdauungs- und Nierenkrankheiten",
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
@@ -2519,9 +3513,7 @@
       "titel": "SCF · Nicotinsäure und Nicotinamid",
       "url": "https://food.ec.europa.eu/system/files/2020-12/sci-com_scf_out80j_en.pdf#page=14",
       "zeilen": [
-        "Vitamin B3",
-        "Evidenz und Risiken",
-        "Vitamin B3 · Niacin"
+        "Vitamin B3"
       ]
     },
     {

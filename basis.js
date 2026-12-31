@@ -106,7 +106,7 @@ function sourceLink(i,o){
 }
 function modelNotice(){
  if(!example||manual)return ''
- return `<div class="small modelnote">Die Beispielpläne sind selbst zusammengestellt und enthalten keine Präparate. Sie bilden keinen deutschen Durchschnitt ab.${diet===2?` Bei veganer Ernährung empfiehlt die DGE ein Vitamin-B12-Präparat. ${cite('vegan')}`:''}${diet>0?` Eisenpräparate nur bei festgestellter Unterversorgung und nach ärztlicher Rücksprache. ${cite('eisenInfo')}`:''}</div>`
+ return `<div class="small modelnote">Meine Beispielpläne starten ohne Präparate. Eigene Ergänzungen zählen gemäß deiner Auswahl. Sie bilden keinen deutschen Durchschnitt ab.${diet===2?` Bei veganer Ernährung empfiehlt die DGE ein Vitamin-B12-Präparat. ${cite('vegan')}`:''}${diet>0?` Eisenpräparate nur bei festgestellter Unterversorgung und nach ärztlicher Rücksprache. ${cite('eisenInfo')}`:''}</div>`
 }
 
 src.nvs=['Nationale Verzehrsstudie II','https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsprojekte/nvsii/']

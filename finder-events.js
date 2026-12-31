@@ -10,9 +10,13 @@ function connectFinder(){
    if(target!==document.activeElement||!target.matches(':focus-visible')||target.closest('dialog,header'))return
    const rect=target.getBoundingClientRect()
    const header=document.querySelector('header')
-   const top=getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0
-   const foot=document.querySelector('#entryPage .entryFoot')
-   const bottom=foot&&getComputedStyle(foot).position==='sticky'?foot.getBoundingClientRect().top:innerHeight-72
+   let top=getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0
+   const nav=$('nav'),foot=document.querySelector('#entryPage .entryFoot')
+   let bottom=getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight
+   if(foot&&!foot.contains(target)&&getComputedStyle(foot).position==='sticky'){
+    if(getComputedStyle(foot).bottom!=='auto')bottom=Math.min(bottom,foot.getBoundingClientRect().top)
+    else if(target.closest('.entryGrid')||foot.getBoundingClientRect().top<2)top=Math.max(top,foot.getBoundingClientRect().bottom)
+   }
    if(rect.top<top+6||rect.bottom>bottom-6)target.scrollIntoView({block:'center',inline:'nearest'})
   })
  })
