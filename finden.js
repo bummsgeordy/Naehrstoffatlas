@@ -9,6 +9,7 @@ const topicNumber=id=>mainIds.filter(i=>(i===3?'energy':atlasRows[i])===id)
 const guideCards=[
  ['wissen-praeparate','Nahrungsergänzungsmittel','capsule','Omega-3, Vitamin D, Magnesium und Kreatin','Präparate NEM Supplemente Kapseln Tabletten Nahrungsergänzung Kombiprodukte'],
  ['faq-suessstoffe','Süßstoffe','drink','Zero-Getränke, Aspartam, Stevia und Zuckeralkohole','Süßstoff Zuckerersatz Erythrit Xylit Light süssen'],
+ ['faq-fleischersatz','Fleischersatz','burger','Aufschnitt, Hack, Schnitzel und Steak im Vergleich','Fleischalternativen Ersatzprodukte veganes Fleisch vegetarisch gesund gesünder pflanzlicher Ersatz Wurst Burger Einkauf Fleischersatzprodukte'],
  ['faq-essen','Lebensmittel & Verdauung','food','Lebensmittelauswahl, Fette und Darm'],
  ['faq-protein','Eiweiß & Aminosäuren','protein','Bedarf, Qualität und Krafttraining'],
  ['faq-situationen','Besondere Situationen','need','Schwangerschaft, Erkrankungen und Bluttests'],
@@ -33,9 +34,11 @@ function buildIndex(){
  const add=(url,title,group,extra='',faq=false)=>list.push({url,title,group,faq:faq||['Frage','Nährstoff','Präparate'].includes(group),name:faqNorm(title),text:faqNorm(title+' '+extra)})
  for(const [url,title,,hint,terms] of guideCards)add(url,title,'Thema',hint+' '+(terms||''),true)
  for(const [url,title,hint,terms] of faqExtras){
-  const sweet=sideFor(url)==='faq-suessstoffe'
-  const context=sweet?'Süßstoffe Zuckerersatz Süßungsmittel':'Nahrungsergänzungsmittel Präparate Supplemente'
-  add(url,title,sweet?'Süßstoffe':'Präparate',context+' '+hint+' '+terms,true)
+  const hub=sideFor(url)
+  const [name,context]=hub==='faq-suessstoffe'?['Süßstoffe','Zuckerersatz Süßungsmittel']:
+   hub==='faq-fleischersatz'?['Fleischersatz','Fleischalternativen Ersatzprodukte vegan vegetarisch pflanzlich']:
+   ['Präparate','Nahrungsergänzungsmittel Supplemente']
+  add(url,title,name,[name,context,hint,terms].join(' '),true)
  }
  for(const [url,title,hint] of proteinQuestions)add(url,title,'Frage',hint)
  add('zeitvergleich','Empfehlungen im Zeitvergleich','Quellen','Geschichte Lebensmitteldaten frühere Referenzwerte')

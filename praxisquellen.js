@@ -140,8 +140,8 @@ questionSources.push(["Einzelne Süßungsmittel",{
 }])
 questionSources.push(["Fleischersatz im Alltag",{
  "praxis_mGER2":["Deutsches Produktmonitoring · 964 Fleisch- und Wurstalternativen, Daten von 2024","https://pubmed.ncbi.nlm.nih.gov/42039904/"],
- "praxis_mri":["Max Rubner-Institut · Produktmonitoring 2024, Ergebnistabelle, Seite 68","https://www.mri.bund.de/fileadmin/MRI/Pressemitteilungen/PM20250701-Produktmonitoring-Stakeholder/Produktmonitoring_Ergebnisbericht_2024_bfrei.pdf#page=68"],
- "praxis_mGER":["Deutscher Handel · 298 Alternativen und 294 tierische Vergleichsprodukte","https://pubmed.ncbi.nlm.nih.gov/41227646/"],
+ "praxis_mri":["Max Rubner-Institut · Produktmonitoring 2024, Tabelle 9, Seite 68","https://www.mri.bund.de/fileadmin/MRI/Pressemitteilungen/PM20250701-Produktmonitoring-Stakeholder/PM_Ergebnisbericht_2024_bfrei.pdf#page=68"],
+ "praxis_mGER":["Deutscher Handel · 298 Alternativen und 294 tierische Vergleichsprodukte","https://www.mdpi.com/2304-8158/14/21/3674"],
  "praxis_mSalz":["Deutsche Gesellschaft für Ernährung · Speisesalz","https://www.dge.de/gesunde-ernaehrung/faq/speisesalz"],
  "praxis_mDge":["Deutsche Gesellschaft für Ernährung · Fleisch und Wurst","https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/"],
  "praxis_meatMeta":["Sieben randomisierte Vergleiche · Blutlipide, Blutdruck, Gewicht","https://pubmed.ncbi.nlm.nih.gov/39653176/"],
@@ -152,13 +152,32 @@ questionSources.push(["Fleischersatz im Alltag",{
  "praxis_mInd.1":["Mikronährstoffe nach acht Wochen mit angereicherten Alternativen · weitere Auswertung desselben Versuchs in Singapur","https://pubmed.ncbi.nlm.nih.gov/41785660/"],
  "praxis_mMus":["Eiweißaufbau im Muskel nach Soja- und Rindfleischbratlingen","https://pubmed.ncbi.nlm.nih.gov/39222687/"],
  "praxis_mSoy":["Soja, Isoflavone und Sexualhormone bei Männern · 41 Studien","https://pubmed.ncbi.nlm.nih.gov/33383165/"],
- "praxis_mProc":["Europäische EPIC-Beobachtungsstudie · Verarbeitungsgrad, Lebensmittelgruppen und Typ-2-Diabetes","https://pubmed.ncbi.nlm.nih.gov/39529810/"],
- "praxis_m18.0":["EFSA · Bewertung von Cellulosen einschließlich Methylcellulose E 461","https://pubmed.ncbi.nlm.nih.gov/32625652/"],
+ "praxis_mProc":["Europäische Beobachtungsstudie · Verarbeitungsgrad, Lebensmittelgruppen und Typ-2-Diabetes","https://pubmed.ncbi.nlm.nih.gov/39529810/"],
+ "praxis_m18.0":["Europäische Behörde für Lebensmittelsicherheit · Bewertung von Cellulosen einschließlich Methylcellulose E 461","https://pubmed.ncbi.nlm.nih.gov/32625652/"],
  "praxis_mAll":["Bundesinstitut für Risikobewertung · Birkenpollen und Soja","https://www.bfr.bund.de/presseinformation/birkenpollenallergiker-koennen-auf-sojaprodukte-besonders-empfindlich-reagieren/"],
  "praxis_mGlu":["Bundesinstitut für Risikobewertung · Gluten und Getreide","https://www.bfr.bund.de/mitteilung/gluten-und-glutenhaltige-getreide-vorkommen-und-gesundheitliche-relevanz"],
  "praxis_mBfR":["Bundesinstitut für Risikobewertung · alternative Eiweißquellen und Allergien","https://www.bfr.bund.de/fragen-und-antworten/thema/lupinen-insekten-oder-fleisch-aus-dem-labor-wie-steht-es-um-die-gesundheitliche-bewertung-alternativer-eiweissquellen/"],
  "praxis_mRen":["National Kidney Foundation · Essensplanung bei chronischer Nierenkrankheit","https://www.kidney.org/kidney-topics/creating-kidney-friendly-plate"],
- "praxis_mIarc":["WHO · Rotes und verarbeitetes Fleisch, Einordnung der Krebsdaten","https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat%E2%81%A9"]
+ "praxis_mProteinGuide":["Deutsche Gesellschaft für Ernährung · Eiweiß und Kombination von Getreide mit Hülsenfrüchten","https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/"],
+ "praxis_mRenSalt":["National Kidney Foundation · Salzersatz bei eingeschränkter Kaliumausscheidung","https://www.kidney.org/kidney-topics/sodium-and-your-ckd-diet-how-to-spice-your-cooking"],
+ "praxis_mFatSwap":["Kontrollierter Austausch gesättigter durch ungesättigte Fettsäuren · Cholesterin und Gefäßfunktion","https://pubmed.ncbi.nlm.nih.gov/26016869/"],
+ "praxis_mOld":["Deutsche Produktgruppen im Vergleich · 424 Alternativen und 1.026 Fleischprodukte","https://pubmed.ncbi.nlm.nih.gov/37764648/"],
+ "praxis_mPlant":["Deutsche Gesellschaft für Ernährung · pflanzenbasierte Ernährung und Ersatzprodukte","https://www.dge.de/gesunde-ernaehrung/faq/pflanzenbasierte-ernaehrung/"],
+ "praxis_mAllergens":["Bundesinstitut für Risikobewertung · Kennzeichnung der 14 Allergengruppen","https://www.bfr.bund.de/fragen-und-antworten/thema/allergien-die-wichtigsten-fragen-und-antworten-auf-einen-blick/"],
+ "praxis_mPea":["Kanadische Gesundheitsbehörde · Erbsenprotein bei Erdnussallergie","https://www.canada.ca/en/health-canada/services/food-nutrition/food-labelling/allergen-labelling/information-pea-protein-peanut-allergy.html"],
+ "praxis_mCross":["Kreuzreaktionen zwischen Erbse und Erdnuss · drei Fallberichte","https://pubmed.ncbi.nlm.nih.gov/12589366/"],
+ "praxis_mMix":["Weizen und Kichererbse mit Lysin im Vergleich zu Hähnchen · gleiche Eiweißmenge","https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/ingestion-of-an-ample-amount-of-meat-substitute-based-on-a-lysineenriched-plantbased-protein-blend-stimulates-postprandial-muscle-protein-synthesis-to-a-similar-extent-as-an-isonitrogenous-amount-of-chicken-in-healthy-young-men/C2D38B2FEE572F54021418CB4607624A"],
+ "praxis_mIronMeal":["Eisenaufnahme bei einer Mahlzeit mit Ackerbohnenprotein, Kabeljau oder Rind","https://www.mdpi.com/2072-6643/14/15/3162"],
+ "praxis_mIronTrial":["Frauen mit niedrigen Eisenspeichern · zusätzliches Eisen in beiden Gruppen","https://pubmed.ncbi.nlm.nih.gov/40633767/"],
+ "praxis_mIronGuide":["Deutsche Gesellschaft für Ernährung · Eisenbedarf und Aufnahme aus Lebensmitteln","https://www.dge.de/gesunde-ernaehrung/faq/eisen/"],
+ "praxis_mHygiene":["Bundesinstitut für Risikobewertung · Kühlung und Durchgaren zu Hause","https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"],
+ "praxis_mTen":["Zehn Wochen mit Weidefleisch oder vegetarischer Kost mit Ersatzprodukten","https://pubmed.ncbi.nlm.nih.gov/42822834/"],
+ "praxis_mDiets":["Britischer Ernährungsversuch · zwei Speisepläne mit unterschiedlichem Verarbeitungsgrad","https://pubmed.ncbi.nlm.nih.gov/40760353/"],
+ "praxis_mCMC":["Carboxymethylcellulose E 466 · kontrollierter Versuch mit 16 Erwachsenen","https://pubmed.ncbi.nlm.nih.gov/34774538/"],
+ "praxis_mSoyNew":["Aktualisierte Auswertung zu Isoflavonen und männlichen Sexualhormonen","https://doi.org/10.1002/fft2.70090"],
+ "praxis_mFrance":["Französische Behörde für Lebensmittelsicherheit · Isoflavone in der Gemeinschaftsverpflegung","https://www.anses.fr/en/news/avoid-isoflavones-menus-mass-catering"],
+ "praxis_mNetherlands":["Niederländisches Institut für öffentliche Gesundheit und Umwelt · Einordnung der französischen Bewertung","https://www.rivm.nl/en/news/amending-policy-on-soya-consumption-not-yet-necessary"],
+ "praxis_mIarc":["Internationale Agentur für Krebsforschung · rotes und verarbeitetes Fleisch","https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf"]
 }])
 for(const [,group] of questionSources)Object.assign(praxisSources,group)
 Object.assign(src,praxisSources)

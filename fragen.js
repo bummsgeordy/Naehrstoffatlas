@@ -1,7 +1,7 @@
 // Übersicht und einzelne Leseseiten haben feste Adressen. Nur redaktionelle Begriffe kommen in den Link.
-const faqExtras=[...sweetChapters,...commonSupplements,...packChapters]
+const faqExtras=[...sweetChapters,...meatChapters,...commonSupplements,...packChapters]
 const guideFor=route=>guideCards.find(entry=>entry[0]===route)
-const sideFor=slug=>slug.startsWith('suessstoffe-')?'faq-suessstoffe':'wissen-praeparate'
+const sideFor=slug=>slug.startsWith('suessstoffe-')?'faq-suessstoffe':slug.startsWith('fleischersatz-')?'faq-fleischersatz':'wissen-praeparate'
 const faqRow=(route,title,note='',ico='',cls='')=>jump(route,`${ico?icon(ico):''}<span><b>${title}</b>${note?`<small>${note}</small>`:''}</span>${icon('go')}`,'faqRow '+cls)
 const faqNavigation=(name,body,cls='')=>`<div role="navigation" aria-label="${name}" class="faqList ${cls}">${body}</div>`
 const faqGuides=(slugs,name,cls='')=>faqNavigation(name,slugs.map(slug=>{
@@ -34,7 +34,7 @@ function filterNutrients(input){
 function faqStart(){
  const direct=[
   ['faq-kreatin','Was bringt Kreatin beim Krafttraining?'],
-  ['faq-fleischersatz','Ist Fleischersatz gesünder als Fleisch?'],
+  ['fleischersatz-verarbeitung','Ist hochverarbeitet immer ungesund?'],
   ['faq-schwangerschaft','Was ändert sich in Schwangerschaft und Stillzeit?'],
   ['faq-hundert','Bedeutet weniger als 100 % einen Mangel?'],
   ['faq-labor','Was verrät ein Bluttest über meine Versorgung?'],
@@ -42,7 +42,7 @@ function faqStart(){
  ]
  return `<div class="faqStart">
  ${faqSearchBox('faqFind','Frage oder Stichwort eingeben')}
- ${faqGuides(['wissen-praeparate','faq-suessstoffe'],'Im Fokus','faqFeatures')}
+ ${faqGuides(['wissen-praeparate','faq-suessstoffe','faq-fleischersatz'],'Im Fokus','faqFeatures')}
  <div class="faqColumns">
  <section><h2>Weitere Themen</h2>${faqGuides(['faq-essen','faq-protein','faq-situationen','praeparate-wechselwirkungen','faq-analyse','wissen'],'Weitere Themen','faqDirectory')}</section>
  <section><h2>Direkt zur Frage</h2>${faqChapters('Direkt zur Frage',direct)}
@@ -57,7 +57,7 @@ const faqHints={
  faqDaily:'Getränke, Gemüse und Hülsenfrüchte im Tages- und Wochenverlauf.',
  faqDensity:'Kartoffeln, Pommes und Linsen bei gleicher Energie vergleichen.',
  faqOils:'Welche Öle sich für die Pfanne eignen und was beim Austausch zählt.',
- faqMeat:'Am Beispiel Aufschnitt Eiweiß, Fett und Salz vergleichen.',
+ faqMeat:'Sieh, was sich bei Aufschnitt und Steak ändert und worauf es für dich ankommt.',
  faqSweet:'Limo, Zero und Wasser vergleichen und Zutaten einordnen.',
  faqDigestion:'Was Magen, Dünndarm und Bauchspeicheldrüse leisten.',
  faqGut:'Wie sich Bakterien und ihr Futter unterscheiden.',
@@ -75,12 +75,13 @@ const faqHints={
 }
 function faqDirectory(root,group){
  const all=group==='haeufige-fragen'
- const list=key=>faqChapters(guideFor(key)[1],categories[key].filter(id=>!all||id!=='faqSweet').map(id=>[questionTargets[id],root.querySelector('#'+id+'>h3').textContent,faqHints[id]]))
+ const list=key=>faqChapters(guideFor(key)[1],categories[key].filter(id=>!all||!['faqSweet','faqMeat'].includes(id)).map(id=>[questionTargets[id],root.querySelector('#'+id+'>h3').textContent,faqHints[id]]))
  if(!all)return list(group)
  const block=(title,body)=>`<section><h2>${title}</h2>${body}</section>`
  return [
   block('Nahrungsergänzungsmittel',faqChapters('Nahrungsergänzungsmittel',[['wissen-praeparate','Was bringt mir eine Ergänzung?'],['faq-kreatin','Wann hilft Kreatin beim Training?'],...commonSupplements,...packChapters.map(([url,label])=>[url,label])])),
   block('Süßstoffe',faqChapters('Süßstoffe',[['faq-suessstoffe','Was bringt der Wechsel von Limo zu Zero?'],...sweetChapters.map(([url,label])=>[url,label])])),
+  block('Fleischersatz',faqChapters('Fleischersatz',[['faq-fleischersatz','Ist Fleischersatz gesünder als Fleisch?'],...meatChapters.map(([url,label])=>[url,label])])),
   block('Eiweiß & Aminosäuren',faqChapters('Eiweiß und Aminosäuren',proteinQuestions)),
   ...Object.keys(categories).map(key=>block(guideFor(key)[1],list(key)))
  ].join('')
@@ -133,7 +134,7 @@ function faqTitle(block,custom){
 function topicRail(hash,group){
  const sweet=group==='faq-suessstoffe',pack=group==='wissen-praeparate'
  const section=group==='praeparate-wechselwirkungen'?knowledgePrecautions:group==='praeparate-studien'?knowledgeStudies:null
- const options=section?section.map(t=>['praeparat-'+supplementTopics.indexOf(t),t.title]):sweet?sweetChapters:pack?[...commonSupplements,['faq-kreatin','Kreatin'],...packChapters]:group==='faq-protein'?proteinQuestions:
+ const options=section?section.map(t=>['praeparat-'+supplementTopics.indexOf(t),t.title]):group==='faq-fleischersatz'?relatedMeatChapters(hash):sweet?sweetChapters:pack?[...commonSupplements,['faq-kreatin','Kreatin'],...packChapters]:group==='faq-protein'?proteinQuestions:
    group&&categories[group]?categories[group].map(id=>[questionTargets[id],faqOrigins[id]?.[1]||({faqHundred:'Zufuhr unter 100 %',faqLabor:'Bluttests'})[id]]):[]
  const links=options.filter(([key])=>key!==hash&&key!==group).map(([key,title])=>faqRow(key,title)).join('')
  return links?`<aside class="faqRail"><h2>Zum selben Thema</h2>${faqNavigation('Zum selben Thema',links)}</aside>`:''
@@ -188,12 +189,12 @@ function arrangeFAQ(hash,target){
   wide=true
  }else if(['faqQuality','faqBcaa'].includes(target))group='faq-protein'
  else if(target==='faqCreatine')group='wissen-praeparate'
- else if(target==='faqSweet'){wide=true}
+ else if(['faqSweet','faqMeat'].includes(target)){wide=true}
  else if(parent)group=parent
  if(!block)return
- faqTitle(block,target==='faqSweet'?'Süßstoffe':'')
+ faqTitle(block,target==='faqSweet'?'Süßstoffe':target==='faqMeat'?'Fleischersatz':'')
  block.classList.add('faqBody')
- if(hash==='faq-suessstoffe'||hash==='wissen-praeparate')block.classList.add('faqFeaturePage')
+ if(['faq-suessstoffe','faq-fleischersatz','wissen-praeparate'].includes(hash))block.classList.add('faqFeaturePage')
  // Einfache Frageebene nach der Seitenüberschrift, danach ggf. Unterpunkte.
  for(const el of block.querySelectorAll(':scope>h3, :scope>h4, :scope>.tryPair>.kTry>h3, :scope>aside>h4, :scope>.aaChart>h3')){
   const heading=document.createElement('h2')
@@ -247,7 +248,8 @@ function faqIntro(hash){
  if(hash.startsWith('suessstoffe-'))return 'Süßstoffe · Was die Studien für deinen Alltag bedeuten.'
  if(hash.startsWith('praeparat-')||hash.startsWith('praeparate-'))return 'Nahrungsergänzungsmittel · So ordnest du Angaben und Risiken ein.'
  if(hash==='faq-kreatin')return 'Krafttraining, Kreatinmenge und Vorsicht bei bestimmten Erkrankungen.'
- if(hash==='faq-fleischersatz')return 'Vergleiche bei Fleisch und Ersatzprodukten die gleiche Portion.'
+ if(hash==='faq-fleischersatz')return 'Hier vergleichst du Produkte, die Fleisch oder Wurst direkt ersetzen sollen.'
+ if(hash.startsWith('fleischersatz-'))return 'Fleischersatz · Was beim Tausch für dich wichtig ist.'
  if(hash==='frage-stellen')return 'Hier erreichst du mich mit Fragen, Hinweisen und Korrekturen.'
  if(hash==='wissen')return 'Vom einzelnen Nährstoff zu Mengen, Wirkungen und Risiken.'
  if(hash.startsWith('belege-')||hash.startsWith('risiken-')||hash.startsWith('wissen-'))return 'Hier findest du Bewertungen, Risiken und die zugehörigen Quellen.'
@@ -273,7 +275,7 @@ function faqMatches(query){
  const q=faqKeywords(query)||query
  let entries=matches(q)
  entries=entries.map(r=>r.url.startsWith('thema-')?{...r,url:'wissen-'+r.url.slice(6)}:r)
- const score=r=>r.name===query?45:r.name===q?35:r.name.startsWith(q)?27:searchMatch(q,r.name)?22:['Präparate','Süßstoffe'].includes(r.group)?10:r.group==='Frage'?8:r.group==='Nährstoff'?3:7
+ const score=r=>r.name===query?45:r.name===q?35:r.name.startsWith(q)?27:searchMatch(q,r.name)?22:['Präparate','Süßstoffe','Fleischersatz'].includes(r.group)?10:r.group==='Frage'?8:r.group==='Nährstoff'?3:7
  const results=entries.sort((a,b)=>score(b)-score(a)).filter((r,i,rows)=>rows.findIndex(t=>t.url===r.url)===i)
  return {results,partial:q!==query&&results.some(row=>!searchMatch(query,row.text))}
 }

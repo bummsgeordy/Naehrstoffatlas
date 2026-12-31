@@ -59,8 +59,10 @@ function sitemap(){
  <div class="mapLinks">${inlineLinks([...commonSupplements,faqOrigins.faqCreatine,...packChapters])}</div>
  <h3>${jump('faq-suessstoffe','Süßstoffe')}</h3>
  <div class="mapLinks">${inlineLinks(sweetChapters)}</div>
+ <h3>${jump('faq-fleischersatz','Fleischersatz')}</h3>
+ <div class="mapLinks">${inlineLinks(meatChapters)}</div>
  <h3>${jump('faq-essen','Lebensmittel & Verdauung')}</h3>
- <div class="mapLinks">${inlineLinks(categories['faq-essen'].filter(id=>id!=='faqSweet').map(id=>faqOrigins[id]))}</div>
+ <div class="mapLinks">${inlineLinks(categories['faq-essen'].filter(id=>!['faqSweet','faqMeat'].includes(id)).map(id=>faqOrigins[id]))}</div>
  <h3>${jump('faq-protein','Eiweiß & Aminosäuren')}</h3>
  <div class="mapLinks">${inlineLinks(proteinQuestions.slice(1))}</div>
  <h3>${jump('faq-situationen','Besondere Situationen')}</h3>

@@ -1,6 +1,8 @@
 # Wie ist die Evidenz im Atlas zu lesen?
 
-[Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Wechselwirkungen](https://naehrstoffatlas.engert.me/#praeparate-wechselwirkungen) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
+[Wissensbereich](https://naehrstoffatlas.engert.me/#wissen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Wechselwirkungen](https://naehrstoffatlas.engert.me/#praeparate-wechselwirkungen) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz) · [Aminosäuren](https://naehrstoffatlas.engert.me/#protein-aminosaeuren) · [FAQ](https://naehrstoffatlas.engert.me/#fragen)
+
+**31. Dezember 2026 · Atlas 0.42.0** · [Fleischersatz im Einkauf und in der Ernährung](Fleischersatz.md) trennt Packungsangaben von Studien zu Mahlzeiten, Speiseplänen und längerfristigen Risiken. Die zwölf redaktionellen Fragen verändern die 225 Einordnungen zu Nährstoffen nicht.
 
 **31. Dezember 2026 · Atlas 0.41.0** · [Neue Fragen und Fachbelege](Fragen-und-Suessstoffe.md). Die neun redaktionellen Entscheidungen zu Süßstoffen zählen getrennt von den fünf Bewertungsfragen je Nährstoff. Die 225 bisherigen Einordnungen bleiben bestehen.
 

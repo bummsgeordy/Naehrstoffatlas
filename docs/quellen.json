@@ -2930,8 +2930,8 @@
     },
     {
       "id": "praxis_mri",
-      "titel": "Max Rubner-Institut · Produktmonitoring 2024, Ergebnistabelle, Seite 68",
-      "url": "https://www.mri.bund.de/fileadmin/MRI/Pressemitteilungen/PM20250701-Produktmonitoring-Stakeholder/Produktmonitoring_Ergebnisbericht_2024_bfrei.pdf#page=68",
+      "titel": "Max Rubner-Institut · Produktmonitoring 2024, Tabelle 9, Seite 68",
+      "url": "https://www.mri.bund.de/fileadmin/MRI/Pressemitteilungen/PM20250701-Produktmonitoring-Stakeholder/PM_Ergebnisbericht_2024_bfrei.pdf#page=68",
       "zeilen": [
         "Fleischersatz im Alltag"
       ]
@@ -2939,7 +2939,7 @@
     {
       "id": "praxis_mGER",
       "titel": "Deutscher Handel · 298 Alternativen und 294 tierische Vergleichsprodukte",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41227646/",
+      "url": "https://www.mdpi.com/2304-8158/14/21/3674",
       "zeilen": [
         "Fleischersatz im Alltag"
       ]
@@ -3026,7 +3026,7 @@
     },
     {
       "id": "praxis_mProc",
-      "titel": "Europäische EPIC-Beobachtungsstudie · Verarbeitungsgrad, Lebensmittelgruppen und Typ-2-Diabetes",
+      "titel": "Europäische Beobachtungsstudie · Verarbeitungsgrad, Lebensmittelgruppen und Typ-2-Diabetes",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39529810/",
       "zeilen": [
         "Fleischersatz im Alltag"
@@ -3034,7 +3034,7 @@
     },
     {
       "id": "praxis_m18.0",
-      "titel": "EFSA · Bewertung von Cellulosen einschließlich Methylcellulose E 461",
+      "titel": "Europäische Behörde für Lebensmittelsicherheit · Bewertung von Cellulosen einschließlich Methylcellulose E 461",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32625652/",
       "zeilen": [
         "Fleischersatz im Alltag"
@@ -3073,9 +3073,167 @@
       ]
     },
     {
+      "id": "praxis_mProteinGuide",
+      "titel": "Deutsche Gesellschaft für Ernährung · Eiweiß und Kombination von Getreide mit Hülsenfrüchten",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/",
+      "zeilen": [
+        "Fleischersatz im Alltag",
+        "Proteinanteil",
+        "Evidenz und Risiken",
+        "Protein",
+        "Zeitvergleich · Protein",
+        "Zeitvergleich · Proteinanteil"
+      ]
+    },
+    {
+      "id": "praxis_mRenSalt",
+      "titel": "National Kidney Foundation · Salzersatz bei eingeschränkter Kaliumausscheidung",
+      "url": "https://www.kidney.org/kidney-topics/sodium-and-your-ckd-diet-how-to-spice-your-cooking",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mFatSwap",
+      "titel": "Kontrollierter Austausch gesättigter durch ungesättigte Fettsäuren · Cholesterin und Gefäßfunktion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26016869/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mOld",
+      "titel": "Deutsche Produktgruppen im Vergleich · 424 Alternativen und 1.026 Fleischprodukte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37764648/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mPlant",
+      "titel": "Deutsche Gesellschaft für Ernährung · pflanzenbasierte Ernährung und Ersatzprodukte",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/pflanzenbasierte-ernaehrung/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mAllergens",
+      "titel": "Bundesinstitut für Risikobewertung · Kennzeichnung der 14 Allergengruppen",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/allergien-die-wichtigsten-fragen-und-antworten-auf-einen-blick/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mPea",
+      "titel": "Kanadische Gesundheitsbehörde · Erbsenprotein bei Erdnussallergie",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-labelling/allergen-labelling/information-pea-protein-peanut-allergy.html",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mCross",
+      "titel": "Kreuzreaktionen zwischen Erbse und Erdnuss · drei Fallberichte",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12589366/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mMix",
+      "titel": "Weizen und Kichererbse mit Lysin im Vergleich zu Hähnchen · gleiche Eiweißmenge",
+      "url": "https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/ingestion-of-an-ample-amount-of-meat-substitute-based-on-a-lysineenriched-plantbased-protein-blend-stimulates-postprandial-muscle-protein-synthesis-to-a-similar-extent-as-an-isonitrogenous-amount-of-chicken-in-healthy-young-men/C2D38B2FEE572F54021418CB4607624A",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mIronMeal",
+      "titel": "Eisenaufnahme bei einer Mahlzeit mit Ackerbohnenprotein, Kabeljau oder Rind",
+      "url": "https://www.mdpi.com/2072-6643/14/15/3162",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mIronTrial",
+      "titel": "Frauen mit niedrigen Eisenspeichern · zusätzliches Eisen in beiden Gruppen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40633767/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mIronGuide",
+      "titel": "Deutsche Gesellschaft für Ernährung · Eisenbedarf und Aufnahme aus Lebensmitteln",
+      "url": "https://www.dge.de/gesunde-ernaehrung/faq/eisen/",
+      "zeilen": [
+        "Fleischersatz im Alltag",
+        "Zeitvergleich · Eisen"
+      ]
+    },
+    {
+      "id": "praxis_mHygiene",
+      "titel": "Bundesinstitut für Risikobewertung · Kühlung und Durchgaren zu Hause",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mTen",
+      "titel": "Zehn Wochen mit Weidefleisch oder vegetarischer Kost mit Ersatzprodukten",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42822834/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mDiets",
+      "titel": "Britischer Ernährungsversuch · zwei Speisepläne mit unterschiedlichem Verarbeitungsgrad",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40760353/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mCMC",
+      "titel": "Carboxymethylcellulose E 466 · kontrollierter Versuch mit 16 Erwachsenen",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34774538/",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mSoyNew",
+      "titel": "Aktualisierte Auswertung zu Isoflavonen und männlichen Sexualhormonen",
+      "url": "https://doi.org/10.1002/fft2.70090",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mFrance",
+      "titel": "Französische Behörde für Lebensmittelsicherheit · Isoflavone in der Gemeinschaftsverpflegung",
+      "url": "https://www.anses.fr/en/news/avoid-isoflavones-menus-mass-catering",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
+      "id": "praxis_mNetherlands",
+      "titel": "Niederländisches Institut für öffentliche Gesundheit und Umwelt · Einordnung der französischen Bewertung",
+      "url": "https://www.rivm.nl/en/news/amending-policy-on-soya-consumption-not-yet-necessary",
+      "zeilen": [
+        "Fleischersatz im Alltag"
+      ]
+    },
+    {
       "id": "praxis_mIarc",
-      "titel": "WHO · Rotes und verarbeitetes Fleisch, Einordnung der Krebsdaten",
-      "url": "https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat%E2%81%A9",
+      "titel": "Internationale Agentur für Krebsforschung · rotes und verarbeitetes Fleisch",
+      "url": "https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf",
       "zeilen": [
         "Fleischersatz im Alltag"
       ]
@@ -4100,8 +4258,7 @@
       "titel": "DGE · Eisen in Lebensmitteln",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/eisen/",
       "zeilen": [
-        "Vergleich und Hintergrund",
-        "Zeitvergleich · Eisen"
+        "Vergleich und Hintergrund"
       ]
     },
     {
@@ -4119,12 +4276,7 @@
       "titel": "DGE · Stickstoffbilanz und Bedarf",
       "url": "https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/",
       "zeilen": [
-        "Vergleich und Hintergrund",
-        "Proteinanteil",
-        "Evidenz und Risiken",
-        "Protein",
-        "Zeitvergleich · Protein",
-        "Zeitvergleich · Proteinanteil"
+        "Vergleich und Hintergrund"
       ]
     },
     {

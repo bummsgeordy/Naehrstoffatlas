@@ -1754,7 +1754,7 @@
    for(const [route,title] of faqExtras){
     const target=openFaqPart(route),hub=sideFor(route)
     assert.equal(lessonSections.get(route)[1],'faqExtra')
-    assert.ok((hub==='faq-suessstoffe'?sweet:entry).includes('href="#'+route+'"'),route)
+    assert.ok((hub==='faq-suessstoffe'?sweet:hub==='faq-fleischersatz'?meatAnswer():entry).includes('href="#'+route+'"'),route)
     assert.ok(sitemap().includes('href="#'+route+'"'),route)
     assert.ok(target.includes('<h1>'+title+'</h1>'),route)
     assert.doesNotMatch(target,/undefined|NaN|\[object Object\]/)
@@ -1777,6 +1777,36 @@
     assert.doesNotMatch(brief[key],special,key)
     assert.match(articles[key],special,key)
    }
+   assert.match(home,/href="#faq-suessstoffe".*href="#faq-fleischersatz"/s)
+   const meat=meatAnswer()
+   assert.match(meat,/Meine Faustregel für den Einkauf.*Portion.*Eiweiß.*Salz und gesättigtes Fett.*Eiweißquellen/s)
+   assert.ok(meat.includes(thumb))
+   assert.equal(meatChapters.length,12)
+   assert.equal(meat.split('scope="col"').length-1,6)
+   for(const [short,openText,special] of [
+    ['einkauf',/Rapsöl.*18 g Eiweiß.*Kokosfett.*14 g Eiweiß/s,/180 und 250 g/],
+    ['salz',/0,6 g Salz.*4,3 g Salz.*0,23 g Salz.*Bluthochdruck.*Nierenerkrankung/s,/bis zu 6 g Salz/],
+    ['b12',/1,3 Mikrogramm.*30 g.*0,4 µg.*B12-Präparat/s,/298.*37.*Singapur/s],
+    ['allergie',/Lupine.*Erbsenprotein.*Seitan.*Birkenpollen/s,/14 besonders zu kennzeichnenden/],
+    ['eiweiss',/Verdopplung.*Sport.*Alter/s,/113 g.*226 g.*40 g.*Lysin/s],
+    ['eisen',/Vitamin C.*Monatsblutung.*Schwangerschaft/s,/Ackerbohnenprotein.*52 Frauen.*Eisenpräparat/s],
+    ['diabetes',/Panade.*Sauce.*125 g.*16 g Kohlenhydrate/s,/37 Personen.*94,1 %.*86,5 %/s],
+    ['familie',/Eine feste Wochenmenge.*300 g Fleisch.*Kinder.*Schwangerschaft und Stillzeit.*B12-Präparat/is,/Gesamtbewertung einer veganen Ernährung/],
+    ['herz',/kleiner Vorteil.*gesättigtem Fett.*Herzinfarkte.*offen/s,/369 Erwachsenen.*0,25 Millimol.*Pilzprotein.*Singapur.*zehnwöchigen/s],
+    ['verarbeitung',/Zutatenliste.*Darmkrebs.*pflanzliche Bratwurst/s,/britischen Versuch.*Beobachtungsstudie/s],
+    ['zusatzstoffe',/E 461 · Methylcellulose.*E 466 · Carboxymethylcellulose/s,/16 gesunden Erwachsenen.*15 g Carboxymethylcellulose/s],
+    ['soja',/Testosteronabfall.*Männern.*Erbsen und Weizen/s,/41 Studien.*Frankreich.*Niederlande/s]
+   ]){
+    const route='fleischersatz-'+short
+    assert.match(brief[route],openText,route)
+    assert.doesNotMatch(brief[route],special,route)
+    assert.match(articles[route],special,route)
+    assert.ok(articles[route].includes('class="fold praxisEvidence"'),route)
+    assert.doesNotMatch(articles[route],/Doppelherz|NORSAN|Mivolis|Rügenwalder|The Green Mountain|\bREWE\b|Garden Gourmet/i)
+   }
+   assert.doesNotMatch(brief['fleischersatz-diabetes'],/37 Personen|Glukosesensor|94,1 %|86,5 %/)
+   assert.doesNotMatch(brief['fleischersatz-soja'],/Frankreich|Niederlande|niederländisch/)
+   assert.doesNotMatch(brief['fleischersatz-herz'],/Millimol|369 Erwachsenen|Singapur|Weidefleisch/)
    assert.deepEqual(sweeteners.map(([code,,value])=>code+' '+value),[
     '950 15','951 40','952 7 als Cyclaminsäure','954 9 als freie Form','955 15','957 Keine Zahl nötig',
     '959 20','960 4 als Steviol','961 10','962 Je Bestandteil','969 5'])

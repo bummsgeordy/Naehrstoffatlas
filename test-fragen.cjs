@@ -4,7 +4,7 @@ const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const source=require('node:fs').readFileSync('index.html','utf8')
 const url='http://localhost:8495/'
-const faqPath=/^(?:fragen|haeufige-fragen|frage-stellen|faq-.+|suessstoffe-.+|praeparate?-.+|wissen(?:-.+)?|(?:risiken|belege)-.+|protein(?:-(?:aminosaeuren|inkretine|sport|operation))?|qualitaet)$/
+const faqPath=/^(?:fragen|haeufige-fragen|frage-stellen|faq-.+|suessstoffe-.+|fleischersatz-.+|praeparate?-.+|wissen(?:-.+)?|(?:risiken|belege)-.+|protein(?:-(?:aminosaeuren|inkretine|sport|operation))?|qualitaet)$/
 const sizes=[[320,740],[390,844],[1280,920]]
 const faults=[]
 async function test(engine,driver){
@@ -63,8 +63,13 @@ async function test(engine,driver){
   await resize(sizes[0])
   await go('fragen')
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
-  assert.deepEqual(await page.locator('.faqFeatures a').evaluateAll(as=>as.map(a=>a.hash)),['#wissen-praeparate','#faq-suessstoffe'])
+  assert.deepEqual(await page.locator('.faqFeatures a').evaluateAll(as=>as.map(a=>a.hash)),['#wissen-praeparate','#faq-suessstoffe','#faq-fleischersatz'])
   for(const [term,to] of [
+   ['Fleischersatz','faq-fleischersatz'],['Ist Fleischersatz gesünder als Fleisch?','faq-fleischersatz'],
+   ['E 461','fleischersatz-zusatzstoffe'],['E466','fleischersatz-zusatzstoffe'],['Soja Testosteron','fleischersatz-soja'],
+   ['Fleischersatz Diabetes','fleischersatz-diabetes'],['Fleischersatz Vitamin B12','fleischersatz-b12'],
+   ['Burger Cholesterin','fleischersatz-herz'],['Steak Salz','fleischersatz-salz'],
+   ['Fleischersatz Eiweiß Muskeln','fleischersatz-eiweiss'],['Erdnuss Erbsen','fleischersatz-allergie'],
    ['Süßstoffe','faq-suessstoffe'],['Suessstoffe','faq-suessstoffe'],['E 951','suessstoffe-aspartam'],['E955','suessstoffe-backen'],['E 968','suessstoffe-polyole'],
    ['Darf ich in der Schwangerschaft Süßstoffe verwenden?','suessstoffe-familie'],
    ['Kann ich mit Sucralose backen?','suessstoffe-backen'],['Wie viel Vitamin D brauche ich?','praeparate-vitamin-d'],
@@ -96,6 +101,18 @@ async function test(engine,driver){
   assert.ok(await f.evaluate(e=>document.activeElement===e))
   await el('[data-faq-clear]').click()
   assert.equal(await f.inputValue(),'')
+  await visit('.faqFeatures a[href="#faq-fleischersatz"]','faq-fleischersatz')
+  assert.equal(await page.locator('.meatTopics .faqRow').count(),12)
+  await el('.meatSkip').focus()
+  await page.keyboard.press('Enter')
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'meatQuestions')
+  await visit('.meatTopics a[href="#fleischersatz-herz"]','fleischersatz-herz')
+  assert.doesNotMatch(await el('.faqBody').innerText(),/369 Erwachsenen/)
+  await el('.faqBody summary').click()
+  assert.match(await el('.faqBody').innerText(),/369 Erwachsenen/)
+  await back('faq-fleischersatz')
+  assert.equal(await page.evaluate(()=>document.activeElement.hash),'#fleischersatz-herz')
+  await back('fragen')
   await visit('.faqStart a[href="#wissen"]','wissen')
   const alpha=page.locator('.faqAlphabet a')
   assert.equal(await alpha.count(),45)
@@ -164,7 +181,7 @@ async function test(engine,driver){
    if(result.errors.length)report('Seitenstruktur',result.errors)
    for(const to of result.links)if(faqPath.test(to))queue.add(to)
    await measure(checks[0])
-   const chapter=/^(?:suessstoffe-|praeparate-|faq-|fragen$|haeufige-|frage-stellen|wissen(?:-praeparate)?$)/.test(path)
+   const chapter=/^(?:suessstoffe-|fleischersatz-|praeparate-|faq-|fragen$|haeufige-|frage-stellen|wissen(?:-praeparate)?$)/.test(path)
    const article=/^(?:belege|risiken)-/.test(path)
    if(engine==='Chromium'&&!article||engine==='WebKit'&&chapter)await axeCheck('Lesen')
    const toggle=el('.faqToggle')
@@ -185,7 +202,7 @@ async function test(engine,driver){
     await resize(checks)
    }
   }
-  for(const [pattern,n] of [[/^suessstoffe-/,10],[/^praeparat-/,15],[/^wissen-(?!praeparate|aminosaeuren)/,45],[/^risiken-/,45],[/^belege-/,45]]){
+  for(const [pattern,n] of [[/^fleischersatz-/,12],[/^suessstoffe-/,10],[/^praeparat-/,15],[/^wissen-(?!praeparate|aminosaeuren)/,45],[/^risiken-/,45],[/^belege-/,45]]){
    const count=[...queue].filter(x=>pattern.test(x)).length
    if(count!==n)report('Erreichbare Ziele '+pattern,[count,n])
   }

@@ -36,12 +36,18 @@
 #page .faqPage .faqRow .ico:last-child{width:1.1rem;height:1.1rem}
 #page .faqPage .faqRow:is(:hover,:focus-visible){background-color:#edf6f1}
 #page .faqPage .faqRow:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.16em}
-.faqFeatures{gap:.9rem}
+.faqFeatures{gap:.8rem;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr))}
 #page .faqPage .faqFeatures .faqRow{border:1px solid #bdded0;background:#e9f6ef;border-radius:.8rem;padding:1.1rem;gap:.85rem}
 #page .faqFeatures .faqRow .ico:first-child{width:2.32rem;height:2.32rem;stroke-width:1.55}
 #page .faqFeatures .faqRow b{font-size:clamp(1.1rem,1.86vw,1.32rem);letter-spacing:-.018em;font-weight:695}
-#page .faqPage .faqFeatures .faqRow:last-child{background:#edf5fa;color:#214e72;border-color:#c1d8e7}
-#page .faqPage .faqFeatures .faqRow:last-child .ico{color:#2d5e83}
+#page .faqPage .faqFeatures .faqRow:nth-child(2){background:#edf5fa;color:#214e72;border-color:#c1d8e7}
+#page .faqPage .faqFeatures .faqRow:nth-child(2) .ico{color:#2d5e83}
+#page .faqPage .faqFeatures .faqRow:last-child{background:#fdf4e7;color:#714415;border-color:#e6cfaa}
+#page .faqPage .faqFeatures .faqRow:last-child .ico{color:#86511e}
+@media(min-width:55rem) and (max-width:70rem){
+ #page .faqPage .faqFeatures .faqRow{padding:.75rem;gap:.45rem}
+ #page .faqPage .faqFeatures .faqRow .ico:first-child{width:1.55rem;height:1.55rem}
+}
 #page .faqPage .faqFeatures .faqRow:is(:hover,:focus-visible){border-color:currentColor}
 #page .faqFoot{margin-top:1rem;background:#f2f7f5;border-radius:.55rem}
 #page .faqFoot .faqRow{padding:.75rem .95rem;border-bottom:0}
@@ -191,3 +197,37 @@
 #page .faqPage .snackCompare{font-variant-numeric:tabular-nums;width:100%}
 #page .faqPage .snackCompare td{white-space:nowrap}
 #page .faqBody>.nutritionAlert + .detailLinks{margin-top:.7rem}
+
+/* Der Vergleich bleibt auch bei schmalen Bildschirmen ohne Wischen lesbar. */
+#page .faqPage .meatSkip{display:inline-flex;align-items:center;min-height:2.55rem;text-decoration:underline;text-underline-offset:.18em;color:#175747;font-weight:625;padding:.25rem 0}
+#page .faqPage .meatRule{margin-top:.25rem}
+#page .faqPage .meatRule strong{display:flex;align-items:center;gap:.45rem;color:#175747}
+.meatRule .thumb{width:1.28em;height:1.28em;flex:none}
+.meatSamples,.meatTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#page .faqPage .meatSample{min-width:0;margin:0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.7rem;display:flex;flex-direction:column;align-items:flex-start}
+#page .faqPage .meatSample h2{margin:0 0 .1rem;font-size:1.15rem}
+#page .faqPage .meatSample>a{margin-top:auto;display:inline-flex;align-items:center;min-height:2.45rem;font-weight:620;font-size:.95rem;line-height:1.28}
+#page .faqPage .meatSample p{font-size:.955rem}
+#page .faqPage .snackCompare{font-size:.95rem;margin:.13rem 0 .1rem;line-height:1.28;border-collapse:collapse;table-layout:fixed}
+#page .faqPage .snackCompare caption{color:var(--muted);font-size:.88rem;text-align:left;padding:0 0 .5rem}
+#page .faqPage .snackCompare :is(td,th){border:0;border-bottom:1px solid var(--line);color:inherit;text-align:right;padding:.45rem .3rem}
+#page .faqPage .snackCompare th:first-child{text-align:left;width:42%;hyphens:auto}
+#page .faqPage .snackCompare th:nth-child(2){width:32%}
+#page .faqPage .snackCompare :nth-child(2):is(th,td){background:#edf6f1;color:#154e41}
+#page .faqPage .snackCompare tbody th{font-weight:500}
+.meatTopics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.05rem,3vw,2rem)}
+#page .faqPage .meatTopics>section{min-width:0;padding:0;margin:0;border:0}
+#page .faqPage .meatTopics .faqRow{gap:.3rem}
+@media(max-width:54.99rem){
+ .meatTopics{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:46.25rem){
+ .meatSamples{grid-template-columns:minmax(0,1fr);gap:.6rem}
+ #page .faqPage .meatSample{padding:.68rem}
+ #page .faqPage .snackCompare :is(td,th){padding:.38rem .2rem}
+}
+@media(max-width:23rem){
+ #page .faqPage .snackCompare{font-size:.87rem}
+ #page .faqPage .snackCompare th:first-child{width:40%}
+ #page .faqPage .snackCompare th:nth-child(2){width:34%}
+}

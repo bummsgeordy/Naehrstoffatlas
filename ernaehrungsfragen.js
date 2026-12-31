@@ -106,35 +106,3 @@ function kreatinAnswer(){
  ${praxisReading('k1.0 kNIH k10.0 creD.0 crevegan.0 kEU cra3.0 k3.3','Fachbelege · Training, Alter und Leistung',`<p>Die Europäische Union erlaubt unter festgelegten Bedingungen eine Aussage zum Kraftzuwachs für Menschen über 55 Jahre, unter anderem bei 3 g Kreatin täglich und regelmäßigem, progressivem Krafttraining. Das ist eine Bedingung für die Werbeaussage. Für eine allgemeine Verbesserung der geistigen Leistung fehlt ein verlässlicher Nachweis.</p>`)}
  ${praxisReading('k2.0 k2.1 k2.2 k8.0 k9.2 craL krDE kL','Fachbelege · Nieren, Lebensphasen und Sport',`<p>Kreatin kann den Blutwert Kreatinin erhöhen. Dadurch kann die daraus geschätzte Nierenleistung niedriger erscheinen. Direkte Messungen in Langzeitstudien fehlen weitgehend. Studien ohne klaren Schadensnachweis schließen Risiken deshalb nicht aus. Im Wettkampfsport können geprüfte Chargen das Risiko von Verunreinigungen verringern. Eine Garantie gibt es nicht.</p>`)}`
 }
-
-function meatAnswer(){
- return `<p><b>Es kommt auf den Tausch an.</b> Pflanzliches Hack, Schnitzel oder Wurst können weniger gesättigtes Fett und mehr Ballaststoffe liefern. Manche Varianten enthalten viel Salz oder wenig Eiweiß. Hier geht es um Produkte, die Fleisch im selben Gericht ersetzen sollen.</p>
- <section class="faqSample">
- <h2>Was ändert sich bei zwei Scheiben Aufschnitt?</h2>
- <table class="foodGrid snackCompare"><caption>Je 30 g · zwei Beispielprodukte, gerundet</caption>
- <thead><tr><th scope="col">Pro Portion</th><th scope="col">Aus Fleisch</th><th scope="col">Pflanzlich</th></tr></thead>
- <tbody><tr><th scope="row">Gesättigtes Fett</th><td>2,1 g</td><td>0,2 g</td></tr>
- <tr><th scope="row">Salz</th><td>0,6 g</td><td>0,6 g</td></tr>
- <tr><th scope="row">Eiweiß</th><td>3,9 g</td><td>0,7 g</td></tr></tbody></table>
- <p>Hier sparst du gesättigtes Fett. Das Salz bleibt gleich und du bekommst deutlich weniger Eiweiß. Andere Produkte können anders abschneiden.</p>
- </section>
- <div class="detailLinks">${labelLab('aufschnitt','Diesen Aufschnitt und sechs weitere Produktgruppen vergleichen')}${jump('faq-qualitaet','Was bedeutet Eiweißqualität?')}</div>
- <h4>Was ist belegt?</h4>
- <p><b>Auf deutschen Packungen</b> unterscheiden sich selbst Produkte mit fast gleichem Namen. Bei 964 Fleisch- und Wurstalternativen lag der mittlere Salzgehalt (Median) bei 1,6 g je 100 g. Weniger als sechs von hundert enthielten laut Zutatenliste Jodsalz.</p>
- <p><b>In kurzen Studien</b> sank ein für die Gefäße wichtiger Blutfettwert im Mittel etwas. Das ist besonders plausibel, wenn du viel gesättigtes Fett durch ungesättigtes ersetzt. Ob ein bestimmter Burger Herzinfarkte oder Darmkrebs verhindert, lässt sich daraus nicht ableiten.</p>
- <h2>Was sagt der Verarbeitungsgrad?</h2>
- <p>„Hochverarbeitet“ allein entscheidet den Vergleich mit einer Wurst nicht. Für den Verdicker Methylcellulose (E 461) sah die europäische Lebensmittelbehörde bei den geprüften Verwendungen kein Sicherheitsproblem. Der oft behauptete Testosteronabfall bei Männern durch Soja bestätigte sich in Studien nicht.</p>
- ${praxisReading('mGER2 mri mGER mDge mIarc meatMeta mSwap mspons mAsia mnew mProc m18.0 mSoy','Fachbelege · Was weiß man über die Gesundheit?',`<p>Sieben kontrollierte Versuche mit 369 Erwachsenen dauerten höchstens acht Wochen. Der an Lipoproteine geringer Dichte gebundene Cholesterinwert (LDL) lag im Mittel um 0,25 Millimol pro Liter niedriger (95-%-Konfidenzintervall von 0,08 bis 0,42 weniger). Blutdruck und Nüchternblutzucker unterschieden sich nicht verlässlich. Einige Versuche verwendeten Pilzprotein. Darum sind die Ergebnisse nur teilweise auf heimische Rezepturen übertragbar.</p><p>Beim amerikanischen Wechselversuch unterstützte ein Hersteller die Studie. Bei einzelnen Messwerten spielte die Reihenfolge der Kostformen eine Rolle. In Singapur fiel die Bilanz anders aus, dort stieg unter anderem die Natriumzufuhr.</p>`)}
- <h4>Was lohnt sich auf meiner Packung zu prüfen?</h4>
- ${faqFacts([
-  ['Bluthochdruck oder erhöhte Blutfette','Vergleiche bei hohem Blutdruck das Salz, bei erhöhten Blutfetten das gesättigte Fett. Rechne auch Sauce, Panade und Bratfett mit.'],
-  ['Krafttraining, höheres Alter oder wenig Appetit','Wie viel Eiweiß liefert die Portion, die du tatsächlich isst?'],
-  ['Diabetes','Prüfe auch die Kohlenhydrate, zum Beispiel in der Panade.'],
-  ['Nierenkrankheit','Kalium und Phosphatzusätze können eine Rolle spielen. Besprich individuelle Vorgaben mit deinem Behandlungsteam.'],
-  ['Allergien und Zöliakie','Achte etwa auf Soja, Erbsen, Lupinen und Weizen. Auch vegetarische Produkte können Ei oder Milch enthalten. Seitan ist Weizeneiweiß und bei Zöliakie ungeeignet.']
- ])}
- <h2>Was zählt, wenn ich regelmäßig Fleisch ersetze?</h2>
- <p>Achte auch auf Eisen, Zink, Jod und Vitamin B12. Fehlt eine Angabe, bleibt die Menge unbekannt. Bei veganer Ernährung ist ein Vitamin-B12-Präparat wichtig. Für Kinder, während der Schwangerschaft und beim Stillen ist eine fachkundige Beratung besonders sinnvoll.</p>
- <div class="detailLinks">${jump('faq-b12','Vitamin B12')}${jump('faq-allergie','Allergie und Unverträglichkeit')}${jump('kalium-liste','Kalium und Phosphor in Lebensmitteln')}</div>
- ${praxisReading('mVeg mInd.1 mMus mAll mGlu mBfR mSalz mRen','Belege zu Nährstoffen, Lebenslagen und Allergien')}`
-}

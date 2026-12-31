@@ -12,6 +12,7 @@ from functools import lru_cache
 ROOT = Path(__file__).resolve().parent
 BASE = '46d93fbac1fd39adeb5b4fe7a1654f32125bfe99'
 HASHED_RELEASES = {
+    '0.41.0': 'f47b0e99143abf0df83bba2caeeccf2a165cce4b',
     '0.40.0': '07d043487084b94ac439cf322d3cda23e5a26a61',
     '0.39.1': 'e02c84c95be720d1a0f7ecbc837d91efc3d6571e',
     '0.39.0': 'fd048490c81be55845401425ae0d3bcf8b51d096',

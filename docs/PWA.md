@@ -1,6 +1,6 @@
 # Nährstoffatlas als Web-App
 
-Atlas 0.41.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
+Atlas 0.42.0 · [Installation und Speicherstatus](https://naehrstoffatlas.engert.me/#app)
 
 ## Einmaliger Hinweis
 
@@ -9,6 +9,8 @@ Beim Einstieg über die Startseite bleibt die Begrüßung frei. Die einmalige An
 Das Flag `naehrstoffatlas-install-hint` enthält nur `1` und gilt über Versionswechsel hinweg je Browser und Website. Bei blockiertem dauerhaftem Speicher wird der Sitzungsspeicher versucht. Wenn beides gesperrt ist, entfällt der Hinweis. Das Löschen der Websitedaten setzt ihn zurück. Die installierte App, der direkte Aufruf von `#app`, eingebettete Ansichten, ein bereits offener Lehrdialog und die lokale HTML-Datei sind ausgenommen. Ein Browser kann nicht immer erkennen, ob auf demselben Gerät bereits eine separate App installiert wurde.
 
 ## Prüfung vom 31. Dezember 2026
+
+**0.42.0** · Das Update von 0.41.0 wurde in Chromium und WebKit mit einer fiktiven Protokolldatei und anschließend abgeschaltetem Testserver geprüft. Die [zwölf neuen Antworten](Fleischersatz.md) und die zwei Portionsbeispiele gehören zur lokalen Fassung. Für Foodie ist eine eigene gespeicherte Kopie nötig. Die verlinkten Originalarbeiten werden beim Lesen der Antworten nicht nachgeladen.
 
 **0.41.0.** In Chromium und WebKit wurde der Wechsel von 0.40.0 inklusive Aufschieben, erneutem Öffnen einer Protokolldatei mit Präparat und Kaltstart ohne Testserver geprüft. Die Suche nach „E 951“, die Fachtexte zu Langzeitrisiken und die Beispielrechnung waren offline verfügbar. [Prüfablauf und Grenzen](Fragen-und-Suessstoffe.md)
 

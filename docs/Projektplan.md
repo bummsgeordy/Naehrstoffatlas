@@ -2,6 +2,12 @@
 
 [Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
 
+## Version 0.42.0 · Fleischersatz
+
+[Süßstoffe](Fragen-und-Suessstoffe.md) sind fachlich abgenommen. [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz) ist der dritte Direkteinstieg. Zwei neutrale Portionsvergleiche und zwölf kurze Antworten führen zu [sieben Produktgruppen in Foodie](https://foodie.engert.me/alltag-etikett.html#fleischersatz). Die persönliche Faustregel trägt den Daumen. Zu jeder Antwort gibt es getrennte Fachbelege.
+
+[Entscheidungen, Originalquellen und Gegenbefunde](Fleischersatz.md) · Keine neuen Rechenziele. Die Fassung 0.41.0 ist im Versionsarchiv hinterlegt. Die Produktbeispiele bleiben in Foodie und die Links übergeben nur das Thema.
+
 ## Version 0.41.0 · Kürzere Wege zu den Antworten
 
 Die [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) führen direkt zu [Nahrungsergänzungsmitteln](https://naehrstoffatlas.engert.me/#wissen-praeparate) und [Süßstoffen](https://naehrstoffatlas.engert.me/#faq-suessstoffe). Zu beiden Themen gibt es eigene Leseseiten. Die Suche versteht auch E-Nummern. Die 45 Nährstoffthemen sind alphabetisch geordnet.

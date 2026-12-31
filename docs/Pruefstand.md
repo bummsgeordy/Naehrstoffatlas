@@ -1,6 +1,6 @@
-# Prüfbuch · 0.41.0 · 31. Dezember 2026
+# Prüfbuch · 0.42.0 · 31. Dezember 2026
 
-[0.41.0 · Fragen, Navigation, Süßstoffe und App-Wechsel](Fragen-und-Suessstoffe.md) · [0.40.0 · Präparate und Protokolle](Pruefbogen-040.md) · [Regelregister](Regelregister-040.md)
+[0.42.0 · Fleischersatz und sieben Verbindungen zu Foodie](Fleischersatz.md) · [0.41.0 · Fragen, Navigation, Süßstoffe und App-Wechsel](Fragen-und-Suessstoffe.md) · [0.40.0 · Präparate und Protokolle](Pruefbogen-040.md) · [Regelregister](Regelregister-040.md)
 
 ## Früherer Stand · 0.39.1
 

@@ -47,7 +47,7 @@ function fixture(html,url,script,marker,probe){
 }
 const html=read(atlas,'index.html')
 const a=fixture(html,'https://atlas.invalid/#erfassen',html.split('<script>')[1].split('</script>')[0],
- '\nrender()\n','Materia,materiaCell,materiaIndex,environmentExample,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,suppComponents,packAdvice,meatAnswer,sweetenerAnswer,kreatinAnswer,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
+ '\nrender()\n','Materia,materiaCell,materiaIndex,environmentExample,trainingModel,catalog,BLS,refs,defaults,sum,amount,analysis,csvRows,suppComponents,packAdvice,meatAnswer,meatChapters,sweetenerAnswer,kreatinAnswer,profile:()=>p,plan(list,pro){example=false;manual=false;week=false;expert=pro;current()[0]=list.map(([code,g])=>[catalog.codes[code],g,0])}')
 const f=fixture(read(foodie,'grundlagen-eiweiss.html'),'https://foodie.invalid/grundlagen-eiweiss.html',
  read(foodie,'foodie.js'),'function dailyEnergy(profile){','Materia,dailyEnergy,totalFx,find'+(staged?'':',agFR,foodDomains,pfData'))
 const A=a.probe,F=f.probe
@@ -77,14 +77,41 @@ if(!staged){
  }
  const drink=packets.drinks.find(row=>row.id==='cola')
  assert.ok(A.sweetenerAnswer().includes(labels.scale({sugar:drink.sugar},500).sugar+' g Zucker'))
- const [plant,animal]=packets.meat.find(row=>row.group==='Aufschnitt').products.map(row=>labels.scale(row.per100,30))
- const rounded=amount=>amount.toFixed(1).replace('.',',')
  const snack=A.meatAnswer()
- assert.equal(plant.salt,animal.salt)
- for(const [key,name] of [['sat','Gesättigtes Fett'],['salt','Salz'],['protein','Eiweiß']]){
-  assert.ok(snack.includes('>'+name+'</th><td>'+rounded(animal[key])+' g</td><td>'+rounded(plant[key])+' g</td>'),name)
+ const foodJs=read(foodie,'foodie.js')
+ const foodGroup=group=>packets.meat.find(item=>item.group===group)
+ const salt=[...foodGroup('Aufschnitt').products].map(row=>row.per100.salt)
+ assert.equal(salt[0],salt[1])
+ for(const name of ['Aufschnitt','Steak']){
+  const {portion,products}=foodGroup(name)
+  const [plant,animal]=products.map(row=>labels.scale(row.per100,portion))
+  const table=snack.split('<h2>'+name+' ·')[1].split('</table>')[0]
+  assert.ok(table.includes('Je '+portion+' g'))
+  for(const [key,title] of [['sat','Gesättigtes Fett'],['salt','Salz'],['protein','Eiweiß']]){
+   const rounded=value=>value.toFixed(value>=10?0:value<.5&&name==='Steak'?2:1).replace('.',',')
+   assert.ok(table.includes('>'+title+'</th><td>'+rounded(plant[key])+' g</td><td>'+rounded(animal[key])+' g</td>'),name+' · '+title)
+  }
  }
- console.log('Etiketten · EPA und DHA, B6, Vitamin D, Zucker und Aufschnittportion, vier Hin- und Rückwege')
+ assert.equal(packets.meat.length,7)
+ assert.equal(new Set(packets.meat.map(x=>x.anchor)).size,7)
+ const meatText=[snack,...A.meatChapters.map(row=>row[4]())].join(' ')
+ for(const {group,anchor,products,atlas:[route,question]} of packets.meat){
+  const chapter=A.meatChapters.find(([key])=>key===route)
+  assert.ok(chapter&&chapter[1]===question,group+' · Frage')
+  assert.ok(chapter[4]().includes('https://foodie.engert.me/alltag-etikett.html#'+anchor+'"'),group+' · Direktlink')
+  assert.ok(foodJs.includes(anchor)&&foodJs.includes(route),group+' · Rückweg')
+  for(const {name,url} of products){
+   assert.ok(!meatText.includes(name.split(' · ')[0]+' · ')&&!meatText.includes(url),group+' · Markentrennung')
+  }
+ }
+ const schnitzel=foodGroup('Schnitzel')
+ const carbs=labels.scale(schnitzel.products[0].per100,schnitzel.portion).carbs
+ assert.ok(meatText.includes(Math.round(carbs)+' g Kohlenhydrate</b>'))
+ for(const {per100:p} of foodGroup('Hack').products.slice(0,2)){
+  const show=x=>x.toLocaleString('de-DE')
+  assert.ok(meatText.includes(show(p.protein)+' g Eiweiß, '+show(p.sat)+' g gesättigtes Fett und '+show(p.salt)+' g Salz'))
+ }
+ console.log('Etiketten · Präparate, Zucker, Aufschnitt und Steak, Hack und Panade, sieben direkte Hin- und Rückwege geprüft')
  const e=A.environmentExample
  assert.ok(!html.includes('agribalyse-4-synthese/raw'),'Vollständiger Auszug ist nur für Foodie nötig')
  assert.deepEqual({...e.versions},{...F.foodDomains})

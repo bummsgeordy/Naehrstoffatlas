@@ -6,9 +6,9 @@ Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln und eing
 
 [Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [Ziele und verbleibende Schritte](docs/Projektplan.md)
 
-**Version 0.41.0 · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe)**
+**Version 0.42.0 · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz)**
 
-[Neun fachliche Entscheidungen und Prüfungen](docs/Fragen-und-Suessstoffe.md) · [Präparate pro Tag erfassen](docs/Protokoll.md) · [Prüfungen und Grenzen](docs/Pruefbogen-040.md) · [Regelregister](docs/Regelregister-040.md)
+[Fleischersatz mit zwei Beispielen, zwölf Fragen und Originalquellen](docs/Fleischersatz.md) · [Neun Entscheidungen zu Süßstoffen](docs/Fragen-und-Suessstoffe.md) · [Präparate pro Tag erfassen](docs/Protokoll.md) · [Prüfungen und Grenzen](docs/Pruefbogen-040.md) · [Regelregister](docs/Regelregister-040.md)
 
 [Wechselwirkungen](https://naehrstoffatlas.engert.me/#praeparate-wechselwirkungen) · [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin) · [Süßstoffe nach E-Nummer](https://naehrstoffatlas.engert.me/#suessstoffe-liste) · [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz) · [Produkte in Foodie](https://foodie.engert.me/alltag-etikett.html)
 

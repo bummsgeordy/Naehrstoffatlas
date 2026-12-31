@@ -143,7 +143,7 @@ module.exports=async({page,offline,engine,el,go,download,open,audit,click,text,a
   await go('fragen')
   for(const [route,id,example,proof] of [
     ['faq-suessstoffe','faqSweet',/53 g Zucker/,/zum Schutz vor Durchfall/],
-    ['faq-fleischersatz','faqMeat',/Eiweiß\s+3,9 g\s+0,7 g/,/369 Erwachsenen/],
+    ['faq-fleischersatz','faqMeat',/Eiweiß\s+0,7 g\s+3,9 g/,/964 Fleisch/],
     ['faq-kreatin','faqCreatine',/3,4 g reinem Kreatinmonohydrat/,/Direkte Messungen/],
     ['wissen-praeparate','faqSupplements',/300 mg EPA und DHA/,/Nicotinsäure und Nicotinamid/]
   ]){
