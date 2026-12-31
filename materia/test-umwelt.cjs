@@ -4,7 +4,8 @@ const {verify,domains}=require('./bereiche.cjs');
 const manifest=require('./manifest.json');
 const data=require('./agribalyse.json'), bindings=require('./zuordnung-fr.json');
 const create=require('./agribalyse.js');
-const inputs=bindings.links.map(x=>({id:x.food,code:x.bls,n:x.identity,unit:'g'}));
+const records=[...bindings.links,...bindings.withoutModel];
+const inputs=records.map(x=>({id:x.food,code:x.bls,n:x.identity,unit:x.unit||'g'}));
 verify(manifest);
 const defs=manifest.domains;
 for(const [domain,{files}] of Object.entries(defs)){
@@ -29,14 +30,38 @@ assert.equal(fr.get(38606).bls,'M1E3300');
 assert.equal(fr.current,defs.environment.active);
 assert.deepEqual(fr.releases,defs.environment.editions);
 assert.equal(bindings.version,defs.environment.mapping);
-assert.equal(bindings.links.length,54);
-assert.equal(new Set(bindings.links.map(x=>x.agb)).size,52);
+assert.equal(bindings.links.length,70);
+assert.equal(new Set(bindings.links.map(x=>x.agb)).size,67);
 assert.equal(fr.keys.length,16);
-assert.equal(fr.list.length,52);
-assert.deepEqual(bindings.links.filter(x=>x.status==='detail').map(x=>x.food).sort(),[38240,38285,46106]);
+assert.equal(fr.list.length,66);
+assert.deepEqual(bindings.links.filter(x=>x.status==='detail').map(x=>x.food).sort((a,b)=>a-b),[14,38240,38285,42704,46106]);
 assert.deepEqual(bindings.links.map(x=>x.decision).filter(Boolean).sort((a,b)=>a-b),Array.from({length:16},(_,i)=>i+1));
 const near=(x,y)=>assert.ok(Math.abs(x-y)<Math.max(Math.abs(y),1e-20)*1e-10,[x,y]);
-for(const id of [38240,38285,46106]){
+assert.deepEqual(records.map(x=>x.reviewCase).filter(Boolean).sort((a,b)=>a-b),Array.from({length:19},(_,i)=>i+1));
+assert.equal(bindings.withoutModel.length,27);
+for(const {food:id,note} of bindings.withoutModel){
+ assert.equal(fr.reason(id),note);
+ assert.equal(fr.get(id),null);
+ assert.equal(fr.overview(id),null);
+ assert.equal(fr.detail(id),null);
+ for(const key of fr.keys)assert.equal(fr.compare(id,100,key),null);
+}
+assert.equal(fr.reason(41493),null);
+assert.throws(()=>create(data,bindings,inputs.map(f=>f.id===13?{...f,unit:'g'}:f)));
+const conflict=structuredClone(bindings);
+conflict.withoutModel.push({...conflict.withoutModel[0],food:22});
+assert.throws(()=>create(data,conflict,inputs));
+for(const [id,code] of [[38178,'11033'],[38957,'11074'],[41493,'36018']]){
+ assert.equal(fr.get(id).status,'model');
+ assert.equal(fr.get(id).agb,code);
+}
+for(const [id,code] of [[21,'20511'],[22,'11005'],[38324,'11015'],[38318,'11013'],[42020,'36004'],[42372,'36306'],[41398,'26230'],[45117,'6255'],[41307,'6110'],[42627,'6105'],[38763,'11058']]){
+ assert.equal(fr.get(id).status,'example');
+ assert.equal(fr.get(id).agb,code);
+}
+assert.equal(fr.get(42704).agb,'26038');
+assert.equal(fr.get(14).agb,'19693');
+for(const id of [14,38240,38285,42704,46106]){
  assert.ok(fr.detail(id));
  assert.equal(fr.overview(id).code,null);
  assert.equal(fr.overview(id).c,undefined);
@@ -50,7 +75,7 @@ assert.equal(fr.portion(38205,100,'carbon','3.1'),null);
 const negative=[0,0];
 for(const [j,v] of fr.releases.entries()){
  const rows=Object.values(data.releases[v].models);
- assert.equal(rows.length,53);
+ assert.equal(rows.length,68);
  for(const row of rows)for(const vals of Object.values(row.impacts)){
   assert.equal(vals.length,7);
   if(vals[0]<0)negative[j]++;
@@ -70,6 +95,16 @@ for(const {id} of fr.list)for(const key of fr.keys){
   else near(row.shares.reduce((a,b)=>a+b),1);
  }
 }
+near(fr.portion(38324,.5,'carbon').total,3.7264205);
+near(fr.portion(38763,1,'carbon').total,.62295201);
+near(fr.portion(41493,110,'carbon').total,740.196138);
+near(fr.portion(21,125,'carbon').total,133.048425);
+assert.equal(fr.get(41493).cooked,true);
+assert.equal(fr.get(45117).preparation,'Poêle');
+assert.equal(fr.get(42627).preparation,'Four');
+assert.equal(fr.get(41307).preparation,'Poêle');
+assert.equal(fr.get(21).preparation,'Micro-onde');
+assert.equal(fr.get(42704).preparation,'Four');
 const tomato=fr.compare(38205,150,'carbon');
 near(tomato.newer.total,339.43566);
 near(tomato.older.total,112.5);
@@ -87,8 +122,10 @@ for(const mutate of [
  x=>x.releases['4.0'].models['20587'].ciqual='0000',
  x=>x.releases['3.2'].models['20047_1'].impacts.water[2]=null,
  x=>x.releases['4.0'].models['20904'].impacts.eut.pop(),
+ x=>x.releases['4.0'].models['6110'].prep='Four',
+ x=>x.releases['3.2'].models['36018'].prep='Poêle',
  x=>x.phases.reverse()
 ]){
  const copy=structuredClone(data);mutate(copy);assert.throws(()=>create(copy,bindings,inputs));
 }
-console.log('Materia · drei unabhängige Bereiche, 53 Modelle, 16 Wirkungen, sechs Phasen und zwei Ausgaben geprüft.');
+console.log('Materia · drei unabhängige Bereiche, 68 Modelle, 16 Wirkungen, sechs Phasen und zwei Ausgaben geprüft.');

@@ -1,18 +1,18 @@
 # Gemeinsame Rechengrundlage von Atlas und Foodie
 
-## Gemeinsamer Stand am 28. Dezember 2026 · Atlas 0.39.0
+## Gemeinsamer Stand am 31. Dezember 2026 · Atlas 0.39.1
 
 Beide Projekte verwenden Materia 0.9.0-local. [Fachentscheidungen, Originale und Grenzen](Materia-Fachpruefung.md). 97 Lebensmittel, 13.386 Komponenten und 3.686 verwendete Felder. Davon sind 147 offen. Die ursprüngliche Rohdatei bleibt unverändert. Seit 0.38.0 sind bei Hummus und körnigem Frischkäse je ein Einzelwert offen. Der Index sperrt zusätzlich zwei Summen im Foodie-Auszug, die Foodie selbst nicht verwendet. Beim Import zählt der im Foodie-Projekt festgelegte Fingerabdruck des gesamten Manifests.
 
-### Umweltmodul für Foodie · 28. Dezember 2026
+### Umweltmodul für Foodie · 31. Dezember 2026
 
-Das optionale [Umweltmodul 1.1.0](../materia/umwelt.cjs) liest beim Bau von Foodie den dort freigegebenen ifeu-Auszug. Es prüft die Zuordnung und rechnet Einkaufsgewichte in Umweltwerte um. Die Erlaubnis für das Projekt Foodie erstreckt sich auf 62 Zuordnungen, darunter 27 mit zusätzlichen Ressourcenangaben. Der Atlas liefert die gemeinsame Rechenfunktion und erklärt unter `#materia` den Weg zu den Werten. Die konkrete Tabelle liegt nur in Foodie.
+Das optionale [Umweltmodul 1.2.0](../materia/umwelt.cjs) liest beim Bau von Foodie den dort freigegebenen ifeu-Auszug. Es prüft die Zuordnung und rechnet Einkaufsgewichte in Umweltwerte um. Der freigegebene ifeu-Auszug bleibt mit 62 Zuordnungen unverändert, darunter 27 mit zusätzlichen Ressourcenangaben. Für die [drei eigenen Klima-Näherungen](Umwelt-Prioritaet-4.md) bindet das Manifest einen zweiten Foodie-Schlüssel. Dieser darf keine alten Zuordnungen ersetzen, neuen Kategorien anlegen oder Ressourcenwerte übernehmen. Der Atlas liefert die gemeinsame Rechenfunktion und erklärt unter `#materia` den Weg zu den Werten. Die konkrete Tabelle liegt nur in Foodie.
 
 Der [Vergleich von AGRIBALYSE 4.0 und 3.2](Umwelt.md) verwendet dieselben Modellcodes, Einheiten und Portionsrechnungen. Im Atlas werden beim Bauen nur die Tomatenwerte übernommen. Die Foodie-App enthält die Auszüge und die interaktive Ansicht. Beim Erzeugen des Quellenregisters und der CSV gelten dieselben Zuordnungen wie im Rechner.
 
-Das [Manifest](../materia/manifest.json) mit SHA-256 `d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc` hält Ernährung `2026-12-28.1`, Referenzwerte `2026-12-28.1` mit Regelstand r7 und Umwelt `1.1.0` getrennt. Das Datum der ersten beiden ist gleich. Die Inhalte und Prüfsummen sind unabhängig. Die Paketversion bezeichnet die gemeinsame Schnittstelle. Neue Umweltdaten allein dürfen weder Nährstoffsummen noch die Auswertung alter Tage ändern.
+Das [Manifest](../materia/manifest.json) mit SHA-256 `0885821c8771f82ea892df6a1be2310f770adfabaa9c4f5051f1d19345e8e231` hält Ernährung `2026-12-28.1`, Referenzwerte `2026-12-28.1` mit Regelstand r7 und Umwelt `1.2.0` getrennt. Das Datum der ersten beiden ist gleich. Die Inhalte und Prüfsummen sind unabhängig. Die Paketversion bezeichnet die gemeinsame Schnittstelle. Neue Umweltdaten allein dürfen weder Nährstoffsummen noch die Auswertung alter Tage ändern.
 
-Für beide Projekte als Geschwisterordner wird der Import mit `node src/materia/import.cjs ../Naehrstoffatlas/materia` im Foodie-Ordner bewusst angestoßen. Zuvor den Quellstand prüfen und die Manifest-Prüfsumme im Importer festlegen. Danach `npm run build` und `npm test`. Im Atlas `python3 build.py --test --quellen` und `node abgleich-foodie.cjs` ausführen. Die Gegenprobe liest die beiden gebauten Apps. Sie vergleicht die acht Grundprofile, 16 Sportkombinationen, 97 vollständige Rohprofile, alle 3.686 übernommenen Felder, drei Bereichsstände, 270 französische Portionsfelder und das Beispiel in zwei Ausgaben. Die Ausnahme `--uebergang` gehört nur zum dokumentierten alten Stand.
+Für beide Projekte als Geschwisterordner wird der Import mit `node src/materia/import.cjs ../Naehrstoffatlas/materia` im Foodie-Ordner bewusst angestoßen. Zuvor den Quellstand prüfen und die Manifest-Prüfsumme im Importer festlegen. Danach `npm run build` und `npm test`. Im Atlas `python3 build.py --test --quellen` und `node abgleich-foodie.cjs` ausführen. Die Gegenprobe liest die beiden gebauten Apps. Sie vergleicht die acht Grundprofile, 16 Sportkombinationen, 97 vollständige Rohprofile, alle 3.686 übernommenen Felder, drei Bereichsstände, 350 französische Portionsfelder, 27 begründete Lücken für Frankreich und das Beispiel in zwei Ausgaben. Die Ausnahme `--uebergang` gehört nur zum dokumentierten alten Stand.
 
 ## Rückblick · Atlas 0.37.1
 

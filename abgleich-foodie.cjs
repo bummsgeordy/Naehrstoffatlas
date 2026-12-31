@@ -23,14 +23,14 @@ if(staged){
  assert.equal(manifest.rules,'2026-12-23-prototyp-r6')
  assert.equal(target.rules,'2026-12-28-prototyp-r7')
  // Die Katalogversion ist inzwischen separat. Geprüfte Übergangsstände fest binden.
- assert.equal(sha(read(atlas,'materia/manifest.json')),'d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc')
+ assert.equal(sha(read(atlas,'materia/manifest.json')),'0885821c8771f82ea892df6a1be2310f770adfabaa9c4f5051f1d19345e8e231')
  for(const name of ['bls.js'])assert.equal(manifest.sha256[name],target.sha256[name],name)
 }else for(const file of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs','bereiche.cjs','agribalyse.js','agribalyse.json','zuordnung-fr.json'])
  assert.equal(read(atlas,'materia/'+file)===read(foodie,'src/materia/stand/'+file),true,file)
 if(!staged){
  const {umwelt,auswahl}=require(path.join(foodie,'src/materia/daten.cjs'))
  const env=umwelt(auswahl())
- assert.equal(lebensmittel().filter(f=>env.lookup(f.id)).length,62)
+ assert.equal(lebensmittel().filter(f=>env.lookup(f.id)).length,65)
  assert.equal(lebensmittel().filter(f=>env.lookup(f.id)?.table7).length,27)
  assert.ok(!read(atlas,'index.html').includes('ifeu-2020-foodie'),'Foodie-Datensatz gehört nicht in die Atlas-App')
 }
@@ -70,7 +70,13 @@ if(!staged){
    assert.equal(fr.compare(id,100,key)===null,status==='detail')
   }
  }
- console.log('Umwelt · drei identische Bereichsstände, Tomaten in beiden Ausgaben, 54 Zuordnungen und 270 Portionsfelder')
+ for(const {food:id,note} of mapping.withoutModel){
+  assert.equal(fr.reason(id),note)
+  assert.equal(fr.portion(id,100,'carbon'),null)
+ }
+ assert.equal(mapping.links.length,70)
+ assert.equal(mapping.withoutModel.length,27)
+ console.log('Umwelt · drei identische Bereichsstände, Tomaten in beiden Ausgaben, 70 Zuordnungen, 350 Portionsfelder und 27 begründete französische Lücken')
 }
 const send=(w,el,v)=>{
  assert.ok(el)

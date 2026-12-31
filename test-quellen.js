@@ -1840,7 +1840,7 @@
    assert.match(iomProfile(),/Institute of Medicine.*2015.*National Academy of Medicine.*NASEM/s)
    assert.match(materiaProfile(),/25 g Mandeln.*64 mg Calcium.*Phenylalanin.*97 davon je 38 Nährwerte/s)
    assert.match(materiaProfile(),/Foodie.*534.*7\.140.*CC BY 4\.0/s)
-   assert.match(materiaProfile(),/foodie\.engert\.me\/quellen\.html.*ifeu.*2019.*62 der 119.*37 als Näherung.*27.*Wasserknappheit/s)
+   assert.match(materiaProfile(),/foodie\.engert\.me\/quellen\.html.*ifeu.*2019.*65 der 119.*40 als Näherung.*27.*Wasserknappheit.*93 von 119.*37 kommen.*Umwelt-Prioritaet-4/s)
    assert.equal(environmentExample.total,339.43566)
    assert.ok(Math.abs(environmentExample.previous-112.5)<1e-10)
    assert.deepEqual(Object.keys(environmentExample.versions),['nutrition','references','environment'])

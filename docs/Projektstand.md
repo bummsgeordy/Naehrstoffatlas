@@ -1,6 +1,8 @@
-# Projektstand am 28. Dezember 2026
+# Projektstand am 31. Dezember 2026
 
-**Fassung 0.39.0 vom 28. Dezember 2026** · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+**Umwelt 1.2.0** · Foodie hat für 93 von 119 Lebensmitteln mindestens einen Klimawert. Von den 65 französischen Vergleichen sind 14 über die Lebensmittelsuche und die Produktionskette hinzugekommen. Die drei neuen deutschen Näherungen gelten nur fürs Klima. 26 Fälle bleiben ohne Vergleichswert.
+
+**Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
 
 Der [Atlas](https://naehrstoffatlas.engert.me/#materia) erklärt die drei Datenbereiche anhand von 150 g Tomaten. [Foodie](https://foodie.engert.me/umwelt.html#chain) übernimmt die interaktive Umweltansicht einschließlich Versionsvergleich. Für 51 von 56 französischen Portionsprofilen sind Vergleiche möglich. Drei dienen ausschließlich der Einordnung im Detail, zwei bleiben offen. Die drei Bereiche ändern weder die Ernährungsprotokolle noch die medizinischen Schutzregeln.
 

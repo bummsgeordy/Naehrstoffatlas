@@ -1,6 +1,13 @@
-# Prüfbuch · 0.39.0 · 28. Dezember 2026
+# Prüfbuch · 0.39.1 · 31. Dezember 2026
 
-**Fassung 0.39.0 vom 28. Dezember 2026** · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+**Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+
+## Prüfung von 0.39.1
+
+- Alle 43 offenen Lebensmittel geprüft. 19 Einzelentscheidungen, 14 neue Vergleiche mit Frankreich und drei deutsche Klima-Näherungen. Für 26 der 43 fehlt weiterhin ein verwendbarer Wert. Im gemeinsamen Modell sind 68 französische Datensätze je Ausgabe enthalten. Die 65 verwendbaren Foodie-Zuordnungen, fünf reinen Detailhinweise und der separate Lehrfall verwenden einzelne Modelle mehrfach.
+- Alle 15.232 Zahlen für 16 Wirkungen mit je einem Gesamtwert und sechs Phasen in zwei Ausgaben mit den vier Originaldateien abgeglichen. In 3.2 weicht bei fünf Modellcodes außerhalb des Auszugs die Zahl vorangestellter Nullen ab. Die verwendeten Kennungen stimmen exakt überein. Der deutsche Auszug ist unverändert. Drei mit eigener Prüfsumme versehene Beispiele verwenden vorhandene Kategorien. Keine zusätzlichen Ressourcenwerte.
+- Beide Apps vergleichen 350 französische Felder und die 27 neu begründeten Lücken für Frankreich. Die Prüfsummen für Ernährung und Referenzwerte sind unverändert. Beispielportion 0,5 g Pfeffer, Eingabe per Komma und Punkt, Rückkehr über Direktlink, gesperrte Varianten und fehlende Werte getestet.
+- Chromium und WebKit, 320 bis 1.280 Pixel, vergrößerte Schrift, Tastatur und axe-core. Offline-Neuladen in Chromium. Kein Test auf einem physischen iPhone.
 
 ## Prüfung von 0.39.0
 

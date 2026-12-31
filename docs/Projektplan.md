@@ -1,19 +1,19 @@
 # Wie weit ist der Nährstoffatlas?
 
-**Fassung 0.39.0 vom 28. Dezember 2026** · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
+**Fassung 0.39.1 vom 31. Dezember 2026** · [Prüfung der 43 Lebensmittel](Umwelt-Prioritaet-4.md) · [Drei getrennte Materia-Bereiche](Materia-Abgleich.md) · [Umweltmodelle und 16 Entscheidungen](Umwelt.md) · [Fachprüfung zu 0.38.0](Materia-Fachpruefung.md)
 
 ### Umwelt und gemeinsamer Datenstand
 
 1. **Umgesetzt** · Gemeinsame Schnittstelle 0.9.0-local, Ernährung, Referenzwerte und Umwelt getrennt versioniert. Die persönlichen Berechnungen und Nährstoffprofile bleiben unverändert.
 2. **Umgesetzt** · Foodie zeigt die sechs Schritte bis zum Verzehr, die fünf Wirkungen im Portionsvergleich und alle 16 in der Phasenansicht. Die deutsche ifeu-Auswahl bleibt getrennt.
 3. **Umgesetzt** · Alle französischen Rechner verwenden 4.0. Der Rückblick auf 3.2 gilt für dieselbe Auswahl und Menge. Der Atlas zeigt das Beispiel mit Tomaten und führt direkt in Foodie zum Vergleich.
-4. **Zurückgestellt** · 43 Lebensmittel ohne verwendbare deutsche oder französische Zuordnung. Erst neue belastbare Ergebnisse oder Entscheidungen können diese Lücken schließen. Keine pauschalen Ersatzwerte.
+4. **Geprüft** · Alle 43 bisher offenen Lebensmittel wurden einzeln beurteilt. 17 lassen sich ergänzen, zwei dienen nur der Einordnung und 24 bleiben offen. Bei neuen Datensätzen zuerst Rezeptur, Bezugsgewicht und Garverfahren prüfen. [Einzelbelege und Kriterien](Umwelt-Prioritaet-4.md)
 
 [Tagesübersicht und Analyse · Standard- und Fachansicht](Standardansicht.md)
 
 **Prüfumfang** · Ich prüfe neue oder geänderte Referenzwerte an ihren Originalquellen und gehe konkreten Widersprüchen nach. Eine zweite, flächendeckende Einzelprüfung aller 240 internationalen Quellenfelder gehört nicht zum Projekt. Die beiden offenen Chloridfelder bleiben sichtbar.
 
-**28. Dezember 2026 · [Atlas 0.39.0](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
+**31. Dezember 2026 · [Atlas 0.39.1](https://naehrstoffatlas.engert.me/) · Vitamin B12, Calcium, Magnesium, Kalium, Phosphor, Natrium, Wasser, Vitamin C, B1, B6, Niacin, Pantothensäure, Biotin, Vitamin A, E, K, Cholin, Kupfer, Mangan, Chlorid, Molybdän, Chrom, Kohlenhydrate inklusive Diabetes, Fett, Zucker, Fettsäuren und Omega-3 sowie Grundlagen zu Folat, B2, Jod und Zink abgenommen · Gesamtfreigabe offen**
 
 **[Zwei Fragen aus Podcasts](Podcast-Einordnung.md)** · Die Vergleiche zu Aminosäuren und Samenölen sind im Wissensbereich ergänzt. Sie helfen, Blutwerte von der aufgenommenen Menge und die Zusammensetzung eines Lebensmittels von möglichen Langzeiteffekten zu unterscheiden. Die persönlichen Ziele bleiben gleich.
 

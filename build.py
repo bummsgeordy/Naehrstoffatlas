@@ -44,7 +44,7 @@ def environment_example():
     source = """
 const data=require('./materia/agribalyse.json'), mapping=require('./materia/zuordnung-fr.json');
 const domains=require('./materia/manifest.json').domains;
-const foods=mapping.links.map(row=>({id:row.food,code:row.bls,n:row.identity,unit:'g'}));
+const foods=[...mapping.links,...mapping.withoutModel].map(row=>({id:row.food,code:row.bls,n:row.identity,unit:row.unit||'g'}));
 const fr=require('./materia/agribalyse.js')(data,mapping,foods);
 const grams=150, id=38205;
 if (fr.get(id).agb!=='20047_1'||fr.get(id).bls!=='G561100'||fr.current!==domains.environment.active)
