@@ -1,6 +1,6 @@
 # Quellenpflege und Freigabe
 
-Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die [Beobachtungsliste](quellen.json) enthält in Version 0.43.0 insgesamt 813 öffentliche Quellenschlüssel mit 739 unterschiedlichen Webadressen einschließlich Sprungmarken. Ohne den Teil hinter dem Rautezeichen bleiben 666 verschiedene Adressen. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
+Vorschlag für eine monatliche Prüfung. Es läuft keine Automation. Die [Beobachtungsliste](quellen.json) enthält in Version 0.43.1 insgesamt 818 öffentliche Quellenschlüssel mit 744 unterschiedlichen Webadressen einschließlich Sprungmarken. Ohne den Teil hinter dem Rautezeichen bleiben 671 verschiedene Adressen. Mehrere Schlüssel können dasselbe Dokument betreffen. Sie ist eine Startliste, kein vollständiger Referenzkatalog. Aktualisiere sie aus dem Quellcode mit `python3 build.py --quellen`.
 
 Die [zwei Podcastfragen](Podcast-Einordnung.md) bringen 20 Fachbelege ins Register. Die Hörtipps und der Begleitartikel bleiben als redaktionelle Anlässe außerhalb des wissenschaftlichen Quellenverzeichnisses. Die Neubewertung von Hexan durch die Europäische Behörde für Lebensmittelsicherheit ist bei der nächsten Quellenprüfung zu beachten.
 
@@ -11,6 +11,8 @@ Die [zwei Podcastfragen](Podcast-Einordnung.md) bringen 20 Fachbelege ins Regist
 - Unter [Belege](https://naehrstoffatlas.engert.me/#belege) und bei den Belegen im Zeitvergleich öffnet „Hinweis zur Quelle“ eine Vorschau. Automatisch zulässig sind Atlas-Version, öffentlicher Quellentitel und Link sowie gegebenenfalls eine feste Fundstelle oder die BLS-Berichtigungskennung. Nur der selbst geschriebene Hinweis kommt hinzu. Bitte keine persönlichen Gesundheitsangaben eintragen. Kopieren oder Mail öffnen geschieht erst auf Wunsch. Der Versand erfordert eine Bestätigung im eigenen Mailprogramm.
 
 ## Beobachtung nach Themen
+
+Beim [Lebensmittelvergleich](Lebensmittelvergleich.md) prüfen, welche Alternative und Bezugsmenge untersucht wurden. Bei neuen Arbeiten zu Milchfett klinische Ereignisse und Blutfette getrennt betrachten. Bei Modellen die einbezogenen Ziele und die Systemgrenzen abgleichen.
 
 Bei [Nahrungsergänzungsmitteln](Pruefbogen-040.md), [Süßstoffen](Fragen-und-Suessstoffe.md) und [Fleischersatz](Fleischersatz.md) die Anlässe für eine erneute Prüfung im jeweiligen Abschnitt beachten. Bei geänderten Etiketten zuerst Produkt, Ausgabestand, Bezugsmenge und Zutaten in Foodie prüfen. Anschließend die zugehörigen neutralen Beispiele im Atlas und die Wege zwischen beiden Anwendungen testen. Die [gemeinsame Roadmap](Roadmap-2026-12-31.md) nennt die Abnahmekriterien.
 

@@ -52,14 +52,14 @@ function buildIndex(){
  for(const [route,title,terms] of podcastRoutes)add(route,title,'Frage',terms)
  add('protein-aminosaeuren','Aminosäuren im Vergleich','Frage',knowledgeAminos.map(row=>row[0]).join(' '))
  supplementTopics.forEach((entry,n)=>add('praeparat-'+n,entry.title,entry.note?'Wechselwirkung':'Fachbeleg',entry.hint+' '+(entry.note||entry.design),true))
- for(const [url,t] of lessonLinks())add(url,t,'Lehrbeispiel')
+ for(const [url,t] of lessonLinks())add(url,t,'Lehrbeispiel',url==='fettsaeuren'?'Lebensmittelmatrix Käse LDL Cholesterin Herzinfarkt Butter Öl':'')
  const fragment=document.createElement('template')
  fragment.innerHTML=basicAnswers()+basicAnswers('','',true)
  for(const el of fragment.content.querySelectorAll('.proseBlock')){
   const title=el.querySelector('h3').textContent
   if(el.id!=='faqOils')add(questionTargets[el.id]||'faq-protein',title,'Frage',(el.id==='faqCreatine'?'Kreatin Creatin Creatine Monohydrat ':'')+el.textContent)
  }
- for(const [url,t] of [...sourcePaths,...sourceFolders,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich')
+ for(const [url,t] of [...sourcePaths,...sourceFolders,...Object.entries(navs),...faqTopics,['themen','Nährstoffverzeichnis'],['evidenz','Evidenz und Studien'],['vergleich','Internationaler Vergleich'],['protein-sport','Sport und Krafttraining'],['protein-operation','Magenoperation und Eiweiß'],['protein-inkretine','Inkretine und Eiweiß'],['ddg','Diabetes Typ 2'],['naehrwerte','Nährwerte aus einer App eingeben'],['deutschland','Deutschland im Vergleich'],['materia','Materia und Mako'],['app','App installieren'],['info','Über den Atlas und Datenschutz']])add(url,t,'Bereich',url==='materia'?'Umwelt Klimawert Tomaten Ernährungssysteme Modellvergleich AGRIBALYSE ifeu':'')
  publicIndex=list
  return list
 }

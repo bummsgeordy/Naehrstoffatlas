@@ -6,7 +6,7 @@ Der Nährstoffatlas vergleicht die geschätzte Zufuhr aus Lebensmitteln und eing
 
 [Zeitvergleich für 45 Themen](https://naehrstoffatlas.engert.me/#zeitvergleich) · [Korrekturen bei Lebensmitteln](https://naehrstoffatlas.engert.me/#zeitdaten) · [29 Abnahmefälle](docs/Projektplan.md) · [Gemeinsame Roadmap für Materia, Foodie und Nährstoffatlas](docs/Roadmap-2026-12-31.md)
 
-**Version 0.43.0 · [Gemeinsamer Rechner und Kochbuch](docs/Materia-Abgleich.md) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz)**
+**Version 0.43.1 · [Was zeigt der Vergleich?](docs/Lebensmittelvergleich.md) · [Gemeinsamer Rechner und Kochbuch](docs/Materia-Abgleich.md) · [Fragen und Antworten](https://naehrstoffatlas.engert.me/#fragen) · [Nahrungsergänzungsmittel](https://naehrstoffatlas.engert.me/#wissen-praeparate) · [Süßstoffe](https://naehrstoffatlas.engert.me/#faq-suessstoffe) · [Fleischersatz](https://naehrstoffatlas.engert.me/#faq-fleischersatz)**
 
 [Fleischersatz mit zwei Beispielen, zwölf Fragen und Originalquellen](docs/Fleischersatz.md) · [Neun Entscheidungen zu Süßstoffen](docs/Fragen-und-Suessstoffe.md) · [Präparate pro Tag erfassen](docs/Protokoll.md) · [Prüfungen und Grenzen](docs/Pruefbogen-040.md) · [Regelregister](docs/Regelregister-040.md)
 

@@ -40,7 +40,7 @@ for(const [suffix,[titel,url]] of Object.entries(phaseSources)){
  register.set(id,{id,titel,url,zeilen})
 }
 for(const [id,[titel,url,topic]] of Object.entries(kitchenSources))register.set(id,{id,titel,url,zeilen:[topic]})
-for(const [topic,group] of questionSources){
+for(const [topic,group] of [...questionSources,...comparisonReadings]){
  for(const [id,[titel,url]] of Object.entries(group))register.set(id,{id,titel,url,zeilen:[topic]})
 }
 for(const [id,[titel,url]] of Object.entries(contextSources)){

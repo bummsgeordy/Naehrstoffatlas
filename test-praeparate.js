@@ -26,10 +26,11 @@ function testDailyLabels(){
  let s=run({11:'280'},product({mgOx:150}),product({mgOx:120}))
  near(s.t[11],550)
  // Alte Protokolle müssen ihre ursprüngliche Paketkennung und Berechnungsbasis tragen.
- for(const version of ['0.40.0','0.41.0','0.42.0']){
+ for(const version of ['0.40.0','0.41.0','0.42.0','0.43.0']){
   const previousDaily=fileSnapshot()
   previousDaily.atlas=version
-  assert.throws(()=>parseFile(JSON.stringify(previousDaily)))
+  const wrongPackage=version==='0.43.0'?timeArchive.hashed['0.42.0'].materia:timeArchive.hashed['0.43.0'].materia
+  assert.throws(()=>parseFile(JSON.stringify({...previousDaily,materia:wrongPackage})))
   previousDaily.materia=timeArchive.hashed[version].materia
   assert.deepEqual(previousDaily.basis,timeArchive.hashed[version].basis)
   const previousData=JSON.stringify(previousDaily)

@@ -9,7 +9,12 @@ function macroTopicLinks(id){
  if(!i)return ''
  return `<div class="detailLinks">${id===atlasRows[i]?jump(...macroExamples[i]):''}${jump(...qualityExamples[i])}${['fat','sat','la'].includes(id)?oilsLink():''}${id==='fat'?jump(...omegaRoute):''}</div>`
 }
-Object.assign(src,{
+const foodMatrixSources={
+ matrixComment:['Astrup 2026 · Kommentar zur Lebensmittelmatrix','https://doi.org/10.1038/s43016-026-01473-3'],
+ matrixTrial:['Brassard 2017 · Käse, Butter und ungesättigte Fette im Versuch','https://pubmed.ncbi.nlm.nih.gov/28251937/'],
+ matrixReview:['Pradeilles 2023 · Sieben randomisierte Vergleiche von Käse und Butter','https://pmc.ncbi.nlm.nih.gov/articles/PMC10721513/']
+}
+Object.assign(src,foodMatrixSources,{
  whoTransOrigin:['WHO · Gesättigte Fette und Transfette, 2023','https://www.ncbi.nlm.nih.gov/sites/books/NBK594769/'],
  dgeTrans:['DGE · Transfettsäuren und Zutatenliste','https://www.dge.de/wissenschaft/fachinformationen/trans-fettsaeuren-und-die-gesundheit/'],
  whoFree:['WHO · Freie Zucker und Karies','https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children'],
@@ -111,13 +116,21 @@ function updateSwap(){
 function fattyLesson(){
  return `<article class="read article mineralLesson qualityLesson" lang="de"><div class="faqTrail">${jump('quellen','Quellen')} › Lehrbeispiele › Fettsäuren</div>
  <h1>${qualityExamples[6][1]}</h1>
- <p>Bei gleicher Energie kann sich die Fettqualität deutlich ändern. Die WHO empfiehlt, gesättigte Fettsäuren durch mehrfach ungesättigte, durch einfach ungesättigte aus Pflanzen oder durch ballaststoffreiche Lebensmittel wie Vollkorn zu ersetzen.</p>
+ <p>Was kommt anstelle der Butter auf den Teller? Die WHO empfiehlt besonders, gesättigte durch mehrfach ungesättigte Fettsäuren zu ersetzen. Auch einfach ungesättigte Fette aus Pflanzen oder Kohlenhydrate aus Vollkorn kommen infrage.</p>
  <section class="chart mineralLab"><h2>Ein Tausch bei gleicher Energie</h2>
  ${gramChoices('Butter im Beispiel','butterGrams',[10,20,30],20)}
  ${pick('Stattdessen','fatSwap',fatChoices.map(x=>x[1]),0)}
  ${exampleEnergy('fatEnergy')}
  <div id="fatOutput" aria-live="polite">${fattyReading(0,20,2000)}</div></section>
- <p>${jump('faq-samenoele',oilQuestion)}</p>
+ <h2>Warum kann Käse anders wirken als Butter?</h2>
+ <p>Beide enthalten Milchfett. Auch die Art, wie Fett, Eiweiß und Calcium im Lebensmittel zusammenwirken, kann eine Rolle spielen. Diese Struktur nennt man <b>Lebensmittelmatrix</b>.</p>
+ <p>In Studien lag das LDL-Cholesterin im Blut mit Käse im Mittel niedriger als mit Butter. In einem Versuch lag es mit mehr ungesättigten Fetten noch niedriger. Aus den Grammangaben oben kannst du weder deinen persönlichen LDL-Wert noch dein Herzinfarktrisiko ablesen.</p>
+ <details class="kCites"><summary>Wie wurden Käse und Butter verglichen?</summary>
+ <p>Sieben randomisierte Studien verglichen Ernährungsweisen mit gleicher Energie. Die Testmengen waren groß, im Mittel rund 135 g Käse oder 52 g Butter täglich. Mit Käse lag das LDL nach mindestens zwei Wochen im Schnitt um 0,19 mmol/l niedriger (95-%-Konfidenzintervall für die Differenz −0,27 bis −0,12 mmol/l). Die Studien hatten methodische Schwächen. ${readingLinks('matrixReview')}</p>
+ <p>Eine dieser Studien verglich fünf Ernährungsweisen über je vier Wochen. Von 103 Erwachsenen mit viel Bauchfett und relativ niedrigem HDL-Cholesterin schlossen 92 mindestens eine Phase ab, 64 alle fünf. Auch andere Bestandteile der Mahlzeiten unterschieden sich. Die Milchwirtschaft war an der Finanzierung beteiligt. ${readingLinks('matrixTrial')}</p>
+ <p>Ein Kommentar in <i>Nature Food</i> betont die Rolle des gesamten Lebensmittels und der Alternative. Er enthält keine eigenen Versuchsdaten. ${readingLinks('matrixComment')}</p>
+ </details>
+ <p>${jump('faq-samenoele','Was wissen wir über Pflanzenöle, LDL und Herzinfarkte?')}</p>
  ${oilExample()}
  <h2>Wo stecken Transfettsäuren?</h2>
  <p>Sie kommen natürlich in Milch und Fleisch von Wiederkäuern vor und können bei der industriellen Teilhärtung von Fetten entstehen. Die WHO rät, industrielle Transfette zu vermeiden. Achte bei verpackten Produkten auf den Hinweis „teilweise gehärtet“ in der Zutatenliste.</p>

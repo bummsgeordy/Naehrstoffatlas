@@ -1,5 +1,10 @@
 // Eingebettete Grafiken. Nur eine bewusste Auswahl öffnet Foodie.
 const environmentExample=%%umweltprobe%%
+const systemSources={
+ systemMap:['Verstraeten 2026 · Methodenübersicht zu Ernährungssystemen','https://doi.org/10.1038/s43016-026-01463-5'],
+ systemModel:['Schäfer 2026 · Modell für die deutschen Ernährungsempfehlungen','https://doi.org/10.29219/fnr.v70.13758']
+}
+Object.assign(src,systemSources)
 const materiaProfile=()=>`<section class="directory" id="materiaProfile">
  <div class="materiaHeader"><img width="60" height="60" src="%%materia.svg%%" alt=""><div><h2>Materia</h2><strong>Eine Datenbasis für den Nährstoffatlas und Foodie</strong></div></div>
  <div class="materiaPair"><div><h3>Materia · Was steckt im Lebensmittel?</h3>
@@ -17,6 +22,12 @@ const materiaProfile=()=>`<section class="directory" id="materiaProfile">
  <p class="small">Das frühere Modell ergab rund ${Math.round(Number(environmentExample.previous.toPrecision(10)))} g für dieselbe Portion. Die Daten und Annahmen haben sich geändert. Daraus kannst du keinen zeitlichen Anstieg der tatsächlichen Emissionen ablesen.</p>
  <p><b>${link('https://foodie.engert.me/umwelt.html#chain','Die sechs Schritte für diese Tomaten in Foodie vergleichen')}</b></p>
  <p class="small">Französische Umweltagentur ADEME · AGRIBALYSE ${link('https://www.data.gouv.fr/datasets/agribalyse-4','4.0 (Dezember 2026)')} und ${link('https://www.data.gouv.fr/datasets/agribalyse-synthese','3.2 (2024)')} · Modell 20047_1 bis zum Verzehr, auf eine Portion umgerechnet · ${link('https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage','Licence Ouverte')}</p></div>
+ <h3>Was bleibt bei den Tomaten offen?</h3>
+ <p>Vergleiche gleich große Portionen und achte darauf, welche Schritte die Rechnung umfasst. Endet sie an der Ladenkasse oder erst auf dem Teller? Der Klimawert allein sagt dir weder, ob du dir die Tomaten leisten kannst, noch wie die Menschen bei der Ernte arbeiten.</p>
+ <details class="kCites"><summary>Wie untersucht die Forschung solche Zielkonflikte?</summary>
+ <p>Eine Übersicht über 125 Arbeiten zeigt, welche Fragen die Forschung untersucht. Viele Studien betrachten eine Momentaufnahme. Wie Preise, Einkauf und Anbau sich über Jahre gegenseitig beeinflussen, bleibt oft offen. Die Suche endete im Februar 2022. Das Team bewertete die Qualität der einzelnen Studien nicht systematisch. ${readingLinks('systemMap')}</p>
+ <p>Ein deutsches Forschungsteam spielte 42 Varianten durch. Wenn im Modell allein Gesundheit oder Umwelt zählte, wich der Speiseplan stark von den üblichen Essgewohnheiten ab. Was Menschen tatsächlich gern essen würden, bleibt offen. ${readingLinks('systemModel')}</p>
+ </details>
  <h3>Wie weit reicht der deutsche Vergleich?</h3>
  <p>Der Atlas zeigt dir, welche Nährstoffe in deiner Portion stecken. In ${link('https://foodie.engert.me/quellen.html','Foodie')} kannst du auch die Klimawirkung bis zur Ladenkasse vergleichen. Dafür nutzt Materia in Foodie die ${link('https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf','Studie des ifeu')} für Deutschland (Bezugsjahr 2019).</p>
  <p class="small">Für 65 der 119 Lebensmittel in Foodie gibt es einen deutschen Klimawert, davon 40 als Näherung. Für 27 sind weitere Angaben wie Fläche und Wasserknappheit verfügbar. Die drei neuen Näherungen für Seidentofu, körnigen Frischkäse und Seitanaufschnitt habe ich vorhandenen Kategorien zugeordnet.</p>

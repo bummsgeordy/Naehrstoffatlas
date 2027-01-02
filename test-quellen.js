@@ -1931,6 +1931,15 @@
    assert.deepEqual(Object.keys(environmentExample.versions),['nutrition','references','environment'])
    assert.match(materiaProfile().split('class="materiaTomato"')[1],/150 g rohen Tomaten.*83 %.*339 g CO₂.*113 g.*foodie\.engert\.me\/umwelt\.html#chain.*20047_1/s)
    assert.doesNotMatch(materiaProfile(),/agribalyse-4-synthese|impacts.*marine/)
+   assert.match(materiaProfile(),/Ladenkasse.*Teller.*Klimawert allein.*125 Arbeiten.*Februar 2022.*42 Varianten.*Essgewohnheiten/s)
+   for(const [topic,group] of comparisonReadings){
+    const page=group===systemSources?materiaProfile():fattyLesson()
+    const lib=sourceLibrary()
+    for(const [title,url] of Object.values(group)){
+     assert.ok(page.includes(url),title)
+     assert.ok(lib.some(r=>r.url===url&&r.terms.has(searchNorm(title+' '+topic))),title)
+    }
+   }
    assert.match(materiaProfile(),/src="data:image\/webp;base64,/)
    assert.match(start(),/alltag-kochbuch\.html.*gesundheit-naehrstoffquellen\.html/s)
    assert.match(pages.calcium(),/<aside class="clinicalNote".*individuelle Planung.*Überfunktion.*Unterfunktion.*<\/aside>/s)
@@ -2491,6 +2500,8 @@
    assert.match(fattyReading(0,20,2000),/11,1.g.*16,6.g.*1,2.g.*9,9 g weniger.*4,5 Prozentpunkte/s)
    assert.match(fattyReading(3,20,2000),/Sonnenblumenöl.*9,3.g weniger.*4,2 Prozentpunkte.*Q320000/s)
    assert.match(fattyLesson(),/Transfettsäuren bleibt offen/)
+   assert.match(fattyLesson(),/Lebensmittelmatrix.*LDL-Cholesterin.*Herzinfarktrisiko.*Sieben randomisierte.*0,19 mmol.*−0,27 bis −0,12.*103 Erwachsenen.*92 mindestens eine Phase.*64 alle fünf.*Kommentar.*keine eigenen Versuchsdaten/s)
+   assert.doesNotMatch(fattyReading(0,20,2000),/LDL|Herzinfarkt/)
    for(const html of [fattyLesson(),macroLesson(6),nutrient(6,sum(),sum()),...['fat','sat','la'].map(knowledgeDetail)])
     assert.ok(html.includes('href="#faq-samenoele"'))
    const oils=seedOilAnswer()

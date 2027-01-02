@@ -3239,6 +3239,46 @@
       ]
     },
     {
+      "id": "matrixComment",
+      "titel": "Astrup 2026 · Kommentar zur Lebensmittelmatrix",
+      "url": "https://doi.org/10.1038/s43016-026-01473-3",
+      "zeilen": [
+        "Fettsäuren · Lebensmittelmatrix"
+      ]
+    },
+    {
+      "id": "matrixTrial",
+      "titel": "Brassard 2017 · Käse, Butter und ungesättigte Fette im Versuch",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28251937/",
+      "zeilen": [
+        "Fettsäuren · Lebensmittelmatrix"
+      ]
+    },
+    {
+      "id": "matrixReview",
+      "titel": "Pradeilles 2023 · Sieben randomisierte Vergleiche von Käse und Butter",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721513/",
+      "zeilen": [
+        "Fettsäuren · Lebensmittelmatrix"
+      ]
+    },
+    {
+      "id": "systemMap",
+      "titel": "Verstraeten 2026 · Methodenübersicht zu Ernährungssystemen",
+      "url": "https://doi.org/10.1038/s43016-026-01463-5",
+      "zeilen": [
+        "Materia · Grenzen von Umweltvergleichen"
+      ]
+    },
+    {
+      "id": "systemModel",
+      "titel": "Schäfer 2026 · Modell für die deutschen Ernährungsempfehlungen",
+      "url": "https://doi.org/10.29219/fnr.v70.13758",
+      "zeilen": [
+        "Materia · Grenzen von Umweltvergleichen"
+      ]
+    },
+    {
       "id": "digestion",
       "titel": "Verdauung · US-Institut für Verdauungs- und Nierenkrankheiten",
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",

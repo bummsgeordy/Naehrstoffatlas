@@ -1,4 +1,8 @@
-# Prüfbuch · 0.43.0 · 31. Dezember 2026
+# Prüfbuch · 0.43.1 · 2. Januar 2027
+
+[Lehrbeispiele, Belege und Prüfumfang](Lebensmittelvergleich.md) · T-FETTSAEUREN und T-HERKUNFT prüfen die Hinweise im Kontext. T-PRAEPARATE umfasst auch den Import aus Version 0.43.0.
+
+## 0.43.0 · 31. Dezember 2026
 
 [Abnahme P0 und P1](Materia-Abgleich.md) · [Roadmap](Roadmap-2026-12-31.md)
 

@@ -1,4 +1,4 @@
-# Regelregister für den Nährstoffatlas 0.43.0
+# Regelregister für den Nährstoffatlas 0.43.1
 
 [Prüfbogen und Grenzen](Pruefbogen-040.md) · [Quellenmatrix](Quellenmatrix.md) · [Testfälle](../test-quellen.js) · [Präparatetests](../test-praeparate.js)
 

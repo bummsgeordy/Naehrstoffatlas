@@ -2,6 +2,10 @@
 
 [Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
 
+## Version 0.43.1 · Was zeigt der Vergleich?
+
+Die Beispiele zu [Fettqualität und Klimawirkung](Lebensmittelvergleich.md) trennen die berechneten Werte von gesundheitlichen und sozialen Fragen. Rechner und Materia 0.9.1-local bleiben unverändert.
+
 ## Version 0.43.0 · Gemeinsame Energieformel und Kochbuch
 
 Die [technische Prüfung von P0 und P1](Materia-Abgleich.md) umfasst den Wechsel von 0.42.0 mit einer älteren Protokolldatei und alle 35 Grundrezepte. Foodie bezieht 18 weitere Kochbuchzutaten aus Materia 0.9.1-local. Die Empfehlungstabellen und die persönlichen Ziele bleiben gleich. Bei der Übernahme einer gegessenen Portion geht es um einen [optionalen nächsten Schritt](Roadmap-2026-12-31.md#drei-beispiele-für-die-erste-übernahme).

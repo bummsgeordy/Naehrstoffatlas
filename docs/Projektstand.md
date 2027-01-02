@@ -1,6 +1,10 @@
-# Projektstand am 31. Dezember 2026
+# Projektstand am 2. Januar 2027
 
 [Gemeinsame Roadmap vom 31.12.2026](Roadmap-2026-12-31.md) · Materia, Nährstoffatlas und Foodie. 26 der 29 ursprünglichen Abnahmefälle sind im vereinbarten Umfang technisch umgesetzt. Die Fälle 12, 14 und 24 wurden bewusst geändert.
+
+## Version 0.43.1 · Was zeigt der Vergleich?
+
+Die Beispiele zu [Fettqualität und Klimawirkung](Lebensmittelvergleich.md) trennen die berechneten Werte von gesundheitlichen und sozialen Fragen. Rechner und Materia 0.9.1-local bleiben unverändert.
 
 ## Version 0.43.0 · Gemeinsame Energieformel und Kochbuch
 
